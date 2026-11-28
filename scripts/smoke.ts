@@ -147,6 +147,13 @@ async function main(): Promise<void> {
             await page.goto(url);
             await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
             await page.waitForTimeout(300);
+            const flagImage = page.locator('#countryL .country-flag');
+            const flagOk = await flagImage.evaluate(async (img: HTMLImageElement, expected) => {
+              const response = await fetch(img.src);
+              return img.complete && img.naturalWidth > 0 && response.ok && (await response.text()) === expected &&
+                img.alt === '' && img.getAttribute('aria-hidden') === 'true';
+            }, readFileSync(new URL(entry.flag), 'utf8')).catch(() => false);
+            if (!flagOk) errors.push(`${country.id}/${lang}/${set}/${view}: missing or incorrect flag`);
             const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
             const width = page.viewportSize()?.width ?? 0;
             if (scrollWidth > width) errors.push(`${country.id}/${lang}/${set}/${view}: horizontal scroll`);

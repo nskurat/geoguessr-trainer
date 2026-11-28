@@ -6,21 +6,24 @@ import type { Lang } from '../types/i18n';
  * is shown in the picker before that, so it repeats each `copy.<lang>.countryName`
  * (`npm run validate:data` checks they match).
  */
-export const COUNTRIES: { id: string; name: Record<Lang, string>; load: () => Promise<Country> }[] = [
+export const COUNTRIES: { id: string; name: Record<Lang, string>; flag: string; load: () => Promise<Country> }[] = [
   {
     id: 'france',
     name: { en: 'France', be: 'Францыя' },
+    flag: new URL('./france/flag.svg', import.meta.url).href,
     load: () => import('./france').then((m) => m.france),
   },
-  { id: 'peru', name: { en: 'Peru', be: 'Перу' }, load: () => import('./peru').then((m) => m.peru) },
+  { id: 'peru', name: { en: 'Peru', be: 'Перу' }, flag: new URL('./peru/flag.svg', import.meta.url).href, load: () => import('./peru').then((m) => m.peru) },
   {
     id: 'germany',
     name: { en: 'Germany', be: 'Германія' },
+    flag: new URL('./germany/flag.svg', import.meta.url).href,
     load: () => import('./germany').then((m) => m.germany),
   },
   {
     id: 'poland',
     name: { en: 'Poland', be: 'Польшча' },
+    flag: new URL('./poland/flag.svg', import.meta.url).href,
     load: () => import('./poland').then((m) => m.poland),
   },
 ];

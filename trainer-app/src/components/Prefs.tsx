@@ -9,9 +9,11 @@ import { LANGS, type Lang } from '../types/i18n';
  */
 export function CountryPicker({ current, countries = COUNTRIES }: { current: string; countries?: typeof COUNTRIES }) {
   const { lang } = useLanguage();
+  const flag = countries.find((c) => c.id === current)?.flag;
   return (
     <label className="l" id="countryL" style={countries.length > 1 ? undefined : { display: 'none' }}>
       <span>{t('bar.country')}</span>
+      {flag && <img className="country-flag" src={flag} alt="" aria-hidden="true" />}
       <select
         id="country"
         value={current}

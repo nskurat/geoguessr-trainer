@@ -22,6 +22,7 @@ import { peru } from '../trainer-app/src/data/peru/index';
 import { LocatorSchema, validateCountry, validateRoadFiles } from '../trainer-app/src/services/country/schema';
 import type { Country } from '../trainer-app/src/types/geo';
 import { LANGS } from '../trainer-app/src/types/i18n';
+import { validateFlags } from './validate-flags';
 
 const COUNTRIES: Country[] = [france, peru, germany, poland];
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../trainer-app/src/data');
@@ -33,6 +34,10 @@ function readData(country: string, file: string): unknown {
 }
 
 let failed = false;
+for (const error of validateFlags(REGISTRY, DATA)) {
+  console.log(`  error:   ${error}`);
+  failed = true;
+}
 for (const country of COUNTRIES) {
   const { errors, warnings } = validateCountry(country);
   // The picker shows registry names before the country loads; they must match its copy.
