@@ -81,6 +81,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Known issues and ideas
 
+- Bundle size after the React port: the main script is ≈ 90 KB gzip (main before: ≈ 18 KB),
+  ≈ 220 KB raw of it React DOM; country data still loads lazily. Owner's call: switch to
+  Preact with `preact/compat` (≈ 60 KB smaller, same code) or keep React.
 - Accessibility pass: keyboard-only map interaction, screen-reader spot check, axe checks
   once components exist.
 - The projection is fitted from prefecture-versus-bounding-box-centre anchors, so city dots
