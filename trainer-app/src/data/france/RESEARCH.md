@@ -1,5 +1,8 @@
 # France — data provenance
 
+Flag: [flag-icons 7.6.0, 4x3/fr.svg](https://github.com/lipis/flag-icons/blob/v7.6.0/flags/4x3/fr.svg),
+MIT (notice in `../FLAGS-LICENSE.md`), copied unchanged; checked 2026-11-28.
+
 ## Sources and licences
 
 Audit: 2026-11-28. The initial import (`ecd8b2d`) moved the inline France data out of

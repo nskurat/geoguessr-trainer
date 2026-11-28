@@ -1,5 +1,8 @@
 # Poland — country brief and data notes
 
+Flag: [flag-icons 7.6.0, 4x3/pl.svg](https://github.com/lipis/flag-icons/blob/v7.6.0/flags/4x3/pl.svg),
+MIT (notice in `../FLAGS-LICENSE.md`), copied unchanged; checked 2026-11-28.
+
 Compiled 2026-11-28 for the trainer's Poland data. Confidence: **H** = counted or read from a
 primary dataset or checked against a published list; **M** = well-established general
 knowledge or a secondary source only; **L** = community GeoGuessr meta from memory,

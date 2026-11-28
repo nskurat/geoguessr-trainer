@@ -1,5 +1,8 @@
 # Germany — country brief and data notes
 
+Flag: [flag-icons 7.6.0, 4x3/de.svg](https://github.com/lipis/flag-icons/blob/v7.6.0/flags/4x3/de.svg),
+MIT (notice in `../FLAGS-LICENSE.md`), copied unchanged; checked 2026-11-28.
+
 Compiled 2026-11-27 for the trainer's Germany data. Confidence: **H** = counted from a
 primary dataset (GeoNames, Natural Earth); **M** = well-established general knowledge,
 not re-checked online this time; **L** = community GeoGuessr meta from memory, unverified.

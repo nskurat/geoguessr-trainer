@@ -85,6 +85,17 @@ in RESEARCH.md.
 codes, `projectionRefLat`/`outline` from outline.json, `copy: { en, be }`). Register it in
 `trainer-app/src/data/countries.ts` and `scripts/validate-content.ts`.
 
+### Flag
+
+Copy the country's 4:3 SVG from [flag-icons](https://github.com/lipis/flag-icons)
+(MIT) to `trainer-app/src/data/<id>/flag.svg`; keep its MIT notice in
+`trainer-app/src/data/FLAGS-LICENSE.md`. Choose the everyday civil variant where
+appropriate and ask the owner if the choice is genuinely contested. Keep the SVG
+small, record its source, licence, version, changes and date in `RESEARCH.md`, and
+add a static `new URL('./<id>/flag.svg', import.meta.url).href` to the country
+registry so the picker can show it before the country loads. `npm run validate:data`
+checks the file and registry reference. See `docs/specs/flags.md` for display.
+
 ## 3b. Roads (optional study set)
 
 Roads are the study set `road`: numbered roads drilled as a **pattern** (spec
@@ -147,6 +158,9 @@ memory-only claims L/M, or stop and ask. Its CI needs a maintainer's approval cl
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run validate:data` (0 errors; explain any
 warning), `npm run build`. Fix data, not the validator.
+
+Done when the flag is sourced, licensed, registered, small, and passes validation and
+the picker smoke check in every language.
 
 ## 6. Browser check (ux-expert routine)
 
