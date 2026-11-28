@@ -11,7 +11,7 @@ function RegionLine({ ix, regionKey }: { ix: PanelProps['ix']; regionKey: string
   if (!r || !term) return null;
   return (
     <p>
-      {term.one} <b>{r.name}</b>
+      {term.one + ' '}<b>{r.name}</b>
     </p>
   );
 }
@@ -75,12 +75,12 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
       <>
         <h3>{nameOf(ix, d.code, 'full')}</h3>
         <p>
-          {seatLabel} <b>{d.prefecture}</b>
+          {seatLabel + ' '}<b>{d.prefecture}</b>
         </p>
         <RegionLine ix={ix} regionKey={d.region} />
         {plateLabel && d.plate && (
           <p>
-            {plateLabel} <b>{d.plate}</b>
+            {plateLabel + ' '}<b>{d.plate}</b>
           </p>
         )}
         {cities.length > 0 && <HtmlP k="info.citiesHere" params={{ cities: cities.map((c) => c.name).join(', ') }} />}
@@ -132,11 +132,8 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
       <>
         <h3>{c.name}</h3>
         <p>
-          {ix.copy.departmentTerm.one}{' '}
-          <b>
-            {codesShown(ix) ? cd.code + ' ' : ''}
-            {cd.name}
-          </b>
+          {ix.copy.departmentTerm.one + ' '}
+          <b>{(codesShown(ix) ? cd.code + ' ' : '') + cd.name}</b>
         </p>
         <RegionLine ix={ix} regionKey={c.region} />
       </>,
@@ -158,7 +155,8 @@ export function LearnInfo(p: PanelProps) {
               <div key={z.zone}>
                 <i style={{ background: hueFill(z.hue) }}></i>
                 <span>
-                  <b>{z.zone}</b> {z.name}: {z.description}
+                  <b>{z.zone}</b>
+                  {` ${z.name}: ${z.description}`}
                 </span>
               </div>
             ))}

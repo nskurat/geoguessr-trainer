@@ -29,12 +29,13 @@ export function useProgress(storage: TrainerStorage, now: () => number = Date.no
     [commit, now],
   );
 
-  /** Forgets everything learnt in one study set. */
+  /** Forgets everything learnt in one study set; returns the records left. */
   const resetSet = useCallback(
     (set: StudySet) => {
       const next = { ...latest.current };
       for (const k of Object.keys(next)) if (k.startsWith(set + '|')) delete next[k];
       commit(next);
+      return next;
     },
     [commit],
   );
