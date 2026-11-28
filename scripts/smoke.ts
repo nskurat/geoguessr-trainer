@@ -150,7 +150,9 @@ async function main(): Promise<void> {
             const flagImage = page.locator('#countryL .country-flag');
             const flagOk = await flagImage.evaluate(async (img: HTMLImageElement, expected) => {
               const response = await fetch(img.src);
-              return img.complete && img.naturalWidth > 0 && response.ok && (await response.text()) === expected &&
+              const actual = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');
+              const source = new DOMParser().parseFromString(expected, 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');
+              return img.complete && img.naturalWidth > 0 && response.ok && actual === source &&
                 img.alt === '' && img.getAttribute('aria-hidden') === 'true';
             }, readFileSync(new URL(entry.flag), 'utf8')).catch(() => false);
             if (!flagOk) errors.push(`${country.id}/${lang}/${set}/${view}: missing or incorrect flag`);
