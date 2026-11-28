@@ -1,0 +1,77 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { france } from '../../data/france';
+import { setLanguage } from '../../i18n';
+import { indexCountry } from '../../services/country/countryIndex';
+import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/settings';
+import { LearnPrompt } from '../panel/LearnPanel';
+import type { PanelProps } from '../panel/types';
+
+const ix = indexCountry(france, 'en');
+
+function props(patch: Partial<Settings>, selected: string | null = null): PanelProps {
+  return {
+    ix,
+    settings: { ...DEFAULT_SETTINGS, ...patch },
+    round: null,
+    selected,
+    placed: new Set(ix.departments.map((d) => d.code)),
+    stats: (items) => ({ solid: 0, due: 0, fresh: new Set(items).size, total: new Set(items).size }),
+    redraw: {},
+    touchOnly: false,
+    onSelect: vi.fn(),
+    onPractise: vi.fn(),
+    onResetProgress: vi.fn(),
+    onChoose: vi.fn(),
+    onNext: vi.fn(),
+    onRestart: vi.fn(),
+    onPractiseMissed: vi.fn(),
+    onNewRound: vi.fn(),
+  };
+}
+
+describe('LearnPrompt', () => {
+  beforeEach(() => setLanguage('en'));
+
+  it('heads the set with its size and the area', () => {
+    const { container } = render(<LearnPrompt {...props({ set: 'dep', scope: 'BRE' })} />);
+    expect(container.querySelector('.target')!.textContent).toMatch(/Bretagne/);
+    expect(container.querySelector('.target small')!.textContent).toMatch(/^4 /);
+  });
+
+  it('shows a region with its departments as chips', () => {
+    const p = props({ set: 'reg' }, 'BRE');
+    render(<LearnPrompt {...p} />);
+    expect(screen.getByRole('heading').textContent).toBe('Bretagne');
+    fireEvent.click(screen.getByRole('button', { name: '29 Finistère' }));
+    expect(p.onSelect).toHaveBeenCalledWith('29');
+  });
+
+  it('shows a department with its seat, region and cities', () => {
+    const { container } = render(<LearnPrompt {...props({ set: 'dep' }, '29')} />);
+    const card = container.querySelector('.info')!.textContent!;
+    expect(card).toContain('29 · Finistère');
+    expect(card).toContain('Quimper');
+    expect(card).toContain('Bretagne');
+  });
+
+  it('lists the phone zones and starts practice', () => {
+    const p = props({ set: 'tel' });
+    const { container } = render(<LearnPrompt {...p} />);
+    expect(container.querySelectorAll('.zleg > div')).toHaveLength(ix.phoneZones.length);
+    fireEvent.click(screen.getByRole('button', { name: 'Start practising' }));
+    expect(p.onPractise).toHaveBeenCalled();
+  });
+
+  it('asks before resetting progress, and forgets the question on a redraw', () => {
+    const p = props({ set: 'dep' });
+    const { rerender } = render(<LearnPrompt {...p} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset progress' }));
+    expect(p.onResetProgress).not.toHaveBeenCalled();
+    rerender(<LearnPrompt {...p} redraw={{}} />);
+    expect(screen.getByRole('button', { name: 'Reset progress' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset progress' }));
+    fireEvent.click(screen.getByRole('button', { name: /reset/i }));
+    expect(p.onResetProgress).toHaveBeenCalled();
+  });
+});

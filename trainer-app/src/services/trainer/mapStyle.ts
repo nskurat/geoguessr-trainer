@@ -1,0 +1,108 @@
+/* Colours of the map's departments and rivers, and which layers show (app/trainer.ts `colorize`). */
+import { isZoneSet, zoneOf } from './items';
+import type { MapState } from './mapState';
+
+/** Map colours of the four outcomes: first try, second, third, missed. */
+export const OUTCOME_COLORS = ['var(--ok)', 'var(--y)', 'var(--or)', 'var(--red)'];
+
+export const mix = (color: string, percent: number) => `color-mix(in srgb, ${color} ${percent}%, var(--land))`;
+export const hueFill = (hue: number) => `hsl(${hue} var(--rs) var(--rl))`;
+
+/** Without regions, each department gets its own hue in learn mode (golden-angle steps). */
+export const ownHue = (s: MapState, code: string) =>
+  (s.ix.departments.findIndex((d) => d.code === code) * 137.508) % 360;
+
+/** Learn-mode pattern: the selected one, or the first if nothing (or a department) is selected. */
+export function learnPattern(s: MapState) {
+  const { ix, selected } = s;
+  if (selected && ix.patternById[selected]) return ix.patternById[selected];
+  return selected && ix.departmentByCode[selected] ? null : ix.namePatterns[0];
+}
+
+function zoneFill(s: MapState, code: string, learn: boolean): string {
+  const { ix, settings, round } = s;
+  if (settings.set === 'tel' && learn) return hueFill(ix.phoneZoneById[ix.zoneOfDepartment[code]].hue);
+  if (learn) {
+    const p = learnPattern(s);
+    return p && p.codes.includes(code) ? mix('var(--hl)', 60) : 'var(--land)';
+  }
+  if (!round || !round.current) return 'var(--land)';
+  if (settings.set === 'tel' && settings.kind === 'name') {
+    if (code === round.current) return 'var(--blue)';
+    return round.shown[code] != null ? OUTCOME_COLORS[round.shown[code]] : 'var(--land)';
+  }
+  const zone = zoneOf(ix, round.current);
+  if (settings.kind === 'name') return zone.includes(code) ? mix('var(--blue)', 70) : 'var(--land)';
+  if (round.waiting && zone.includes(code)) return round.outcome === 0 ? mix('var(--ok)', 75) : mix('var(--red)', 60);
+  return 'var(--land)';
+}
+
+export interface DepartmentStyle {
+  fill: string;
+  stroke: string;
+  /** Outside the Area filter. */
+  out: boolean;
+  pulse: boolean;
+}
+
+export function departmentStyle(s: MapState, code: string): DepartmentStyle {
+  const { ix, settings, round } = s;
+  const learn = settings.mode === 'learn';
+  const { set } = settings;
+  const region = ix.departmentByCode[code].region;
+  const inScope = set === 'reg' || settings.scope === 'all' || region === settings.scope;
+  let fill: string;
+  if (!inScope) fill = 'var(--off)';
+  else if (learn && set !== 'city') fill = hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
+  else fill = 'var(--land)';
+  if (!learn && round && set !== 'city' && set !== 'riv') {
+    const u = set === 'reg' ? (region ?? code) : code;
+    if (round.shown[u] != null) fill = OUTCOME_COLORS[round.shown[u]];
+    if (u === round.current && (settings.kind === 'name' || round.locked)) fill = 'var(--blue)';
+  }
+  if (isZoneSet(set)) fill = zoneFill(s, code, learn);
+  const pulse =
+    !isZoneSet(set) &&
+    !learn &&
+    !!round?.locked &&
+    set !== 'city' &&
+    set !== 'riv' &&
+    (set === 'reg' ? region : code) === round.current;
+  return { fill, stroke: set === 'reg' ? fill : 'var(--dline)', out: !inScope, pulse };
+}
+
+export interface RiverStyle {
+  /** '' for the default colour. */
+  color: string;
+  /** Highlighted rivers are drawn thicker and on top. */
+  highlighted: boolean;
+  pulse: boolean;
+}
+
+export function riverStyle(s: MapState, id: string): RiverStyle {
+  const { ix, settings, round, selected } = s;
+  const learn = settings.mode === 'learn';
+  const town = round?.current ? ix.riverTownById[round.current] : undefined;
+  let color = '';
+  if (learn) {
+    if (selected === id || (!selected && settings.river === id)) color = 'var(--hl)';
+  } else if (round && settings.kind !== 'town') {
+    if (round.shown[id] != null) color = OUTCOME_COLORS[round.shown[id]];
+    if (id === round.current && (settings.kind === 'name' || round.locked)) color = 'var(--hl)';
+  } else if (round && settings.kind === 'town' && round.waiting && town?.rivers.includes(id)) {
+    color = 'var(--hl)';
+  }
+  return { color, highlighted: color === 'var(--hl)', pulse: !learn && !!round?.locked && id === round.current };
+}
+
+/** Which optional layers show for the set and mode. */
+export function layersShown(s: MapState) {
+  const { set, mode } = s.settings;
+  const learn = mode === 'learn';
+  return {
+    rivers: set === 'riv',
+    zones: set === 'tel' && learn,
+    prefixes: set === 'tel' && learn,
+    nameTowns: set === 'nom',
+  };
+}
