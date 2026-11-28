@@ -116,8 +116,8 @@ pattern search needs the trunk network in sight:
 | 2 | Regional: two-digit A, Peru transversals | 300 km | 200 km |
 | 3 | Minor (later): B roads, French N | 120 km | 80 km |
 
-Reachability: today the map zooms in to at most the full width ÷ 14 (`zoomAt` in
-`trainer.ts`), which is ≈ 80 km for Peru and would leave class-3 shields out of reach. The
+Reachability: today the map zooms in to at most the full width ÷ 14 (`zoomAround` in
+`services/trainer/view.ts`), which is ≈ 80 km for Peru and would leave class-3 shields out of reach. The
 Roads set raises that cap to the full width ÷ 28, and every threshold is clamped to at least
 1.5× the narrowest reachable view, so each class and its shields can always be reached.
 

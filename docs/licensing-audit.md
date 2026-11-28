@@ -11,8 +11,8 @@ complete-facts clarification and the OpenStreetMap road-data exception.
 | Peru | [Research notes](../trainer-app/src/data/peru/RESEARCH.md) | Natural Earth credited; Callao merge disclosed; factual references acknowledged |
 | Germany | [Research notes](../trainer-app/src/data/germany/RESEARCH.md) | Natural Earth and GeoNames (CC BY 4.0) credited; town selection and courses described as study approximations |
 
-`trainer-app/src/app/trainer.ts` renders the active country's localized `credits` into
-`#credits` in `trainer-app/index.html`. Natural Earth credit is a policy courtesy, not
+`trainer-app/src/app/Trainer.tsx` renders the active country's localized `credits` into
+`#credits` below the map. Natural Earth credit is a policy courtesy, not
 a licence requirement. The owner accepted both phone datasets under the facts rule.
 Peru's MTC chart and France's ARCEP plan are now cited as primary authorities, with
 Wikipedia as secondary. The primary links were identified from cited regulator
