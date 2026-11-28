@@ -148,7 +148,8 @@ async function main(): Promise<void> {
             await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
             await page.waitForTimeout(300);
             const flagImage = page.locator('#countryL .country-flag');
-            const flagOk = await flagImage.evaluate(async (img: HTMLImageElement, expected) => {
+            const flagOk = await flagImage.evaluate(async (element, expected: string) => {
+              const img = element as HTMLImageElement;
               const response = await fetch(img.src);
               const actual = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');
               const source = new DOMParser().parseFromString(expected, 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');

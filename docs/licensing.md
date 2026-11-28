@@ -74,7 +74,8 @@ owner approval. Record the file page URL, author, licence and any changes you ma
 ## Recording and checking
 
 - Country flags: [flag-icons](https://github.com/lipis/flag-icons), MIT, 4:3 SVGs;
-  the copyright and licence notice is in `trainer-app/src/data/FLAGS-LICENSE.md`.
+  the copyright and licence notice is in `trainer-app/src/data/FLAGS-LICENSE.md` and ships
+  with the site as `FLAGS-LICENSE.md`.
 - Every source goes in the country's `RESEARCH.md` with its URL, licence and the date checked.
 - Every required credit goes in `copy.<lang>.ts` `credits` for each interface language, and
   existing credit lines are never removed while the asset is used (AGENTS.md "Constraints").
