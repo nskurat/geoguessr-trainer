@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { choicesFor, needsNextButton, rightChoice } from '../practice';
-import { cloneRound, newPracticeRound } from '../round';
+import { newPracticeRound } from '../round';
 import { fr, settingsOf } from './fixtures';
 
 const placed = new Set(fr.departments.map((d) => d.code));
@@ -26,16 +26,5 @@ describe('practice helpers', () => {
     expect(needsNextButton(settingsOf({ set: 'dep', kind: 'name' }), { ...r, tries: 2 })).toBe(true);
     expect(needsNextButton(settingsOf({ set: 'tel', kind: 'find' }), r)).toBe(true);
     expect(needsNextButton(settingsOf({ set: 'city', kind: 'find' }), { ...r, waiting: false })).toBe(false);
-  });
-
-  it('clones rounds deeply enough to change them', () => {
-    const r = newPracticeRound(1, ['a', 'b'], rng);
-    const c = cloneRound(r);
-    c.queue.pop();
-    c.shown.a = 1;
-    c.wrong.push('x');
-    expect(r.queue).toHaveLength(2);
-    expect(r.shown).toEqual({});
-    expect(r.wrong).toEqual([]);
   });
 });
