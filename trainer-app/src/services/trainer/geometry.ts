@@ -1,7 +1,6 @@
 /*
  * Where everything goes on the map, from the outline and the departments' measured bounding
- * boxes (the one input that needs the DOM: `getBBox()` of each drawn department). Moved from
- * app/trainer.ts `build()`.
+ * boxes (the one input that needs the DOM: `getBBox()` of each drawn department).
  */
 import type { Country, Point } from '../../types/geo';
 import { smoothPath } from '../../utils/svgPath';

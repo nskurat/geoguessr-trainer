@@ -10,7 +10,7 @@ translators and reviewers.
 |---|---|
 | Interface strings, English (source of truth, defines every key) | `en.ts` |
 | Interface strings, Belarusian (typed `Messages`: a missing key fails `npm run typecheck`) | `be.ts` |
-| Active language, `t()` / `th()`, `localizeStatic()` for `data-i18n` in `index.html` | `index.ts` |
+| Active language, `t()` / `th()` (the language switch is `state/LanguageContext.tsx`) | `index.ts` |
 | Plural selection, interpolation, language negotiation (pure, tested) | `services/i18n/` |
 | Country text per language: title, set labels, terms, tips, credits, data text | `data/<country>/copy.<lang>.ts` |
 

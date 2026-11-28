@@ -1,4 +1,4 @@
-/* The map's viewBox: fitting areas, zooming at a point, and the screen scale (moved from app/trainer.ts). */
+/* The map's viewBox: fitting areas, zooming at a point, and the screen scale. */
 import type { Box, MapPoint, ViewBox } from './geometry';
 
 /**

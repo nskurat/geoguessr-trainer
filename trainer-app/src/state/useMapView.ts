@@ -21,4 +21,3 @@ export function useMapView(full: ViewBox) {
   return { view, z, full, show: setView, zoomAt, pan, setSize };
 }
 
-export type MapViewState = ReturnType<typeof useMapView>;

@@ -46,9 +46,9 @@ interface Options {
 const NOTHING: ReadonlySet<string> = new Set();
 
 /**
- * The practice round: questions, answers, feedback and the map's reaction (moved from
- * app/trainer.ts). Moving on by itself after a right answer is an effect keyed to the
- * question, so it never fires for a question that is no longer on screen.
+ * The practice round: questions, answers, feedback and the map's reaction. Moving on by
+ * itself after a right answer is an effect keyed to the question, so it never fires for a
+ * question that is no longer on screen.
  */
 export function usePractice({ ix, settings, geometry, progress, record, rng = Math.random, now = Date.now }: Options) {
   const [round, setRound] = useState<PracticeRound | null>(null);
@@ -270,4 +270,3 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
   return { round, flash: flash?.unit ?? null, start, next, clear, click, choose };
 }
 
-export type Practice = ReturnType<typeof usePractice>;

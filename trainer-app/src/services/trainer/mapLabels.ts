@@ -1,4 +1,4 @@
-/* Which labels and dots show, and how (app/trainer.ts `updateLabels`). */
+/* Which labels and dots show, and how. */
 import { codesShown } from './items';
 import { OUTCOME_COLORS, learnPattern } from './mapStyle';
 import type { MapState } from './mapState';

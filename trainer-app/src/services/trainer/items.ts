@@ -1,5 +1,5 @@
 /*
- * Study items of the trainer and how they are named, by study set (moved from app/trainer.ts).
+ * Study items of the trainer and how they are named, by study set.
  *
  * Item ids, by study set:
  *   reg  region key ("BRE")        dep  department code ("29")

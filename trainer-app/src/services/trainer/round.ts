@@ -8,7 +8,7 @@ export interface Feedback {
   tone: 'ok' | 'mid' | 'no';
 }
 
-/** A practice round with the question on screen (moved from app/trainer.ts). */
+/** A practice round with the question on screen. */
 export interface PracticeRound extends RoundState {
   /** Bumped per round started, so stale timers of an earlier round do nothing. */
   id: number;

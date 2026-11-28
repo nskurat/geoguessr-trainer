@@ -1,4 +1,4 @@
-/* Colours of the map's departments and rivers, and which layers show (app/trainer.ts `colorize`). */
+/* Colours of the map's departments and rivers, and which layers show. */
 import { isZoneSet, zoneOf } from './items';
 import type { MapState } from './mapState';
 

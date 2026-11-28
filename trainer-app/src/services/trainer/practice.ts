@@ -1,4 +1,4 @@
-/* Pure parts of the practice flow (moved from app/trainer.ts). */
+/* Pure parts of the practice flow. */
 import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
 import { pickChoices, pickPatternChoices } from '../practice/distractors';
