@@ -173,15 +173,17 @@ export function MapView(props: Props) {
     return [...styled.filter((r) => !r.style.highlighted), ...styled.filter((r) => r.style.highlighted)];
   }, [geometry, state]);
 
-  const dot = (id: string, name: string, show: boolean, text: boolean, fill: string, big = false) => {
+  const dot = (id: string, fill: string, big = false) => {
+    const [x, y] = geometry!.pos[id];
+    return <circle cx={x} cy={y} r={(big ? 7 : 3.6) / z} strokeWidth={1.5 / z} style={fill ? { fill } : undefined} />;
+  };
+  /** A dot's name, drawn in the label layer above every dot. */
+  const dotLabel = (id: string, name: string, show: boolean, className?: string) => {
     const [x, y] = geometry!.pos[id];
     return (
-      <>
-        <circle cx={x} cy={y} r={(big ? 7 : 3.6) / z} strokeWidth={1.5 / z} style={fill ? { fill } : undefined} />
-        <text x={x} y={y} dx={7 / z} style={hidden(show && text)}>
-          {name}
-        </text>
-      </>
+      <text key={id} data-l={id} x={x} y={y} dx={7 / z} className={className} style={hidden(show)}>
+        {name}
+      </text>
     );
   };
 
@@ -308,7 +310,7 @@ export function MapView(props: Props) {
               const s = riverTownStyle(state, town.id);
               return (
                 <g key={town.id} data-t={town.id} style={hidden(s.show)}>
-                  {dot(town.id, town.name, s.show, true, s.fill)}
+                  {dot(town.id, s.fill)}
                 </g>
               );
             })}
@@ -339,7 +341,7 @@ export function MapView(props: Props) {
               const show = nameTownShown(state, town.id);
               return (
                 <g key={town.id} data-n={town.id} style={hidden(show)}>
-                  {dot(town.id, town.name, true, true, '')}
+                  {dot(town.id, '')}
                 </g>
               );
             })}
@@ -376,10 +378,27 @@ export function MapView(props: Props) {
               const cls = [s.big && 'big', s.pulse && 'pulse'].filter(Boolean).join(' ') || undefined;
               return (
                 <g key={c.id} data-c={c.id} data-t={c.tier} className={cls} style={hidden(s.dot)}>
-                  {dot(c.id, c.name, true, s.text, flash === c.id ? RED : s.fill, s.big)}
+                  {dot(c.id, flash === c.id ? RED : s.fill, s.big)}
                 </g>
               );
             })}
+        </g>
+        {/* Names of river towns, place-name towns and cities, above all dots so no dot covers a name. */}
+        <g id="dotL" className="lab cty" fontSize={12 / z} strokeWidth={3 / z}>
+          {geometry && (
+            <>
+              {ix.riverTowns.map((town) =>
+                dotLabel(town.id, town.name, layers.rivers && riverTownStyle(state, town.id).show),
+              )}
+              {ix.nameTowns.map((town) =>
+                dotLabel(town.id, town.name, layers.nameTowns && nameTownShown(state, town.id)),
+              )}
+              {ix.cities.map((c) => {
+                const s = cityStyle(state, c.id);
+                return dotLabel(c.id, c.name, s.dot && s.text, s.pulse ? 'pulse' : undefined);
+              })}
+            </>
+          )}
         </g>
         <g id="fx">{geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}</g>
       </svg>

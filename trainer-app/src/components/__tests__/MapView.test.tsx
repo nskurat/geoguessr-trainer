@@ -78,8 +78,17 @@ describe('MapView', () => {
 
   it('labels only the big cities when zoomed out', async () => {
     const { container } = await renderMap({ set: 'city' }, 1);
-    const labelled = shown(container.querySelectorAll('#cty text')).length;
+    const labelled = shown(container.querySelectorAll('#dotL text')).length;
     expect(labelled).toBe(germany.cities.filter((c) => c.tier === 1).length);
+  });
+
+  it('draws every dot name above every dot', async () => {
+    const { container } = await renderMap({ set: 'city' }, 2);
+    const layers = [...container.querySelectorAll('#map > g')].map((g) => g.id);
+    const labels = layers.indexOf('dotL');
+    for (const dots of ['cty', 'tw', 'nx']) expect(layers.indexOf(dots)).toBeLessThan(labels);
+    expect(container.querySelectorAll('#cty text, #tw text, #nx text')).toHaveLength(0);
+    expect(shown(container.querySelectorAll('#dotL text'))).toHaveLength(germany.cities.length);
   });
 
   it('fades out region labels that collide, keeping them in the DOM', async () => {
