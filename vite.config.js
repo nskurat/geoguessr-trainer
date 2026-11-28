@@ -1,3 +1,4 @@
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 // `dev` and `preview` both resolve command: 'serve' (only `isPreview` tells
@@ -10,18 +11,33 @@ export default defineConfig(({ command, isPreview }) => {
   return {
     root: 'trainer-app',
     base: basePath,
+    plugins: [react()],
     build: {
       outDir: '../dist',
       emptyOutDir: true,
     },
     test: {
       globals: true,
-      environment: 'node',
-      include: ['src/**/*.test.ts'],
+      // Pure logic runs in node; components (`*.test.tsx`) in jsdom with Testing Library.
+      projects: [
+        {
+          extends: true,
+          test: { name: 'unit', environment: 'node', include: ['src/**/*.test.ts'] },
+        },
+        {
+          extends: true,
+          test: {
+            name: 'components',
+            environment: 'jsdom',
+            include: ['src/**/*.test.tsx'],
+            setupFiles: ['src/test/setup.ts'],
+          },
+        },
+      ],
       coverage: {
         provider: 'v8',
-        include: ['src/**/*.ts'],
-        exclude: ['src/**/__tests__/**', 'src/**/*.d.ts', 'src/data/**', 'src/app/**', 'src/main.ts'],
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/**/__tests__/**', 'src/**/*.d.ts', 'src/data/**', 'src/test/**', 'src/main.tsx'],
         reporter: ['text-summary', 'text'],
       },
     },
