@@ -82,6 +82,15 @@ describe('MapView', () => {
     expect(labelled).toBe(germany.cities.filter((c) => c.tier === 1).length);
   });
 
+  it('fades out region labels that collide, keeping them in the DOM', async () => {
+    // Every fake box has the same centre, so all region labels overlap: one stays.
+    const { container } = await renderMap({ set: 'reg' });
+    const labels = [...container.querySelectorAll('#labR text')];
+    expect(labels).toHaveLength(germany.regions!.length);
+    expect(shown(container.querySelectorAll('#labR text'))).toHaveLength(labels.length);
+    expect(labels.filter((l) => !l.classList.contains('collide'))).toHaveLength(1);
+  });
+
   it('zooms with the buttons and resets', async () => {
     const { onZoom, onReset } = await renderMap({ set: 'dep' });
     fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));

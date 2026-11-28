@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, 
 import { t } from '../../i18n';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
+import { collidingLabels, estimateLabelSize } from '../../services/trainer/labelCollision';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
 import { OUTCOME_COLORS, departmentStyle, layersShown, riverStyle } from '../../services/trainer/mapStyle';
@@ -18,6 +19,8 @@ export interface Tip {
 export interface ScreenPoint {
   clientX: number;
   clientY: number;
+  /** 'mouse', 'touch' or 'pen' for pointer events. */
+  pointerType?: string;
 }
 
 interface Props {
@@ -121,6 +124,47 @@ export function MapView(props: Props) {
     if (!flash || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
     return new Set(set === 'reg' ? (ix.regionByKey[flash]?.codes ?? []) : [flash]);
   }, [flash, ix, set]);
+
+  // Region labels that would overlap at this zoom: the smaller region's fades out until
+  // zooming in separates them (it stays in the DOM for screen readers and in the info card).
+  // Widths are measured once drawn (their font scales with the zoom, so the on-screen width
+  // stays the same) and again when the web font has loaded.
+  const regionLabelRef = useRef<SVGGElement>(null);
+  const [labelWidths, setLabelWidths] = useState<Record<string, number>>({});
+  const measureLabels = useEffectEvent(() => {
+    const widths: Record<string, number> = {};
+    regionLabelRef.current?.querySelectorAll<SVGTextElement>('text').forEach((el) => {
+      const w = el.getComputedTextLength?.() ?? 0;
+      if (w > 0) widths[el.dataset.r!] = w * z;
+    });
+    const changed = Object.keys(widths).some((k) => Math.abs((labelWidths[k] ?? 0) - widths[k]) > 0.5);
+    if (changed) setLabelWidths(widths);
+  });
+  useLayoutEffect(() => {
+    // Measuring the drawn labels needs layout; the re-render happens before paint.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (geometry && set === 'reg') measureLabels();
+  }, [geometry, set]);
+  useEffect(() => {
+    document.fonts?.ready.then(() => measureLabels());
+  }, []);
+  const regionLabelsHidden = useMemo(() => {
+    if (!geometry || set !== 'reg') return new Set<string>();
+    const fontSize = 13.5;
+    return collidingLabels(
+      ix.regions.map((r) => {
+        const estimate = estimateLabelSize(r.name, fontSize);
+        return {
+          key: r.key,
+          x: geometry.regionCentres[r.key].x * z,
+          y: geometry.regionCentres[r.key].y * z,
+          width: labelWidths[r.key] ?? estimate.width,
+          height: estimate.height,
+          priority: r.codes.reduce((a, c) => a + (geometry.boxes[c] ? geometry.boxes[c].w * geometry.boxes[c].h : 0), 0),
+        };
+      }),
+    );
+  }, [geometry, set, ix, z, labelWidths]);
 
   const rivers = useMemo(() => {
     if (!geometry) return [];
@@ -310,12 +354,12 @@ export function MapView(props: Props) {
             );
           })}
         </g>
-        <g id="labR" className="lab" fontSize={13.5 / z} strokeWidth={3.5 / z}>
+        <g id="labR" ref={regionLabelRef} className="lab" fontSize={13.5 / z} strokeWidth={3.5 / z}>
           {geometry &&
             ix.regions.map((r) => (
               <text
                 key={r.key}
-                className="rn"
+                className={regionLabelsHidden.has(r.key) ? 'rn collide' : 'rn'}
                 data-r={r.key}
                 x={geometry.regionCentres[r.key].x}
                 y={geometry.regionCentres[r.key].y}
