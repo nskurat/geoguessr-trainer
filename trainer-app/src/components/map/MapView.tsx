@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, 
 import { t } from '../../i18n';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
-import { collidingLabels, estimateLabelSize } from '../../services/trainer/labelCollision';
+import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
 import { OUTCOME_COLORS, departmentStyle, layersShown, riverStyle } from '../../services/trainer/mapStyle';
@@ -125,8 +125,9 @@ export function MapView(props: Props) {
     return new Set(set === 'reg' ? (ix.regionByKey[flash]?.codes ?? []) : [flash]);
   }, [flash, ix, set]);
 
-  // Region labels that would overlap at this zoom: the smaller region's fades out until
-  // zooming in separates them (it stays in the DOM for screen readers and in the info card).
+  // Region labels that would overlap at this zoom: the bigger region (on screen) keeps its
+  // spot; the other moves within its own region if it can, else fades out until zooming in
+  // separates them (it stays in the DOM for screen readers and in the info card).
   // Widths are measured once drawn (their font scales with the zoom, so the on-screen width
   // stays the same) and again when the web font has loaded.
   const regionLabelRef = useRef<SVGGElement>(null);
@@ -148,19 +149,26 @@ export function MapView(props: Props) {
   useEffect(() => {
     document.fonts?.ready.then(() => measureLabels());
   }, []);
-  const regionLabelsHidden = useMemo(() => {
-    if (!geometry || set !== 'reg') return new Set<string>();
+  const regionLabelPlacement = useMemo(() => {
+    if (!geometry || set !== 'reg') return { hidden: new Set<string>(), moved: {} };
     const fontSize = 13.5;
-    return collidingLabels(
+    return placeLabels(
       ix.regions.map((r) => {
-        const estimate = estimateLabelSize(r.name, fontSize);
+        const boxes = r.codes.map((c) => geometry.boxes[c]).filter(Boolean);
+        const x = geometry.regionCentres[r.key].x * z;
+        const y = geometry.regionCentres[r.key].y * z;
+        const size = { width: labelWidths[r.key] ?? estimateLabelSize(r.name, fontSize).width, height: fontSize * 1.15 };
+        // A moved anchor must stay on one of the region's departments (by their boxes).
+        const inside = (px: number, py: number) =>
+          boxes.some((b) => px >= b.x * z && px <= (b.x + b.w) * z && py >= b.y * z && py <= (b.y + b.h) * z);
         return {
           key: r.key,
-          x: geometry.regionCentres[r.key].x * z,
-          y: geometry.regionCentres[r.key].y * z,
-          width: labelWidths[r.key] ?? estimate.width,
-          height: estimate.height,
-          priority: r.codes.reduce((a, c) => a + (geometry.boxes[c] ? geometry.boxes[c].w * geometry.boxes[c].h : 0), 0),
+          x,
+          y,
+          ...size,
+          // The bigger region on screen keeps its spot.
+          priority: boxes.reduce((a, b) => a + b.w * b.h, 0) * z * z,
+          alternatives: nudges({ x, y, ...size }, inside),
         };
       }),
     );
@@ -361,10 +369,10 @@ export function MapView(props: Props) {
             ix.regions.map((r) => (
               <text
                 key={r.key}
-                className={regionLabelsHidden.has(r.key) ? 'rn collide' : 'rn'}
+                className={regionLabelPlacement.hidden.has(r.key) ? 'rn collide' : 'rn'}
                 data-r={r.key}
-                x={geometry.regionCentres[r.key].x}
-                y={geometry.regionCentres[r.key].y}
+                x={geometry.regionCentres[r.key].x + (regionLabelPlacement.moved[r.key]?.dx ?? 0) / z}
+                y={geometry.regionCentres[r.key].y + (regionLabelPlacement.moved[r.key]?.dy ?? 0) / z}
                 style={hidden(regionLabelShown(state, r.key))}
               >
                 {r.name}

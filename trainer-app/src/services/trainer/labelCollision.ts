@@ -1,7 +1,7 @@
 /*
- * Label collisions: which labels to fade out so the rest stay readable. Positions and sizes
- * are in screen pixels, so the answer changes with the zoom: a label hidden at the full view
- * comes back once zooming in has separated it from its neighbours.
+ * Label collisions: where to put labels so they stay readable. Positions and sizes are in
+ * screen pixels, so the answer changes with the zoom: a label moved or hidden at the full view
+ * goes back to its place once zooming in has separated it from its neighbours.
  */
 
 export interface LabelBox {
@@ -11,8 +11,17 @@ export interface LabelBox {
   y: number;
   width: number;
   height: number;
-  /** Higher keeps its label when two collide. */
+  /** Higher is placed first and keeps its spot when two collide (e.g. on-screen area). */
   priority: number;
+  /** Other offsets (px) to try, in order, before hiding the label (e.g. still inside its area). */
+  alternatives?: { dx: number; dy: number }[];
+}
+
+export interface Placement {
+  /** Labels that fit nowhere: hide them. */
+  hidden: Set<string>;
+  /** Labels placed at an alternative: their offset in px. */
+  moved: Record<string, { dx: number; dy: number }>;
 }
 
 /** Approximate box of a one-line label in a bold sans of `fontSize` px (until it can be measured). */
@@ -21,20 +30,53 @@ export function estimateLabelSize(text: string, fontSize: number): { width: numb
   return { width: text.length * fontSize * 0.52, height: fontSize * 1.15 };
 }
 
-const overlap = (a: LabelBox, b: LabelBox, gap: number) =>
+type Rect = { x: number; y: number; width: number; height: number };
+const overlap = (a: Rect, b: Rect, gap: number) =>
   Math.abs(a.x - b.x) * 2 < a.width + b.width + 2 * gap && Math.abs(a.y - b.y) * 2 < a.height + b.height + 2 * gap;
 
 /**
- * The keys of the labels to hide: greedily, highest priority first (ties in input order), a
- * label is kept only if it is at least `gap` px clear of every label kept before it.
+ * Places labels greedily, highest priority first (ties in input order): each goes at its anchor
+ * if it is at least `gap` px clear of every label placed before it, else at its first
+ * alternative that is, else it is hidden.
  */
-export function collidingLabels(labels: LabelBox[], gap = 2): Set<string> {
+export function placeLabels(labels: LabelBox[], gap = 2): Placement {
   const order = labels.map((l, i) => ({ l, i })).sort((a, b) => b.l.priority - a.l.priority || a.i - b.i);
-  const kept: LabelBox[] = [];
+  const placed: Rect[] = [];
   const hidden = new Set<string>();
+  const moved: Placement['moved'] = {};
   for (const { l } of order) {
-    if (kept.some((k) => overlap(k, l, gap))) hidden.add(l.key);
-    else kept.push(l);
+    const spots = [{ dx: 0, dy: 0 }, ...(l.alternatives ?? [])];
+    const spot = spots.find((o) => !placed.some((p) => overlap(p, { ...l, x: l.x + o.dx, y: l.y + o.dy }, gap)));
+    if (!spot) {
+      hidden.add(l.key);
+      continue;
+    }
+    placed.push({ ...l, x: l.x + spot.dx, y: l.y + spot.dy });
+    if (spot.dx || spot.dy) moved[l.key] = spot;
   }
-  return hidden;
+  return { hidden, moved };
+}
+
+/**
+ * Offsets that keep a label's anchor inside its area: up and down by one and two lines, and
+ * left and right by a quarter of its width, kept when `inside` accepts the moved anchor.
+ */
+export function nudges(
+  label: Pick<LabelBox, 'x' | 'y' | 'width' | 'height'>,
+  inside: (x: number, y: number) => boolean,
+): { dx: number; dy: number }[] {
+  const h = label.height * 1.1;
+  const w = label.width / 4;
+  return [
+    { dx: 0, dy: -h },
+    { dx: 0, dy: h },
+    { dx: -w, dy: 0 },
+    { dx: w, dy: 0 },
+    { dx: 0, dy: -2 * h },
+    { dx: 0, dy: 2 * h },
+    { dx: -w, dy: -h },
+    { dx: w, dy: -h },
+    { dx: -w, dy: h },
+    { dx: w, dy: h },
+  ].filter((o) => inside(label.x + o.dx, label.y + o.dy));
 }

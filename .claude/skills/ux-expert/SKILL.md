@@ -53,8 +53,10 @@ alternative you rejected.
 - Tap targets ≥ 40 px on phones; keyboard hints are hidden on touch-only devices
   (`sub.*Touch` keys, `kbd` hidden by `(hover: none) and (pointer: coarse)`).
 - Labels and hit targets (2026-11-28, issue #27):
-  - Region labels that would overlap at the current zoom fade out (opacity 0, kept for screen
-    readers), the bigger region's label wins (`services/trainer/labelCollision.ts`).
+  - Region labels are placed by on-screen area (bigger region first). A label that would
+    overlap moves within its own region (up/down a line or two, sideways a quarter width);
+    if no spot fits it fades out (opacity 0, kept for screen readers) until zoomed in
+    (`services/trainer/labelCollision.ts`). France at 390 px: only Île-de-France fades.
   - Dot names (cities, river towns, place-name towns) sit in one layer above all dots.
   - On touch, units under 32 px get a 32 px invisible target taken from big neighbours; a
     tap inside two or more such targets (Paris) zooms in instead of answering, using no
