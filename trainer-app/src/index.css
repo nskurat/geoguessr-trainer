@@ -244,6 +244,11 @@ select:focus-visible {
 .lab .rn {
   font-weight: 800;
 }
+/* A label that would overlap a more important one at this zoom: invisible, but still read by
+   screen readers (unlike display: none). */
+.lab .collide {
+  opacity: 0;
+}
 .cty circle {
   fill: var(--ink);
   stroke: var(--card);

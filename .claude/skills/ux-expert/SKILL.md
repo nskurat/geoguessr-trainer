@@ -24,9 +24,10 @@ alternative you rejected.
    `kind`, `scope`, `ask`, `labels`, `river`, `size`, `phoneFilter`) before load. Kill the
    preview by PID, never `pkill -f` a pattern that matches your own shell. Save shots in the
    session scratchpad.
-3. Read what you will touch: `trainer-app/index.html`, `src/index.css`, and the relevant parts
-   of `src/app/trainer.ts` (imperative DOM/SVG today; a React port is planned, so specify
-   behaviour and components, not DOM tricks). Reproduce the problem and describe it exactly:
+3. Read what you will touch: `src/index.css` and the relevant React components
+   (`src/app/Trainer.tsx`, `src/components/`: `map/MapView`, `panel/*`, `ControlBar`,
+   `Header`), the hooks in `src/state/` and the pure logic in `src/services/trainer/`.
+   Specify behaviour, components and state owners, not DOM tricks. Reproduce the problem and describe it exactly:
    state shown versus state expected.
 
 ## Constraints to respect
@@ -51,8 +52,15 @@ alternative you rejected.
   map fit one screen; Learn shows the map first, the info card below.
 - Tap targets ≥ 40 px on phones; keyboard hints are hidden on touch-only devices
   (`sub.*Touch` keys, `kbd` hidden by `(hover: none) and (pointer: coarse)`).
-- Known open issues (backlog): small-city dots drawn over big-city labels on phones;
-  region labels overlapping at full zoom; tiny units hard to hit.
+- Labels and hit targets (2026-11-28, issue #27):
+  - Region labels are placed by on-screen area (bigger region first). A label that would
+    overlap moves within its own region (up/down a line or two, sideways a quarter width);
+    if no spot fits it fades out (opacity 0, kept for screen readers) until zoomed in
+    (`services/trainer/labelCollision.ts`). France at 390 px: only Île-de-France fades.
+  - Dot names (cities, river towns, place-name towns) sit in one layer above all dots.
+  - On touch, units under 32 px get a 32 px invisible target taken from big neighbours; a
+    tap inside two or more such targets (Paris) zooms in instead of answering, using no
+    attempt (`services/trainer/hitArea.ts`). Mouse hits stay exact.
 - Enclosed units (Berlin in Brandenburg): nudge the enclosing label with
   `departmentLabelOffsets`.
 - Top-level regions are optional per country (2026-11-28). **Without regions** (Poland): no
@@ -120,7 +128,7 @@ alternative you rejected.
    mobile, with ASCII wireframes of each key screen.
 5. **Visual spec** — tokens and existing classes to reuse, any new ones named.
 6. **Accessibility and keyboard** notes.
-7. **Hand-off** — components for the React port, state owner for each piece (settings,
+7. **Hand-off** — components (React), state owner for each piece (settings,
    progress, round), questions for the `geoguessr-pro`.
 
 Keep it 2 to 5 pages. End your reply with a ~10-line summary. Write only the file you were

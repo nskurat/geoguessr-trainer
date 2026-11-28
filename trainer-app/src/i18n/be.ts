@@ -152,7 +152,6 @@ export const be: Messages = {
   'round.toReview': 'Паўтарыць ({count})',
   'round.perfect': 'Бездакорны раўнд.',
   'round.practiseMissed': 'Папрактыкаваць памылкі',
-  'round.new': 'Новы раўнд',
   'round.next': 'Наступны раўнд',
   'round.nextDue': 'Наступны раўнд (да паўтору: {count})',
   'stats.thisRound': 'Гэты раўнд',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, normalizeSettings } from '../settings';
+import { DEFAULT_SETTINGS, fitKindToSet, normalizeSettings } from '../settings';
 
 const valid = { regionKeys: ['BRE', 'IDF'], riverIds: ['r0', 'r1'], roadIds: ['a7', 'a44'] };
 
@@ -79,5 +79,29 @@ describe('normalizeSettings', () => {
       valid,
     );
     expect(result).toEqual(DEFAULT_SETTINGS);
+  });
+});
+
+describe('fitKindToSet', () => {
+  const base = { ...DEFAULT_SETTINGS };
+
+  it('keeps kinds the set offers, returning the same object', () => {
+    for (const [set, kind] of [
+      ['riv', 'town'],
+      ['nom', 'town'],
+      ['city', 'dot'],
+      ['dep', 'name'],
+      ['reg', 'find'],
+    ] as const) {
+      const s = { ...base, set, kind };
+      expect(fitKindToSet(s)).toBe(s);
+    }
+  });
+
+  it('falls back to find for towns outside rivers and place names, and dots outside cities', () => {
+    expect(fitKindToSet({ ...base, set: 'dep', kind: 'town' }).kind).toBe('find');
+    expect(fitKindToSet({ ...base, set: 'city', kind: 'town' }).kind).toBe('find');
+    expect(fitKindToSet({ ...base, set: 'riv', kind: 'dot' }).kind).toBe('find');
+    expect(fitKindToSet({ ...base, set: 'tel', kind: 'dot' }).kind).toBe('find');
   });
 });

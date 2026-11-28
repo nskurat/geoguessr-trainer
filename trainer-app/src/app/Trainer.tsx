@@ -1,0 +1,328 @@
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ControlBar, type FilterKey } from '../components/ControlBar';
+import { Header } from '../components/Header';
+import { MapView, type ScreenPoint, type Tip } from '../components/map/MapView';
+import { LearnMore, LearnPrompt } from '../components/panel/LearnPanel';
+import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
+import type { PanelProps } from '../components/panel/types';
+import { t } from '../i18n';
+import type { CountryIndex } from '../services/country/countryIndex';
+import type { Settings } from '../services/practice/settings';
+import type { TrainerStorage } from '../services/storage/trainerStorage';
+import { buildGeometry, landGroups, parseViewBox, type Box } from '../services/trainer/geometry';
+import { resolveTouch } from '../services/trainer/hitArea';
+import { progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cityStyle } from '../services/trainer/mapLabels';
+import { learnSelection, type MapState } from '../services/trainer/mapState';
+import { needsNextButton } from '../services/trainer/practice';
+import { fitDepartments, fitRiver, nearestWithin } from '../services/trainer/view';
+import { useLanguage } from '../state/LanguageContext';
+import { useMapView } from '../state/useMapView';
+import { usePractice } from '../state/usePractice';
+import { useProgress } from '../state/useProgress';
+import { useSettings } from '../state/useSettings';
+
+interface Props {
+  ix: CountryIndex;
+  storage: TrainerStorage;
+  /** The country and language pickers, shown in the header. */
+  prefs: ReactNode;
+}
+
+/** Touch-only devices have no keyboard shortcuts to advertise. */
+const touchOnly = () =>
+  typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+/**
+ * On narrow screens the prompt sits above the map; bring both into view when a question
+ * starts, unless they already are.
+ */
+function keepQuizInView(): void {
+  if (typeof matchMedia !== 'function' || !matchMedia('(max-width: 880px)').matches) return;
+  const prompt = document.querySelector('#prompt')!.getBoundingClientRect();
+  const map = document.querySelector('#box')!.getBoundingClientRect();
+  if (prompt.top >= 0 && map.bottom <= window.innerHeight) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: window.scrollY + prompt.top - 8, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+/** Learn and practice for one country: the header's study sets, the control bar, the map and the panel. */
+export function Trainer({ ix, storage, prefs }: Props) {
+  const { lang } = useLanguage();
+  const { country } = ix;
+  const valid = useMemo(
+    () => ({
+      regionKeys: (country.regions ?? []).map((r) => r.key),
+      riverIds: country.rivers.rivers.map((r) => r.id),
+      roadIds: country.roads?.roads.map((r) => r.id) ?? [],
+      sets: country.sets,
+    }),
+    [country],
+  );
+  const { settings, update } = useSettings(storage, valid);
+  const { progress, record, resetSet, stats } = useProgress(storage);
+
+  const groups = useMemo(() => landGroups(country), [country]);
+  const [boxes, setBoxes] = useState<Record<string, Box> | null>(null);
+  const geometry = useMemo(() => (boxes ? buildGeometry(ix, boxes) : null), [ix, boxes]);
+  const full = useMemo(() => parseViewBox(country.outline.viewBox), [country]);
+  const mapView = useMapView(full);
+  const practice = usePractice({ ix, settings, geometry, progress, record });
+  const { round } = practice;
+
+  const [picked, setPicked] = useState<string | null>(null);
+  const selected = learnSelection(ix, settings, picked);
+  const [hovered, setHovered] = useState<string | null>(null);
+  /** The tooltip, in the language it was written in; `hideAfter` ms for taps. */
+  const [tip, setTip] = useState<(Tip & { lang: string; hideAfter?: number }) | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  const mapState: MapState = useMemo(
+    () => ({ ix, settings, round, selected, z: mapView.z }),
+    [ix, settings, round, selected, mapView.z],
+  );
+
+  useEffect(() => {
+    document.title = t('app.title', { country: ix.copy.countryName });
+  }, [ix]);
+
+  useEffect(() => {
+    if (!tip?.hideAfter) return;
+    const id = setTimeout(() => setTip(null), tip.hideAfter);
+    return () => clearTimeout(id);
+  }, [tip]);
+
+  /** Shows the Area filter's region, or the chosen river, or the whole country. */
+  const zoomView = (s: Settings = settings) => {
+    if (!geometry) return;
+    const { river } = s;
+    if (s.set === 'riv' && river !== 'all' && (s.mode === 'learn' || s.kind === 'town')) {
+      const line = svgRef.current?.querySelector<SVGPathElement>(`.rv[data-rv="${river}"] .ln`);
+      if (line) {
+        mapView.show(fitRiver(line.getBBox()));
+        return;
+      }
+    }
+    mapView.show(fitDepartments(geometry.boxes, scopeCodes(ix, s), full));
+  };
+
+  /** Once the map is built: frame it, and start a round if the trainer opens in practice. */
+  const started = useRef(false);
+  const onBuilt = useEffectEvent(() => {
+    if (started.current) return;
+    started.current = true;
+    zoomView();
+    if (settings.mode === 'practice') practice.start();
+  });
+  useLayoutEffect(() => {
+    if (geometry) onBuilt();
+  }, [geometry]);
+
+  // A new question: keep the prompt and the map in view on phones.
+  useEffect(() => {
+    if (round?.current) keepQuizInView();
+  }, [round?.id, round?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Settings changed: clear the selection, re-frame if asked, restart practice or go back to learning. */
+  const changed = (patch: Partial<Settings>, rezoom: boolean) => {
+    const next = update(patch);
+    setPicked(null);
+    if (rezoom) zoomView(next);
+    if (next.mode === 'practice') practice.start(undefined, next);
+    else practice.clear();
+  };
+
+  const onFilter = (key: FilterKey, value: string) => {
+    if (key === 'labels') update({ labels: value as Settings['labels'] });
+    else changed({ [key]: value }, key === 'scope' || key === 'river');
+  };
+
+  /**
+   * What the pointer is on: the item of the current set (the nearest visible dot within 22 px
+   * for cities; otherwise the river or department under it, with bigger targets for tiny
+   * departments on touch), or a zoom factor for a touch tap on a dense cluster of tiny ones.
+   */
+  const targetAt = (p: ScreenPoint): { unit: string | null } | { zoom: number } => {
+    const svg = svgRef.current;
+    if (!svg || !geometry) return { unit: null };
+    if (settings.set === 'city') {
+      const m = svg.getScreenCTM();
+      if (!m) return { unit: null };
+      const dots = ix.cities
+        .filter((c) => cityStyle(mapState, c.id).dot)
+        .map((c) => {
+          const [x, y] = geometry.pos[c.id];
+          const s = new DOMPoint(x, y).matrixTransform(m);
+          return { item: c.id, x: s.x, y: s.y };
+        });
+      return { unit: nearestWithin(dots, { x: p.clientX, y: p.clientY }, 22) };
+    }
+    const el = document.elementFromPoint(p.clientX, p.clientY);
+    let department = el?.closest<SVGPathElement>('.dep')?.dataset.code;
+    const m = p.pointerType === 'touch' && settings.set !== 'riv' ? svg.getScreenCTM() : null;
+    if (m) {
+      const screenBoxes = Object.entries(geometry.boxes).map(([code, b]) => ({
+        code,
+        x: m.a * b.x + m.e,
+        y: m.d * b.y + m.f,
+        w: m.a * b.w,
+        h: m.d * b.h,
+      }));
+      const touch = resolveTouch(department, { x: p.clientX, y: p.clientY }, screenBoxes);
+      if ('zoom' in touch) return touch;
+      department = touch.unit;
+    }
+    return { unit: unitFromHit(ix, settings, { river: el?.closest<SVGGElement>('.rv')?.dataset.rv, department }) };
+  };
+  const unitAt = (p: ScreenPoint) => {
+    const target = targetAt(p);
+    return 'unit' in target ? target.unit : null;
+  };
+
+  const tipAt = (u: string, p: ScreenPoint, hideAfter?: number) => {
+    const r = boxRef.current!.getBoundingClientRect();
+    setTip({
+      text: tipText(ix, settings.set, u),
+      left: Math.min(Math.max(p.clientX - r.left, 90), r.width - 90),
+      top: p.clientY - r.top,
+      lang,
+      hideAfter,
+    });
+  };
+
+  const toSvg = (p: ScreenPoint) => {
+    const pt = new DOMPoint(p.clientX, p.clientY).matrixTransform(svgRef.current!.getScreenCTM()!.inverse());
+    return { x: pt.x, y: pt.y };
+  };
+
+  const onHover = (p: ScreenPoint) => {
+    if (!geometry) return;
+    const u = unitAt(p);
+    const { mode, kind, set } = settings;
+    const can = mode === 'learn' || (kind === 'find' && set !== 'city') || (kind === 'town' && set === 'nom');
+    setHovered(can && u && !ix.cityById[u] ? u : null);
+    if (mode === 'learn' && u) tipAt(u, p);
+    else setTip(null);
+  };
+
+  const onTap = (p: ScreenPoint) => {
+    if (!geometry) return;
+    const target = targetAt(p);
+    if ('zoom' in target) {
+      // A dense cluster of tiny units under a finger: zoom in, answer nothing.
+      mapView.zoomAt(1 / target.zoom, toSvg(p));
+      setTip(null);
+      return;
+    }
+    const u = target.unit;
+    if (settings.mode === 'learn') {
+      setPicked(u && !ix.cityById[u] && settings.set === 'city' ? null : u || null);
+      if (u) tipAt(u, p, 2500);
+      return;
+    }
+    practice.click(u, toSvg(p));
+  };
+
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.tagName === 'SELECT') return;
+    if (settings.mode === 'practice' && (e.key === 'Enter' || e.key === ' ') && target.closest?.('.seg,.choices,#prompt'))
+      e.preventDefault();
+    if (settings.mode !== 'practice' || !round || !round.current) return;
+    if (e.key === 'Enter' && needsNextButton(settings, round)) {
+      e.preventDefault();
+      practice.next();
+      return;
+    }
+    if (settings.kind === 'name' && /^[1-5]$/.test(e.key)) {
+      const u = round.choices?.[Number(e.key) - 1];
+      if (u) practice.choose(u);
+    }
+  });
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onKey(e);
+    document.addEventListener('keydown', listener);
+    return () => document.removeEventListener('keydown', listener);
+  }, []);
+
+  const redraw = useMemo(() => ({ settings, round, picked, ix, progress }), [settings, round, picked, ix, progress]);
+  const placed = geometry?.placed ?? new Set<string>();
+  const panel: PanelProps = {
+    ix,
+    settings,
+    round,
+    selected,
+    placed,
+    stats: (items) => stats(items.map((u) => progressKeyOf(ix, settings.set, u))),
+    redraw,
+    touchOnly: touchOnly(),
+    onSelect: (u) => {
+      setPicked(u);
+      if (ix.departmentByCode[u] && settings.set === 'dep' && geometry)
+        mapView.show(fitDepartments(geometry.boxes, [u], full));
+    },
+    onPractise: () => changed({ mode: 'practice' }, false),
+    onResetProgress: () => {
+      const records = resetSet(settings.set);
+      if (settings.mode === 'practice') practice.start(undefined, settings, records);
+    },
+    onChoose: practice.choose,
+    onNext: practice.next,
+    onRestart: () => round && practice.start(round.items),
+    onPractiseMissed: (items) => practice.start(items),
+    onNewRound: () => practice.start(),
+  };
+  const learn = settings.mode === 'learn';
+
+  return (
+    <>
+      <Header prefs={prefs} ix={ix} set={settings.set} onSet={(set) => changed({ set }, true)} />
+      <ControlBar
+        ix={ix}
+        settings={settings}
+        onMode={(mode) => changed({ mode }, true)}
+        onKind={(kind) => changed({ kind }, settings.set === 'riv')}
+        onFilter={onFilter}
+      />
+      <div className={learn ? 'app learning' : 'app'}>
+        <MapView
+          state={mapState}
+          groups={groups}
+          geometry={geometry}
+          view={mapView.view}
+          hovered={hovered}
+          flash={practice.flash}
+          tip={tip && tip.lang === lang ? tip : null}
+          svgRef={svgRef}
+          boxRef={boxRef}
+          onMeasure={setBoxes}
+          onResize={mapView.setSize}
+          onHover={onHover}
+          onLeave={() => {
+            setTip(null);
+            setHovered(null);
+          }}
+          onTap={onTap}
+          onZoom={(factor, p) => mapView.zoomAt(factor, toSvg(p))}
+          onPan={(dx, dy) => {
+            mapView.pan(dx, dy);
+            setTip(null);
+          }}
+          onReset={() => zoomView()}
+        />
+        <div id="prompt" className="card">
+          {!geometry ? (
+            <p className="k">{t('panel.loading')}</p>
+          ) : learn ? (
+            <LearnPrompt {...panel} />
+          ) : round ? (
+            <PracticePrompt {...panel} />
+          ) : null}
+        </div>
+        <div id="more">{geometry && (learn ? <LearnMore {...panel} /> : round && <PracticeMore {...panel} />)}</div>
+      </div>
+      <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
+    </>
+  );
+}

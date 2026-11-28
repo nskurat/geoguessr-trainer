@@ -1,0 +1,189 @@
+import { t, termFor } from '../../i18n';
+import { codesShown, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
+import { hueFill } from '../../services/trainer/mapStyle';
+import { CARD_STYLE, HtmlP, Joiner } from './common';
+import type { PanelProps } from './types';
+
+/** "Region <b>Bretagne</b>" in a card; nothing when the country has no regions. */
+function RegionLine({ ix, regionKey }: { ix: PanelProps['ix']; regionKey: string | undefined }) {
+  const r = regionKey ? ix.regionByKey[regionKey] : undefined;
+  const term = ix.copy.regionTerm;
+  if (!r || !term) return null;
+  return (
+    <p>
+      {term.one + ' '}<b>{r.name}</b>
+    </p>
+  );
+}
+
+/** Details of the item selected in learn mode. */
+export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
+  const card = (children: React.ReactNode) => (
+    <div className="card info" style={CARD_STYLE}>
+      {children}
+    </div>
+  );
+  if (!selected) return card(<p>{t('info.nothing')}</p>);
+  const u = selected;
+  const d = ix.departmentByCode[u];
+  const chip = (id: string, label: React.ReactNode) => (
+    <button key={id} data-u={id} onClick={() => onSelect(id)}>
+      {label}
+    </button>
+  );
+
+  if (ix.regionByKey[u]) {
+    const r = ix.regionByKey[u];
+    const units = termFor(ix.copy.departmentTerm, r.codes.length);
+    return card(
+      <>
+        <h3>{r.name}</h3>
+        <HtmlP k="info.region" params={{ capital: r.capital, count: r.codes.length, units }} />
+        <div className="chips">
+          {r.codes.map((c) => chip(c, (codesShown(ix) ? c + ' ' : '') + ix.departmentByCode[c].name))}
+        </div>
+      </>,
+    );
+  }
+  if (settings.set === 'tel' && d) {
+    const z = ix.zoneOfDepartment[d.code];
+    const local = localPrefixes(ix, d.code);
+    return card(
+      <>
+        <h3>{nameOf(ix, d.code, 'full')}</h3>
+        <HtmlP k="info.landlines" params={{ zone: z, name: ix.phoneZoneById[z].name }} />
+        {local.length > 0 && (
+          <HtmlP k="info.localPrefixes" params={{ prefixes: local.map((p) => z + ' ' + p).join(', ') }} />
+        )}
+      </>,
+    );
+  }
+  if (settings.set === 'nom' && d) {
+    const ps = patternsIn(ix, d.code);
+    return card(
+      <>
+        <h3>{nameOf(ix, d.code, 'full')}</h3>
+        <p>{ps.length ? t('info.typicalEndings') : t('info.noPatterns')}</p>
+        <div className="chips">{ps.map((p) => chip(p.id, p.label))}</div>
+      </>,
+    );
+  }
+  if (d) {
+    const cities = ix.cities.filter((c) => c.code === d.code);
+    const { seatLabel, plateLabel } = ix.copy;
+    return card(
+      <>
+        <h3>{nameOf(ix, d.code, 'full')}</h3>
+        <p>
+          {seatLabel + ' '}<b>{d.prefecture}</b>
+        </p>
+        <RegionLine ix={ix} regionKey={d.region} />
+        {plateLabel && d.plate && (
+          <p>
+            {plateLabel + ' '}<b>{d.plate}</b>
+          </p>
+        )}
+        {cities.length > 0 && <HtmlP k="info.citiesHere" params={{ cities: cities.map((c) => c.name).join(', ') }} />}
+      </>,
+    );
+  }
+  if (ix.patternById[u]) {
+    const p = ix.patternById[u];
+    const towns = p.towns
+      .filter((town) => !town.extra)
+      .map((town) => town.name)
+      .join(', ');
+    return card(
+      <>
+        <h3>{p.label}</h3>
+        <p>
+          <b>{p.where}</b>
+        </p>
+        <p>{p.origin}</p>
+        <HtmlP k="info.examples" params={{ towns }} style={{ marginTop: 6 }} />
+        <p className="hint">{t('info.examplesHint')}</p>
+      </>,
+    );
+  }
+  if (ix.riverById[u]) {
+    const r = ix.riverById[u];
+    return card(
+      <>
+        <h3>{r.name}</h3>
+        <HtmlP
+          k={r.lengthIsTotal ? 'info.riverLengthTotal' : 'info.riverLength'}
+          params={{ km: r.lengthKm, country: ix.copy.countryName, into: r.flowsInto }}
+        />
+        <p style={{ marginTop: 6 }}>{t('info.riverTowns')}</p>
+        <div className="chips">
+          {r.towns.map((id) => (
+            <span key={id}>
+              <Joiner name={ix.riverTownById[id].name} />
+            </span>
+          ))}
+        </div>
+      </>,
+    );
+  }
+  if (ix.cityById[u]) {
+    const c = ix.cityById[u];
+    const cd = ix.departmentByCode[c.code];
+    return card(
+      <>
+        <h3>{c.name}</h3>
+        <p>
+          {ix.copy.departmentTerm.one + ' '}
+          <b>{(codesShown(ix) ? cd.code + ' ' : '') + cd.name}</b>
+        </p>
+        <RegionLine ix={ix} regionKey={c.region} />
+      </>,
+    );
+  }
+  return card(null);
+}
+
+/** Learn-mode info: the zone legend (phone zones), pattern chips (place names), and the info card. */
+export function LearnInfo(p: PanelProps) {
+  const { ix, settings, selected } = p;
+  if (settings.set === 'tel') {
+    return (
+      <>
+        {selected && ix.departmentByCode[selected] && <InfoCard {...p} />}
+        <div className="card info" style={CARD_STYLE}>
+          <div className="zleg">
+            {ix.phoneZones.map((z) => (
+              <div key={z.zone}>
+                <i style={{ background: hueFill(z.hue) }}></i>
+                <span>
+                  <b>{z.zone}</b>
+                  {` ${z.name}: ${z.description}`}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="hint">{ix.copy.phoneHint}</p>
+        </div>
+      </>
+    );
+  }
+  if (settings.set === 'nom') {
+    return (
+      <>
+        <div className="chips" style={{ marginTop: 12 }}>
+          {ix.namePatterns.map((pt) => (
+            <button
+              key={pt.id}
+              data-u={pt.id}
+              style={pt.id === selected ? { background: 'var(--ink)', color: 'var(--bg)' } : undefined}
+              onClick={() => p.onSelect(pt.id)}
+            >
+              {pt.label}
+            </button>
+          ))}
+        </div>
+        <InfoCard {...p} />
+      </>
+    );
+  }
+  return <InfoCard {...p} />;
+}

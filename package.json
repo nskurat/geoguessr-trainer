@@ -21,19 +21,29 @@
     "smoke": "tsx scripts/smoke.ts"
   },
   "dependencies": {
-    "@svg-maps/france.departments": "^1.0.1"
+    "@svg-maps/france.departments": "^1.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/geojson": "^7946.0.16",
     "@types/node": "^22.13.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-server": "^3.0.4",
     "@types/topojson-simplify": "^3.0.3",
     "@types/topojson-specification": "^1.0.5",
+    "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-v8": "^4.1.11",
     "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.7.0",
+    "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1",

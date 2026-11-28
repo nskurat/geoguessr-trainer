@@ -1,0 +1,454 @@
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { t } from '../../i18n';
+import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
+import { toBox } from '../../services/trainer/geometry';
+import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
+import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
+import type { MapState } from '../../services/trainer/mapState';
+import { OUTCOME_COLORS, departmentStyle, layersShown, riverStyle } from '../../services/trainer/mapStyle';
+import { useLanguage } from '../../state/LanguageContext';
+
+/** The tooltip: text and position inside the map box. */
+export interface Tip {
+  text: string;
+  left: number;
+  top: number;
+}
+
+/** Where the pointer is, in screen pixels. */
+export interface ScreenPoint {
+  clientX: number;
+  clientY: number;
+  /** 'mouse', 'touch' or 'pen' for pointer events. */
+  pointerType?: string;
+}
+
+interface Props {
+  state: MapState;
+  groups: LandGroup[];
+  geometry: Geometry | null;
+  view: ViewBox;
+  hovered: string | null;
+  flash: string | null;
+  tip: Tip | null;
+  /** Shown instead of "Loading the map…" when the country failed to load. */
+  failed?: boolean;
+  svgRef: RefObject<SVGSVGElement | null>;
+  boxRef: RefObject<HTMLDivElement | null>;
+  onMeasure: (boxes: Record<string, Box>) => void;
+  onResize: (size: { width: number; height: number }) => void;
+  onHover: (p: ScreenPoint) => void;
+  onLeave: () => void;
+  onTap: (p: ScreenPoint) => void;
+  onZoom: (factor: number, p: ScreenPoint) => void;
+  onPan: (dx: number, dy: number) => void;
+  onReset: () => void;
+}
+
+const hidden = (show: boolean) => (show ? undefined : { display: 'none' });
+const RED = 'var(--red)';
+
+/**
+ * The map: department outlines grouped by region, rivers, labels and dots in fixed layers,
+ * pan (drag), zoom (wheel, pinch, buttons) and taps. Labels, dots and strokes are sized by
+ * the zoom so they keep their on-screen size.
+ */
+export function MapView(props: Props) {
+  const { state, groups, geometry, view, hovered, flash, tip, svgRef, boxRef } = props;
+  const { ix, settings, round, z } = state;
+  const { set } = settings;
+  useLanguage();
+  const landRef = useRef<SVGGElement>(null);
+  const [dragging, setDragging] = useState(false);
+
+  // Measure the departments once they are drawn: everything else is placed from their boxes.
+  const onMeasure = useEffectEvent(props.onMeasure);
+  useLayoutEffect(() => {
+    const boxes: Record<string, Box> = {};
+    landRef.current?.querySelectorAll<SVGPathElement>('.dep').forEach((p) => {
+      boxes[p.dataset.code!] = toBox(p.getBBox());
+    });
+    onMeasure(boxes);
+  }, [groups]);
+
+  const onResize = useEffectEvent(props.onResize);
+  useEffect(() => {
+    const svg = svgRef.current!;
+    const measure = () => {
+      const r = svg.getBoundingClientRect();
+      onResize({ width: r.width, height: r.height });
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [svgRef]);
+
+  // Pan, pinch and tap (a press without movement).
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{ drag: { x: number; y: number } | null; moved: boolean; pinch: { d: number } | null }>({
+    drag: null,
+    moved: false,
+    pinch: null,
+  });
+
+  const onWheel = useEffectEvent((e: WheelEvent) => {
+    e.preventDefault();
+    props.onZoom(Math.exp(e.deltaY * 0.0018), e);
+  });
+  useEffect(() => {
+    const svg = svgRef.current!;
+    const listener = (e: WheelEvent) => onWheel(e);
+    svg.addEventListener('wheel', listener, { passive: false });
+    return () => svg.removeEventListener('wheel', listener);
+  }, [svgRef]);
+
+  const up = (e: React.PointerEvent) => {
+    const g = gesture.current;
+    const was = pointers.current.has(e.pointerId);
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) g.pinch = null;
+    setDragging(false);
+    if (was && !g.moved && e.type === 'pointerup' && pointers.current.size === 0) props.onTap(e);
+    if (pointers.current.size === 0) g.drag = null;
+  };
+
+  const zoomCentre = (factor: number) => {
+    const r = svgRef.current!.getBoundingClientRect();
+    props.onZoom(factor, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+  };
+
+  const layers = layersShown(state);
+  const flashPaths = useMemo(() => {
+    if (!flash || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
+    return new Set(set === 'reg' ? (ix.regionByKey[flash]?.codes ?? []) : [flash]);
+  }, [flash, ix, set]);
+
+  // Region labels that would overlap at this zoom: the bigger region (on screen) keeps its
+  // spot; the other moves within its own region if it can, else fades out until zooming in
+  // separates them (it stays in the DOM for screen readers and in the info card).
+  // Widths are measured once drawn (their font scales with the zoom, so the on-screen width
+  // stays the same) and again when the web font has loaded.
+  const regionLabelRef = useRef<SVGGElement>(null);
+  const [labelWidths, setLabelWidths] = useState<Record<string, number>>({});
+  const measureLabels = useEffectEvent(() => {
+    const widths: Record<string, number> = {};
+    regionLabelRef.current?.querySelectorAll<SVGTextElement>('text').forEach((el) => {
+      const w = el.getComputedTextLength?.() ?? 0;
+      if (w > 0) widths[el.dataset.r!] = w * z;
+    });
+    const changed = Object.keys(widths).some((k) => Math.abs((labelWidths[k] ?? 0) - widths[k]) > 0.5);
+    if (changed) setLabelWidths(widths);
+  });
+  useLayoutEffect(() => {
+    // Measuring the drawn labels needs layout; the re-render happens before paint.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (geometry && set === 'reg') measureLabels();
+  }, [geometry, set]);
+  useEffect(() => {
+    document.fonts?.ready.then(() => measureLabels());
+  }, []);
+  const regionLabelPlacement = useMemo(() => {
+    if (!geometry || set !== 'reg') return { hidden: new Set<string>(), moved: {} };
+    const fontSize = 13.5;
+    return placeLabels(
+      ix.regions.map((r) => {
+        const boxes = r.codes.map((c) => geometry.boxes[c]).filter(Boolean);
+        const x = geometry.regionCentres[r.key].x * z;
+        const y = geometry.regionCentres[r.key].y * z;
+        const size = { width: labelWidths[r.key] ?? estimateLabelSize(r.name, fontSize).width, height: fontSize * 1.15 };
+        // A moved anchor must stay on one of the region's departments (by their boxes).
+        const inside = (px: number, py: number) =>
+          boxes.some((b) => px >= b.x * z && px <= (b.x + b.w) * z && py >= b.y * z && py <= (b.y + b.h) * z);
+        return {
+          key: r.key,
+          x,
+          y,
+          ...size,
+          // The bigger region on screen keeps its spot.
+          priority: boxes.reduce((a, b) => a + b.w * b.h, 0) * z * z,
+          alternatives: nudges({ x, y, ...size }, inside),
+        };
+      }),
+    );
+  }, [geometry, set, ix, z, labelWidths]);
+
+  const rivers = useMemo(() => {
+    if (!geometry) return [];
+    const styled = geometry.rivers.map((r) => ({ ...r, style: riverStyle(state, r.id) }));
+    // Highlighted rivers go on top.
+    return [...styled.filter((r) => !r.style.highlighted), ...styled.filter((r) => r.style.highlighted)];
+  }, [geometry, state]);
+
+  const dot = (id: string, fill: string, big = false) => {
+    const [x, y] = geometry!.pos[id];
+    return <circle cx={x} cy={y} r={(big ? 7 : 3.6) / z} strokeWidth={1.5 / z} style={fill ? { fill } : undefined} />;
+  };
+  /** A dot's name, drawn in the label layer above every dot. */
+  const dotLabel = (id: string, name: string, show: boolean, className?: string) => {
+    const [x, y] = geometry!.pos[id];
+    return (
+      <text key={id} data-l={id} x={x} y={y} dx={7 / z} className={className} style={hidden(show)}>
+        {name}
+      </text>
+    );
+  };
+
+  return (
+    <div className="mapbox" id="box" ref={boxRef}>
+      <svg
+        id="map"
+        ref={svgRef}
+        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+        preserveAspectRatio="xMidYMid meet"
+        aria-label={t('map.label', { country: ix.copy.countryName })}
+        className={dragging ? 'drag' : undefined}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+          const g = gesture.current;
+          pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          g.moved = false;
+          if (pointers.current.size === 2) {
+            const [a, b] = [...pointers.current.values()];
+            g.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
+            g.drag = null;
+          } else g.drag = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerMove={(e) => {
+          const g = gesture.current;
+          if (!pointers.current.has(e.pointerId)) {
+            props.onHover(e);
+            return;
+          }
+          pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (g.pinch && pointers.current.size === 2) {
+            const [a, b] = [...pointers.current.values()];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            props.onZoom(g.pinch.d / d, { clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+            g.pinch.d = d;
+            g.moved = true;
+            return;
+          }
+          if (g.drag) {
+            const dx = e.clientX - g.drag.x;
+            const dy = e.clientY - g.drag.y;
+            if (!g.moved && Math.hypot(dx, dy) < 6) return;
+            g.moved = true;
+            setDragging(true);
+            props.onPan(dx, dy);
+            g.drag = { x: e.clientX, y: e.clientY };
+          }
+        }}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onPointerLeave={props.onLeave}
+      >
+        <g id="land" ref={landRef}>
+          {groups.map((g, i) => (
+            <g
+              key={g.region ?? i}
+              className={set === 'reg' && hovered === g.region ? 'reg hov' : 'reg'}
+              data-r={g.region}
+            >
+              {g.departments.map((d) => (
+                <path key={'h' + d.code} className="halo" d={d.path} />
+              ))}
+              {g.departments.map((d) => {
+                const s = geometry ? departmentStyle(state, d.code) : null;
+                const red = flashPaths.has(d.code);
+                const cls = ['dep', s?.out && 'out', s?.pulse && 'pulse', set !== 'reg' && hovered === d.code && 'hov'];
+                return (
+                  <path
+                    key={d.code}
+                    className={cls.filter(Boolean).join(' ')}
+                    data-code={d.code}
+                    d={d.path}
+                    style={
+                      s
+                        ? { fill: red ? RED : s.fill, stroke: red ? (set === 'reg' ? RED : 'var(--dline)') : s.stroke }
+                        : undefined
+                    }
+                  />
+                );
+              })}
+            </g>
+          ))}
+        </g>
+        <g id="riv" style={hidden(layers.rivers)}>
+          {rivers.map((r) => {
+            const color = flash === r.id ? RED : r.style.color;
+            return (
+              <g
+                key={r.id}
+                className={['rv', r.style.pulse && 'pulse', hovered === r.id && 'hov'].filter(Boolean).join(' ')}
+                data-rv={r.id}
+              >
+                <path
+                  className="ln"
+                  d={r.d}
+                  data-w={r.width}
+                  style={{
+                    strokeWidth: r.width * (r.style.highlighted ? 1.7 : 1) + 'px',
+                    ...(color ? { stroke: color } : {}),
+                  }}
+                />
+                <path className="hit" d={r.d} />
+              </g>
+            );
+          })}
+        </g>
+        <g id="rvl" className="lab" fontSize={12.5 / z} strokeWidth={3 / z} style={hidden(layers.rivers)}>
+          {geometry?.rivers.map((r) => (
+            <text
+              key={r.id}
+              data-rv={r.id}
+              x={r.labelAt[0]}
+              y={r.labelAt[1]}
+              dy={-9 / z}
+              style={hidden(riverLabelShown(state, r.id))}
+            >
+              {ix.riverById[r.id].name}
+            </text>
+          ))}
+        </g>
+        <g id="tw" className="lab cty" fontSize={12 / z} strokeWidth={3 / z} style={hidden(layers.rivers)}>
+          {geometry &&
+            ix.riverTowns.map((town) => {
+              const s = riverTownStyle(state, town.id);
+              return (
+                <g key={town.id} data-t={town.id} style={hidden(s.show)}>
+                  {dot(town.id, s.fill)}
+                </g>
+              );
+            })}
+        </g>
+        <g
+          id="zl"
+          className="lab"
+          fontSize={(ix.phoneZones.length <= 8 ? 30 : 15) / z}
+          strokeWidth={4 / z}
+          style={hidden(layers.zones)}
+        >
+          {geometry?.zoneLabels.map((l) => (
+            <text key={l.zone} x={l.x} y={l.y}>
+              {l.zone}
+            </text>
+          ))}
+        </g>
+        <g id="lp" className="lab" fontSize={8 / z} strokeWidth={2.5 / z} style={hidden(layers.prefixes)}>
+          {geometry?.prefixLabels.map((l) => (
+            <text key={l.code} x={l.x} y={l.y}>
+              {l.text}
+            </text>
+          ))}
+        </g>
+        <g id="nx" className="lab cty" fontSize={12 / z} strokeWidth={3 / z} style={hidden(layers.nameTowns)}>
+          {geometry &&
+            ix.nameTowns.map((town) => {
+              const show = nameTownShown(state, town.id);
+              return (
+                <g key={town.id} data-n={town.id} style={hidden(show)}>
+                  {dot(town.id, '')}
+                </g>
+              );
+            })}
+        </g>
+        <g id="labD" className="lab" fontSize={10.5 / z} strokeWidth={3 / z}>
+          {geometry?.departmentLabels.map((l) => {
+            const text = departmentLabel(state, l.code);
+            return (
+              <text key={l.code} data-code={l.code} x={l.x} y={l.y} style={hidden(text !== null)}>
+                {text}
+              </text>
+            );
+          })}
+        </g>
+        <g id="labR" ref={regionLabelRef} className="lab" fontSize={13.5 / z} strokeWidth={3.5 / z}>
+          {geometry &&
+            ix.regions.map((r) => (
+              <text
+                key={r.key}
+                className={regionLabelPlacement.hidden.has(r.key) ? 'rn collide' : 'rn'}
+                data-r={r.key}
+                x={geometry.regionCentres[r.key].x + (regionLabelPlacement.moved[r.key]?.dx ?? 0) / z}
+                y={geometry.regionCentres[r.key].y + (regionLabelPlacement.moved[r.key]?.dy ?? 0) / z}
+                style={hidden(regionLabelShown(state, r.key))}
+              >
+                {r.name}
+              </text>
+            ))}
+        </g>
+        <g id="cty" className="lab cty" fontSize={12 / z} strokeWidth={3 / z}>
+          {geometry &&
+            ix.cities.map((c) => {
+              const s = cityStyle(state, c.id);
+              const cls = [s.big && 'big', s.pulse && 'pulse'].filter(Boolean).join(' ') || undefined;
+              return (
+                <g key={c.id} data-c={c.id} data-t={c.tier} className={cls} style={hidden(s.dot)}>
+                  {dot(c.id, flash === c.id ? RED : s.fill, s.big)}
+                </g>
+              );
+            })}
+        </g>
+        {/* Names of river towns, place-name towns and cities, above all dots so no dot covers a name. */}
+        <g id="dotL" className="lab cty" fontSize={12 / z} strokeWidth={3 / z}>
+          {geometry && (
+            <>
+              {ix.riverTowns.map((town) =>
+                dotLabel(town.id, town.name, layers.rivers && riverTownStyle(state, town.id).show),
+              )}
+              {ix.nameTowns.map((town) =>
+                dotLabel(town.id, town.name, layers.nameTowns && nameTownShown(state, town.id)),
+              )}
+              {ix.cities.map((c) => {
+                const s = cityStyle(state, c.id);
+                return dotLabel(c.id, c.name, s.dot && s.text, s.pulse ? 'pulse' : undefined);
+              })}
+            </>
+          )}
+        </g>
+        <g id="fx">{geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}</g>
+      </svg>
+      <div className="msg" id="msg" style={hidden(!geometry)}>
+        {props.failed ? t('app.startFailed') : t('app.loadingMap')}
+      </div>
+      <div className="tip" id="tip" style={tip ? { display: 'block', left: tip.left + 'px', top: tip.top + 'px' } : { display: 'none' }}>
+        {tip?.text}
+      </div>
+      <div className="tools">
+        <button id="zin" aria-label={t('map.zoomIn')} onClick={() => zoomCentre(0.66)}>
+          +
+        </button>
+        <button id="zout" aria-label={t('map.zoomOut')} onClick={() => zoomCentre(1.5)}>
+          −
+        </button>
+        <button id="zre" aria-label={t('map.reset')} style={{ fontSize: 15 }} onClick={props.onReset}>
+          ⤢
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** A distance answer: a line from the tap to the place, coloured by the outcome, and its name. */
+function DistanceMark({ state, geometry }: { state: MapState; geometry: Geometry }) {
+  const { ix, round, z } = state;
+  const r = round!;
+  const guess = r.guess!;
+  const target = ix.cityById[r.current!] || ix.riverTownById[r.current!];
+  const [tx, ty] = geometry.pos[r.current!];
+  const color = OUTCOME_COLORS[r.outcome];
+  return (
+    <>
+      <line x1={guess.x} y1={guess.y} x2={tx} y2={ty} stroke={color} strokeWidth={2 / z} strokeDasharray="0" />
+      <circle cx={guess.x} cy={guess.y} fill="var(--ink)" r={4 / z} />
+      <circle cx={tx} cy={ty} fill={color} stroke="var(--card)" r={7 / z} />
+      <g className="lab">
+        <text x={tx} y={ty} fontSize={13 / z} strokeWidth={3 / z} dy={-12 / z}>
+          {target.name}
+        </text>
+      </g>
+    </>
+  );
+}

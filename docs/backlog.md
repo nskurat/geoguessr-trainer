@@ -3,27 +3,13 @@
 The one tracker. Delete an item when it is done; git history is the record. Add anything
 out of scope you notice as a short entry: what, where, why.
 
-## Next: React + TypeScript port of the UI layer
-
-Replace the imperative `app/trainer.ts` with components. Behaviour stays identical and the
-visual design stays the artifact's (see Settled decisions); this is a structural change only.
-- Stage 1: add React and the component test setup (jsdom project for `*.test.tsx`,
-  Testing Library), keeping `trainer.ts` running.
-- Stage 2: extract state (country, study set, mode, settings, progress) into hooks over the
-  existing `services/`; no logic moves out of `services/`.
-- Stage 3: port the map (SVG rendering, pan/zoom, labels) and the side panel / Learn mode.
-- Stage 4: port Practice (question kinds, rounds, feedback, results) and the control bar.
-- Stage 5: delete `trainer.ts`; compare against the artifact side by side, light and dark.
-- Add jsdom component tests per stage; pure logic keeps its node-environment unit tests.
-- To decide: routing (country in the URL) now or with multi-country support below.
-
 ## Multi-country follow-ups
 
 - Design for landscape and other visual signals: [visual meta spec](specs/visual-meta.md)
-  (approved 2026-11-28; Peru costa / sierra / selva pilot after React port stages 1–3).
+  (approved 2026-11-28; Peru costa / sierra / selva pilot; unblocked: the React port is done).
 - Road numbers as a study set (zoom-dependent road layer, search-and-click practice) and a
   country locator map: [roads spec](specs/roads.md) (approved 2026-11-28: pattern-based search on
-  a labelled network; pilot Germany's Autobahns, after React port stages 3–4).
+  a labelled network; pilot Germany's Autobahns; unblocked: the React port is done).
   Part 1 done (issue #24): Germany's `roads.json` (64 Autobahns, rules, neighbours, towns),
   `build:roads`, `build:locator` and `locator.json` for all four countries, the engine
   (types, validation, `services/roads/`, settings, i18n keys). Open:
@@ -66,15 +52,6 @@ visual design stays the artifact's (see Settled decisions); this is a structural
 - Outlines generated before the `build-outline.ts` conformal fix (Peru's `outline.json`) are
   about 1% squashed horizontally (x was scaled by cos(refLat) twice). Regenerate with
   `npm run build:outline -- peru` when convenient and re-check its label nudges.
-- Region labels overlap at full-map zoom on phones (e.g. "Pays de la Loire" / "Centre-Val
-  de Loire"), as in the original artifact: needs label-collision handling (hide or shorten
-  the lower-priority label until zoomed).
-- Small units are hard to hit at full-map zoom (Paris petite couronne; Lima y Callao is
-  fine). Consider a larger hit area or auto-zoom for tiny departments.
-
-- Small-city dots are drawn over big-city labels on phones (each city's dot and label are one
-  group, so later dots cover earlier labels): draw labels in a layer above all dots. Visible
-  with Germany's 98 cities.
 
 ## Community requests (planned, not built)
 
@@ -101,10 +78,12 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   previous language until the next question (it is computed when answering).
 - Optional Belarusian exonyms for well-known places (Парыж, Луара) as a learner aid; place
   names are deliberately kept official today.
-- React port: the active language becomes context; `relocalizeTrainer` goes away.
 
 ## Known issues and ideas
 
+- Bundle size after the React port: the main script is ≈ 90 KB gzip (main before: ≈ 18 KB),
+  ≈ 220 KB raw of it React DOM; country data still loads lazily. Owner's call: switch to
+  Preact with `preact/compat` (≈ 60 KB smaller, same code) or keep React.
 - Accessibility pass: keyboard-only map interaction, screen-reader spot check, axe checks
   once components exist.
 - The projection is fitted from prefecture-versus-bounding-box-centre anchors, so city dots
@@ -114,7 +93,12 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - Learn colours of a country without regions (Poland) step the hue by department order
   (golden angle), so neighbours can get similar hues (Wielkopolskie, Kujawsko-Pomorskie and
   Mazowieckie are all green). Colour by adjacency instead (neighbours from shared outline
-  edges, greedy colouring), e.g. during the React port.
+  edges, greedy colouring).
+- The distance-answer mark's target circle (`DistanceMark` in `components/map/MapView.tsx`)
+  has no stroke width, so its outline scales with zoom (ported as is from the artifact).
+- The smoke test does not exercise touch: the small-unit touch targets and cluster zoom
+  (`services/trainer/hitArea.ts`) are covered by unit tests and a manual probe only. A
+  touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them.
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
 - `docs/specs/roads.md` wireframes still show the "[Macro-regions]" set button, which no

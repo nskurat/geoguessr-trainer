@@ -146,7 +146,6 @@ export const en = {
   'round.toReview': 'To review ({count})',
   'round.perfect': 'Perfect round.',
   'round.practiseMissed': 'Practise the missed ones',
-  'round.new': 'New round',
   'round.next': 'Next round',
   'round.nextDue': 'Next round ({count} due)',
   'stats.thisRound': 'This round',

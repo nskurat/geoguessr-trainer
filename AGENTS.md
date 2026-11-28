@@ -15,9 +15,9 @@ English and Belarusian; Belarusian is the default (`?lang=en` for English). It b
 country-agnostic and each country is a data folder. Deployed to GitHub Pages at
 `https://nskurat.github.io/geoguessr-trainer/` by `.github/workflows/deploy.yml` on push to `main`.
 
-Stack: Vite 8, TypeScript strict, Vitest 4 (node environment), ESLint 10 + typescript-eslint,
-zod for data validation. No UI framework yet: the UI is the artifact's imperative DOM/SVG
-code converted to TypeScript. Node >= 22.22.
+Stack: Vite 8, React 19, TypeScript strict, Vitest 4 (node for logic, jsdom + Testing Library
+for components), ESLint 10 + typescript-eslint + react-hooks, zod for data validation. No
+router: the country and language come from `?country=` / `?lang=`. Node >= 22.22.
 
 ## Commands
 
@@ -28,7 +28,7 @@ Run from the repo root. There is no nested `package.json`.
 | `npm run dev` | Vite dev server (root is `trainer-app/`), `http://localhost:5173` |
 | `npm run build` | Builds into `dist/` |
 | `npm run preview` | Serves the build at its real sub-path |
-| `npm test` | Vitest, run once (`*.test.ts` in `__tests__/` folders) |
+| `npm test` | Vitest, run once: project `unit` (node, `*.test.ts`) and `components` (jsdom, `*.test.tsx`), in `__tests__/` folders. One project: `npx vitest run --project unit` |
 | `npm run test:coverage` | Coverage report |
 | `npm run typecheck` | `tsc --noEmit` — must stay clean |
 | `npm run lint` | ESLint over `trainer-app` and `scripts` — must stay clean |
@@ -41,24 +41,31 @@ Run from the repo root. There is no nested `package.json`.
 ## Layout
 
 ```
-vite.config.js          Vite + vitest config (root: trainer-app, base /geoguessr-trainer/ for build/preview)
+vite.config.js          Vite + React plugin + Vitest projects (root: trainer-app, base /geoguessr-trainer/ for build/preview)
 scripts/validate-content.ts   Validates every country's data (npm run validate:data)
 scripts/build-outline.ts      Builds a country's outline + river courses from Natural Earth
                               (npm run build:outline -- <country>; cache in .cache/, git-ignored)
 scripts/build-roads.ts        OSM road courses for roads.json's roads -> roads.osm.json (ODbL), report
 scripts/build-locator.ts      locator.json per country (Natural Earth admin-0); lib/naturalEarth.ts shared
+scripts/smoke.ts              Browser smoke test of the build (relies on the DOM ids below: #map, #labD, #cty, #prompt...)
 trainer-app/
-  index.html            Single page: header, control bar, map container, side panel
+  index.html            Fonts and the empty .wrap#root the app renders into
   src/
-    main.ts             Entry: picks the language and country (?lang=, ?country=, last used...), loads, starts the trainer
+    main.tsx            Entry: picks the country and language (URL, last used, default), mounts <App>
     index.css           All styles; colour tokens on :root with light/dark themes
-    app/trainer.ts      The imperative UI (map rendering, pan/zoom, controls, practice flow, panel).
-                        Temporary shape: to be split into components in the planned React port
+    app/App.tsx         Loads the country, indexes it in the active language, shows <Trainer>
+    app/Trainer.tsx     Composes the state hooks and components; settings changes, taps, keyboard
+    components/         Header, Prefs (country/language pickers), ControlBar, Segmented;
+                        map/MapView (SVG layers, pan/zoom/pinch, tooltip); panel/ (Learn prompt,
+                        InfoCard, Practice prompt and results, stats, ProgressBlock, tips)
+    state/              LanguageContext (active language, live switch), useCountry, useSettings,
+                        useProgress, useMapView (viewBox, zoom), usePractice (the practice round)
+    test/               setup.ts (jsdom: cleanup, SVG layout stubs), memoryStorage.ts
     types/geo.ts        Country-agnostic data types (Country, Region, Department, City, River, ...)
     types/trainer.ts    StudySet, Mode, QuestionKind, Outcome
     types/i18n.ts       LANGS (interface languages), Lang, Message, PluralForms
-    i18n/               en.ts (source strings, defines the keys), be.ts, index.ts (t/th, active
-                        language, data-i18n in index.html), README.md (Belarusian terms + sources)
+    i18n/               en.ts (source strings, defines the keys), be.ts, index.ts (t/th and the
+                        active catalogue), README.md (Belarusian terms + sources)
     data/countries.ts   Registry of countries (each loads lazily); picked by ?country=<id>
     data/<country>/     JSON data + index.ts exporting the Country: offered study sets, projection,
                         label nudges; copy.<lang>.ts per interface language (terms, tips,
@@ -67,30 +74,46 @@ trainer-app/
                         Roads: roads.json (ours: networks, rules, neighbours, towns, altRefs), roads.osm.json
                         (OSM courses, ODbL, never merged into ours); locator.json (picker map)
     services/country/   countryIndex.ts (lookups and localized data for one language), schema.ts (zod +
-                        validateCountry, validateRoadFiles), roads.ts (joinRoads: roads.json + course files)
+                        validateCountry, validateRoadFiles), roads.ts (joinRoads), choose.ts (country from URL/saved)
     services/i18n/      format.ts (interpolation, Intl.PluralRules plurals), negotiate.ts (URL → saved → default; the site defaults to Belarusian)
     services/geo/       projection.ts (fit lat/lon -> SVG affine projection from anchors; haversine)
     services/practice/  spacedRepetition (Leitner boxes), round (queue, scoring, requeue misses),
                         distractors (multiple-choice options), scoring (distance bands), settings
+    services/trainer/   The trainer's view logic: items (ids, names, pools, hits), geometry (positions
+                        from measured department boxes), view (viewBox maths), mapStyle / mapLabels
+                        (fills, label and dot visibility), practice (choices, Next), round,
+                        labelCollision (region labels), hitArea (touch targets, cluster zoom)
     services/roads/     visibility (class thresholds), nearest (screen-space line hit-testing),
                         decoys (find decoys, name choices), hint (pattern hint from rules + neighbours),
                         numbers (altRefs: E-routes, shared stretches, former numbers)
-    services/storage/   trainerStorage.ts: TrainerStorage adapter, localStorage impl with memory fallback
+    services/storage/   trainerStorage.ts (per-country settings/progress adapter, localStorage with memory
+                        fallback), preferences.ts (app-wide country and language)
     utils/              random (shuffle with injectable rng), html (escapeHtml), svgPath (smoothPath)
 ```
 
 ## Conventions
 
 - TypeScript strict; `tsc --noEmit` and lint must stay clean. No new `any`.
-- Pure logic (scheduling, scoring, projection, distractors, round queue) lives in
-  `services/` or `utils/` as side-effect-free modules **with unit tests**, with rng and
-  time injectable for determinism. The UI layer stays thin.
+- Pure logic (scheduling, scoring, projection, distractors, round queue, map styling, label
+  collisions, hit targets) lives in `services/` or `utils/` as side-effect-free modules **with
+  unit tests** (node), with rng and time injectable for determinism. The UI layer stays thin:
+  components render from state and services; hooks in `state/` hold state over services.
+- Components get jsdom tests (`*.test.tsx`, Testing Library; plain `expect`, no jest-dom).
+  SVG layout is stubbed in `test/setup.ts`, so measure-dependent behaviour is tested in the
+  pure services and in the smoke test.
+- Timers that belong to a question (auto-advance, the wrong-answer flash) are effects keyed
+  to that state, never free-running `setTimeout`s.
+- The map keeps its DOM ids and SVG group order (the smoke test and CSS depend on them);
+  layers render every child and hide with `display`.
 - New external data or storage goes behind an adapter interface — see
   `services/storage/trainerStorage.ts` for the pattern.
 - Country data is data only. The trainer code never names a country; country-specific
   text lives in each `data/<country>/copy.<lang>.ts`.
-- No user-visible string literals in `app/` or `index.html`: use `t()`/`th()` and keys in
-  `i18n/en.ts` (see "Interface languages").
+- No user-visible string literals in `app/`, `components/` or `index.html`: use `t()`/`th()`
+  and keys in `i18n/en.ts` (see "Interface languages"). `th()` output goes in through
+  `dangerouslySetInnerHTML` (see `components/panel/common.tsx` `HtmlP`). Keep text that is one
+  run as one text node (one template string), not `{a} {b}`: Chrome shapes split nodes slightly
+  differently.
 - Paths are never hardcoded — derive from `import.meta.env.BASE_URL`.
 - UI/UX follows the original artifact's design (tricolore-blue accent, Archivo font,
   road-atlas look, CSS custom-property colour tokens with light/dark themes in
@@ -141,8 +164,9 @@ with the gates where to stop and ask on the issue.
 - Interface strings: one file per language in `i18n/`. `en.ts` defines every key; other
   languages are typed `Messages`, so a missing key is a type error. `{param}` placeholders;
   number-dependent messages are CLDR plural objects (`one`/`few`/`many`/`other`) picked by
-  `count`. `th()` keys are trusted HTML with escaped parameters. Static text in
-  `index.html` uses `data-i18n` / `data-i18n-aria`.
+  `count`. `th()` keys are trusted HTML with escaped parameters. The active language is
+  context (`state/LanguageContext.tsx`, `useLanguage()`): switching re-renders in place and
+  keeps the round in progress.
 - Country text: `data/<country>/copy.<lang>.ts`, combined as `Country.copy: Record<Lang,
   CountryCopy>` and lazy-loaded with the country (a few KB next to the outlines, and the
   live switch needs no extra load). Each copy holds the terms (`Term.counted` for forms
@@ -169,6 +193,7 @@ with the gates where to stop and ask on the issue.
 
 ## Next up
 
-Port the UI layer (`app/trainer.ts`) to React + TypeScript with identical behaviour and
-the artifact's visual design — section 1 of `docs/backlog.md`. Out-of-scope things you
-notice go in the backlog, not fixed in passing.
+The two approved specs the React port unblocked: numbered roads (`docs/specs/roads.md`,
+Germany's Autobahns first; its OSM extract is still open) and visual meta
+(`docs/specs/visual-meta.md`, Peru's costa / sierra / selva). See `docs/backlog.md`.
+Out-of-scope things you notice go in the backlog, not fixed in passing.
