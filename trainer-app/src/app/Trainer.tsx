@@ -10,6 +10,7 @@ import type { CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box } from '../services/trainer/geometry';
+import { resolveTouch } from '../services/trainer/hitArea';
 import { progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { cityStyle } from '../services/trainer/mapLabels';
 import { learnSelection, type MapState } from '../services/trainer/mapState';
@@ -137,13 +138,17 @@ export function Trainer({ ix, storage, prefs }: Props) {
     else changed({ [key]: value }, key === 'scope' || key === 'river');
   };
 
-  /** The item of the current set under the pointer: the nearest visible dot within 22 px for cities. */
-  const unitAt = (p: ScreenPoint): string | null => {
+  /**
+   * What the pointer is on: the item of the current set (the nearest visible dot within 22 px
+   * for cities; otherwise the river or department under it, with bigger targets for tiny
+   * departments on touch), or a zoom factor for a touch tap on a dense cluster of tiny ones.
+   */
+  const targetAt = (p: ScreenPoint): { unit: string | null } | { zoom: number } => {
     const svg = svgRef.current;
-    if (!svg || !geometry) return null;
+    if (!svg || !geometry) return { unit: null };
     if (settings.set === 'city') {
       const m = svg.getScreenCTM();
-      if (!m) return null;
+      if (!m) return { unit: null };
       const dots = ix.cities
         .filter((c) => cityStyle(mapState, c.id).dot)
         .map((c) => {
@@ -151,14 +156,28 @@ export function Trainer({ ix, storage, prefs }: Props) {
           const s = new DOMPoint(x, y).matrixTransform(m);
           return { item: c.id, x: s.x, y: s.y };
         });
-      return nearestWithin(dots, { x: p.clientX, y: p.clientY }, 22);
+      return { unit: nearestWithin(dots, { x: p.clientX, y: p.clientY }, 22) };
     }
     const el = document.elementFromPoint(p.clientX, p.clientY);
-    if (!el) return null;
-    return unitFromHit(ix, settings, {
-      river: el.closest<SVGGElement>('.rv')?.dataset.rv,
-      department: el.closest<SVGPathElement>('.dep')?.dataset.code,
-    });
+    let department = el?.closest<SVGPathElement>('.dep')?.dataset.code;
+    const m = p.pointerType === 'touch' && settings.set !== 'riv' ? svg.getScreenCTM() : null;
+    if (m) {
+      const screenBoxes = Object.entries(geometry.boxes).map(([code, b]) => ({
+        code,
+        x: m.a * b.x + m.e,
+        y: m.d * b.y + m.f,
+        w: m.a * b.w,
+        h: m.d * b.h,
+      }));
+      const touch = resolveTouch(department, { x: p.clientX, y: p.clientY }, screenBoxes);
+      if ('zoom' in touch) return touch;
+      department = touch.unit;
+    }
+    return { unit: unitFromHit(ix, settings, { river: el?.closest<SVGGElement>('.rv')?.dataset.rv, department }) };
+  };
+  const unitAt = (p: ScreenPoint) => {
+    const target = targetAt(p);
+    return 'unit' in target ? target.unit : null;
   };
 
   const tipAt = (u: string, p: ScreenPoint, hideAfter?: number) => {
@@ -189,13 +208,20 @@ export function Trainer({ ix, storage, prefs }: Props) {
 
   const onTap = (p: ScreenPoint) => {
     if (!geometry) return;
+    const target = targetAt(p);
+    if ('zoom' in target) {
+      // A dense cluster of tiny units under a finger: zoom in, answer nothing.
+      mapView.zoomAt(1 / target.zoom, toSvg(p));
+      setTip(null);
+      return;
+    }
+    const u = target.unit;
     if (settings.mode === 'learn') {
-      const u = unitAt(p);
       setPicked(u && !ix.cityById[u] && settings.set === 'city' ? null : u || null);
       if (u) tipAt(u, p, 2500);
       return;
     }
-    practice.click(unitAt(p), toSvg(p));
+    practice.click(u, toSvg(p));
   };
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
