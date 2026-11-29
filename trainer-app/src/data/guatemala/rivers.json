@@ -1,0 +1,179 @@
+{
+  "rivers": [
+    {
+      "id": "r0",
+      "name": "Motagua",
+      "lengthKm": 486,
+      "flowsInto": "the Caribbean Sea, near the Honduran border",
+      "course": [],
+      "towns": ["t0", "t1", "t2", "t3", "t4"]
+    },
+    {
+      "id": "r1",
+      "name": "Polochic",
+      "lengthKm": 194,
+      "flowsInto": "Lake Izabal",
+      "course": [],
+      "towns": ["t5", "t6", "t7", "t8"]
+    },
+    {
+      "id": "r2",
+      "name": "Dulce",
+      "lengthKm": 43,
+      "flowsInto": "the Caribbean Sea (Bahía de Amatique) at Livingston",
+      "course": [
+        [15.65, -88.999],
+        [15.666, -88.984],
+        [15.674, -88.971],
+        [15.679, -88.954],
+        [15.689, -88.94],
+        [15.704, -88.929],
+        [15.714, -88.914],
+        [15.721, -88.895],
+        [15.734, -88.876],
+        [15.752, -88.858],
+        [15.771, -88.84],
+        [15.775, -88.831],
+        [15.778, -88.824],
+        [15.778, -88.81],
+        [15.78, -88.795],
+        [15.789, -88.778],
+        [15.802, -88.764],
+        [15.819, -88.75]
+      ],
+      "towns": ["t13", "t14"]
+    },
+    {
+      "id": "r3",
+      "name": "Chixoy",
+      "lengthKm": 529,
+      "flowsInto": "the Usumacinta, formed where it meets the Pasión",
+      "course": [],
+      "towns": ["t9", "t10"]
+    },
+    {
+      "id": "r4",
+      "name": "La Pasión",
+      "lengthKm": 354,
+      "flowsInto": "the Usumacinta, formed where it meets the Chixoy",
+      "course": [],
+      "towns": ["t11"]
+    },
+    {
+      "id": "r5",
+      "name": "Usumacinta",
+      "lengthKm": 1000,
+      "lengthIsTotal": true,
+      "flowsInto": "the Gulf of Mexico (via Mexico)",
+      "course": [],
+      "towns": ["t12"]
+    },
+    {
+      "id": "r6",
+      "name": "Paz",
+      "lengthKm": 134,
+      "lengthIsTotal": true,
+      "flowsInto": "the Pacific Ocean",
+      "course": [],
+      "towns": ["t15"]
+    }
+  ],
+  "towns": [
+    {
+      "id": "t0",
+      "name": "San Agustín Acasaguastlán",
+      "lat": 14.945,
+      "lon": -89.97
+    },
+    {
+      "id": "t1",
+      "name": "Teculután",
+      "lat": 14.989,
+      "lon": -89.719
+    },
+    {
+      "id": "t2",
+      "name": "Gualán",
+      "lat": 15.12,
+      "lon": -89.357
+    },
+    {
+      "id": "t3",
+      "name": "Los Amates",
+      "lat": 15.256,
+      "lon": -89.097
+    },
+    {
+      "id": "t4",
+      "name": "Morales",
+      "lat": 15.472,
+      "lon": -88.841
+    },
+    {
+      "id": "t5",
+      "name": "Purulhá",
+      "lat": 15.236,
+      "lon": -90.236
+    },
+    {
+      "id": "t6",
+      "name": "La Tinta",
+      "lat": 15.317,
+      "lon": -89.883
+    },
+    {
+      "id": "t7",
+      "name": "Telemán",
+      "lat": 15.34,
+      "lon": -89.739
+    },
+    {
+      "id": "t8",
+      "name": "Panzós",
+      "lat": 15.399,
+      "lon": -89.641
+    },
+    {
+      "id": "t9",
+      "name": "Sacapulas",
+      "lat": 15.288,
+      "lon": -91.089
+    },
+    {
+      "id": "t10",
+      "name": "Playa Grande",
+      "lat": 15.986,
+      "lon": -90.773
+    },
+    {
+      "id": "t11",
+      "name": "Sayaxché",
+      "lat": 16.524,
+      "lon": -90.188
+    },
+    {
+      "id": "t12",
+      "name": "Frontera Corozal",
+      "lat": 16.815,
+      "lon": -90.884
+    },
+    {
+      "id": "t13",
+      "name": "Río Dulce",
+      "lat": 15.653,
+      "lon": -88.997
+    },
+    {
+      "id": "t14",
+      "name": "Livingston",
+      "lat": 15.828,
+      "lon": -88.75
+    },
+    {
+      "id": "t15",
+      "name": "Zapotitlán",
+      "lat": 14.139,
+      "lon": -89.826
+    }
+  ]
+}

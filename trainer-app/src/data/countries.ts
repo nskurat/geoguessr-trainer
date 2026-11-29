@@ -26,6 +26,12 @@ export const COUNTRIES: { id: string; name: Record<Lang, string>; flag: string; 
     flag: new URL('./poland/flag.svg', import.meta.url).href,
     load: () => import('./poland').then((m) => m.poland),
   },
+  {
+    id: 'guatemala',
+    name: { en: 'Guatemala', be: 'Гватэмала' },
+    flag: new URL('./guatemala/flag.svg', import.meta.url).href,
+    load: () => import('./guatemala').then((m) => m.guatemala),
+  },
 ];
 
 export const DEFAULT_COUNTRY = 'france';

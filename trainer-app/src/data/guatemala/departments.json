@@ -1,0 +1,156 @@
+[
+  {
+    "code": "AV",
+    "name": "Alta Verapaz",
+    "prefecture": "Cobán",
+    "lat": 15.47,
+    "lon": -90.375
+  },
+  {
+    "code": "BV",
+    "name": "Baja Verapaz",
+    "prefecture": "Salamá",
+    "lat": 15.102,
+    "lon": -90.319
+  },
+  {
+    "code": "CM",
+    "name": "Chimaltenango",
+    "prefecture": "Chimaltenango",
+    "lat": 14.659,
+    "lon": -90.822
+  },
+  {
+    "code": "CQ",
+    "name": "Chiquimula",
+    "prefecture": "Chiquimula",
+    "lat": 14.801,
+    "lon": -89.546
+  },
+  {
+    "code": "PR",
+    "name": "El Progreso",
+    "prefecture": "Guastatoya",
+    "lat": 14.854,
+    "lon": -90.07
+  },
+  {
+    "code": "ES",
+    "name": "Escuintla",
+    "prefecture": "Escuintla",
+    "lat": 14.301,
+    "lon": -90.788
+  },
+  {
+    "code": "GU",
+    "name": "Guatemala",
+    "prefecture": "Ciudad de Guatemala",
+    "lat": 14.641,
+    "lon": -90.513
+  },
+  {
+    "code": "HU",
+    "name": "Huehuetenango",
+    "prefecture": "Huehuetenango",
+    "lat": 15.321,
+    "lon": -91.47
+  },
+  {
+    "code": "IZ",
+    "name": "Izabal",
+    "prefecture": "Puerto Barrios",
+    "lat": 15.727,
+    "lon": -88.598
+  },
+  {
+    "code": "JA",
+    "name": "Jalapa",
+    "prefecture": "Jalapa",
+    "lat": 14.635,
+    "lon": -89.991
+  },
+  {
+    "code": "JU",
+    "name": "Jutiapa",
+    "prefecture": "Jutiapa",
+    "lat": 14.285,
+    "lon": -89.888
+  },
+  {
+    "code": "PE",
+    "name": "Petén",
+    "prefecture": "Flores",
+    "lat": 16.923,
+    "lon": -89.899
+  },
+  {
+    "code": "QZ",
+    "name": "Quetzaltenango",
+    "prefecture": "Quetzaltenango",
+    "lat": 14.845,
+    "lon": -91.523
+  },
+  {
+    "code": "QC",
+    "name": "Quiché",
+    "prefecture": "Santa Cruz del Quiché",
+    "lat": 15.03,
+    "lon": -91.149
+  },
+  {
+    "code": "RE",
+    "name": "Retalhuleu",
+    "prefecture": "Retalhuleu",
+    "lat": 14.536,
+    "lon": -91.678
+  },
+  {
+    "code": "SA",
+    "name": "Sacatepéquez",
+    "prefecture": "Antigua Guatemala",
+    "lat": 14.556,
+    "lon": -90.733
+  },
+  {
+    "code": "SM",
+    "name": "San Marcos",
+    "prefecture": "San Marcos",
+    "lat": 14.964,
+    "lon": -91.795
+  },
+  {
+    "code": "SR",
+    "name": "Santa Rosa",
+    "prefecture": "Cuilapa",
+    "lat": 14.275,
+    "lon": -90.299
+  },
+  {
+    "code": "SO",
+    "name": "Sololá",
+    "prefecture": "Sololá",
+    "lat": 14.771,
+    "lon": -91.183
+  },
+  {
+    "code": "SU",
+    "name": "Suchitepéquez",
+    "prefecture": "Mazatenango",
+    "lat": 14.534,
+    "lon": -91.503
+  },
+  {
+    "code": "TO",
+    "name": "Totonicapán",
+    "prefecture": "Totonicapán",
+    "lat": 14.912,
+    "lon": -91.361
+  },
+  {
+    "code": "ZA",
+    "name": "Zacapa",
+    "prefecture": "Zacapa",
+    "lat": 14.969,
+    "lon": -89.527
+  }
+]
