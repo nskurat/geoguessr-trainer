@@ -11,7 +11,7 @@ import {
 } from '../mapLabels';
 import { OUTCOME_COLORS, riverStyle } from '../mapStyle';
 import type { PracticeRound } from '../round';
-import { fr, pl, retryStages, roundOf, stateOf } from './fixtures';
+import { de, fr, pl, retryStages, roundOf, stateOf } from './fixtures';
 
 describe('labels', () => {
   it('switches department labels from numbers to names when zoomed in', () => {
@@ -57,6 +57,16 @@ describe('labels', () => {
     expect(cityStyle(out, big.id)).toMatchObject({ dot: true, text: true });
     expect(cityStyle(out, small.id)).toMatchObject({ dot: true, text: false });
     expect(cityStyle(stateOf(fr, { settings: { set: 'city' }, z: 2 }), small.id).text).toBe(true);
+  });
+
+  it('draws only the big cities, named, behind the roads', () => {
+    const big = de.cities.find((c) => c.tier === 1)!;
+    const small = de.cities.find((c) => c.tier !== 1)!;
+    for (const mode of ['learn', 'practice'] as const) {
+      const s = stateOf(de, { settings: { set: 'road', mode }, z: 1 });
+      expect(cityStyle(s, big.id)).toMatchObject({ dot: true, text: true, big: false, pulse: false });
+      expect(cityStyle(s, small.id)).toMatchObject({ dot: false, text: false });
+    }
   });
 
   it('shows the asked city as a big blue dot when naming it', () => {

@@ -51,12 +51,13 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
   const learn = settings.mode === 'learn';
   const { set } = settings;
   const region = ix.departmentByCode[code].region;
-  const inScope = set === 'reg' || settings.scope === 'all' || region === settings.scope;
+  const roadLearn = set === 'road' && learn;
+  const inScope = set === 'reg' || roadLearn || settings.scope === 'all' || region === settings.scope;
   let fill: string;
   if (!inScope) fill = 'var(--off)';
-  else if (learn && set !== 'city') fill = hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
+  else if (learn && set !== 'city' && set !== 'road') fill = hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
   else fill = 'var(--land)';
-  if (!learn && round && set !== 'city' && set !== 'riv') {
+  if (!learn && round && set !== 'city' && set !== 'riv' && set !== 'road') {
     const u = set === 'reg' ? (region ?? code) : code;
     if (revealed(round, u)) fill = OUTCOME_COLORS[round.shown[u]];
     if (u === round.current && (settings.kind === 'name' || round.locked)) fill = 'var(--blue)';
@@ -68,6 +69,7 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
     !!round?.locked &&
     set !== 'city' &&
     set !== 'riv' &&
+    set !== 'road' &&
     (set === 'reg' ? region : code) === round.current;
   return { fill, stroke: set === 'reg' ? fill : 'var(--dline)', out: !inScope, pulse };
 }
@@ -105,5 +107,6 @@ export function layersShown(s: MapState) {
     zones: set === 'tel' && learn,
     prefixes: set === 'tel' && learn,
     nameTowns: set === 'nom',
+    roads: set === 'road',
   };
 }

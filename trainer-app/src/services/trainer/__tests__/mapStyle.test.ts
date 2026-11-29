@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { OUTCOME_COLORS, departmentStyle, hueFill, layersShown, learnPattern, ownHue, riverStyle } from '../mapStyle';
 import type { PracticeRound } from '../round';
-import { fr, pl, retryStages, roundOf, stateOf } from './fixtures';
+import { de, fr, pl, retryStages, roundOf, stateOf } from './fixtures';
 
 describe('department colours', () => {
   it('colours learn mode by region, or by own hue without regions', () => {
@@ -30,7 +30,32 @@ describe('department colours', () => {
   it('colours phone zones by hue in learn mode', () => {
     const zone = fr.zoneOfDepartment['29'];
     expect(departmentStyle(stateOf(fr, { settings: { set: 'tel' } }), '29').fill).toBe(hueFill(fr.phoneZoneById[zone].hue));
-    expect(layersShown(stateOf(fr, { settings: { set: 'tel' } }))).toEqual({ rivers: false, zones: true, prefixes: true, nameTowns: false });
+    expect(layersShown(stateOf(fr, { settings: { set: 'tel' } }))).toEqual({ rivers: false, zones: true, prefixes: true, nameTowns: false, roads: false });
+  });
+});
+
+describe('the Roads set', () => {
+  it('draws the land plain, without region hues, and shows the road layer', () => {
+    const code = de.departments[0].code;
+    expect(departmentStyle(stateOf(de, { settings: { set: 'road' } }), code).fill).toBe('var(--land)');
+    expect(departmentStyle(stateOf(de, { settings: { set: 'dep' } }), code).fill).not.toBe('var(--land)');
+    expect(layersShown(stateOf(de, { settings: { set: 'road' } })).roads).toBe(true);
+    expect(layersShown(stateOf(de, { settings: { set: 'dep' } })).roads).toBe(false);
+  });
+
+  it('does not grey the land by a stale Area in Learn, but does in Practice', () => {
+    const region = de.regions[0].key;
+    const other = de.departments.find((d) => d.region !== region)!.code;
+    expect(departmentStyle(stateOf(de, { settings: { set: 'road', scope: region } }), other).out).toBe(false);
+    const practice = stateOf(de, { settings: { set: 'road', mode: 'practice', scope: region } });
+    expect(departmentStyle(practice, other).out).toBe(true);
+  });
+
+  it('never colours or pulses a department for a road question', () => {
+    const code = de.departments[0].code;
+    const round = roundOf([code], { current: code, shown: { [code]: 1 }, locked: true });
+    const s = departmentStyle(stateOf(de, { settings: { set: 'road', mode: 'practice' }, round }), code);
+    expect(s).toMatchObject({ fill: 'var(--land)', pulse: false });
   });
 });
 

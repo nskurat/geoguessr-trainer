@@ -3,6 +3,7 @@ import type { CountryCopy } from '../../types/geo';
 /** France's interface text in English (the source language). */
 export const copyEn: CountryCopy = {
   countryName: 'France',
+  area: 'Europe',
   subtitle:
     'Regions, départements, cities, rivers, phone zones and place-name endings: learn them, then drill until they stick.',
   setLabels: {
@@ -18,7 +19,7 @@ export const copyEn: CountryCopy = {
   seatLabel: 'Prefecture',
   plateLabel: 'Plates end in',
   credits:
-    'Département outlines: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/france.departments">France departments map</a> by Victor Cazanave (svg-maps), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Historical phone zones: <a href="https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html">ARCEP numbering plan</a> and the French Wikipedia area-code table. Coordinates, river courses and place-name patterns are approximate and compiled for study, not survey-grade.',
+    'Département outlines: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/france.departments">France departments map</a> by Victor Cazanave (svg-maps), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Locator map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Historical phone zones: <a href="https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html">ARCEP numbering plan</a> and the French Wikipedia area-code table. Coordinates, river courses and place-name patterns are approximate and compiled for study, not survey-grade.',
   allAreas: 'All of France',
   phoneHint:
     'Since 2023, a landline prefix no longer has to match its location in metropolitan France. Treat a prefix on a sign as a clue, not proof.',

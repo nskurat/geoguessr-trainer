@@ -7,9 +7,8 @@ it is loaded into every session. Open work and settled decisions live in `docs/b
 
 A static, client-only map trainer for GeoGuessr-style geography, for France, Peru and Germany:
 regions, departments, cities, rivers, landline phone zones and place-name endings (each
-country offers only the topics worth drilling there). Numbered roads are the next study set
-(`road`, spec `docs/specs/roads.md`): engine and Germany's data exist, no country offers it
-until the road UI lands. Each topic has a Learn mode (explore the map) and a Practice mode (several question types,
+country offers only the topics worth drilling there). Numbered roads (`road`, spec
+`docs/specs/roads.md`) are offered by Germany only so far (its Autobahns). Each topic has a Learn mode (explore the map) and a Practice mode (several question types,
 rounds, spaced repetition in a Leitner system kept in localStorage). The interface is in
 English and Belarusian; Belarusian is the default (`?lang=en` for English). It began as a single-file claude.ai artifact. No backend. More countries will follow: the code is
 country-agnostic and each country is a data folder. Deployed to GitHub Pages at
@@ -55,11 +54,14 @@ trainer-app/
     index.css           All styles; colour tokens on :root with light/dark themes
     app/App.tsx         Loads the country, indexes it in the active language, shows <Trainer>
     app/Trainer.tsx     Composes the state hooks and components; settings changes, taps, keyboard
-    components/         Header, Prefs (country/language pickers), ControlBar, Segmented;
-                        map/MapView (SVG layers, pan/zoom/pinch, tooltip); panel/ (Learn prompt,
-                        InfoCard, Practice prompt and results, stats, ProgressBlock, tips)
+    components/         Header, Prefs (country/language pickers), LocatorMap (the country on its
+                        continent, from locator.json), ControlBar, Segmented;
+                        map/MapView (SVG layers, pan/zoom/pinch, tooltip), map/RoadLayer (road lines,
+                        shields, towns; its groups exist only for the road set); panel/ (Learn
+                        prompt, InfoCard, RoadCard, Practice prompt and results, stats, ProgressBlock, tips)
     state/              LanguageContext (active language, live switch), useCountry, useSettings,
-                        useProgress, useMapView (viewBox, zoom), usePractice (the practice round)
+                        useProgress, useMapView (viewBox, zoom), usePractice (the practice round),
+                        useRoadShields / useSettled (shields placed when the view settles)
     test/               setup.ts (jsdom: cleanup, SVG layout stubs), memoryStorage.ts
     types/geo.ts        Country-agnostic data types (Country, Region, Department, City, River, ...)
     types/trainer.ts    StudySet, Mode, QuestionKind, Outcome
@@ -82,8 +84,11 @@ trainer-app/
     services/trainer/   The trainer's view logic: items (ids, names, pools, hits), geometry (positions
                         from measured department boxes), view (viewBox maths), mapStyle / mapLabels
                         (fills, label and dot visibility), practice (choices, Next), round,
-                        labelCollision (region labels), hitArea (touch targets, cluster zoom)
+                        labelCollision (region labels), hitArea (touch targets, cluster zoom);
+                        roads: roadStyle / roadView (line styling, what is drawn at a zoom),
+                        roadShields (which shields a view wears), roadText (card text), roadPractice (find taps)
     services/roads/     visibility (class thresholds), nearest (screen-space line hit-testing),
+                        tap (a tap resolved to a road, neutral or zoom nudge), shields (placement rule),
                         decoys (find decoys, name choices), hint (pattern hint from rules + neighbours),
                         numbers (altRefs: E-routes, shared stretches, former numbers)
     services/storage/   trainerStorage.ts (per-country settings/progress adapter, localStorage with memory
@@ -194,7 +199,7 @@ with the gates where to stop and ask on the issue.
 
 ## Next up
 
-The two approved specs the React port unblocked: numbered roads (`docs/specs/roads.md`,
-Germany's Autobahns first; its OSM extract is still open) and visual meta
+The approved specs the React port unblocked: numbered roads (`docs/specs/roads.md`; Germany's
+Autobahns are done, other countries follow their data) and visual meta
 (`docs/specs/visual-meta.md`, Peru's costa / sierra / selva). See `docs/backlog.md`.
 Out-of-scope things you notice go in the backlog, not fixed in passing.

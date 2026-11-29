@@ -6,9 +6,13 @@
  *   - opens Learn mode for each offered study set and records a text snapshot of the page
  *     (prompt, visible map labels): deterministic, so two builds can be compared; the saved
  *     settings name an area that does not exist (normalised to the whole country), and the
- *     Area filter must show exactly for the departments and cities of a country with regions;
+ *     Area filter must show exactly for the departments and cities of a country with regions
+ *     (never for Roads); the locator map beside the country picker is labelled and, on a
+ *     phone, clear of the flag; the Roads set shows its lines, shields, picker and card;
  *   - plays a short Practice round of every question kind of every set, answering at random
- *     (seeded), and fails on any page error.
+ *     (seeded), and fails on any page error; for Roads it also taps the right road (found
+ *     from the shield in the question), then misses to the hint and the reveal, and drives
+ *     the map from the keyboard.
  *
  * Options:
  *   --shots              also save screenshots (desktop 1280 light, phone 390 dark) to
@@ -24,8 +28,9 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join, normalize, resolve } from 'node:path';
-import { chromium, devices, type Browser } from 'playwright';
+import { chromium, devices, type Browser, type Page } from 'playwright';
 import { COUNTRIES } from '../trainer-app/src/data/countries';
+import type { Country } from '../trainer-app/src/types/geo';
 import type { StudySet } from '../trainer-app/src/types/trainer';
 import { LANGS } from '../trainer-app/src/types/i18n';
 
@@ -99,13 +104,152 @@ const SNAPSHOT_SCRIPT = `(() => {
   const texts = (sel) => [...document.querySelectorAll(sel)].filter(visible).map((e) => e.textContent.trim());
   return {
     prompt: document.querySelector('#prompt').textContent.replace(/\\s+/g, ' ').trim(),
-    labels: texts('#labD text, #labR text, #rvl text, #zl text, #lp text'),
+    labels: texts('#labD text, #labR text, #rvl text, #zl text, #lp text, #rds text'),
     dots: [...document.querySelectorAll('#cty g, #tw g')].filter(visible).length,
   };
 })()`;
 
+/** The screen point halfway along a road's line, run in the page (a string, like SNAPSHOT_SCRIPT). */
+const roadPoint = (id: string) => `(() => {
+  const line = document.querySelector('#rd [data-road="' + ${JSON.stringify(id)} + '"] .rk');
+  if (!line) return null;
+  const p = line.getPointAtLength(line.getTotalLength() / 2);
+  const m = line.getScreenCTM();
+  return m ? { x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f } : null;
+})()`;
+
+/** The ids of the roads drawn now, run in the page. */
+const DRAWN_ROADS_SCRIPT = `[...document.querySelectorAll('#rd [data-road]')]
+  .filter((g) => getComputedStyle(g).display !== 'none').map((g) => g.getAttribute('data-road'))`;
+
 /** Seeds Math.random in the page so practice rounds are repeatable. */
 const SEED_SCRIPT = `(() => { let s = 42; Math.random = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296); })()`;
+
+/** Waits for the map to finish a move: its viewBox is read until it stops changing. */
+async function settledViewBox(page: Page): Promise<string> {
+  let last = '';
+  for (let i = 0; i < 20; i++) {
+    const now = (await page.locator('#map').getAttribute('viewBox')) ?? '';
+    if (now === last) return now;
+    last = now;
+    await page.waitForTimeout(120);
+  }
+  return last;
+}
+
+/** Roads in Learn: lines, shields, the picker and the card, and Labels: off clears the shields. */
+async function checkRoadLearn(page: Page, country: Country, label: string, errors: string[]): Promise<void> {
+  const roads = country.roads?.roads ?? [];
+  const refs = new Set(roads.map((r) => r.ref));
+  const drawn = await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT);
+  const trunk = roads.filter((r) => r.class === 1).length;
+  if (drawn.length < trunk) errors.push(`${label}: ${drawn.length} roads drawn, expected at least the ${trunk} of class 1`);
+  const shields = await page.locator('#rds .sh text').allTextContents();
+  if (!shields.length || shields.some((ref) => !refs.has(ref))) errors.push(`${label}: missing or unknown road shields`);
+  if (!(await page.locator('#rdsel').isVisible())) errors.push(`${label}: the Road picker should be shown`);
+  if (await page.locator('#rdcls').isVisible()) errors.push(`${label}: the Road class filter should be hidden in Learn`);
+
+  const first = roads[0];
+  await page.locator('#rdsel').selectOption(first.id);
+  await page.waitForTimeout(300);
+  if ((await page.locator('#prompt .sh-badge').first().textContent())?.trim() !== first.ref)
+    errors.push(`${label}: choosing ${first.ref} did not open its card`);
+  if (!(await page.locator('#rt text').count())) errors.push(`${label}: no towns drawn for ${first.ref}`);
+
+  await page.locator('#labs').selectOption('off');
+  await page.waitForTimeout(150);
+  if (await page.locator('#rds .sh:visible').count()) errors.push(`${label}: Labels: off should hide the shields`);
+}
+
+/** Roads in Practice: the question, the right tap, the misses (hint, reveal) and the keyboard. */
+async function checkRoadPractice(page: Page, country: Country, kind: string, label: string, errors: string[]): Promise<void> {
+  const roads = country.roads?.roads ?? [];
+  const live = async () => ((await page.locator('#live').textContent()) ?? '').trim();
+  const asked = async () => {
+    const ref = ((await page.locator('#prompt .sh-badge').first().textContent()) ?? '').trim();
+    return roads.find((r) => r.ref === ref);
+  };
+  const tap = async (id: string): Promise<boolean> => {
+    const at = await page.evaluate<{ x: number; y: number } | null>(roadPoint(id));
+    if (at) await page.mouse.click(at.x, at.y);
+    return !!at;
+  };
+  const advance = async () => {
+    const before = await page.locator('#prompt').textContent();
+    await page.waitForFunction((b) => document.querySelector('#prompt')?.textContent !== b, before, { timeout: 4000 }).catch(() => undefined);
+  };
+
+  if (!(await live())) errors.push(`${label}: the live region announces nothing`);
+  if (kind === 'name') {
+    const options = await page.locator('#prompt .choices button').count();
+    if (options < 4 || options > 5) errors.push(`${label}: ${options} answers offered, expected 4 or 5`);
+    if (!(await page.locator('#rd .hi').count())) errors.push(`${label}: the road asked about is not highlighted`);
+    return;
+  }
+
+  // Tapping the right road is correct, whatever else is near it.
+  for (let i = 0; i < 3; i++) {
+    const target = await asked();
+    if (!target || !(await tap(target.id))) {
+      errors.push(`${label}: could not find the road asked for`);
+      return;
+    }
+    const right = await page.waitForSelector('#prompt .fb.ok', { timeout: 1500 }).catch(() => null);
+    if (!right) errors.push(`${label}: tapping ${target.ref} was not right`);
+    await advance();
+  }
+
+  // Wrong roads: the pattern hint after the second miss, the reveal after the third.
+  let hinted = false;
+  for (let i = 0; i < 8 && !hinted; i++) {
+    const target = await asked();
+    const other = (await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)).filter((id) => id !== target?.id)[i];
+    if (!other || !(await tap(other))) continue;
+    await page.waitForTimeout(120);
+    if (await page.locator('#prompt .fb.ok, #prompt .fb.mid').count()) await advance();
+    hinted = (await page.locator('#prompt .rhint').count()) > 0;
+  }
+  if (!hinted) errors.push(`${label}: no pattern hint after two misses`);
+  else {
+    const target = await asked();
+    const other = (await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)).find((id) => id !== target?.id);
+    if (other) await tap(other);
+    await page.waitForTimeout(150);
+    if (!(await page.locator('#nextBtn').count())) errors.push(`${label}: the target was not revealed after three misses`);
+    else await page.keyboard.press('Enter');
+  }
+  await page.waitForTimeout(300);
+
+  // The keyboard: a crosshair, zoom and pan.
+  await page.locator('#map').focus();
+  const home = await settledViewBox(page);
+  await page.keyboard.press('+');
+  const zoomed = await settledViewBox(page);
+  if (zoomed === home) errors.push(`${label}: + did not zoom the map`);
+  await page.keyboard.press('ArrowRight');
+  if ((await settledViewBox(page)) === zoomed) errors.push(`${label}: the arrow key did not pan the map`);
+  if (!(await page.locator('#fx .xh').count())) errors.push(`${label}: no crosshair while the map has the keyboard`);
+}
+
+/** The locator map: labelled with the country and its area, and clear of the flag. */
+async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[number], label: string, errors: string[]): Promise<void> {
+  const locator = page.locator('#locator');
+  const text = (await locator.getAttribute('aria-label').catch(() => null)) ?? '';
+  const { countryName, area } = country.copy[lang];
+  if ((await locator.getAttribute('role')) !== 'img' || !text.includes(countryName) || !text.includes(area ?? '\0'))
+    errors.push(`${label}: the locator map is not labelled "${countryName} … ${area}" (got "${text}")`);
+  const box = await locator.boundingBox();
+  const flag = await page.locator('#countryL .country-flag').boundingBox();
+  const wide = (page.viewportSize()?.width ?? 0) > 600;
+  const [w, h] = wide ? [64, 48] : [44, 36];
+  if (!box || Math.abs(box.width - w) > 1 || Math.abs(box.height - h) > 1)
+    errors.push(`${label}: the locator map should be ${w} × ${h} px, is ${box ? `${box.width} × ${box.height}` : 'missing'}`);
+  if (box && flag && box.x < flag.x + flag.width && flag.x < box.x + box.width && box.y < flag.y + flag.height && flag.y < box.y + box.height)
+    errors.push(`${label}: the locator map overlaps the flag`);
+  await page.emulateMedia({ media: 'print' });
+  if (await locator.isVisible()) errors.push(`${label}: the locator map should not print`);
+  await page.emulateMedia({ media: 'screen' });
+}
 
 async function main(): Promise<void> {
   const countries = COUNTRIES.filter((c) => !wanted.length || wanted.includes(c.id));
@@ -171,8 +315,24 @@ async function main(): Promise<void> {
               snapshot[`${country.id}/${lang}/${set}`] = await page.evaluate(SNAPSHOT_SCRIPT);
             }
             if (flag('--shots')) await page.screenshot({ path: join(shotsDir, `${set}-${lang}-${view}.png`) });
+            if (view === 'desktop') {
+              await checkLocator(page, country, lang, `${country.id}/${lang}/${set}/${view}`, errors);
+              if (set === 'road') await checkRoadLearn(page, country, `${country.id}/${lang}/road/learn`, errors);
+            }
             await context.close();
           }
+        }
+
+        // The header on a phone: the locator map fits beside the flag.
+        {
+          const context = await browser.newContext({ ...devices['iPhone 13'] });
+          const page = await context.newPage();
+          page.on('pageerror', (e) => errors.push(`${country.id}/${lang}/phone header: ${e.message}`));
+          await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [key, JSON.stringify({ set: country.sets[0], mode: 'learn' })] as const);
+          await page.goto(url);
+          await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
+          await checkLocator(page, country, lang, `${country.id}/${lang}/phone`, errors);
+          await context.close();
         }
 
         // Practice: every kind of every set, a few random answers each.
@@ -198,6 +358,16 @@ async function main(): Promise<void> {
                 );
               if (await page.locator('#nextBtn').count()) await page.keyboard.press('Enter');
               await page.waitForTimeout(80);
+            }
+            if (set === 'road') {
+              // Class 1 only: its roads are drawn at the full view, so a tap can reach the target at once.
+              await page.addInitScript(
+                ([k, v]) => localStorage.setItem(k, v),
+                [key, JSON.stringify({ set, mode: 'practice', kind, size: '10', roadClass: '1' })] as const,
+              );
+              await page.goto(url);
+              await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
+              await checkRoadPractice(page, country, kind, `${country.id}/${lang}/road/${kind}`, errors);
             }
             await page.close();
           }

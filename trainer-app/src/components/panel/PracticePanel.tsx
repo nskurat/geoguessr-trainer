@@ -8,13 +8,15 @@ import {
   missed,
   nameOf,
   pool,
+  roadEnds,
   zoneOfQuestion,
   type NameStyle,
 } from '../../services/trainer/items';
 import { needsNextButton, rightChoice } from '../../services/trainer/practice';
-import type { Feedback } from '../../services/trainer/round';
+import { medianSeconds, type Feedback } from '../../services/trainer/round';
 import { Joiner, TipsCard } from './common';
 import { ProgressFor } from './ProgressFor';
+import { ShieldBadge } from './RoadCard';
 import type { PanelProps } from './types';
 
 /** The practice prompt card: the question, answer options, feedback; the results at the end. */
@@ -31,7 +33,22 @@ export function PracticePrompt(p: PanelProps) {
 
   let target: ReactNode;
   let sub: string;
-  if ((kind === 'find' || kind === 'dot') && !isZoneSet(set)) {
+  const road = set === 'road' ? ix.roadById[cur] : undefined;
+  if (road) {
+    if (kind === 'find') {
+      heading = t('q.roadFind');
+      target = <ShieldBadge ix={ix} road={road} />;
+      sub = r.nudge === 'none' ? t('sub.tapRoad') : r.nudge === 'zoom' ? t('sub.roadZoom') : t('sub.roadFind');
+    } else {
+      heading = t('q.roadName');
+      target = t('target.pinkRoad');
+      sub = r.waiting
+        ? t('sub.roadIs', { ref: road.ref, ends: roadEnds(ix, road) })
+        : p.touchOnly
+          ? t('sub.pickRoadTouch')
+          : t('sub.pickRoad', { count: r.choices?.length ?? 5 });
+    }
+  } else if ((kind === 'find' || kind === 'dot') && !isZoneSet(set)) {
     target = set === 'dep' ? nameOf(ix, cur, r.askBy) : nameOf(ix, cur);
     sub =
       set === 'city'
@@ -102,6 +119,9 @@ export function PracticePrompt(p: PanelProps) {
       <p className="target">
         {target}
         {sub && <small>{sub}</small>}
+        {road && kind === 'name' && !r.waiting && (
+          <span className="sr">{t('sub.roadNameRoute', { ends: roadEnds(ix, road) })}</span>
+        )}
       </p>
       {kind === 'name' && r.choices && (
         <div className="choices">
@@ -118,7 +138,13 @@ export function PracticePrompt(p: PanelProps) {
           ))}
         </div>
       )}
-      <p className={`fb ${feedback ? feedback.tone : ''}`}>{feedback ? feedback.text : ''}</p>
+      <p className={`fb ${feedback ? feedback.tone : ''}${road ? ' road' : ''}`}>{feedback ? feedback.text : ''}</p>
+      {road && r.hint && (
+        <p className="rhint">
+          <b>{t('hint.label')}</b>
+          {' ' + r.hint}
+        </p>
+      )}
       {needsNextButton(settings, r) && (
         <div className="row">
           <button className="btn pri" id="nextBtn" onClick={p.onNext}>
@@ -145,6 +171,7 @@ function RoundResults(p: PanelProps) {
         {`${r.score} / ${total}`}
         <small>{t('round.firstTime', { pct })}</small>
       </p>
+      {r.times.length > 0 && <p className="hint">{t('stats.medianFind', { s: medianSeconds(r.times) })}</p>}
       {misses.length ? (
         <>
           <p className="k" style={{ marginTop: 10 }}>

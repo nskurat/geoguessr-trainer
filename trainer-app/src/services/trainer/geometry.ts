@@ -2,7 +2,7 @@
  * Where everything goes on the map, from the outline and the departments' measured bounding
  * boxes (the one input that needs the DOM: `getBBox()` of each drawn department).
  */
-import type { Country, Point } from '../../types/geo';
+import type { Country, Point, RoadClass } from '../../types/geo';
 import { smoothPath } from '../../utils/svgPath';
 import type { CountryIndex } from '../country/countryIndex';
 import { fitProjection, projectionFromAffine, type Projection } from '../geo/projection';
@@ -87,6 +87,17 @@ export interface RiverShape {
   labelAt: Point;
 }
 
+/** A numbered road projected onto the map. */
+export interface RoadShape {
+  id: string;
+  class: RoadClass;
+  /** Its parts in map units, each ordered from the road's `from` towards its `to`. */
+  parts: Point[][];
+  /** Every part as one path of straight segments. */
+  d: string;
+  bbox: ViewBox;
+}
+
 export interface Geometry {
   boxes: Record<string, Box>;
   /** Codes of the departments drawn (those with an outline). */
@@ -97,7 +108,12 @@ export interface Geometry {
   departmentLabels: { code: string; x: number; y: number }[];
   /** Map position of every city, river town and name town, by id. */
   pos: Record<string, Point>;
+  /** Map position of every town of a road, by id (separate from `pos`: ids may collide). */
+  roadTownPos: Record<string, Point>;
   rivers: RiverShape[];
+  /** The country's roads that have a course (empty without roads). */
+  roads: RoadShape[];
+  roadById: Record<string, RoadShape>;
   zoneLabels: { zone: string; x: number; y: number }[];
   prefixLabels: { code: string; x: number; y: number; text: string }[];
 }
@@ -121,6 +137,8 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
   const pos: Record<string, Point> = {};
   for (const p of [...ix.cities, ...ix.riverTowns, ...ix.nameTowns]) pos[p.id] = projection.project(p.lat, p.lon);
 
+  const roadTownPos = Object.fromEntries(ix.roadTowns.map((p) => [p.id, projection.project(p.lat, p.lon)]));
+
   const rivers = ix.rivers.map((r): RiverShape => {
     const pts = r.course.map(([lat, lon]) => projection.project(lat, lon));
     return {
@@ -129,6 +147,27 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       width: r.lengthKm > 700 ? 3.4 : r.lengthKm > 400 ? 2.7 : 2.1,
       labelAt: pts[Math.floor(pts.length / 2)],
     };
+  });
+
+  const roads = ix.roads.flatMap((r): RoadShape[] => {
+    const parts = r.course.map((part) => part.map(([lat, lon]) => projection.project(lat, lon))).filter((p) => p.length);
+    if (!parts.length) return [];
+    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of parts.flat()) {
+      x0 = Math.min(x0, x);
+      y0 = Math.min(y0, y);
+      x1 = Math.max(x1, x);
+      y1 = Math.max(y1, y);
+    }
+    return [
+      {
+        id: r.id,
+        class: r.class,
+        parts,
+        d: parts.map((part) => 'M' + part.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')).join(''),
+        bbox: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
+      },
+    ];
   });
 
   return {
@@ -141,7 +180,10 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       return { code: d.code, x: boxes[d.code].cx + (nudge?.dx ?? 0), y: boxes[d.code].cy + (nudge?.dy ?? 0) };
     }),
     pos,
+    roadTownPos,
     rivers,
+    roads,
+    roadById: Object.fromEntries(roads.map((r) => [r.id, r])),
     zoneLabels: ix.phoneZones.map((z) => ({ zone: z.zone, ...weightedCentre(boxes, ix.departmentsInZone[z.zone]) })),
     prefixLabels: placedDeps
       .filter((d) => localPrefixes(ix, d.code).length)

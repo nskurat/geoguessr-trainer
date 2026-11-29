@@ -11,6 +11,7 @@ const pacific = 'Ціхі акіян';
 
 export const copyBe: CountryCopy = {
   countryName: 'Перу',
+  area: 'Паўднёвая Амерыка',
   subtitle:
     'Рэгіёны, гарады, тэлефонныя коды і даліны рэк: вывучыце іх, а потым трэніруйцеся, пакуль не запомніце.',
   setLabels: {

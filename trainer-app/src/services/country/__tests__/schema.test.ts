@@ -256,6 +256,15 @@ describe('validateCountry on missing translations', () => {
     const errors = errorsOf((c) => delete c.copy.be.plateLabel);
     expect(errors).toContain('copy.be.plateLabel must be set exactly when copy.en.plateLabel is');
   });
+
+  it('flags a locator without an area in one language, or an area that differs from the locator’s', () => {
+    expect(errorsOf((c) => delete c.copy.be.area)).toContain('copy.be.area is required when the country has a locator');
+    expect(errorsOf((c) => (c.copy.en.area = 'Asia'))).toContain(
+      'copy.en.area "Asia" differs from locator.json area "Europe"',
+    );
+    expect(errorsOf((c) => delete c.locator)).toContain('copy.en.area is set but the country has no locator');
+    expect(errorsOf((c) => (c.locator!.viewBox = '640 480')).some((e) => e.startsWith('locator[0].viewBox'))).toBe(true);
+  });
 });
 
 describe('schemas', () => {
