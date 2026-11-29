@@ -108,6 +108,8 @@ export interface Geometry {
   departmentLabels: { code: string; x: number; y: number }[];
   /** Map position of every city, river town and name town, by id. */
   pos: Record<string, Point>;
+  /** Map position of every town of a road, by id (separate from `pos`: ids may collide). */
+  roadTownPos: Record<string, Point>;
   rivers: RiverShape[];
   /** The country's roads that have a course (empty without roads). */
   roads: RoadShape[];
@@ -134,6 +136,8 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       );
   const pos: Record<string, Point> = {};
   for (const p of [...ix.cities, ...ix.riverTowns, ...ix.nameTowns]) pos[p.id] = projection.project(p.lat, p.lon);
+
+  const roadTownPos = Object.fromEntries(ix.roadTowns.map((p) => [p.id, projection.project(p.lat, p.lon)]));
 
   const rivers = ix.rivers.map((r): RiverShape => {
     const pts = r.course.map(([lat, lon]) => projection.project(lat, lon));
@@ -176,6 +180,7 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       return { code: d.code, x: boxes[d.code].cx + (nudge?.dx ?? 0), y: boxes[d.code].cy + (nudge?.dy ?? 0) };
     }),
     pos,
+    roadTownPos,
     rivers,
     roads,
     roadById: Object.fromEntries(roads.map((r) => [r.id, r])),

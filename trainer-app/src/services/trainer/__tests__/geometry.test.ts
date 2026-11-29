@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { france } from '../../../data/france';
 import { poland } from '../../../data/poland';
 import { buildGeometry, landGroups, parseViewBox, toBox, weightedCentre } from '../geometry';
-import { fakeBoxes, fr } from './fixtures';
+import { de, fakeBoxes, fr } from './fixtures';
 
 describe('outline', () => {
   it('parses the viewBox, defaulting to the artifact’s size', () => {
@@ -46,5 +46,28 @@ describe('buildGeometry', () => {
       expect([2.1, 2.7, 3.4]).toContain(r.width);
     }
     expect(g.zoneLabels.length).toBe(fr.phoneZones.length);
+  });
+});
+
+describe('buildGeometry: roads', () => {
+  const g = buildGeometry(de, fakeBoxes(de));
+
+  it('draws every road that has a course, with a bounding box and a path', () => {
+    expect(g.roads.length).toBe(de.roads.length);
+    const a7 = g.roadById.a7;
+    expect(a7.class).toBe(1);
+    expect(a7.d.startsWith('M')).toBe(true);
+    expect(a7.bbox.w).toBeGreaterThan(0);
+    expect(a7.bbox.h).toBeGreaterThan(0);
+  });
+
+  it('places the towns of roads apart from the other places', () => {
+    for (const p of de.roadTowns) expect(g.roadTownPos[p.id]).toHaveLength(2);
+  });
+
+  it('has no roads for a country without them', () => {
+    const f = buildGeometry(fr, fakeBoxes(fr));
+    expect(f.roads).toEqual([]);
+    expect(f.roadTownPos).toEqual({});
   });
 });

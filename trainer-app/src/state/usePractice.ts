@@ -2,6 +2,8 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { t } from '../i18n';
 import type { CountryIndex } from '../services/country/countryIndex';
 import { haversineKm } from '../services/geo/projection';
+import { pickRoadDecoys } from '../services/roads/decoys';
+import type { RoadTap } from '../services/roads/tap';
 import { recordOutcome } from '../services/practice/round';
 import {
   CITY_DISTANCE_BANDS,
@@ -25,7 +27,8 @@ import {
   zoneOfQuestion,
   type NameStyle,
 } from '../services/trainer/items';
-import { choicesFor, rightChoice } from '../services/trainer/practice';
+import { choicesFor, isRightChoice, rightChoice } from '../services/trainer/practice';
+import { roadFindStep } from '../services/trainer/roadPractice';
 import { cloneRound, newPracticeRound, type PracticeRound } from '../services/trainer/round';
 import type { Outcome } from '../types/trainer';
 import type { Rng } from '../utils/random';
@@ -80,10 +83,17 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     r.waiting = false;
     r.wrong = [];
     r.feedback = null;
+    r.hint = null;
+    r.pulse = [];
+    r.nudge = null;
+    r.decoys = [];
+    r.shownAt = now();
     r.seq++;
     r.askBy =
       s.set === 'dep' && codesShown(ix) ? (s.ask === 'mix' ? (rng() < 0.5 ? 'num' : 'name') : s.ask) : 'name';
     if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng);
+    // Roads, find: the target's lookalikes lose their shields too, so it cannot be found by elimination.
+    else if (s.set === 'road') r.decoys = pickRoadDecoys(ix.roadById[r.current], ix.roads, 3 + Math.floor(rng() * 3), rng);
     return r;
   };
 
@@ -96,7 +106,15 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
   };
 
   const next = () => {
-    if (round) setRound(advance(round));
+    if (!round) return;
+    // A road revealed after three misses and continued with Next counts as missed.
+    if (settings.set === 'road' && round.locked && round.current) {
+      const r = cloneRound(round);
+      finishItem(r, 3);
+      setRound(advance(r));
+      return;
+    }
+    setRound(advance(round));
   };
 
   const clear = useCallback(() => setRound(null), []);
@@ -218,6 +236,15 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     setRound(r);
   };
 
+  /** A tap on the map in a Roads find question (`resolveRoadTap`'s answer). */
+  const tapRoad = (tap: RoadTap) => {
+    if (!round || !round.current || settings.set !== 'road' || settings.kind !== 'find') return;
+    const step = roadFindStep(ix, round, tap, now(), (r, o) => finishItem(r, o));
+    if (step.round === round) return;
+    if (step.flash) flashUnit(step.flash);
+    setRound(step.next ? advance(step.round) : step.round);
+  };
+
   /** An answer option of a name-it question. */
   const choose = (u: string) => {
     const r0 = round;
@@ -225,7 +252,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     const how: NameStyle = settings.set === 'dep' || settings.set === 'tel' ? 'full' : '';
     const right = rightChoice(ix, settings, r0.current);
     const r = cloneRound(r0);
-    if (u === right) {
+    if (isRightChoice(ix, settings, r0.current, u)) {
       const o = r.tries as Outcome;
       finishItem(r, o);
       r.waiting = true;
@@ -267,6 +294,6 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     return () => clearTimeout(id);
   }, [flash]);
 
-  return { round, flash: flash?.unit ?? null, start, next, clear, click, choose };
+  return { round, flash: flash?.unit ?? null, start, next, clear, click, tapRoad, choose };
 }
 

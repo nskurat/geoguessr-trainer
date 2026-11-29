@@ -6,7 +6,10 @@ import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/l
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
 import { OUTCOME_COLORS, departmentStyle, layersShown, riverStyle } from '../../services/trainer/mapStyle';
+import type { RoadShieldMark } from '../../services/trainer/roadShields';
+import type { RoadView } from '../../services/trainer/roadView';
 import { useLanguage } from '../../state/LanguageContext';
+import { RoadLayer, RoadShields, RoadTowns } from './RoadLayer';
 
 /** The tooltip: text and position inside the map box. */
 export interface Tip {
@@ -43,6 +46,10 @@ interface Props {
   onZoom: (factor: number, p: ScreenPoint) => void;
   onPan: (dx: number, dy: number) => void;
   onReset: () => void;
+  /** The Roads set: how the view reads for roads, the shields placed for it. */
+  road?: { view: RoadView; shields: RoadShieldMark[] };
+  /** Keys pressed on the map when it can be focused (the Roads set). */
+  onKeyDown?: (e: React.KeyboardEvent<SVGSVGElement>) => void;
 }
 
 const hidden = (show: boolean) => (show ? undefined : { display: 'none' });
@@ -60,6 +67,10 @@ export function MapView(props: Props) {
   useLanguage();
   const landRef = useRef<SVGGElement>(null);
   const [dragging, setDragging] = useState(false);
+  // The crosshair of keyboard answers shows while the map has keyboard focus.
+  const [crosshair, setCrosshair] = useState(false);
+  const { road } = props;
+  const roads = !!(road && geometry);
 
   // Measure the departments once they are drawn: everything else is placed from their boxes.
   const onMeasure = useEffectEvent(props.onMeasure);
@@ -121,7 +132,7 @@ export function MapView(props: Props) {
 
   const layers = layersShown(state);
   const flashPaths = useMemo(() => {
-    if (!flash || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
+    if (!flash || set === 'road' || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
     return new Set(set === 'reg' ? (ix.regionByKey[flash]?.codes ?? []) : [flash]);
   }, [flash, ix, set]);
 
@@ -204,7 +215,18 @@ export function MapView(props: Props) {
         preserveAspectRatio="xMidYMid meet"
         aria-label={t('map.label', { country: ix.copy.countryName })}
         className={dragging ? 'drag' : undefined}
+        {...(roads && {
+          tabIndex: 0,
+          'aria-describedby': 'roadKeys',
+          onFocus: (e: React.FocusEvent<SVGSVGElement>) => setCrosshair(isKeyboardFocus(e.currentTarget)),
+          onBlur: () => setCrosshair(false),
+          onKeyDown: (e: React.KeyboardEvent<SVGSVGElement>) => {
+            if (e.key.length > 1 || e.key === '+' || e.key === '-' || e.key === '=') setCrosshair(true);
+            props.onKeyDown?.(e);
+          },
+        })}
         onPointerDown={(e) => {
+          setCrosshair(false);
           e.currentTarget.setPointerCapture?.(e.pointerId);
           const g = gesture.current;
           pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -257,7 +279,7 @@ export function MapView(props: Props) {
               {g.departments.map((d) => {
                 const s = geometry ? departmentStyle(state, d.code) : null;
                 const red = flashPaths.has(d.code);
-                const cls = ['dep', s?.out && 'out', s?.pulse && 'pulse', set !== 'reg' && hovered === d.code && 'hov'];
+                const cls = ['dep', s?.out && 'out', s?.pulse && 'pulse', set !== 'reg' && set !== 'road' && hovered === d.code && 'hov'];
                 return (
                   <path
                     key={d.code}
@@ -275,6 +297,9 @@ export function MapView(props: Props) {
             </g>
           ))}
         </g>
+        {roads && (
+          <RoadLayer state={state} geometry={geometry} roadView={road.view} flash={flash} hovered={set === 'road' ? hovered : null} />
+        )}
         <g id="riv" style={hidden(layers.rivers)}>
           {rivers.map((r) => {
             const color = flash === r.id ? RED : r.style.color;
@@ -408,8 +433,18 @@ export function MapView(props: Props) {
             </>
           )}
         </g>
-        <g id="fx">{geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}</g>
+        {roads && <RoadTowns state={state} geometry={geometry} />}
+        {roads && <RoadShields marks={road.shields} state={state} geometry={geometry} roadView={road.view} flash={flash} />}
+        <g id="fx">
+          {geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}
+          {roads && crosshair && <Crosshair view={road.view} z={z} />}
+        </g>
       </svg>
+      {roads && (
+        <p className="sr" id="roadKeys">
+          {t('map.roadKeys')}
+        </p>
+      )}
       <div className="msg" id="msg" style={hidden(!geometry)}>
         {props.failed ? t('app.startFailed') : t('app.loadingMap')}
       </div>
@@ -428,6 +463,26 @@ export function MapView(props: Props) {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Whether the map was focused with the keyboard (a mouse press focuses it without showing the crosshair). */
+function isKeyboardFocus(el: Element): boolean {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    return false;
+  }
+}
+
+/** The crosshair at the centre of the view: Enter answers there. The same size at any zoom. */
+function Crosshair({ view, z }: { view: RoadView; z: number }) {
+  const { visible } = view;
+  return (
+    <g className="xh" transform={`translate(${visible.x + visible.w / 2} ${visible.y + visible.h / 2}) scale(${1 / z})`}>
+      <circle r={11} />
+      <path d="M-18 0H-6M6 0H18M0 -18V-6M0 6V18" />
+    </g>
   );
 }
 

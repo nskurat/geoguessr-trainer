@@ -204,10 +204,13 @@ export const be: Messages = {
   'info.roadAreas': 'Праходзіць праз: <b>{areas}</b>',
   'info.roadRules': 'Яе месца ў нумарацыі:',
   'info.roadBetween': 'Паміж <b>{a}</b> і <b>{b}</b>',
+  'info.roadNext': 'Побач з <b>{a}</b>',
   'info.roadCrosses': 'Перасякае: <b>{refs}</b>',
   'info.roadTowns': 'Гарады на ёй па парадку:',
   'info.roadAlso': 'Іншыя нумары:',
   'info.roadAltStretch': '<b>{ref}</b>: {from} – {to}',
+  'info.roadAltAt': '<b>{ref}</b>: {at}',
+  'info.roadAltWhole': '<b>{ref}</b>',
   'info.roadFormer': 'Раней: <b>{refs}</b>',
   'locator.label': '{country} на карце: {area}',
 };

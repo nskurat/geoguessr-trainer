@@ -197,10 +197,13 @@ export const en = {
   'info.roadAreas': 'Through: <b>{areas}</b>',
   'info.roadRules': 'Where it fits in the numbering:',
   'info.roadBetween': 'Between the <b>{a}</b> and the <b>{b}</b>',
+  'info.roadNext': 'Next to the <b>{a}</b>',
   'info.roadCrosses': 'Crosses: <b>{refs}</b>',
   'info.roadTowns': 'Towns on it, in order:',
   'info.roadAlso': 'Also numbered:',
   'info.roadAltStretch': '<b>{ref}</b>: {from} – {to}',
+  'info.roadAltAt': '<b>{ref}</b>: {at}',
+  'info.roadAltWhole': '<b>{ref}</b>',
   'info.roadFormer': 'Formerly: <b>{refs}</b>',
   'locator.label': '{country} on the map of {area}',
 } as const satisfies Record<string, Message>;
