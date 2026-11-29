@@ -10,14 +10,25 @@
  *
  * Steps (docs/specs/roads.md §4 "Extract and simplification pipeline"):
  * 1. Extract: one Overpass query per network,
- *      relation[type=route][route=road][network=<tag>](area); out geom;
- *    cached as .cache/osm/osm-<country>-<network>-<YYYY-MM-DD>.json (git-ignored). The newest
+ *      relation[type=route][route=road][network=<tag>](area)->.r; (.r; .r >>;)->.all; rel.all; out geom;
+ *      way(r.all)[highway~"^(motorway|trunk)$"]; out ids;
+ *    (the route relations, plus the network's `extraRoots` if any, and every relation below
+ *    them; then the ids of their motorway and trunk ways), cached as
+ *    .cache/osm/osm-<country>-<network>-<YYYY-MM-DD>.json (git-ignored). The newest
  *    cache file is reused; --refresh queries again. If no Overpass endpoint answers, the
  *    fallback is a Geofabrik extract filtered with osmium (printed by the script) and
  *    converted to Overpass JSON, passed with --input.
- * 2. Assemble: per road, the relations whose `ref` matches; members of role "" or "forward"
- *    (one carriageway), merged into ordered lines and oriented from the `from` town to the
- *    `to` town; clipped to the Natural Earth national outline with a 5 km buffer.
+ * 2. Assemble: per road, the `type=route` relations whose `ref` matches and the child
+ *    relations below them (TMC segments; not `junction` relations, which hold ramps). Way
+ *    members of role "", "forward" and "backward" count when they are motorway or trunk ways
+ *    (the `out ids` list): not ramps, construction, proposed or parallel primary roads.
+ *    Germany's Autobahn relations list both carriageways, mostly without roles, so ways
+ *    are joined end to start where they share a node (the drawn direction is the traffic
+ *    direction, so each carriageway stays its own chain), clipped to the Natural Earth
+ *    national outline with a 5 km buffer, and one carriageway is kept: the longest chains
+ *    first, then only what lies farther than 1 km from them (a gap in the first); short pieces
+ *    lying wholly beside the rest are dropped.
+ *    The result runs from the `from` town to the `to` town.
  * 3. Simplify: Douglas–Peucker in projected km (tolerance per class), parts under 2 km
  *    dropped, coordinates rounded to 3 decimals.
  * 4. Write trainer-app/src/data/<country>/roads.osm.json with `osm` provenance (relations,
@@ -56,6 +67,7 @@ import {
   pointInPolygons,
   polygonsOf,
   round,
+  segDist,
 } from './lib/naturalEarth';
 
 interface NetworkConfig {
@@ -63,6 +75,12 @@ interface NetworkConfig {
   id: string;
   /** OSM `network=*` value of the route relations. */
   osmNetwork: string;
+  /**
+   * Route relations that lack the network tag but are still this network's roads: tagged
+   * `tag=value` and with a `ref` that is `refPattern`. Germany's TMC road relations; a few
+   * (A 46) are linked from no `network=BAB` relation and hold the road the network one lacks.
+   */
+  extraRoots?: { tag: string; value: string; refPattern: string };
   /** How Natural Earth writes the number: `A 7` → `A7` in `routeraw`. */
   neRef: (ref: string) => string;
 }
@@ -83,13 +101,22 @@ const COUNTRIES: Record<string, CountryConfig> = {
   germany: {
     adm0: 'DEU',
     iso: 'DE',
-    networks: [{ id: 'A', osmNetwork: 'BAB', neRef: (ref) => ref.replace(/\s+/g, '') }],
+    networks: [
+      {
+        id: 'A',
+        osmNetwork: 'BAB',
+        extraRoots: { tag: 'TMC:cid_58:tabcd_1:Class', value: 'Road', refPattern: 'A [0-9]+' },
+        neRef: (ref) => ref.replace(/\s+/g, ''),
+      },
+    ],
     toleranceKm: { 1: 1, 2: 1, 3: 0.2 },
     budgetGzip: 15 * 1024,
   },
 };
 
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+/** Overpass answers 406 to requests without a descriptive User-Agent (OSM usage policy). */
+const USER_AGENT = 'geoguessr-trainer-build-roads/1.0 (+https://github.com/nskurat/geoguessr-trainer)';
 const OSM_CACHE = join(ROOT, '.cache', 'osm');
 /** Clip buffer around the national outline, km. */
 const CLIP_BUFFER_KM = 5;
@@ -99,9 +126,27 @@ const MIN_PART_KM = 2;
 const GAP_KM = 5;
 /** A listed town farther than this from the Natural Earth line is reported, km. */
 const TOWN_NEAR_KM = 10;
-/** Way ends closer than this are joined, km. */
+/** Natural Earth line ends closer than ten times this are joined, km. */
 const JOIN_KM = 0.05;
-
+/** Way ends closer than this are the same node, km. */
+const NODE_KM = 0.001;
+/** Chains are simplified to this before the second carriageway is dropped, km. */
+const PRE_KM = 0.1;
+/** A point this close to a kept line lies on the same road (its other carriageway), km. */
+const SAME_ROAD_KM = 1;
+/** A kept piece shorter than STUB_KM that lies wholly within BESIDE_KM of the rest is a stray stretch of the other carriageway, km. */
+const STUB_KM = 10;
+const BESIDE_KM = 2.5;
+/** A single line whose ends are this close is a ring road, km. */
+const RING_KM = 2;
+/** Kept pieces whose ends are this close are one line, km. */
+const PIECE_KM = 0.5;
+/** A chain is compared with its own stretch only once that lies this far behind, km. */
+const SELF_KM = 1;
+/** Way member roles that belong to the carriageways: not ramps (`link`) or unbuilt stretches. */
+const WAY_ROLES = new Set(['', 'forward', 'backward']);
+/** Child relations followed: `junction` relations hold the ramps of an interchange. */
+const CHILD_TYPES = new Set(['route', 'TMC', 'tmc']);
 
 interface OverpassMember {
   type: string;
@@ -115,9 +160,27 @@ interface OverpassRelation {
   tags?: Record<string, string>;
   members?: OverpassMember[];
 }
+/** The ids of the member ways that are motorway or trunk (`out ids`). */
+interface OverpassWay {
+  type: 'way';
+  id: number;
+}
+type OverpassData = { elements: (OverpassRelation | OverpassWay)[] };
 
-function overpassQuery(iso: string, network: string): string {
-  return `[out:json][timeout:300];area["ISO3166-1"="${iso}"][admin_level=2]->.a;relation[type=route][route=road][network="${network}"](area.a);out geom;`;
+function overpassQuery(iso: string, net: NetworkConfig): string {
+  const roads = 'relation[type=route][route=road]';
+  const x = net.extraRoots;
+  const roots = [`${roads}[network="${net.osmNetwork}"](area.a);`];
+  if (x) roots.push(`${roads}["${x.tag}"="${x.value}"][ref~"^${x.refPattern}$"](area.a);`);
+  return `[out:json][timeout:300];area["ISO3166-1"="${iso}"][admin_level=2]->.a;(${roots.join('')})->.r;(.r;.r >>;)->.all;rel.all;out geom;way(r.all)[highway~"^(motorway|trunk)$"];out ids;`;
+}
+
+/** Whether a relation is one of the network's roads (not a child below one). */
+function isRoot(rel: OverpassRelation, net: NetworkConfig): boolean {
+  const t = rel.tags ?? {};
+  if (t.type !== 'route' || t.route !== 'road') return false;
+  const x = net.extraRoots;
+  return t.network === net.osmNetwork || (!!x && t[x.tag] === x.value && new RegExp(`^${x.refPattern}$`).test(t.ref ?? ''));
 }
 
 /** The newest cached extract for a country and network, or the fresh Overpass answer. */
@@ -130,18 +193,22 @@ async function loadOsm(country: string, cfg: CountryConfig, net: NetworkConfig, 
   if (!refresh && cached.length) {
     const file = cached[cached.length - 1];
     console.log(`OSM: using cache ${file}`);
-    return { file, data: JSON.parse(readFileSync(join(OSM_CACHE, file), 'utf8')) as { elements: OverpassRelation[] } };
+    return { file, data: JSON.parse(readFileSync(join(OSM_CACHE, file), 'utf8')) as OverpassData };
   }
-  const query = overpassQuery(cfg.iso, net.osmNetwork);
+  const query = overpassQuery(cfg.iso, net);
   for (const url of OVERPASS) {
     try {
       console.log(`OSM: querying ${url}`);
-      const res = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }) });
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'User-Agent': USER_AGENT },
+        body: new URLSearchParams({ data: query }),
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       const file = `${prefix}${new Date().toISOString().slice(0, 10)}.json`;
       writeFileSync(join(OSM_CACHE, file), text);
-      return { file, data: JSON.parse(text) as { elements: OverpassRelation[] } };
+      return { file, data: JSON.parse(text) as OverpassData };
     } catch (err) {
       console.log(`OSM: ${url} failed (${(err as Error).message})`);
     }
@@ -154,10 +221,14 @@ function printFallback(country: string, cfg: CountryConfig, net: NetworkConfig) 
     [
       'No Overpass endpoint answered. Fallback (Geofabrik extract, same filter):',
       `  curl -O https://download.geofabrik.de/europe/${country}-latest.osm.pbf`,
-      `  osmium tags-filter ${country}-latest.osm.pbf r/type=route r/route=road r/network=${net.osmNetwork} -o routes.osm.pbf`,
-      '  convert routes.osm.pbf to Overpass JSON (relations with member geometry, `out geom`)',
+      `  osmium tags-filter ${country}-latest.osm.pbf r/network=${net.osmNetwork}${net.extraRoots ? ` r/${net.extraRoots.tag}=${net.extraRoots.value}` : ''} -o routes.osm.pbf`,
+      '  (the filter expressions of one command are OR-ed; this also keeps the child relations and all members)',
+      '  convert routes.osm.pbf to Overpass JSON: an `elements` array containing',
+      '    the relations with way members carrying their geometry (`out geom`), and',
+      '    top-level `{"type":"way","id":<id>}` entries for their member ways tagged',
+      '    `highway=motorway` or `highway=trunk` (`out ids`); exclude all other ways',
       `  npm run build:roads -- ${country} --input <file.json>`,
-      `Overpass query used: ${overpassQuery(cfg.iso, net.osmNetwork)}`,
+      `Overpass query used: ${overpassQuery(cfg.iso, net)}`,
     ].join('\n'),
   );
 }
@@ -246,7 +317,7 @@ async function main() {
   const suggested = new Map<string, { road: string; ref: string; kind: string; relations: number[] }>();
   for (const net of cfg.networks) {
     const osm = input
-      ? { file: input, data: JSON.parse(readFileSync(input, 'utf8')) as { elements: OverpassRelation[] } }
+      ? { file: input, data: JSON.parse(readFileSync(input, 'utf8')) as OverpassData }
       : await loadOsm(country, cfg, net, refresh);
     if (!osm) {
       osmAvailable = false;
@@ -254,7 +325,15 @@ async function main() {
       continue;
     }
     osmSources.push(osm.file);
-    const relations = osm.data.elements.filter((e) => e.type === 'relation');
+    const everything = osm.data.elements.filter((e): e is OverpassRelation => e.type === 'relation');
+    const carriageways = new Set(osm.data.elements.filter((e) => e.type === 'way').map((e) => e.id));
+    if (!carriageways.size) {
+      console.error(`${osm.file} lists no way ids: re-run with --refresh, the query now ends with the motorway and trunk ways`);
+      process.exit(1);
+    }
+    const byId = new Map(everything.map((e) => [e.id, e]));
+    // The route relations of the network; the others are their descendants (children).
+    const relations = everything.filter((e) => isRoot(e, net));
     // A relation's `ref` may list several numbers ("A 1;A 3"), and `int_ref` holds E-routes
     // ("E 45;E 43"). It belongs to every road whose primary ref is one of its `ref` numbers.
     const byRef = new Map<string, OverpassRelation[]>();
@@ -282,12 +361,9 @@ async function main() {
           else suggested.set(key, { road: road.ref, ref, kind, relations: [rel.id] });
         }
       if (!rels.length) continue;
-      const ways: Position[][] = [];
-      for (const rel of rels)
-        for (const m of rel.members ?? [])
-          if (m.type === 'way' && (m.role === '' || m.role === 'forward') && m.geometry?.length)
-            ways.push(m.geometry.map((g) => plane.toKm([g.lon, g.lat])));
-      const parts = orient(road, chainLines(ways, JOIN_KM).flatMap(clip), townKm)
+      const ways = collectWays(rels, byId, carriageways, road, plane.toKm);
+      const pieces = oneCarriageway(chainDirected(ways).flatMap(clip));
+      const parts = orient(road, dropBeside(chainLines(pieces, PIECE_KM)), townKm)
         .map((p) => douglasPeucker(p, cfg.toleranceKm[road.class]).map((i) => p[i]))
         .filter((p) => lineLength(p) >= MIN_PART_KM);
       if (!parts.length) continue;
@@ -366,6 +442,176 @@ async function main() {
 }
 
 /**
+ * The way members of a road's route relations and of the child relations below them, as km
+ * polylines, each way once. A child is followed when it is a route or TMC relation and its
+ * `ref`, if it has one, names this road.
+ */
+function collectWays(
+  roots: OverpassRelation[],
+  byId: Map<number, OverpassRelation>,
+  carriageways: Set<number>,
+  road: RoadEntry,
+  toKm: (p: Position) => Position,
+): Position[][] {
+  const seenRelations = new Set<number>();
+  const seenWays = new Set<number>();
+  const ways: Position[][] = [];
+  const visit = (rel: OverpassRelation) => {
+    if (seenRelations.has(rel.id)) return;
+    seenRelations.add(rel.id);
+    for (const m of rel.members ?? []) {
+      if (m.type === 'way') {
+        if (!WAY_ROLES.has(m.role) || !carriageways.has(m.ref) || !m.geometry?.length || seenWays.has(m.ref)) continue;
+        seenWays.add(m.ref);
+        ways.push(m.geometry.map((g) => toKm([g.lon, g.lat])));
+      } else if (m.type === 'relation') {
+        const child = byId.get(m.ref);
+        if (!child || !CHILD_TYPES.has(child.tags?.type ?? '')) continue;
+        if (child.tags?.ref && !splitRefs(child.tags.ref).some((x) => normRef(x) === normRef(road.ref))) continue;
+        visit(child);
+      }
+    }
+  };
+  roots.forEach(visit);
+  return ways;
+}
+
+/**
+ * Joins ways end to start where they share a node, in their drawn direction. A carriageway is
+ * drawn in the direction of traffic, so the two carriageways of an Autobahn stay two chains.
+ */
+function chainDirected(ways: Position[][]): Position[][] {
+  const key = (p: Position) => `${Math.round(p[0] / NODE_KM)},${Math.round(p[1] / NODE_KM)}`;
+  const starts = new Map<string, number[]>();
+  const ends = new Map<string, number[]>();
+  const add = (m: Map<string, number[]>, k: string, i: number) => (m.get(k) ?? m.set(k, []).get(k)!).push(i);
+  ways.forEach((w, i) => {
+    if (w.length < 2) return;
+    add(starts, key(w[0]), i);
+    add(ends, key(w[w.length - 1]), i);
+  });
+  const used = new Set<number>();
+  const next = (m: Map<string, number[]>, p: Position) => m.get(key(p))?.find((j) => !used.has(j));
+  const chains: Position[][] = [];
+  ways.forEach((w, i) => {
+    if (w.length < 2 || used.has(i)) return;
+    used.add(i);
+    const chain = w.slice();
+    const before: Position[][] = [];
+    for (let j = next(starts, chain[chain.length - 1]); j !== undefined; j = next(starts, chain[chain.length - 1])) {
+      used.add(j);
+      chain.push(...ways[j].slice(1));
+    }
+    let head = w[0];
+    for (let j = next(ends, head); j !== undefined; j = next(ends, head)) {
+      used.add(j);
+      before.push(ways[j].slice(0, -1));
+      head = ways[j][0];
+    }
+    chains.push([...before.reverse().flat(), ...chain]);
+  });
+  return chains;
+}
+
+/**
+ * Keeps one carriageway. Chains are simplified to PRE_KM and taken longest first; of each
+ * chain only the runs farther than SAME_ROAD_KM from what is kept stay (the other carriageway
+ * fills a gap in the first), each with one point on either side so the pieces meet. The two
+ * carriageways are often one chain, joined at the road's end, so a chain is also checked
+ * against its own earlier stretch once that lies SELF_KM behind.
+ */
+function oneCarriageway(chains: Position[][]): Position[][] {
+  const grid = new Map<string, [Position, Position][]>();
+  const cellOf = (v: number) => Math.floor(v / SAME_ROAD_KM);
+  const addSegment = (a: Position, b: Position) => {
+    for (let x = cellOf(Math.min(a[0], b[0])); x <= cellOf(Math.max(a[0], b[0])); x++)
+      for (let y = cellOf(Math.min(a[1], b[1])); y <= cellOf(Math.max(a[1], b[1])); y++) {
+        const k = `${x},${y}`;
+        (grid.get(k) ?? grid.set(k, []).get(k)!).push([a, b]);
+      }
+  };
+  const covered = (p: Position) => {
+    for (let x = cellOf(p[0]) - 1; x <= cellOf(p[0]) + 1; x++)
+      for (let y = cellOf(p[1]) - 1; y <= cellOf(p[1]) + 1; y++)
+        for (const [a, b] of grid.get(`${x},${y}`) ?? []) if (segDist(p[0], p[1], a, b) <= SAME_ROAD_KM) return true;
+    return false;
+  };
+  const kept: Position[][] = [];
+  const simple = chains
+    .map((c) => douglasPeucker(c, PRE_KM).map((i) => c[i]))
+    .filter((c) => c.length > 1)
+    .sort((a, b) => lineLength(b) - lineLength(a));
+  for (const line of simple) {
+    const arc = [0];
+    for (let i = 1; i < line.length; i++) arc.push(arc[i - 1] + lineLength([line[i - 1], line[i]]));
+    const isCovered: boolean[] = [];
+    let indexed = 1; // segments (indexed - 1, indexed) are in the grid, when they are kept
+    const indexUpTo = (limit: number) => {
+      for (; indexed < isCovered.length && arc[indexed] <= limit; indexed++)
+        if (!(isCovered[indexed - 1] && isCovered[indexed])) addSegment(line[indexed - 1], line[indexed]);
+    };
+    for (let i = 0; i < line.length; i++) {
+      indexUpTo(arc[i] - SELF_KM);
+      isCovered.push(covered(line[i]));
+    }
+    indexUpTo(Infinity);
+    let start = -1;
+    for (let i = 0; i <= line.length; i++) {
+      if (i < line.length && !isCovered[i] && start < 0) start = i;
+      if ((i === line.length || isCovered[i]) && start >= 0) {
+        kept.push(line.slice(Math.max(0, start - 1), Math.min(line.length, i + 1)));
+        start = -1;
+      }
+    }
+  }
+  return kept;
+}
+
+/**
+ * Drops short pieces that lie wholly beside the rest of the course: where the carriageways run
+ * more than SAME_ROAD_KM apart (a mountain descent) the other one survives as a stray stretch.
+ */
+function dropBeside(pieces: Position[][]): Position[][] {
+  const out = pieces.slice();
+  const order = pieces.map((_, i) => i).sort((a, b) => lineLength(pieces[a]) - lineLength(pieces[b]));
+  for (const i of order) {
+    const piece = pieces[i];
+    if (lineLength(piece) >= STUB_KM) continue;
+    const others = out.filter((q) => q !== piece);
+    if (!others.length) continue;
+    const samples = piece.flatMap((p, j) => {
+      if (!j) return [p];
+      const q = piece[j - 1];
+      const n = Math.max(1, Math.ceil(lineLength([q, p]) / (BESIDE_KM / 2)));
+      return Array.from({ length: n }, (_, k) => [q[0] + ((p[0] - q[0]) * (k + 1)) / n, q[1] + ((p[1] - q[1]) * (k + 1)) / n]);
+    });
+    if (samples.every((p) => distToLines(p[0], p[1], others) <= BESIDE_KM)) out.splice(out.indexOf(piece), 1);
+  }
+  return out;
+}
+
+/**
+ * A ring road (the Berliner Ring) is one closed line: cut it open between the `from` and `to`
+ * towns and keep the long way round, the short way being the stretch the road list leaves out.
+ */
+function openRing(line: Position[], from: Position, to: Position): Position[] {
+  const end = line[line.length - 1];
+  if (line.length < 4 || Math.hypot(line[0][0] - end[0], line[0][1] - end[1]) > RING_KM) return line;
+  const ring = line.slice(0, -1);
+  const nearest = (p: Position) =>
+    ring.reduce((best, q, i) => (Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(ring[best][0] - p[0], ring[best][1] - p[1]) ? i : best), 0);
+  const [i, j] = [nearest(from), nearest(to)];
+  const n = ring.length;
+  const arc = (step: number) => {
+    const out = [ring[i]];
+    for (let k = i; k !== j; ) out.push(ring[(k = (k + step + n) % n)]);
+    return out;
+  };
+  const [fwd, back] = [arc(1), arc(-1)];
+  return lineLength(fwd) >= lineLength(back) ? fwd : back;
+}
+
+/**
  * Orders and orients parts so the course runs from the `from` town to the `to` town:
  * parts sorted by where they start along the from→to axis, each reversed if it runs backwards.
  */
@@ -374,6 +620,7 @@ function orient(road: RoadEntry, parts: Position[][], townKm: (id: string) => Po
   const b = townKm(road.to);
   const ax = [b[0] - a[0], b[1] - a[1]];
   const along = (p: Position) => (p[0] - a[0]) * ax[0] + (p[1] - a[1]) * ax[1];
+  if (parts.length === 1) parts = [openRing(parts[0], a, b)];
   return parts
     .map((p) => (along(p[0]) > along(p[p.length - 1]) ? p.slice().reverse() : p))
     .sort((p, q) => along(p[0]) - along(q[0]));

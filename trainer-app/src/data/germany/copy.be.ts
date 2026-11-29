@@ -38,7 +38,7 @@ export const copyBe: CountryCopy = {
     nom: 'Выберыце заканчэнне, каб убачыць яго арэал і прыклады. Галоўны падзел: -ow і -itz на былым славянскім усходзе супраць -ing у Altbayern і -ingen у Schwaben, а -heim ідзе ўздоўж Rhein ад Mainz да Karlsruhe; далей куткі: -büll і -by каля Даніі, -siel і -fehn у Ostfriesland, -weiler у Pfalz і Saarland, -leben і -rode вакол Harz. -dorf і -hausen ёсць усюды і нічога не кажуць.',
   },
   credits:
-    'Контуры зямель і рэчышчы рэк: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (грамадскі набытак). Каардынаты населеных пунктаў: <a href="https://www.geonames.org/">GeoNames</a>, ліцэнзія <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Гарады, рэкі і заканчэнні назваў сабраныя для вучобы (гл. RESEARCH.md у рэпазіторыі); каардынаты і рэчышчы прыблізныя, а не для геадэзіі.',
+    'Контуры зямель і рэчышчы рэк: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (грамадскі набытак). Каардынаты населеных пунктаў: <a href="https://www.geonames.org/">GeoNames</a>, ліцэнзія <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Дарогі © удзельнікі <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL. Гарады, рэкі і заканчэнні назваў сабраныя для вучобы (гл. RESEARCH.md у рэпазіторыі); каардынаты і рэчышчы прыблізныя, а не для геадэзіі.',
   data: {
     rivers: {
       r0: { flowsInto: `${northSea} (праз Нідэрланды)` },
