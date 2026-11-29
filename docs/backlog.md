@@ -136,6 +136,10 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   Kreis codes don't follow state borders. The validator only requires a phone zone per
   department when a country offers `tel`.
 
+- Practice: an item that is still due in the round (the question on screen, or queued for a
+  retry) is never shown on the map by its earlier outcome (colour, label, dot) beyond the
+  feedback right after answering; it shows its outcome once finished (`revealed` in
+  `services/trainer/round.ts`, used by `mapStyle` and `mapLabels`).
 - No framework in the first cut, to keep behaviour identical to the artifact.
 - Map outlines are bundled from npm (`@svg-maps/france.departments`) instead of loaded from
   a CDN at runtime.

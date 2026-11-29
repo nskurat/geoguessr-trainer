@@ -52,8 +52,8 @@ const NOTHING: ReadonlySet<string> = new Set();
  */
 export function usePractice({ ix, settings, geometry, progress, record, rng = Math.random, now = Date.now }: Options) {
   const [round, setRound] = useState<PracticeRound | null>(null);
-  /** A wrong answer, briefly red; `token` restarts the timer for the same item. */
-  const [flash, setFlash] = useState<{ unit: string; token: number } | null>(null);
+  /** A wrong answer, briefly red; `token` restarts the timer for the same item; `id` and `seq` say which question it belongs to. */
+  const [flash, setFlash] = useState<{ unit: string; token: number; id: number; seq: number } | null>(null);
   const rounds = useRef(0);
   const flashes = useRef(0);
   const placed = geometry?.placed ?? NOTHING;
@@ -101,9 +101,9 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
 
   const clear = useCallback(() => setRound(null), []);
 
-  const flashUnit = (unit: string) => {
+  const flashUnit = (unit: string, r: PracticeRound) => {
     flashes.current++;
-    setFlash({ unit, token: flashes.current });
+    setFlash({ unit, token: flashes.current, id: r.id, seq: r.seq });
   };
 
   /** A zone-set answer: right on try `o + 1`, or missed (3). */
@@ -147,7 +147,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
       }
       const r = cloneRound(r0);
       r.tries++;
-      flashUnit(unit);
+      flashUnit(unit, r);
       if (r.tries >= 3) {
         r.feedback = { text: t('fb.notThere'), tone: 'no' };
         r.pending = { action: 'reveal', ms: 660 };
@@ -210,7 +210,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     }
     r.tries++;
     r.feedback = { text: t('fb.thats', { name: nameOf(ix, unit, 'full') }), tone: 'no' };
-    flashUnit(unit);
+    flashUnit(unit, r);
     if (r.tries >= 3) {
       r.locked = true;
       r.feedback = { text: t('fb.blinking'), tone: 'no' };
@@ -267,6 +267,9 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     return () => clearTimeout(id);
   }, [flash]);
 
-  return { round, flash: flash?.unit ?? null, start, next, clear, click, choose };
+  // A wrong tap's red is dropped when the round moves on, so it never marks the next question's answer.
+  const flashed = flash && flash.id === round?.id && flash.seq === round.seq ? flash.unit : null;
+
+  return { round, flash: flashed, start, next, clear, click, choose };
 }
 
