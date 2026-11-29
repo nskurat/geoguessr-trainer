@@ -48,6 +48,7 @@ export function roadViewState(projection: Projection, view: ViewBox, full: ViewB
   const centre = { x: visible.x + visible.w / 2, y: visible.y + visible.h / 2 };
   const widthKm = visible.w * kmPerUnit(projection, centre);
   const fullKm = full.w * kmPerUnit(projection, { x: full.x + full.w / 2, y: full.y + full.h / 2 });
-  const zoomRatio = full.w / view.w;
+  // A road wider than the country is framed wider than the full view: still the trunk network in sight.
+  const zoomRatio = Math.max(1, full.w / view.w);
   return { widthKm, zoomRatio, visibility: roadVisibility(widthKm, zoomRatio, fullKm / ROAD_ZOOM_CAP), visible };
 }

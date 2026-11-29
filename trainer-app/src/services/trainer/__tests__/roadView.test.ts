@@ -45,6 +45,12 @@ describe('roadViewState', () => {
     expect(v.widthKm).toBeGreaterThan(600);
   });
 
+  it('still draws the trunk roads when a wide road is framed wider than the full view', () => {
+    const v = roadViewState(projection, zoomed(1.2), full, phone);
+    expect(v.zoomRatio).toBe(1);
+    expect(v.visibility.drawn).toEqual([1]);
+  });
+
   it('measures the screen, not the viewBox: a wide box spans more km', () => {
     expect(roadViewState(projection, full, full, desktop).widthKm).toBeGreaterThan(roadViewState(projection, full, full, phone).widthKm);
   });
