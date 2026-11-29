@@ -90,7 +90,11 @@ export function cityStyle(s: MapState, id: string): CityStyle {
   const inScope = settings.scope === 'all' || c.region === settings.scope;
   let dot = false;
   let text = false;
-  if (settings.set === 'city' && inScope) {
+  if (settings.set === 'road') {
+    // The big cities orient the roads; their labels are what the shields keep clear of.
+    dot = c.tier === 1;
+    text = c.tier === 1;
+  } else if (settings.set === 'city' && inScope) {
     if (learn) {
       dot = true;
       text = c.tier === 1 || z >= 2 || settings.scope !== 'all';

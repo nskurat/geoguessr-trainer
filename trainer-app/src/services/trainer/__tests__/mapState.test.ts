@@ -12,6 +12,15 @@ describe('learnSelection', () => {
   });
 });
 
+describe('learnSelection for roads', () => {
+  it('shows the road of the Road picker in Learn', () => {
+    expect(learnSelection(fr, settingsOf({ set: 'road', road: 'a7' }), null)).toBe('a7');
+    expect(learnSelection(fr, settingsOf({ set: 'road', road: 'all' }), null)).toBeNull();
+    expect(learnSelection(fr, settingsOf({ set: 'road', road: 'a7' }), 'a5')).toBe('a5');
+    expect(learnSelection(fr, settingsOf({ set: 'road', road: 'a7', mode: 'practice' }), null)).toBeNull();
+  });
+});
+
 describe('learnSelection keeps a pick', () => {
   it('returns what was picked in any mode and set', () => {
     expect(learnSelection(fr, settingsOf({ set: 'dep' }), '29')).toBe('29');

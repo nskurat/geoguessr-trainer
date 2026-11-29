@@ -6,6 +6,9 @@ import {
   pool,
   progressKeyOf,
   regionOf,
+  roadClassShown,
+  roadEnds,
+  roadsOf,
   scopeCodes,
   tipText,
   unitFromHit,
@@ -14,7 +17,7 @@ import {
   zoneOfQuestion,
   zoneQuestionCopies,
 } from '../items';
-import { fr, pl, settingsOf } from './fixtures';
+import { de, fr, pl, settingsOf } from './fixtures';
 
 const placedFr = new Set(fr.departments.map((d) => d.code));
 const placedPl = new Set(pl.departments.map((d) => d.code));
@@ -106,5 +109,59 @@ describe('unitFromHit', () => {
     expect(unitFromHit(fr, settingsOf({ set: 'city' }), hit)).toBe('c1');
     expect(unitFromHit(fr, settingsOf({ set: 'city' }), { department: '29' })).toBeNull();
     expect(unitFromHit(fr, settingsOf({ set: 'dep' }), {})).toBeNull();
+  });
+});
+
+describe('roads', () => {
+  const placedDe = new Set(de.departments.map((d) => d.code));
+  const a7 = de.roadById.a7;
+
+  it('names a road by its ref, with its nickname when there is one', () => {
+    expect(nameOf(de, 'a7')).toBe('A 7');
+    expect(nameOf(de, 'a7', 'full')).toBe('A 7');
+    const named = { ...de, roadById: { ...de.roadById, a7: { ...a7, name: 'Via X' } } };
+    expect(nameOf(named, 'a7', 'full')).toBe('A 7 · Via X');
+    expect(nameOf(named, 'a7', 'num')).toBe('A 7');
+  });
+
+  it('writes the tooltip as the ref and its two ends', () => {
+    expect(roadEnds(de, a7)).toBe('Flensburg – Füssen');
+    expect(tipText(de, 'road', 'a7')).toBe('A 7 · Flensburg – Füssen');
+  });
+
+  it('pools the roads of the class filter, all of them in Learn whatever the Area', () => {
+    const all = pool(de, settingsOf({ set: 'road' }), placedDe);
+    expect(all).toHaveLength(de.roads.length);
+    const one = pool(de, settingsOf({ set: 'road', roadClass: '1' }), placedDe);
+    expect(one.length).toBeGreaterThan(0);
+    expect(one.length).toBeLessThan(all.length);
+    expect(one.every((id) => de.roadById[id].class === 1)).toBe(true);
+    const region = de.regions[0];
+    expect(pool(de, settingsOf({ set: 'road', scope: region.key }), placedDe)).toEqual(all);
+  });
+
+  it('pools the roads crossing the Area in Practice', () => {
+    const region = de.regions.find((r) => r.codes.includes('BY'))!;
+    const ids = pool(de, settingsOf({ set: 'road', mode: 'practice', scope: region.key }), placedDe);
+    expect(ids).toContain('a7');
+    expect(ids.length).toBeLessThan(de.roads.length);
+    expect(ids.every((id) => de.roadById[id].codes.some((c) => region.codes.includes(c)))).toBe(true);
+    expect(roadsOf(de, { mode: 'practice', scope: 'all', roadClass: '2' }).every((r) => r.class === 2)).toBe(true);
+  });
+
+  it('keeps the progress key road|<id> for both kinds', () => {
+    expect(progressKeyOf(de, 'road', 'a7')).toBe('road|a7');
+  });
+
+  it('hides the Area filter in Learn and the Road class filter outside Practice', () => {
+    expect(areaFilterShown(de, 'road', 'learn')).toBe(false);
+    expect(areaFilterShown(de, 'road', 'practice')).toBe(true);
+    expect(areaFilterShown(de, 'dep', 'learn')).toBe(true);
+    expect(scopeCodes(de, settingsOf({ set: 'road', mode: 'learn', scope: de.regions[0].key }))).toBeNull();
+    expect(scopeCodes(de, settingsOf({ set: 'road', mode: 'practice', scope: de.regions[0].key }))).toEqual(de.regions[0].codes);
+    expect(roadClassShown(de, 'road', 'practice')).toBe(true);
+    expect(roadClassShown(de, 'road', 'learn')).toBe(false);
+    expect(roadClassShown(de, 'dep', 'practice')).toBe(false);
+    expect(roadClassShown(fr, 'road', 'practice')).toBe(false);
   });
 });
