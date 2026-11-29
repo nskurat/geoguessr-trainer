@@ -40,7 +40,9 @@ describe('roadAnnouncement', () => {
 
   it('announces the question, and the name kind\'s choice', () => {
     expect(roadAnnouncement(de, find, round())).toBe('Find the A 7.');
-    expect(roadAnnouncement(de, name, round())).toBe('Which road is this? Choose one of the numbers.');
+    expect(roadAnnouncement(de, name, round())).toBe(
+      'Which road is this? The highlighted road runs between Flensburg – Füssen. Choose one of the numbers.',
+    );
   });
 
   it('announces neutral taps, wrong roads, the hint and the reveal in words', () => {

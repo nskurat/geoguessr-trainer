@@ -119,6 +119,9 @@ export function PracticePrompt(p: PanelProps) {
       <p className="target">
         {target}
         {sub && <small>{sub}</small>}
+        {road && kind === 'name' && !r.waiting && (
+          <span className="sr">{t('sub.roadNameRoute', { ends: roadEnds(ix, road) })}</span>
+        )}
       </p>
       {kind === 'name' && r.choices && (
         <div className="choices">

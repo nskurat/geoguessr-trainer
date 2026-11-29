@@ -118,6 +118,7 @@ describe('PracticePrompt: Roads', () => {
       ['A 9', 'A 7', 'A 3', 'A 5'],
     );
     expect(text(container.querySelector('.target'))).toMatch(/The highlighted road/);
+    expect(text(container.querySelector('.target .sr'))).toBe('The highlighted road runs between Flensburg – Füssen.');
     fireEvent.click(screen.getByRole('button', { name: /A 7/ }));
     expect(p.onChoose).toHaveBeenCalledWith('a7');
     rerender(<PracticePrompt {...{ ...p, round: question({ choices, waiting: true, tries: 1 }) }} />);

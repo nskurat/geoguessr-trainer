@@ -7,6 +7,7 @@ import type { Road } from '../../types/geo';
 import type { CountryIndex } from '../country/countryIndex';
 import { roadPatternHint, type RoadHint, type RoadHintText } from '../roads/hint';
 import type { Settings } from '../practice/settings';
+import { roadEnds } from './items';
 import type { PracticeRound } from './round';
 
 /** The names of the departments (the regions of a road's crossings) of `codes`, in order. */
@@ -42,7 +43,9 @@ export function roadAnnouncement(ix: CountryIndex, settings: Pick<Settings, 'set
   const road = ix.roadById[(r.current ?? r.last) ?? ''];
   if (!road) return '';
   if (settings.kind === 'name') {
-    const said = r.feedback ? [r.feedback.tone === 'no' ? t('live.wrong') : '', r.feedback.text] : [t('live.roadName')];
+    const said = r.feedback
+      ? [r.feedback.tone === 'no' ? t('live.wrong') : '', r.feedback.text]
+      : [t('live.roadName', { ends: roadEnds(ix, road) })];
     return said.filter(Boolean).join(' ');
   }
   const parts: string[] = [];
