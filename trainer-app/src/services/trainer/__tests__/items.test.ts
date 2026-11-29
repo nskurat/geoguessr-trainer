@@ -129,15 +129,18 @@ describe('roads', () => {
     expect(tipText(de, 'road', 'a7')).toBe('A 7 · Flensburg – Füssen');
   });
 
-  it('pools the roads of the class filter, all of them in Learn whatever the Area', () => {
-    const all = pool(de, settingsOf({ set: 'road' }), placedDe);
+  it('applies the Road class filter only in Practice', () => {
+    const all = pool(de, settingsOf({ set: 'road', mode: 'practice' }), placedDe);
     expect(all).toHaveLength(de.roads.length);
-    const one = pool(de, settingsOf({ set: 'road', roadClass: '1' }), placedDe);
+    const one = pool(de, settingsOf({ set: 'road', mode: 'practice', roadClass: '1' }), placedDe);
     expect(one.length).toBeGreaterThan(0);
     expect(one.length).toBeLessThan(all.length);
     expect(one.every((id) => de.roadById[id].class === 1)).toBe(true);
     const region = de.regions[0];
-    expect(pool(de, settingsOf({ set: 'road', scope: region.key }), placedDe)).toEqual(all);
+    expect(pool(de, settingsOf({ set: 'road', mode: 'learn', scope: region.key }), placedDe)).toEqual(
+      pool(de, settingsOf({ set: 'road', mode: 'learn' }), placedDe),
+    );
+    expect(pool(de, settingsOf({ set: 'road', mode: 'learn', roadClass: '1' }), placedDe)).toEqual(all);
   });
 
   it('pools the roads crossing the Area in Practice', () => {

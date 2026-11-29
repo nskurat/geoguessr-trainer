@@ -176,7 +176,7 @@ export function roadsOf(ix: CountryIndex, s: Pick<Settings, 'mode' | 'roadClass'
   return ix.roads.filter(
     (r) =>
       r.course.some((part) => part.length) &&
-      (s.roadClass === 'all' || String(r.class) === s.roadClass) &&
+      (s.mode === 'learn' || s.roadClass === 'all' || String(r.class) === s.roadClass) &&
       (!area || r.codes.some((c) => area.includes(c))),
   );
 }
