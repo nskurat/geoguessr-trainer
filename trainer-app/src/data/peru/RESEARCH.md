@@ -1,5 +1,9 @@
 # Peru — country brief and data notes
 
+Flag: [flag-icons 7.6.0, 4x3/pe.svg](https://github.com/lipis/flag-icons/blob/v7.6.0/flags/4x3/pe.svg),
+MIT (notice in `../FLAGS-LICENSE.md`), copied unchanged; checked 2026-11-28. This is
+the plain civil flag, chosen for its everyday use and legibility at picker size.
+
 Compiled 2026-11-26 for the trainer's Peru data. Confidence: **H** = two independent
 sources or an official/primary text; **M** = one good source (or Wikipedia only);
 **L** = search-engine summary only or inference. Facts read only through a WebSearch

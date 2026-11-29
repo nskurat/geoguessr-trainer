@@ -160,6 +160,13 @@ label.l {
   align-items: center;
   gap: 6px;
 }
+.country-flag {
+  width: 20px;
+  height: 15px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  flex: none;
+}
 button:focus-visible,
 select:focus-visible {
   outline: 3px solid var(--blue);

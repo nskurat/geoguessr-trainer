@@ -48,6 +48,9 @@ alternative you rejected.
 ## Settled so far (keep unless a spec changes them)
 
 - Header: country and language pickers together top-right; on phones they are the first row.
+- Country flags (`docs/specs/flags.md`): a decorative 20 × 15 px 4:3 SVG with a
+  `--line` border before the native country select, not in the title or text-only
+  options. Keep the phone row compact for the locator; never use emoji flags.
 - Phones (≤ 880 px): Practice scrolls the prompt into view when a question starts so prompt and
   map fit one screen; Learn shows the map first, the info card below.
 - Tap targets ≥ 40 px on phones; keyboard hints are hidden on touch-only devices
