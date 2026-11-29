@@ -218,9 +218,10 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { key: 'Polochic', ne: 'Polochic', mouth: [15.73, -88.9], to: [15.46, -89.37] },
       // NE's "Chixoy" is the Río Negro and Chixoy; the Salinas is its lowest stretch, on the
       // Mexican border, down to the confluence with the Pasión that forms the Usumacinta.
-      { key: 'Chixoy', ne: ['Chixoy', 'Rio Salinas'], mouth: [16.48, -90.54] },
+      { key: 'Chixoy', ne: ['Chixoy', 'Rio Salinas'], mouth: [18.4, -92.7], to: [16.469, -90.54] },
       { key: 'La Pasión', ne: 'Pasión', mouth: [16.48, -90.54] },
-      { key: 'Usumacinta', ne: 'Usumacinta', mouth: [18.4, -92.7] },
+      // NE's Salinas line continues downstream of the confluence into the Usumacinta.
+      { key: 'Usumacinta', ne: ['Chixoy', 'Rio Salinas', 'Usumacinta'], mouth: [18.4, -92.7], from: [16.469, -90.54] },
       { key: 'Paz', ne: 'Paz', mouth: [13.77, -90.1] },
     ],
     // Pacific-slope and Verapaces rivers that Natural Earth 1:10m does not draw. The Dulce is
