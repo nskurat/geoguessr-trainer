@@ -697,8 +697,8 @@
       "ref": "A 49",
       "class": 2,
       "from": "t61",
-      "to": "t195",
-      "towns": ["t61", "t194", "t195"],
+      "to": "t282",
+      "towns": ["t61", "t194", "t195", "t282"],
       "codes": ["HE"],
       "lengthKm": 87,
       "rules": ["band4", "odd"],
@@ -2723,6 +2723,12 @@
       "name": "Hohenbrunn",
       "lat": 48.048,
       "lon": 11.702
+    },
+    {
+      "id": "t282",
+      "name": "Homberg (Ohm)",
+      "lat": 50.75,
+      "lon": 9.0
     }
   ]
 }

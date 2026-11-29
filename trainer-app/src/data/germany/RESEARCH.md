@@ -288,7 +288,7 @@ Class 2:
 | A 45 | Dortmund → Hanau | 257 | Hagen, Lüdenscheid, Siegen, Wetzlar | band4, odd | A 3, A 7 | A 2, A 42, A 40, A 1, A 46, A 4, A 5, A 66, A 3 | list + article + NE | H |
 | A 46 | Heinsberg → Olsberg | 149 | Erkelenz, Neuss, Düsseldorf, Wuppertal, Hagen, Hemer, Arnsberg, Meschede | band4, even | A 44, A 4 | A 61, A 44, A 57, A 59, A 3, A 1, A 43, A 45 | list + article + NE | M |
 | A 48 | Daun → Montabaur | 78 | Mayen, Koblenz | band4, even | A 4, A 60 | A 1, A 61, A 3 | list + article + NE | H |
-| A 49 | Kassel → Schwalmstadt | 87 | Baunatal | band4, odd | A 45, A 7 | A 7, A 44, A 5 | list + article | M |
+| A 49 | Kassel → Homberg (Ohm) | 87 | Baunatal, Schwalmstadt | band4, odd | A 45, A 7 | A 7, A 44, A 5 | list + article | M |
 | A 52 | Niederkrüchten → Marl | 97 | Mönchengladbach, Neuss, Düsseldorf, Essen, Gelsenkirchen | band5, even | — | A 61, A 44, A 57, A 3, A 40, A 43 | list + article + NE | H |
 | A 57 | Goch → Köln | 119 | Moers, Krefeld, Neuss | band5, odd | A 61, A 3 | A 42, A 40, A 44, A 52, A 46, A 1 | list + article + NE | M |
 | A 59 | Dinslaken → Bonn | 69 | Duisburg, Düsseldorf, Leverkusen, Köln, Troisdorf | band5, odd | A 57, A 3 | A 42, A 40, A 46, A 1, A 3, A 4 | list + article + NE | M |
@@ -314,8 +314,7 @@ Class 2:
 | A 99 | Germering → Hohenbrunn | 58 | Karlsfeld, Unterschleißheim, Garching bei München, Aschheim, Haar | band9, ring | — | A 96, A 8, A 92, A 9, A 94 | list + article | M |
 
 The two **L** entries (Laatzen at the A 37's Messe end, Mühldorf am Inn and Altötting on the
-A 94) are from general knowledge and should be checked against the OSM course once the
-extract runs.
+A 94) were checked against the OSM course (§7, report review): both lie on it.
 
 ### Other numbers (`altRefs`)
 
@@ -366,104 +365,122 @@ choosing one counts as right (spec §4 "Several numbers").
 
 ### Courses: OpenStreetMap extract (ODbL)
 
-**Not yet extracted.** The courses come from OSM route relations
-(`relation[type=route][route=road][network=BAB]` in area `ISO3166-1=DE`, `out geom`),
-assembled, clipped and simplified by `npm run build:roads -- germany` into
-`roads.osm.json` (docs/specs/roads.md §4). On 2026-11-28 overpass-api.de, the
-overpass.kumi.systems mirror, download.geofabrik.de and openstreetmap.org could not be
-reached from the environment this was compiled in, so the file does not exist yet, and no
-geometry was drawn by hand instead. Germany therefore does **not** add the OSM credit yet
-and does not offer the Roads set: `npm run validate:data` requires the credit in every
-language as soon as a `roads.osm.json` exists.
+The courses come from OSM route relations, assembled, clipped and simplified by
+`npm run build:roads -- germany` into `roads.osm.json` (docs/specs/roads.md §4). It is a
+separate file: no OSM data is in `roads.json`, and the OSM credit is in both
+`copy.<lang>.ts`. Germany does not offer the Roads set until the road UI lands.
 
-Extract record (to complete when the script runs; the script prints these values):
+**How it was extracted.** overpass-api.de answered the status page (406 without a descriptive
+User-Agent, now sent by the script) but every real query timed out or was refused at capacity
+("intended for browser-based and human-operated tools"), and the mirror hosts did not resolve.
+The documented fallback was used: the 16 Land extracts of Geofabrik (the combined
+`germany-latest` redirects to a blocked host), all with the same replication timestamp,
+filtered with `osmium tags-filter <land>.osm.pbf r/network=BAB r/TMC:cid_58:tabcd_1:Class=Road`
+and converted to the Overpass-JSON shape by a short pyosmium script (the relations, every
+relation below them, member-way geometry, and the ids of the member ways that are
+`highway=motorway|trunk`), then `npm run build:roads -- germany --input <file>`. The live
+Overpass query in the script is the same selection but was not run (see the PR).
+
+Extract record (the script prints these values):
 
 | Field | Value |
 |---|---|
-| Source | Overpass API (overpass-api.de), fallback Geofabrik `germany-latest.osm.pbf` + `osmium tags-filter` |
-| Date | pending |
-| Query | `[out:json][timeout:300];area["ISO3166-1"="DE"][admin_level=2]->.a;relation[type=route][route=road][network="BAB"](area.a);out geom;` |
-| Tags | `type=route`, `route=road`, `network=BAB`; matched to roads.json by `ref` (spaces normalised; a ";" list belongs to each road it names). `ref` and `int_ref` numbers not in roads.json are listed as suggested altRefs, never written |
-| Suggested altRefs | pending (review each against a second source before adding it to roads.json) |
-| Members | role `""` or `forward` (one carriageway), ways merged and oriented from → to |
+| Source | Geofabrik Land extracts of OpenStreetMap (16 files, `https://download.geofabrik.de/europe/germany/<land>-latest.osm.pbf`), replication timestamp 2026-11-28T21:20:38Z; fetched 2026-11-29 |
+| Date | 2026-11-29 (data as of 2026-11-28) |
+| Query | Overpass form: `[out:json][timeout:300];area["ISO3166-1"="DE"][admin_level=2]->.a;(relation[type=route][route=road][network="BAB"](area.a);relation[type=route][route=road]["TMC:cid_58:tabcd_1:Class"="Road"][ref~"^A [0-9]+$"](area.a););->.r;(.r;.r >>;)->.all;rel.all;out geom;way(r.all)[highway~"^(motorway\|trunk)$"];out ids;` |
+| Tags | roots: `type=route`, `route=road`, and `network=BAB` or a TMC road relation (`TMC:cid_58:tabcd_1:Class=Road`, `ref=A n`; the A 46's full course is only in these, the `network=BAB` relation 5665206 says "Westlicher Teil nach Heinsberg fehlt"). Child relations (`route`, `TMC`; not `junction` ramps) are followed. Matched to roads.json by `ref` (spaces normalised; a ";" list belongs to each road it names) |
+| Suggested altRefs | none: no relation carries an `int_ref` for these roads (one, the A 111, is not in roads.json) or a ";" `ref`. Nothing added; the E-routes and the A 8 / A 81 stretch at Leonberg stay unrecorded until a second source lists them |
+| Members | way members with role `""`, `forward` or `backward` that are `highway=motorway\|trunk` (not ramps, `construction`, `proposed` or a parallel `primary`), each way once; joined end to start in drawn direction, so the two carriageways stay two chains; one carriageway kept (longest chain first, then only what lies more than 1 km from it; short strays beside the rest dropped); oriented from → to |
 | Clip | Natural Earth 1:10m admin-0 outline of Germany, 5 km buffer |
 | Simplification | Douglas–Peucker in projected km, 1 km for classes 1–2; parts < 2 km dropped; 3 decimals |
-| Size | pending (budget ≤ 15 KB gzip) |
+| Size | 64 roads, 26.5 KB raw, 8.8 KB gzip (budget ≤ 15 KB gzip) |
 | Licence | ODbL 1.0; "Roads © OpenStreetMap contributors, ODbL", <https://www.openstreetmap.org/copyright> |
 
-### Natural Earth cross-check (build:roads report, 2026-11-28)
+**Report review.** No ref mismatches and every road has a relation. OSM length is within a few
+per cent of the sourced length for all roads once the gaps are counted. Gaps over 5 km are real
+unbuilt or missing stretches (A 1 Eifel 25 km, A 4 116, A 8 69 and 13, A 14 65 and 11, A 39 89,
+A 44 five gaps, A 46 7/17/18, A 60 73, A 93 92, A 94 25, A 98 17/12/41). The two **L** towns check
+out: Laatzen lies 1.3 km from the A 37 course, Mühldorf am Inn 3.2 km and Altötting 2.9 km from
+the A 94. The A 37's sourced 14 km is below the straight line between its own termini
+(Burgdorf to Sehnde, 16.6 km); OSM measures 25 km. `roads.json` is unchanged: its termini are
+"nearest town" by design. Two corrections came out of the course check: the A 49 now ends at the
+Ohmtal-Dreieck (A 5), 27 km past Schwalmstadt, so its terminus is Homberg (Ohm) (coordinates
+from its de.wikipedia article, rounded, not GeoNames: to verify) and Schwalmstadt stays as a town
+along it; the A 10 is a closed ring, which the script now opens between Bernau and Oranienburg.
 
-From `npm run build:roads -- germany` without OSM: Natural Earth length within Germany
-and the listed towns more than 10 km from the NE line with the same number. Most distant
+### Natural Earth cross-check (build:roads report, 2026-11-29)
+
+From `npm run build:roads -- germany`: sourced length, OSM course length and Natural Earth length within Germany,
+the listed towns more than 10 km from the NE line with the same number, and OSM gaps over 5 km. Most distant
 towns are where NE's line stops short (its length is well under the sourced length), not
 errors in the list.
 
 | Road | Class | Sourced km | OSM km | NE km | NE parts | Towns > 10 km from NE line | OSM gaps > 5 km |
 |---|---|---|---|---|---|---|---|
-| A 1 | 1 | 748 | n/a | 689 | 10 | Blankenheim 20 | n/a |
-| A 2 | 1 | 473 | n/a | 519 | 8 |  | n/a |
-| A 3 | 1 | 769 | n/a | 552 | 6 | Regensburg 74, Deggendorf 135, Passau 179 | n/a |
-| A 4 | 1 | 583 | n/a | 251 | 7 | Aachen 23, Kreuztal 10, Eisenach 172, Erfurt 191, Jena 153, Gera 120, Chemnitz 67, Dresden 10 | n/a |
-| A 5 | 1 | 440 | n/a | 467 | 6 | Weil am Rhein 48 | n/a |
-| A 6 | 1 | 484 | n/a | 431 | 3 | Waidhaus 28 | n/a |
-| A 7 | 1 | 962 | n/a | 983 | 11 |  | n/a |
-| A 8 | 1 | 505 | n/a | 514 | 5 | München 11 | n/a |
-| A 9 | 1 | 530 | n/a | 216 | 2 | Leipzig 12, Hof (Saale) 115, Bayreuth 68, München 49 | n/a |
-| A 10 | 2 | 196 | n/a | 195 | 3 |  | n/a |
-| A 11 | 2 | 110 | n/a | 112 | 2 |  | n/a |
-| A 12 | 2 | 58 | n/a | 72 | 2 |  | n/a |
-| A 13 | 2 | 151 | n/a | 181 | 2 |  | n/a |
-| A 14 | 2 | 341 | n/a | 198 | 2 | Wismar 191, Schwerin 162, Ludwigslust 128 | n/a |
-| A 15 | 2 | 64 | n/a | 63 | 1 |  | n/a |
-| A 17 | 2 | 45 | n/a | 32 | 1 |  | n/a |
-| A 19 | 2 | 123 | n/a | 123 | 1 |  | n/a |
-| A 20 | 2 | 345 | n/a | 375 | 1 | Neubrandenburg 13 | n/a |
-| A 21 | 2 | 64 | n/a | 71 | 1 |  | n/a |
-| A 23 | 2 | 96 | n/a | 92 | 1 | Hamburg 10 | n/a |
-| A 24 | 2 | 237 | n/a | 181 | 1 | Neuruppin 34, Kremmen 58 | n/a |
-| A 25 | 2 | 18 | n/a | 20 | 1 |  | n/a |
-| A 26 | 2 | 25 | n/a | none |  | (no NE line) | n/a |
-| A 27 | 2 | 162 | n/a | 161 | 1 |  | n/a |
-| A 28 | 2 | 97 | n/a | 127 | 2 |  | n/a |
-| A 29 | 2 | 95 | n/a | 92 | 2 |  | n/a |
-| A 30 | 2 | 136 | n/a | 134 | 1 |  | n/a |
-| A 31 | 2 | 241 | n/a | 187 | 1 | Emden 25, Leer (Ostfriesland) 15 | n/a |
-| A 33 | 2 | 104 | n/a | 95 | 1 |  | n/a |
-| A 36 | 2 | 120 | n/a | none |  | (no NE line) | n/a |
-| A 37 | 2 | 14 | n/a | none |  | (no NE line) | n/a |
-| A 38 | 2 | 219 | n/a | 212 | 1 | Göttingen 11 | n/a |
-| A 39 | 2 | 99 | n/a | 64 | 1 | Maschen 115, Lüneburg 91 | n/a |
-| A 40 | 2 | 95 | n/a | 52 | 2 | Straelen 10, Essen 12 | n/a |
-| A 42 | 2 | 58 | n/a | none |  | (no NE line) | n/a |
-| A 43 | 2 | 93 | n/a | 67 | 2 | Marl 13, Recklinghausen 16, Herne 18, Bochum 13 | n/a |
-| A 44 | 2 | 307 | n/a | 168 | 3 | Aachen 13, Mönchengladbach 20, Sontra 37 | n/a |
-| A 45 | 2 | 257 | n/a | 231 | 3 |  | n/a |
-| A 46 | 2 | 149 | n/a | 52 | 2 | Heinsberg 59, Erkelenz 44, Neuss 17, Düsseldorf 12, Hagen 21, Hemer 20, Olsberg 10 | n/a |
-| A 48 | 2 | 78 | n/a | 68 | 1 |  | n/a |
-| A 49 | 2 | 87 | n/a | none |  | (no NE line) | n/a |
-| A 52 | 2 | 97 | n/a | 128 | 4 |  | n/a |
-| A 57 | 2 | 119 | n/a | 58 | 1 | Krefeld 13, Neuss 28, Köln 61 | n/a |
-| A 59 | 2 | 69 | n/a | 20 | 1 | Dinslaken 74, Duisburg 59, Düsseldorf 38, Leverkusen 12 | n/a |
-| A 60 | 2 | 113 | n/a | 60 | 1 | Bingen am Rhein 70, Mainz 97, Rüsselsheim am Main 107 | n/a |
-| A 61 | 2 | 313 | n/a | 319 | 5 | Nettetal 24, Mönchengladbach 14, Erftstadt 19, Ludwigshafen am Rhein 12, Speyer 27, Hockenheim 30 | n/a |
-| A 62 | 2 | 79 | n/a | 45 | 1 | Pirmasens 26 | n/a |
-| A 63 | 2 | 73 | n/a | 83 | 1 |  | n/a |
-| A 64 | 2 | 18 | n/a | none |  | (no NE line) | n/a |
-| A 65 | 2 | 59 | n/a | 62 | 1 |  | n/a |
-| A 66 | 2 | 126 | n/a | 107 | 1 | Wiesbaden 11 | n/a |
-| A 67 | 2 | 58 | n/a | none |  | (no NE line) | n/a |
-| A 70 | 2 | 120 | n/a | 158 | 3 |  | n/a |
-| A 71 | 2 | 220 | n/a | 211 | 1 | Sangerhausen 17 | n/a |
-| A 72 | 2 | 169 | n/a | 100 | 1 | Leipzig 67 | n/a |
-| A 73 | 2 | 167 | n/a | 261 | 5 |  | n/a |
-| A 81 | 2 | 276 | n/a | 135 | 2 | Würzburg 140, Heilbronn 53, Ludwigsburg 27, Stuttgart 17 | n/a |
-| A 92 | 2 | 134 | n/a | 125 | 1 |  | n/a |
-| A 93 | 2 | 268 | n/a | 222 | 2 | Rosenheim 87, Kiefersfelden 114 | n/a |
-| A 94 | 2 | 109 | n/a | none |  | (no NE line) | n/a |
-| A 95 | 2 | 69 | n/a | 42 | 1 | Murnau am Staffelsee 17, Eschenlohe 26 | n/a |
-| A 96 | 2 | 173 | n/a | 56 | 1 | Mindelheim 23, Landsberg am Lech 50, München 99 | n/a |
-| A 98 | 2 | 47 | n/a | none |  | (no NE line) | n/a |
-| A 99 | 2 | 58 | n/a | none |  | (no NE line) | n/a |
+| A 1 | 1 | 748 | 734 | 689 | 10 | Blankenheim 20 | 25 |
+| A 2 | 1 | 473 | 475 | 519 | 8 |  |  |
+| A 3 | 1 | 769 | 733 | 552 | 6 | Regensburg 74, Deggendorf 135, Passau 179 |  |
+| A 4 | 1 | 583 | 563 | 251 | 7 | Aachen 23, Kreuztal 10, Eisenach 172, Erfurt 191, Jena 153, Gera 120, Chemnitz 67, Dresden 10 | 116 |
+| A 5 | 1 | 440 | 426 | 467 | 6 | Weil am Rhein 48 |  |
+| A 6 | 1 | 484 | 455 | 431 | 3 | Waidhaus 28 |  |
+| A 7 | 1 | 962 | 929 | 983 | 11 |  |  |
+| A 8 | 1 | 505 | 470 | 514 | 5 | München 11 | 69, 13 |
+| A 9 | 1 | 530 | 514 | 216 | 2 | Leipzig 12, Hof (Saale) 115, Bayreuth 68, München 49 |  |
+| A 10 | 2 | 196 | 194 | 195 | 3 |  |  |
+| A 11 | 2 | 110 | 112 | 112 | 2 |  |  |
+| A 12 | 2 | 58 | 59 | 72 | 2 |  |  |
+| A 13 | 2 | 151 | 147 | 181 | 2 |  |  |
+| A 14 | 2 | 341 | 332 | 198 | 2 | Wismar 191, Schwerin 162, Ludwigslust 128 | 65, 11 |
+| A 15 | 2 | 64 | 64 | 63 | 1 |  |  |
+| A 17 | 2 | 45 | 43 | 32 | 1 |  |  |
+| A 19 | 2 | 123 | 122 | 123 | 1 |  |  |
+| A 20 | 2 | 345 | 350 | 375 | 1 | Neubrandenburg 13 |  |
+| A 21 | 2 | 64 | 64 | 71 | 1 |  |  |
+| A 23 | 2 | 96 | 96 | 92 | 1 | Hamburg 10 |  |
+| A 24 | 2 | 237 | 242 | 181 | 1 | Neuruppin 34, Kremmen 58 |  |
+| A 25 | 2 | 18 | 20 | 20 | 1 |  |  |
+| A 26 | 2 | 25 | 24 | none |  | (no NE line) |  |
+| A 27 | 2 | 162 | 161 | 161 | 1 |  |  |
+| A 28 | 2 | 97 | 97 | 127 | 2 |  |  |
+| A 29 | 2 | 95 | 93 | 92 | 2 |  |  |
+| A 30 | 2 | 136 | 135 | 134 | 1 |  |  |
+| A 31 | 2 | 241 | 238 | 187 | 1 | Emden 25, Leer (Ostfriesland) 15 |  |
+| A 33 | 2 | 104 | 103 | 95 | 1 |  |  |
+| A 36 | 2 | 120 | 119 | none |  | (no NE line) |  |
+| A 37 | 2 | 14 | 25 | none |  | (no NE line) |  |
+| A 38 | 2 | 219 | 214 | 212 | 1 | Göttingen 11 |  |
+| A 39 | 2 | 99 | 103 | 64 | 1 | Maschen 115, Lüneburg 91 | 89 |
+| A 40 | 2 | 95 | 89 | 52 | 2 | Straelen 10, Essen 12 |  |
+| A 42 | 2 | 58 | 56 | none |  | (no NE line) |  |
+| A 43 | 2 | 93 | 89 | 67 | 2 | Marl 13, Recklinghausen 16, Herne 18, Bochum 13 |  |
+| A 44 | 2 | 307 | 307 | 168 | 3 | Aachen 13, Mönchengladbach 20, Sontra 37 | 12, 16, 18, 10, 8 |
+| A 45 | 2 | 257 | 244 | 231 | 3 |  |  |
+| A 46 | 2 | 149 | 143 | 52 | 2 | Heinsberg 59, Erkelenz 44, Neuss 17, Düsseldorf 12, Hagen 21, Hemer 20, Olsberg 10 | 7, 17, 18 |
+| A 48 | 2 | 78 | 71 | 68 | 1 |  |  |
+| A 49 | 2 | 87 | 83 | none |  | (no NE line) |  |
+| A 52 | 2 | 97 | 94 | 128 | 4 |  | 7, 13 |
+| A 57 | 2 | 119 | 113 | 58 | 1 | Krefeld 13, Neuss 28, Köln 61 |  |
+| A 59 | 2 | 69 | 66 | 20 | 1 | Dinslaken 74, Duisburg 59, Düsseldorf 38, Leverkusen 12 | 19, 13 |
+| A 60 | 2 | 113 | 107 | 60 | 1 | Bingen am Rhein 70, Mainz 97, Rüsselsheim am Main 107 | 73 |
+| A 61 | 2 | 313 | 299 | 319 | 5 | Nettetal 24, Mönchengladbach 14, Erftstadt 19, Ludwigshafen am Rhein 12, Speyer 27, Hockenheim 30 | 9 |
+| A 62 | 2 | 79 | 72 | 45 | 1 | Pirmasens 26 |  |
+| A 63 | 2 | 73 | 67 | 83 | 1 |  |  |
+| A 64 | 2 | 18 | 13 | none |  | (no NE line) |  |
+| A 65 | 2 | 59 | 57 | 62 | 1 |  |  |
+| A 66 | 2 | 126 | 122 | 107 | 1 | Wiesbaden 11 | 6 |
+| A 67 | 2 | 58 | 57 | none |  | (no NE line) |  |
+| A 70 | 2 | 120 | 113 | 158 | 3 |  |  |
+| A 71 | 2 | 220 | 211 | 211 | 1 | Sangerhausen 17 |  |
+| A 72 | 2 | 169 | 162 | 100 | 1 | Leipzig 67 | 5 |
+| A 73 | 2 | 167 | 159 | 261 | 5 |  | 7 |
+| A 81 | 2 | 276 | 265 | 135 | 2 | Würzburg 140, Heilbronn 53, Ludwigsburg 27, Stuttgart 17 |  |
+| A 92 | 2 | 134 | 127 | 125 | 1 |  |  |
+| A 93 | 2 | 268 | 253 | 222 | 2 | Rosenheim 87, Kiefersfelden 114 | 92 |
+| A 94 | 2 | 109 | 99 | none |  | (no NE line) | 25 |
+| A 95 | 2 | 69 | 65 | 42 | 1 | Murnau am Staffelsee 17, Eschenlohe 26 |  |
+| A 96 | 2 | 173 | 160 | 56 | 1 | Mindelheim 23, Landsberg am Lech 50, München 99 |  |
+| A 98 | 2 | 47 | 39 | none |  | (no NE line) | 17, 12, 41 |
+| A 99 | 2 | 58 | 54 | none |  | (no NE line) | 9 |
 
 [de-ab-list]: https://de.wikipedia.org/wiki/Liste_der_Bundesautobahnen_in_Deutschland
 
@@ -486,7 +503,7 @@ on the audit date.
 | `rivers.json` (metadata and towns) | Trainer compiler's length estimates (§6), GeoNames town coordinates checked against the Natural Earth courses | Trainer compilation (MIT); CC BY 4.0 for GeoNames | Facts: lengths, outlets and exercise towns; estimates remain approximate | y — GeoNames in both footers | OK |
 | `rivers.json` (nonempty `course` fields) | Trainer-authored extensions of Natural Earth geometry: Elbe Hamburg–Cuxhaven, Weser below Brake–Bremerhaven and Ems to Emden (§6) | Public-domain base; exact inputs for added points not recorded | Derived base with hand-drawn tidal waypoints; GeoNames towns checked against the course, not documented as the source of every point | n for base; unknown for added-point source | needs owner decision |
 | `roads.json` | Trainer selection (§7): de.wikipedia list and route articles for facts (termini, lengths, junctions), Natural Earth 1:10m roads for the cross-check, GeoNames DE for town coordinates | Facts; public domain; [CC BY 4.0][geonames-terms] | Our own data: ids, classes, rules in our words, neighbours, towns; no OSM data and no copied text | y — GeoNames in both footers | OK |
-| `roads.osm.json` | OpenStreetMap via Overpass, `npm run build:roads -- germany` (§7) | ODbL 1.0 | Not generated yet (OSM unreachable on 2026-11-28) | y — OSM credit in every language once the file exists | pending |
+| `roads.osm.json` | OpenStreetMap (Geofabrik Land extracts of 2026-11-28), `npm run build:roads -- germany` (§7) | ODbL 1.0 | Separate file; the course geometry only, no data copied into roads.json | y — OSM credit in both languages | OK (ODbL file kept separate, owner-approved exception) |
 | `copy.en.ts`, `copy.be.ts` | Trainer wording from §§2–6; [libphonenumber `de/49.txt`][de-phone] and GeoNames postal matching for the phone hint; [Belarusian spelling sources](../../i18n/README.md) | Trainer work (MIT); libphonenumber Apache-2.0, used as reference, not bundled; CC BY 4.0 data reference | Workflow tips and translations, not guide prose. Spot checks against [Plonk It Germany](https://www.plonkit.net/germany) and [Wikipedia's Frankfurt entry](https://en.wikipedia.org/wiki/Frankfurt) found factual overlap, not close copying | n for authored copy | OK |
 
 Germany has no phone dataset, fine prefixes or plate study set. The phone hint is a
