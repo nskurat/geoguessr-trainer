@@ -79,6 +79,19 @@ describe('usePractice: Roads', () => {
     expect(result.current.round).toMatchObject({ current: 'a7', tries: 0, locked: false, repeats: { a7: 1 } });
   });
 
+  it('clears the previous wrong-road flash when advancing from a revealed question', () => {
+    const { result } = setup('find');
+    act(() => result.current.start(['a7', 'a5']));
+    const target = result.current.round!.current!;
+    const wrong = ['a3', 'a9', 'a1', 'a7', 'a5'].filter((id) => id !== target).slice(0, 3);
+    for (const id of wrong) act(() => result.current.tapRoad(road(id)));
+    expect(result.current.round!.locked).toBe(true);
+    expect(result.current.flash).toBe(wrong[2]);
+    act(() => result.current.tapRoad(road(target)));
+    expect(result.current.round!.current).not.toBe(target);
+    expect(result.current.flash).toBeNull();
+  });
+
   it('moves on by itself after a right tap, and the flash goes out', () => {
     vi.useFakeTimers();
     try {

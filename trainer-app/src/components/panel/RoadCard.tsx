@@ -12,12 +12,15 @@ export function ShieldBadge({ ix, road }: { ix: PanelProps['ix']; road: Pick<Roa
 
 /**
  * Where a road sits in the numbering (docs/specs/roads.md §2): its shield and network, the
- * rule that places it, its neighbours in the pattern, its ends, towns and regions, then its
+ * rules that place it, its neighbours in the pattern, its ends, towns and regions, then its
  * other numbers. All text is the data's, in the active language.
  */
 export function RoadCard({ ix, road, onSelect }: { ix: PanelProps['ix']; road: Road; onSelect: (id: string) => void }) {
   const network = ix.roadNetworkById[road.network];
-  const rule = network?.rules.find((r) => r.id === road.rules[0])?.text;
+  const rules = road.rules.flatMap((id) => {
+    const text = network?.rules.find((r) => r.id === id)?.text;
+    return text ? [{ id, text }] : [];
+  });
   const [a, b] = road.between.map((id) => ix.roadById[id]?.ref).filter((ref): ref is string => !!ref);
   const crosses = road.crosses.flatMap((id) => ix.roadById[id]?.ref ?? []);
   const townName = (id: string) => ix.roadTownById[id]?.name;
@@ -36,10 +39,15 @@ export function RoadCard({ ix, road, onSelect }: { ix: PanelProps['ix']; road: R
           <span className="mute">{network?.sign}</span>
         </p>
       </div>
-      {rule && (
+      {rules.length > 0 && (
         <p style={{ marginTop: 6 }}>
           {t('info.roadRules') + ' '}
-          {rule}
+          {rules.map((rule, i) => (
+            <span key={rule.id}>
+              {i > 0 && <br />}
+              {rule.text}
+            </span>
+          ))}
         </p>
       )}
       {a && b && <HtmlP k="info.roadBetween" params={{ a, b }} />}

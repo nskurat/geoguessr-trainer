@@ -68,6 +68,18 @@ describe('RoadCard', () => {
     expect(p.onSelect).toHaveBeenCalledWith('a5');
   });
 
+  it('shows every applicable rule in the road data order', () => {
+    for (const id of ['a14', 'a10']) {
+      const road = ix.roadById[id];
+      const expected = road.rules.map((ruleId) => ix.roadNetworkById[road.network].rules.find((rule) => rule.id === ruleId)!.text);
+      const { container, unmount } = render(<RoadCard ix={ix} road={road} onSelect={() => {}} />);
+      const card = text(container);
+      expect(expected.every((rule) => card.includes(rule))).toBe(true);
+      expect(card.indexOf(expected[0])).toBeLessThan(card.indexOf(expected[1]));
+      unmount();
+    }
+  });
+
   it('puts the former numbers last, after the other numbers', () => {
     const road = { ...ix.roadById.a7, altRefs: [{ ref: 'A 99', network: 'A', kind: 'former' as const }, ...ix.roadById.a7.altRefs!] };
     const { container } = render(<RoadCard ix={ix} road={road} onSelect={() => {}} />);

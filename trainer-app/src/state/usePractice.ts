@@ -69,6 +69,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
 
   /** `r` moved on to the next question (or to the results when none is left). */
   const advance = (r0: PracticeRound, s: Settings = settings): PracticeRound => {
+    setFlash(null);
     const r = cloneRound(r0);
     r.pending = null;
     r.guess = null;
@@ -296,4 +297,3 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
 
   return { round, flash: flash?.unit ?? null, start, next, clear, click, tapRoad, choose };
 }
-
