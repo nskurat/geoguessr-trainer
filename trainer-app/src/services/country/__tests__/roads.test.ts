@@ -202,11 +202,14 @@ describe('validateRoadFiles on broken data', () => {
 
   it('requires the OSM credit in every language when roads.osm.json exists', () => {
     const f = file();
-    const { errors } = validateRoadFiles(germany, { roads: f, osm: townCourses(f, true) });
-    expect(errors).toContain(
-      'roads.osm.json is used but copy.be.credits lacks "https://www.openstreetmap.org/copyright" (ODbL credit)',
-    );
-    expect(errors.filter((e) => e.includes('ODbL credit'))).toHaveLength(4);
+    const c = structuredClone(germany);
+    c.copy.en.credits = '';
+    c.copy.be.credits = '';
+    const { errors } = validateRoadFiles(c, { roads: f, osm: townCourses(f, true) });
+    for (const lang of ['en', 'be'] as const)
+      for (const marker of ['OpenStreetMap', 'https://www.openstreetmap.org/copyright'])
+        expect(errors).toContain(`roads.osm.json is used but copy.${lang}.credits lacks "${marker}" (ODbL credit)`);
+    expect(errors).toHaveLength(4);
   });
 
   it('flags courses outside the country and far from their termini', () => {
