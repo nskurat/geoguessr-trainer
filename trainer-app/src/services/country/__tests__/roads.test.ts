@@ -73,6 +73,12 @@ describe('the shipped Germany', () => {
     expect(shipped.roads!.roads.every((r) => r.course.length > 0)).toBe(true);
     expect(validateCountry(shipped)).toEqual({ errors: [], warnings: [] });
   });
+
+  it('rejects a road id that is another item\'s id', () => {
+    const c = structuredClone(shipped);
+    c.roads!.roads[0].id = c.departments[0].code;
+    expect(validateCountry(c).errors).toContain(`road id "${c.departments[0].code}" is also the id of another item`);
+  });
 });
 
 describe("Germany's roads.json", () => {

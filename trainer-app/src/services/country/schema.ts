@@ -494,6 +494,17 @@ function roadErrors(
   for (const d of duplicates(data.roads, (r) => r.id)) errors.push(`duplicate road id "${d}"`);
   for (const d of duplicates(data.roads, (r) => normalizeRef(r.ref))) errors.push(`duplicate road ref "${d}"`);
   for (const d of duplicates(data.towns, (t) => t.id)) errors.push(`duplicate road town id "${d}"`);
+  // Item ids share one namespace in the trainer (`nameOf`): a road id must not be another item's.
+  const otherIds = new Set<string>([
+    ...country.departments.map((d) => d.code),
+    ...(country.regions ?? []).map((r) => r.key),
+    ...country.cities.map((c) => c.id),
+    ...country.rivers.rivers.map((r) => r.id),
+    ...country.rivers.towns.map((t) => t.id),
+    ...country.namePatterns.map((p) => p.id),
+    ...country.namePatterns.flatMap((p) => p.towns.map((t) => t.id)),
+  ]);
+  for (const id of roadIds) if (otherIds.has(id)) errors.push(`road id "${id}" is also the id of another item`);
   for (const n of data.networks)
     for (const d of duplicates(n.rules, (r) => r.id)) errors.push(`network ${n.id} has duplicate rule "${d}"`);
 

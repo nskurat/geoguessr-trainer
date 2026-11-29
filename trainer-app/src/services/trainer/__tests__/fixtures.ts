@@ -1,4 +1,5 @@
 import { france } from '../../../data/france';
+import { germany } from '../../../data/germany';
 import { poland } from '../../../data/poland';
 import { indexCountry, type CountryIndex } from '../../country/countryIndex';
 import { DEFAULT_SETTINGS, type Settings } from '../../practice/settings';
@@ -7,6 +8,7 @@ import type { MapState } from '../mapState';
 
 export const fr = indexCountry(france, 'en');
 export const pl = indexCountry(poland, 'en');
+export const de = indexCountry(germany, 'en');
 
 /** Fake department boxes: a 10×10 square around each department's seat, in degrees ×10. */
 export function fakeBoxes(ix: CountryIndex): Record<string, Box> {
