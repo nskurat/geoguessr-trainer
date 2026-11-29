@@ -2,6 +2,7 @@
 import { codesShown } from './items';
 import { OUTCOME_COLORS, learnPattern } from './mapStyle';
 import type { MapState } from './mapState';
+import { revealed } from './round';
 
 /** Learn-mode department labels: numbers when zoomed out, names when zoomed in (where codes are shown). */
 export function departmentLabelMode(s: MapState): 'off' | 'name' | 'num' {
@@ -11,7 +12,8 @@ export function departmentLabelMode(s: MapState): 'off' | 'name' | 'num' {
   return settings.labels;
 }
 
-const shown = (s: MapState, u: string) => !!s.round && s.round.shown[u] != null;
+/** Whether the map shows the item's practice outcome (see `revealed`). */
+const shown = (s: MapState, u: string) => !!s.round && revealed(s.round, u);
 
 /** A department's label text, or null when hidden. */
 export function departmentLabel(s: MapState, code: string): string | null {

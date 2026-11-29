@@ -82,6 +82,20 @@ export function medianSeconds(times: readonly number[]): number {
   return Math.max(1, Math.round(ms / 1000));
 }
 
+/**
+ * Whether the map may show an item's latest outcome (its colour, label and dot). A missed
+ * item that is still due (the question asked now, or queued for a retry) stays hidden so the
+ * retry is a real question; only the answer just given shows, until the round moves on.
+ * Items finished for the round (right first time, answered on a retry, or out of repeats)
+ * show as they ended.
+ */
+export function revealed(r: Pick<PracticeRound, 'shown' | 'queue' | 'current' | 'last' | 'waiting'>, u: string): boolean {
+  if (r.shown[u] == null) return false;
+  // Name and distance answers keep `current` and set `waiting`; a tap on the map clears `current`.
+  const justAnswered = r.current === u ? r.waiting : r.current === null && r.last === u;
+  return justAnswered || (r.current !== u && !r.queue.includes(u));
+}
+
 /** A copy to change: `recordOutcome` updates a round in place. */
 export const cloneRound = (r: PracticeRound): PracticeRound => ({
   ...r,

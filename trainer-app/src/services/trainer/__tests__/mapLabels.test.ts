@@ -10,10 +10,8 @@ import {
   riverTownStyle,
 } from '../mapLabels';
 import { OUTCOME_COLORS, riverStyle } from '../mapStyle';
-import { newPracticeRound } from '../round';
-import { de, fr, pl, stateOf } from './fixtures';
-
-const roundOf = (items: string[], patch = {}) => ({ ...newPracticeRound(1, items, () => 0), ...patch });
+import type { PracticeRound } from '../round';
+import { de, fr, pl, retryStages, roundOf, stateOf } from './fixtures';
 
 describe('labels', () => {
   it('switches department labels from numbers to names when zoomed in', () => {
@@ -139,5 +137,99 @@ describe('labels in practice', () => {
     expect(nameTownShown(stateOf(pl, { settings: s, round: waiting }), t.id)).toBe(true);
     expect(nameTownShown(stateOf(pl, { settings: s, round: asking }), t.id)).toBe(false);
     expect(learnRiver(stateOf(fr, { settings: { set: 'riv', mode: 'practice' } }))).toBeNull();
+  });
+});
+
+describe('a missed item that is due again', () => {
+  const [r0, r1, r2, r3, r4] = fr.rivers.map((r) => r.id);
+  const [t0, t1, t2, t3, t4] = fr.riverTowns.map((t) => t.id);
+  const [c0, c1, c2, c3, c4] = fr.cities.map((c) => c.id);
+  const dep = retryStages('29', ['56', '22', '35', '44']);
+  const region = retryStages('BRE', ['IDF', 'PAC', 'OCC', 'NOR']);
+  const river = retryStages(r0, [r1, r2, r3, r4]);
+  const town = retryStages(t0, [t1, t2, t3, t4]);
+  const city = retryStages(c0, [c1, c2, c3, c4]);
+
+  /** The moments, in order: answer on screen, moved on, asked again, answer on the retry, finished, out of repeats. */
+  const tapped = (x: ReturnType<typeof retryStages>) => [x.missedTap, x.movedOn, x.retry, x.rightTap, x.finished, x.outOfRepeats];
+  const chosen = (x: ReturnType<typeof retryStages>) => [x.missedWait, x.movedOn, x.retry, x.rightWait, x.finished, x.outOfRepeats];
+  const set = { mode: 'practice' as const };
+
+  it('labels a department only for its answer on screen and once finished (find on map)', () => {
+    const label = (round: PracticeRound) => departmentLabel(stateOf(fr, { settings: { ...set, set: 'dep', kind: 'find' }, round }), '29');
+    expect(tapped(dep).map(label)).toEqual(['29 Finistère', null, null, '29 Finistère', '29 Finistère', '29 Finistère']);
+  });
+
+  it('does not write the name on a department asked again (name it)', () => {
+    const label = (round: PracticeRound) => departmentLabel(stateOf(fr, { settings: { ...set, set: 'dep', kind: 'name' }, round }), '29');
+    expect(chosen(dep).map(label)).toEqual(['29 Finistère', null, null, '29 Finistère', '29 Finistère', '29 Finistère']);
+  });
+
+  it('labels a region only for its answer on screen and once finished', () => {
+    for (const kind of ['find', 'name'] as const) {
+      const shown = (round: PracticeRound) => regionLabelShown(stateOf(fr, { settings: { ...set, set: 'reg', kind }, round }), 'BRE');
+      expect((kind === 'find' ? tapped(region) : chosen(region)).map(shown)).toEqual([true, false, false, true, true, true]);
+    }
+  });
+
+  it('labels a river only for its answer on screen and once finished', () => {
+    for (const kind of ['find', 'name'] as const) {
+      const shown = (round: PracticeRound) => riverLabelShown(stateOf(fr, { settings: { ...set, set: 'riv', kind }, round }), r0);
+      expect((kind === 'find' ? tapped(river) : chosen(river)).map(shown)).toEqual([true, false, false, true, true, true]);
+    }
+  });
+
+  it('draws a river town again only once finished (place the town)', () => {
+    const look = (round: PracticeRound) => riverTownStyle(stateOf(fr, { settings: { ...set, set: 'riv', kind: 'town' }, round }), t0);
+    const hidden = { show: false, fill: '' };
+    expect(chosen(town).map(look)).toEqual([
+      // The placed town is drawn by the distance mark meanwhile.
+      { show: false, fill: OUTCOME_COLORS[3] },
+      hidden,
+      hidden,
+      { show: false, fill: OUTCOME_COLORS[0] },
+      { show: true, fill: OUTCOME_COLORS[0] },
+      { show: true, fill: OUTCOME_COLORS[3] },
+    ]);
+  });
+
+  it('takes the dot, name and colour of a missed city off the map until it is finished (find by distance)', () => {
+    const look = (round: PracticeRound) => cityStyle(stateOf(fr, { settings: { ...set, set: 'city', kind: 'find' }, round }), c0);
+    const none = { dot: false, text: false, big: false, pulse: false, fill: '' };
+    expect(chosen(city).map(look)).toEqual([
+      { ...none, dot: true },
+      none,
+      none,
+      { ...none, dot: true },
+      { ...none, dot: true, text: true, fill: OUTCOME_COLORS[0] },
+      { ...none, dot: true, text: true, fill: OUTCOME_COLORS[3] },
+    ]);
+    expect(look(city.rightFirst)).toMatchObject({ dot: true, text: true, fill: OUTCOME_COLORS[0] });
+  });
+
+  it('keeps the dot of a missed city plain until it is finished (click the dot)', () => {
+    const look = (round: PracticeRound) => cityStyle(stateOf(fr, { settings: { ...set, set: 'city', kind: 'dot' }, round }), c0);
+    const plain = { dot: true, text: false, big: false, pulse: false, fill: '' };
+    expect(tapped(city).map(look)).toEqual([
+      { ...plain, text: true, fill: OUTCOME_COLORS[3] },
+      plain,
+      plain,
+      { ...plain, text: true, fill: OUTCOME_COLORS[0] },
+      { ...plain, text: true, fill: OUTCOME_COLORS[0] },
+      { ...plain, text: true, fill: OUTCOME_COLORS[3] },
+    ]);
+  });
+
+  it('shows a missed city only as the blue asked dot until it is finished (name it)', () => {
+    const look = (round: PracticeRound) => cityStyle(stateOf(fr, { settings: { ...set, set: 'city', kind: 'name' }, round }), c0);
+    const asked = { dot: true, text: false, big: true, pulse: false, fill: 'var(--blue)' };
+    expect(chosen(city).map(look)).toEqual([
+      asked,
+      { dot: false, text: false, big: false, pulse: false, fill: '' },
+      asked,
+      asked,
+      { dot: true, text: true, big: false, pulse: false, fill: OUTCOME_COLORS[0] },
+      { dot: true, text: true, big: false, pulse: false, fill: OUTCOME_COLORS[3] },
+    ]);
   });
 });
