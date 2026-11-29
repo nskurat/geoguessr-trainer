@@ -1,4 +1,5 @@
-import type { City, Country, Department, LatLon, NamePattern, Region } from '../../types/geo';
+import type { City, Country, Department, LatLon, NamePattern, Region, RoadCourses, RoadsFile } from '../../types/geo';
+import { joinRoads } from '../../services/country/roads';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyEn } from './copy.en';
@@ -9,11 +10,15 @@ import namePatterns from './placeNames.json';
 import regions from './regions.json';
 import riverCourses from './riverCourses.json';
 import rivers from './rivers.json';
+import roads from './roads.json';
+import roadCourses from './roads.osm.json';
 
 /*
  * Germany. State outlines and river courses: Natural Earth 1:10m (public domain), built
  * by `npm run build:outline -- germany`. Town coordinates: GeoNames (CC BY 4.0). Facts,
  * sources and confidence notes: RESEARCH.md. `npm run validate:data` checks this data.
+ * Roads: our own data in roads.json, the Autobahn courses from OpenStreetMap (ODbL) in
+ * roads.osm.json, joined in memory only; build with `npm run build:roads -- germany`.
  * No phone set: area-code zones cut across state borders (see RESEARCH.md). The four
  * macro-regions are an Area filter only, not a study set (RESEARCH.md §4).
  */
@@ -22,7 +27,7 @@ const courses: Record<string, number[][]> = riverCourses;
 export const germany: Country = {
   id: 'germany',
   name: 'Germany',
-  sets: ['dep', 'city', 'riv', 'nom'],
+  sets: ['dep', 'city', 'riv', 'nom', 'road'],
   departmentCodes: 'hidden',
   projectionRefLat: outline.refLat,
   // Brandenburg surrounds Berlin, so its bounding-box centre falls on Berlin.
@@ -42,6 +47,7 @@ export const germany: Country = {
     })),
     towns: rivers.towns,
   },
+  roads: joinRoads(roads as RoadsFile, roadCourses as unknown as RoadCourses),
   locator,
   copy: { en: copyEn, be: copyBe },
 };

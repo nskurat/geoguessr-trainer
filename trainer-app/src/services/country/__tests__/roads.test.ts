@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { germany } from '../../../data/germany';
+import { germany as shipped } from '../../../data/germany';
 import roadsJson from '../../../data/germany/roads.json';
 import type { Country, RoadCourses, RoadsFile } from '../../../types/geo';
 import { joinRoads, normalizeRef, osmRefMatches, refMatchesRoad, splitRefs } from '../roads';
 import { validateCountry, validateRoadFiles } from '../schema';
+
+/** Germany before it offered the Roads set: no roads in the country, so the road files are checked on their own. */
+const germany: Country = { ...shipped, sets: shipped.sets.filter((x) => x !== 'road'), roads: undefined };
 
 const file = (): RoadsFile => structuredClone(roadsJson) as RoadsFile;
 
@@ -61,6 +64,14 @@ describe('several numbers per road', () => {
     expect(osmRefMatches('E 45', a7)).toBe(true);
     expect(osmRefMatches('A 7;E 99', a7)).toBe(true);
     expect(osmRefMatches('A 70;E 99', a7)).toBe(false);
+  });
+});
+
+describe('the shipped Germany', () => {
+  it('offers the Roads set with its OSM courses and validates clean', () => {
+    expect(shipped.sets).toContain('road');
+    expect(shipped.roads!.roads.every((r) => r.course.length > 0)).toBe(true);
+    expect(validateCountry(shipped)).toEqual({ errors: [], warnings: [] });
   });
 });
 
