@@ -88,6 +88,11 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | Poland | Польшча (fem.: «Уся Польшча») | Hunspell be-official: Польшча |
 | voivodeship | ваяводства (н.), мн. ваяводствы, Р. мн. ваяводстваў | Hunspell be-official: ваяводства, ваяводствы, and the -ў genitive ending (ваяводстваў); neuter, so the nominative serves as the accusative in `{term}` strings |
 | seat (of a voivodeship) | цэнтр | usage for administrative centres, as in «адміністрацыйны цэнтр» above |
+| Guatemala | Гватэмала (fem.: «Уся Гватэмала») | be.wikipedia article «Гватэмала» (checked 2026-11-29) |
+| department (Guatemala) | дэпартамент, as for France | be.wikipedia «Гватэмала»: «Падзяляецца на 22 дэпартамента» (checked 2026-11-29) |
+| Caribbean Sea, Gulf of Mexico | Карыбскае мора, Мексіканскі заліў | be.wikipedia article titles (checked 2026-11-29) |
+| Honduras, Mexico (river mouths, borders) | Гандурас (Гандурасам), Мексіка (праз Мексіку) | be.wikipedia «Гандурас», «Мексіка»; the Gulf of Honduras has no be.wikipedia article, so the Motagua's mouth is described as «каля мяжы з Гандурасам» |
+| river names (Motagua, Polochic, Usumacinta…), lakes | kept in Latin script and undeclined, like place names: «возера Izabal», «Usumacinta, які ўтвараецца пры зліцці з Pasión» | no checkable Belarusian forms; avoids declining names |
 | plates start with | нумарныя знакі пачынаюцца з | own wording; нумарны знак is the Belarusian term for a licence plate (spelling only, web blocked) |
 | Baltic Sea, Black Sea | Балтыйскае мора, Чорнае мора | Hunspell be-official (spelling only; article titles not re-checked, web blocked) |
 | German regions (Altbayern, Ostfriesland, Pfalz, Harz…) | kept in German, like place names | no checkable Belarusian forms (not in the dictionary, web blocked) |

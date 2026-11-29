@@ -24,6 +24,7 @@ export const guatemala: Country = {
   name: 'Guatemala',
   sets: ['dep', 'city', 'riv'],
   departmentCodes: 'hidden',
+  departmentLabelOffsets: { CM: { dx: 4, dy: -16 }, GU: { dx: 8, dy: -14 }, SA: { dy: 10 } },
   projectionRefLat: outline.refLat,
   outline: { viewBox: outline.viewBox, locations: outline.locations, affine: outline.affine },
   regions: regions as Region[],
