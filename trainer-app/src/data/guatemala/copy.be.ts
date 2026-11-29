@@ -11,6 +11,7 @@ const caribbean = 'Карыбскае мора';
 
 export const copyBe: CountryCopy = {
   countryName: 'Гватэмала',
+  area: 'Цэнтральная Амерыка',
   subtitle: 'Дэпартаменты, гарады і рэкі: вывучыце іх, а потым трэніруйцеся, пакуль не запомніце.',
   setLabels: {
     dep: 'Дэпартаменты',

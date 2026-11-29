@@ -10,6 +10,7 @@ const northSea = 'Паўночнае мора';
 
 export const copyBe: CountryCopy = {
   countryName: 'Германія',
+  area: 'Еўропа',
   subtitle:
     'Землі, гарады, рэкі і заканчэнні назваў: вывучыце іх, а потым трэніруйцеся, пакуль не запомніце.',
   setLabels: {

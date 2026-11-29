@@ -285,10 +285,24 @@ export interface DataText {
   roads?: Record<string, { name: string }>;
 }
 
+/**
+ * The picker's locator map (`locator.json`, `npm run build:locator`): the country in a fixed
+ * frame of its continent, as two path strings in `viewBox` units. English `area` names the frame.
+ */
+export interface Locator {
+  source: string;
+  area: string;
+  viewBox: string;
+  neighbours: string;
+  country: string;
+}
+
 /** Interface text that depends on the country, in one language. */
 export interface CountryCopy {
   /** The country's name in this language (exonym), for the title and picker. */
   countryName: string;
+  /** The area the locator map shows ("Europe"), in this language; required exactly when the country has a locator. */
+  area?: string;
   /** One sentence under the title. */
   subtitle: string;
   /** Button label and heading of each enabled study set. */
@@ -346,6 +360,8 @@ export interface Country {
   rivers: RiverData;
   /** Numbered roads; required when `sets` includes `road`. */
   roads?: RoadData;
+  /** The locator map beside the country picker. */
+  locator?: Locator;
   /** Interface text per language (`data/<country>/copy.<lang>.ts`); every language is required. */
   copy: Record<Lang, CountryCopy>;
 }

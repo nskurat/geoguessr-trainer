@@ -3,6 +3,7 @@ import type { CountryCopy } from '../../types/geo';
 /** Peru's interface text in English (the source language). */
 export const copyEn: CountryCopy = {
   countryName: 'Peru',
+  area: 'South America',
   subtitle:
     'Regions, cities, landline area codes and river valleys: learn them, then drill until they stick.',
   setLabels: {

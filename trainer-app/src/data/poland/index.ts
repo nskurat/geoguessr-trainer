@@ -3,6 +3,7 @@ import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyEn } from './copy.en';
 import departments from './departments.json';
+import locator from './locator.json';
 import outline from './outline.json';
 import namePatterns from './placeNames.json';
 import riverCourses from './riverCourses.json';
@@ -37,5 +38,6 @@ export const poland: Country = {
     })),
     towns: rivers.towns,
   },
+  locator,
   copy: { en: copyEn, be: copyBe },
 };

@@ -3,6 +3,7 @@ import type { CountryCopy } from '../../types/geo';
 /** Germany's interface text in English (the source language). */
 export const copyEn: CountryCopy = {
   countryName: 'Germany',
+  area: 'Europe',
   subtitle:
     'States, cities, rivers and place-name endings: learn them, then drill until they stick.',
   setLabels: {

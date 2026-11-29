@@ -160,6 +160,27 @@ label.l {
   align-items: center;
   gap: 6px;
 }
+/* The locator map (an image): left of the "Country" label on desktop, between the two
+   pickers in the phone row (the 600 px query). */
+.locator {
+  order: -1;
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 48px;
+  background: var(--sea);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.locator .lo-nb {
+  fill: var(--land);
+  stroke: var(--line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.locator .lo-me {
+  fill: var(--blue);
+}
 .country-flag {
   width: 20px;
   height: 15px;
@@ -607,6 +628,11 @@ kbd {
   .prefs {
     justify-content: space-between;
   }
+  .locator {
+    order: 0;
+    width: 44px;
+    height: 36px;
+  }
   .prefs .l > span {
     position: absolute;
     width: 1px;
@@ -665,5 +691,10 @@ kbd {
   }
   .seg button {
     padding: 0 11px;
+  }
+}
+@media print {
+  .locator {
+    display: none;
   }
 }
