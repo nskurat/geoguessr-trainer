@@ -202,6 +202,50 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Katowice', lat: 50.264, lon: 19.024, id: 'SL' },
     ],
   },
+  guatemala: {
+    adm0: 'GTM',
+    isoPrefix: 'GT-',
+    // NE spells it "Quezaltenango"; the department and the city are Quetzaltenango.
+    nameOverrides: { Quezaltenango: 'Quetzaltenango' },
+    expectedUnits: 22,
+    // The 10m centerlines have only the Motagua, Chixoy/Salinas, Usumacinta and Cuilco; the
+    // North America supplement has the Polochic, Pasión, Paz and the lower Dulce.
+    extraRiverLayers: ['rivers_north_america'],
+    rivers: [
+      { key: 'Motagua', ne: 'Motagua', mouth: [15.73, -88.22] },
+      // NE's Polochic runs on through Lake Izabal and El Golfete: cut at the lake (the
+      // Polochic enters Lake Izabal near 15.47, -89.37).
+      { key: 'Polochic', ne: 'Polochic', mouth: [15.73, -88.9], to: [15.46, -89.37] },
+      // NE's "Chixoy" is the Río Negro and Chixoy; the Salinas is its lowest stretch, on the
+      // Mexican border, down to the confluence with the Pasión that forms the Usumacinta.
+      { key: 'Chixoy', ne: ['Chixoy', 'Rio Salinas'], mouth: [18.4, -92.7], to: [16.469, -90.54] },
+      { key: 'La Pasión', ne: 'Pasión', mouth: [16.48, -90.54] },
+      // NE's Salinas line continues downstream of the confluence into the Usumacinta.
+      { key: 'Usumacinta', ne: ['Chixoy', 'Rio Salinas', 'Usumacinta'], mouth: [18.4, -92.7], from: [16.469, -90.54] },
+      { key: 'Paz', ne: 'Paz', mouth: [13.77, -90.1] },
+    ],
+    // Pacific-slope and Verapaces rivers that Natural Earth 1:10m does not draw. The Dulce is
+    // stitched by hand in rivers.json from NE's Polochic line (it carries the lake and El
+    // Golfete) and its short "Dulce" piece, which cannot be selected by name: an Argentine
+    // river has the same name.
+    missingRivers: ['Samalá', 'Suchiate', 'Cahabón'],
+    checks: [
+      { name: 'Ciudad de Guatemala', lat: 14.634, lon: -90.507, id: 'GU' },
+      { name: 'Villa Nueva', lat: 14.525, lon: -90.585, id: 'GU' },
+      { name: 'Antigua Guatemala', lat: 14.557, lon: -90.733, id: 'SA' },
+      { name: 'Chimaltenango', lat: 14.659, lon: -90.822, id: 'CM' },
+      { name: 'Quetzaltenango', lat: 14.845, lon: -91.523, id: 'QZ' },
+      { name: 'Cobán', lat: 15.47, lon: -90.375, id: 'AV' },
+      { name: 'Salamá', lat: 15.102, lon: -90.319, id: 'BV' },
+      { name: 'Flores', lat: 16.923, lon: -89.899, id: 'PE' },
+      { name: 'Puerto Barrios', lat: 15.727, lon: -88.598, id: 'IZ' },
+      { name: 'Escuintla', lat: 14.301, lon: -90.788, id: 'ES' },
+      { name: 'Guastatoya', lat: 14.854, lon: -90.07, id: 'PR' },
+      { name: 'Chiquimula', lat: 14.801, lon: -89.546, id: 'CQ' },
+      { name: 'Huehuetenango', lat: 15.321, lon: -91.47, id: 'HU' },
+      { name: 'Panajachel', lat: 14.742, lon: -91.157, id: 'SO' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');

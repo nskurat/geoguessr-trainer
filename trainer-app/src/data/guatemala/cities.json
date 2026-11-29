@@ -1,0 +1,650 @@
+[
+  {
+    "id": "c0",
+    "name": "Cobán",
+    "code": "AV",
+    "lat": 15.47,
+    "lon": -90.375,
+    "tier": 1
+  },
+  {
+    "id": "c1",
+    "name": "Salamá",
+    "code": "BV",
+    "lat": 15.102,
+    "lon": -90.319,
+    "tier": 1
+  },
+  {
+    "id": "c2",
+    "name": "Chimaltenango",
+    "code": "CM",
+    "lat": 14.659,
+    "lon": -90.822,
+    "tier": 1
+  },
+  {
+    "id": "c3",
+    "name": "Chiquimula",
+    "code": "CQ",
+    "lat": 14.801,
+    "lon": -89.546,
+    "tier": 1
+  },
+  {
+    "id": "c4",
+    "name": "Guastatoya",
+    "code": "PR",
+    "lat": 14.854,
+    "lon": -90.07,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Escuintla",
+    "code": "ES",
+    "lat": 14.301,
+    "lon": -90.788,
+    "tier": 1
+  },
+  {
+    "id": "c6",
+    "name": "Ciudad de Guatemala",
+    "code": "GU",
+    "lat": 14.641,
+    "lon": -90.513,
+    "tier": 1
+  },
+  {
+    "id": "c7",
+    "name": "Huehuetenango",
+    "code": "HU",
+    "lat": 15.321,
+    "lon": -91.47,
+    "tier": 1
+  },
+  {
+    "id": "c8",
+    "name": "Puerto Barrios",
+    "code": "IZ",
+    "lat": 15.727,
+    "lon": -88.598,
+    "tier": 1
+  },
+  {
+    "id": "c9",
+    "name": "Jalapa",
+    "code": "JA",
+    "lat": 14.635,
+    "lon": -89.991,
+    "tier": 1
+  },
+  {
+    "id": "c10",
+    "name": "Jutiapa",
+    "code": "JU",
+    "lat": 14.285,
+    "lon": -89.888,
+    "tier": 1
+  },
+  {
+    "id": "c11",
+    "name": "Flores",
+    "code": "PE",
+    "lat": 16.923,
+    "lon": -89.899,
+    "tier": 1
+  },
+  {
+    "id": "c12",
+    "name": "Quetzaltenango",
+    "code": "QZ",
+    "lat": 14.845,
+    "lon": -91.523,
+    "tier": 1
+  },
+  {
+    "id": "c13",
+    "name": "Santa Cruz del Quiché",
+    "code": "QC",
+    "lat": 15.03,
+    "lon": -91.149,
+    "tier": 1
+  },
+  {
+    "id": "c14",
+    "name": "Retalhuleu",
+    "code": "RE",
+    "lat": 14.536,
+    "lon": -91.678,
+    "tier": 1
+  },
+  {
+    "id": "c15",
+    "name": "Antigua Guatemala",
+    "code": "SA",
+    "lat": 14.556,
+    "lon": -90.733,
+    "tier": 1
+  },
+  {
+    "id": "c16",
+    "name": "San Marcos",
+    "code": "SM",
+    "lat": 14.964,
+    "lon": -91.795,
+    "tier": 1
+  },
+  {
+    "id": "c17",
+    "name": "Cuilapa",
+    "code": "SR",
+    "lat": 14.275,
+    "lon": -90.299,
+    "tier": 1
+  },
+  {
+    "id": "c18",
+    "name": "Sololá",
+    "code": "SO",
+    "lat": 14.771,
+    "lon": -91.183,
+    "tier": 1
+  },
+  {
+    "id": "c19",
+    "name": "Mazatenango",
+    "code": "SU",
+    "lat": 14.534,
+    "lon": -91.503,
+    "tier": 1
+  },
+  {
+    "id": "c20",
+    "name": "Totonicapán",
+    "code": "TO",
+    "lat": 14.912,
+    "lon": -91.361,
+    "tier": 1
+  },
+  {
+    "id": "c21",
+    "name": "Zacapa",
+    "code": "ZA",
+    "lat": 14.969,
+    "lon": -89.527,
+    "tier": 1
+  },
+  {
+    "id": "c22",
+    "name": "Mixco",
+    "code": "GU",
+    "lat": 14.631,
+    "lon": -90.607,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Villa Nueva",
+    "code": "GU",
+    "lat": 14.525,
+    "lon": -90.585,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Amatitlán",
+    "code": "GU",
+    "lat": 14.477,
+    "lon": -90.635,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "San Lucas Sacatepéquez",
+    "code": "SA",
+    "lat": 14.611,
+    "lon": -90.657,
+    "tier": 2
+  },
+  {
+    "id": "c26",
+    "name": "Sanarate",
+    "code": "PR",
+    "lat": 14.788,
+    "lon": -90.199,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Tecpán Guatemala",
+    "code": "CM",
+    "lat": 14.762,
+    "lon": -90.992,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Nahualá",
+    "code": "SO",
+    "lat": 14.843,
+    "lon": -91.318,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Panajachel",
+    "code": "SO",
+    "lat": 14.742,
+    "lon": -91.157,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Santiago Atitlán",
+    "code": "SO",
+    "lat": 14.638,
+    "lon": -91.229,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "San Pedro La Laguna",
+    "code": "SO",
+    "lat": 14.693,
+    "lon": -91.272,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "San Lucas Tolimán",
+    "code": "SO",
+    "lat": 14.595,
+    "lon": -91.147,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Chichicastenango",
+    "code": "QC",
+    "lat": 14.943,
+    "lon": -91.111,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Nebaj",
+    "code": "QC",
+    "lat": 15.406,
+    "lon": -91.147,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Playa Grande",
+    "code": "QC",
+    "lat": 15.986,
+    "lon": -90.773,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Zunil",
+    "code": "QZ",
+    "lat": 14.785,
+    "lon": -91.483,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Coatepeque",
+    "code": "QZ",
+    "lat": 14.704,
+    "lon": -91.864,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Momostenango",
+    "code": "TO",
+    "lat": 15.044,
+    "lon": -91.409,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "San Francisco El Alto",
+    "code": "TO",
+    "lat": 14.945,
+    "lon": -91.443,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Malacatán",
+    "code": "SM",
+    "lat": 14.911,
+    "lon": -92.058,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Ciudad Tecún Umán",
+    "code": "SM",
+    "lat": 14.677,
+    "lon": -92.14,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "San Pedro Sacatepéquez",
+    "code": "SM",
+    "lat": 14.968,
+    "lon": -91.762,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "La Mesilla",
+    "code": "HU",
+    "lat": 15.641,
+    "lon": -91.982,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Chiantla",
+    "code": "HU",
+    "lat": 15.355,
+    "lon": -91.458,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Jacaltenango",
+    "code": "HU",
+    "lat": 15.667,
+    "lon": -91.712,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Todos Santos Cuchumatán",
+    "code": "HU",
+    "lat": 15.508,
+    "lon": -91.604,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Santa Lucía Cotzumalguapa",
+    "code": "ES",
+    "lat": 14.335,
+    "lon": -91.023,
+    "tier": 2
+  },
+  {
+    "id": "c48",
+    "name": "Masagua",
+    "code": "ES",
+    "lat": 14.203,
+    "lon": -90.848,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Puerto San José",
+    "code": "ES",
+    "lat": 13.922,
+    "lon": -90.819,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Tiquisate",
+    "code": "ES",
+    "lat": 14.284,
+    "lon": -91.361,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "La Gomera",
+    "code": "ES",
+    "lat": 14.082,
+    "lon": -91.054,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Champerico",
+    "code": "RE",
+    "lat": 14.292,
+    "lon": -91.913,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Barberena",
+    "code": "SR",
+    "lat": 14.307,
+    "lon": -90.362,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Chiquimulilla",
+    "code": "SR",
+    "lat": 14.084,
+    "lon": -90.385,
+    "tier": 2
+  },
+  {
+    "id": "c55",
+    "name": "Jalpatagua",
+    "code": "JU",
+    "lat": 14.137,
+    "lon": -90.009,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Asunción Mita",
+    "code": "JU",
+    "lat": 14.334,
+    "lon": -89.711,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Esquipulas",
+    "code": "CQ",
+    "lat": 14.566,
+    "lon": -89.352,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Río Hondo",
+    "code": "ZA",
+    "lat": 15.045,
+    "lon": -89.585,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Gualán",
+    "code": "ZA",
+    "lat": 15.12,
+    "lon": -89.357,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Morales",
+    "code": "IZ",
+    "lat": 15.472,
+    "lon": -88.841,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Los Amates",
+    "code": "IZ",
+    "lat": 15.256,
+    "lon": -89.097,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Livingston",
+    "code": "IZ",
+    "lat": 15.828,
+    "lon": -88.75,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "El Estor",
+    "code": "IZ",
+    "lat": 15.532,
+    "lon": -89.331,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Río Dulce",
+    "code": "IZ",
+    "lat": 15.653,
+    "lon": -88.997,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "San Pedro Carchá",
+    "code": "AV",
+    "lat": 15.477,
+    "lon": -90.311,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "San Juan Chamelco",
+    "code": "AV",
+    "lat": 15.424,
+    "lon": -90.33,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Tactic",
+    "code": "AV",
+    "lat": 15.322,
+    "lon": -90.354,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Santa Cruz Verapaz",
+    "code": "AV",
+    "lat": 15.373,
+    "lon": -90.429,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Purulhá",
+    "code": "BV",
+    "lat": 15.236,
+    "lon": -90.236,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Rabinal",
+    "code": "BV",
+    "lat": 15.085,
+    "lon": -90.493,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Panzós",
+    "code": "AV",
+    "lat": 15.399,
+    "lon": -89.641,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Lanquín",
+    "code": "AV",
+    "lat": 15.576,
+    "lon": -89.981,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Chisec",
+    "code": "AV",
+    "lat": 15.813,
+    "lon": -90.289,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Fray Bartolomé de Las Casas",
+    "code": "AV",
+    "lat": 15.805,
+    "lon": -89.861,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "San Benito",
+    "code": "PE",
+    "lat": 16.917,
+    "lon": -89.919,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Poptún",
+    "code": "PE",
+    "lat": 16.331,
+    "lon": -89.417,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "Sayaxché",
+    "code": "PE",
+    "lat": 16.524,
+    "lon": -90.188,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "La Libertad",
+    "code": "PE",
+    "lat": 16.788,
+    "lon": -90.117,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Melchor de Mencos",
+    "code": "PE",
+    "lat": 17.066,
+    "lon": -89.152,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Santa Cruz Barillas",
+    "code": "HU",
+    "lat": 15.804,
+    "lon": -91.316,
+    "tier": 2
+  }
+]

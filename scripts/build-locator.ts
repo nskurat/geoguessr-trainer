@@ -36,6 +36,7 @@ interface Frame {
 
 const EUROPE: Frame = { area: 'Europe', lon: [-12, 36], lat: 50 };
 const SOUTH_AMERICA: Frame = { area: 'South America', lon: [-94, -30], lat: -16 };
+const CENTRAL_AMERICA: Frame = { area: 'Central America', lon: [-98, -78], lat: 15 };
 
 /** Country id → Natural Earth ISO_A3 and frame. */
 const FRAMES: Record<string, { iso: string; frame: Frame }> = {
@@ -43,6 +44,7 @@ const FRAMES: Record<string, { iso: string; frame: Frame }> = {
   germany: { iso: 'DEU', frame: EUROPE },
   poland: { iso: 'POL', frame: EUROPE },
   peru: { iso: 'PER', frame: SOUTH_AMERICA },
+  guatemala: { iso: 'GTM', frame: CENTRAL_AMERICA },
 };
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));

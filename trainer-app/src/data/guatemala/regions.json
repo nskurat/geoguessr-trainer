@@ -1,0 +1,44 @@
+[
+  {
+    "key": "ALO",
+    "name": "Altiplano occidental",
+    "capital": "Quetzaltenango",
+    "hue": 210,
+    "codes": ["HU", "QC", "TO", "QZ", "SO", "SM"]
+  },
+  {
+    "key": "ALC",
+    "name": "Altiplano central",
+    "capital": "Ciudad de Guatemala",
+    "hue": 280,
+    "codes": ["GU", "SA", "CM"]
+  },
+  {
+    "key": "COS",
+    "name": "Costa Sur",
+    "capital": "Escuintla",
+    "hue": 30,
+    "codes": ["ES", "SR", "SU", "RE"]
+  },
+  {
+    "key": "ORI",
+    "name": "Oriente",
+    "capital": "Chiquimula",
+    "hue": 350,
+    "codes": ["PR", "ZA", "CQ", "JA", "JU"]
+  },
+  {
+    "key": "NOR",
+    "name": "Verapaces e Izabal",
+    "capital": "Cobán",
+    "hue": 105,
+    "codes": ["AV", "BV", "IZ"]
+  },
+  {
+    "key": "PET",
+    "name": "Petén",
+    "capital": "Flores",
+    "hue": 175,
+    "codes": ["PE"]
+  }
+]

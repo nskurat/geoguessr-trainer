@@ -49,6 +49,19 @@ out of scope you notice as a short entry: what, where, why.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The
   GeoGuessr signals and the river lengths in its RESEARCH.md / rivers.json were written
   while the web was blocked and should be re-checked against plonkit and Wikipedia.
+- Guatemala (see `data/guatemala/RESEARCH.md`): **roads** — CA-1 / CA-2 / CA-9 / CA-13 and
+  kilometre markers from the capital are candidates for the `road` set after the Germany pilot
+  (roads spec, owner decision 9); do not build them before that. **Signals the engine can't
+  express yet** (feed the visual-meta spec): landscape zones (Pacific lowlands, highlands, dry
+  east, Verapaces, Petén), volcano silhouettes, chicken buses, tuk-tuks, poles, road markings,
+  Maya dress by municipality. **Street View coverage** of Petén and the Franja Transversal del
+  Norte, and the GeoGuessr-meta claims, are unverified (plonkit and geohints were unreachable):
+  check them in the game. **Phone** exchange blocks (77xx / 78xx / 79xx) may loosely follow regions,
+  unverified; the plan has no area codes, so `tel` stays off. **Name patterns**: the engine drills
+  endings only, but Guatemala's useful signals are prefixes (Xe-/Chi- highlands, El/La/Los east)
+  and -tenango: a prefix/infix pattern kind would let `nom` be enabled. **Rivers**: the Samalá,
+  Suchiate (Pacific slope) and Cahabón are not in Natural Earth 1:10m and not drawn (the Cuilco and
+  Sarstún are, but were left out: no length source, sparse course); the Chixoy and Usumacinta river-town lists are short and the Paz's Zapotitlán is low confidence.
 - Outlines generated before the `build-outline.ts` conformal fix (Peru's `outline.json`) are
   about 1% squashed horizontally (x was scaled by cos(refLat) twice). Regenerate with
   `npm run build:outline -- peru` when convenient and re-check its label nudges.
