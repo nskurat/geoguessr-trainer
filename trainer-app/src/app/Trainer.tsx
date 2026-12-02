@@ -9,17 +9,23 @@ import { t } from '../i18n';
 import type { CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
+import type { Point } from '../types/geo';
+import { resolveRoadTap, type RoadTap } from '../services/roads/tap';
 import { buildGeometry, landGroups, parseViewBox, type Box } from '../services/trainer/geometry';
 import { resolveTouch } from '../services/trainer/hitArea';
 import { progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { cityStyle } from '../services/trainer/mapLabels';
 import { learnSelection, type MapState } from '../services/trainer/mapState';
 import { needsNextButton } from '../services/trainer/practice';
-import { fitDepartments, fitRiver, nearestWithin } from '../services/trainer/view';
+import { roadAnnouncement } from '../services/trainer/roadText';
+import { drawnRoadLines, targetDrawn } from '../services/trainer/roadStyle';
+import { ROAD_ZOOM_CAP, roadViewState } from '../services/trainer/roadView';
+import { MAX_ZOOM, fitDepartments, fitRiver, fitRoad, nearestWithin } from '../services/trainer/view';
 import { useLanguage } from '../state/LanguageContext';
 import { useMapView } from '../state/useMapView';
 import { usePractice } from '../state/usePractice';
 import { useProgress } from '../state/useProgress';
+import { useRoadShields } from '../state/useRoadShields';
 import { useSettings } from '../state/useSettings';
 
 interface Props {
@@ -66,7 +72,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
   const [boxes, setBoxes] = useState<Record<string, Box> | null>(null);
   const geometry = useMemo(() => (boxes ? buildGeometry(ix, boxes) : null), [ix, boxes]);
   const full = useMemo(() => parseViewBox(country.outline.viewBox), [country]);
-  const mapView = useMapView(full);
+  const mapView = useMapView(full, settings.set === 'road' ? ROAD_ZOOM_CAP : MAX_ZOOM);
   const practice = usePractice({ ix, settings, geometry, progress, record });
   const { round } = practice;
 
@@ -83,6 +89,21 @@ export function Trainer({ ix, storage, prefs }: Props) {
     [ix, settings, round, selected, mapView.z],
   );
 
+  // The Roads set reads the view in km: which classes are drawn and wear shields follows from it.
+  const roadView = useMemo(
+    () =>
+      geometry && settings.set === 'road' ? roadViewState(geometry.projection, mapView.view, full, mapView.size) : null,
+    [geometry, settings.set, mapView.view, full, mapView.size],
+  );
+  const shields = useRoadShields({
+    state: mapState,
+    geometry,
+    full,
+    view: mapView.view,
+    size: mapView.size,
+    flash: practice.flash,
+  });
+
   useEffect(() => {
     document.title = t('app.title', { country: ix.copy.countryName });
   }, [ix]);
@@ -97,6 +118,11 @@ export function Trainer({ ix, storage, prefs }: Props) {
   const zoomView = (s: Settings = settings) => {
     if (!geometry) return;
     const { river } = s;
+    const road = geometry.roadById[s.road];
+    if (s.set === 'road' && s.mode === 'learn' && road) {
+      mapView.show(fitRoad(road.bbox));
+      return;
+    }
     if (s.set === 'riv' && river !== 'all' && (s.mode === 'learn' || s.kind === 'town')) {
       const line = svgRef.current?.querySelector<SVGPathElement>(`.rv[data-rv="${river}"] .ln`);
       if (line) {
@@ -124,6 +150,19 @@ export function Trainer({ ix, storage, prefs }: Props) {
     if (round?.current) keepQuizInView();
   }, [round?.id, round?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Roads: a "Which road?" question shows its road; a find question starts from the whole map
+  // (or the Area) and, once three misses reveal the road, shows it.
+  const frameRoad = useEffectEvent(() => {
+    if (!geometry || settings.set !== 'road' || settings.mode !== 'practice' || !round?.current) return;
+    const target = geometry.roadById[round.current];
+    if (settings.kind === 'name' || (round.locked && target)) {
+      if (target) mapView.show(fitRoad(target.bbox));
+    } else zoomView();
+  });
+  useEffect(() => {
+    frameRoad();
+  }, [round?.id, round?.seq, round?.locked]);
+
   /** Settings changed: clear the selection, re-frame if asked, restart practice or go back to learning. */
   const changed = (patch: Partial<Settings>, rezoom: boolean) => {
     const next = update(patch);
@@ -135,7 +174,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
 
   const onFilter = (key: FilterKey, value: string) => {
     if (key === 'labels') update({ labels: value as Settings['labels'] });
-    else changed({ [key]: value }, key === 'scope' || key === 'river');
+    else changed({ [key]: value }, key === 'scope' || key === 'river' || key === 'road');
   };
 
   /**
@@ -196,8 +235,73 @@ export function Trainer({ ix, storage, prefs }: Props) {
     return { x: pt.x, y: pt.y };
   };
 
+  /** A point of the screen in map units; null before the map is laid out. */
+  const svgPoint = (p: ScreenPoint): Point | null => {
+    const m = svgRef.current?.getScreenCTM();
+    if (!m) return null;
+    const pt = new DOMPoint(p.clientX, p.clientY).matrixTransform(m.inverse());
+    return [pt.x, pt.y];
+  };
+
+  /** What a tap (or Enter at the crosshair) at `point` means in the Roads set. */
+  const roadTapAt = (point: Point, pointerType?: string): RoadTap | null => {
+    if (!geometry || !roadView) return null;
+    const find = settings.mode === 'practice' && settings.kind === 'find';
+    return resolveRoadTap({
+      point,
+      z: mapView.z,
+      lines: drawnRoadLines(mapState, roadView, geometry, practice.flash),
+      pointerType,
+      target: find ? (round?.current ?? undefined) : undefined,
+      targetDrawn: targetDrawn(mapState, roadView, geometry),
+    });
+  };
+
+  /** A tap or a key answer on the map of the Roads set: select a road in Learn, answer a find question in Practice. */
+  const answerRoad = (point: Point, p?: ScreenPoint) => {
+    const tap = roadTapAt(point, p?.pointerType ?? 'keyboard');
+    if (!tap) return;
+    if (settings.mode === 'learn') {
+      setPicked(tap.kind === 'road' ? tap.id : null);
+      if (tap.kind === 'road' && p) tipAt(tap.id, p, 2500);
+    } else if (settings.kind === 'find') practice.tapRoad(tap);
+  };
+
+  /** The map has keyboard focus (Roads): arrows pan, + and − zoom, Enter answers at the crosshair. */
+  const onMapKey = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    if (!roadView || e.ctrlKey || e.metaKey || e.altKey) return;
+    const centre: Point = [roadView.visible.x + roadView.visible.w / 2, roadView.visible.y + roadView.visible.h / 2];
+    const step = e.shiftKey ? 240 : 80;
+    const pan: Record<string, [number, number]> = {
+      ArrowLeft: [step, 0],
+      ArrowRight: [-step, 0],
+      ArrowUp: [0, step],
+      ArrowDown: [0, -step],
+    };
+    if (pan[e.key]) mapView.pan(...pan[e.key]);
+    else if (e.key === '+' || e.key === '=') mapView.zoomAt(0.66, { x: centre[0], y: centre[1] });
+    else if (e.key === '-' || e.key === '_') mapView.zoomAt(1.5, { x: centre[0], y: centre[1] });
+    else if (e.key === 'Enter') {
+      // A revealed road is continued with Enter, which the page handles; otherwise Enter answers.
+      if (settings.mode === 'practice' && (settings.kind !== 'find' || !round?.current || needsNextButton(settings, round)))
+        return;
+      answerRoad(centre);
+    } else return;
+    e.preventDefault();
+    setTip(null);
+  };
+
   const onHover = (p: ScreenPoint) => {
     if (!geometry) return;
+    if (settings.set === 'road') {
+      // Learn names the road under the mouse; Practice gives nothing away.
+      const point = settings.mode === 'learn' ? svgPoint(p) : null;
+      const tap = point && roadTapAt(point, 'mouse');
+      setHovered(tap && tap.kind === 'road' ? tap.id : null);
+      if (tap && tap.kind === 'road') tipAt(tap.id, p);
+      else setTip(null);
+      return;
+    }
     const u = unitAt(p);
     const { mode, kind, set } = settings;
     const can = mode === 'learn' || (kind === 'find' && set !== 'city') || (kind === 'town' && set === 'nom');
@@ -208,6 +312,11 @@ export function Trainer({ ix, storage, prefs }: Props) {
 
   const onTap = (p: ScreenPoint) => {
     if (!geometry) return;
+    if (settings.set === 'road') {
+      const point = svgPoint(p);
+      if (point) answerRoad(point, p);
+      return;
+    }
     const target = targetAt(p);
     if ('zoom' in target) {
       // A dense cluster of tiny units under a finger: zoom in, answer nothing.
@@ -261,6 +370,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
       setPicked(u);
       if (ix.departmentByCode[u] && settings.set === 'dep' && geometry)
         mapView.show(fitDepartments(geometry.boxes, [u], full));
+      if (settings.set === 'road' && geometry?.roadById[u]) mapView.show(fitRoad(geometry.roadById[u].bbox));
     },
     onPractise: () => changed({ mode: 'practice' }, false),
     onResetProgress: () => {
@@ -310,7 +420,12 @@ export function Trainer({ ix, storage, prefs }: Props) {
             setTip(null);
           }}
           onReset={() => zoomView()}
+          road={roadView ? { view: roadView, shields } : undefined}
+          onKeyDown={onMapKey}
         />
+        <div className="sr" id="live" role="status" aria-live="polite">
+          {roadAnnouncement(ix, settings, round)}
+        </div>
         <div id="prompt" className="card">
           {!geometry ? (
             <p className="k">{t('panel.loading')}</p>

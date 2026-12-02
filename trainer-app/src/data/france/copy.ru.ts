@@ -17,6 +17,7 @@ const into = {
 
 export const copyRu: CountryCopy = {
   countryName: 'Франция',
+  area: 'Европа',
   subtitle:
     'Регионы, департаменты, города, реки, телефонные зоны и окончания названий: изучите их, а потом тренируйтесь, пока не запомните.',
   setLabels: {
@@ -41,7 +42,7 @@ export const copyRu: CountryCopy = {
   plateLabel: 'Номерные знаки заканчиваются на',
   codeLabel: 'Номер департамента',
   credits:
-    'Контуры департаментов: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/france.departments">France departments map</a>, автор Victor Cazanave (svg-maps), лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Исторические телефонные зоны: <a href="https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html">план нумерации ARCEP</a> и таблица кодов во французской Википедии. Координаты, русла рек и типы названий приблизительны и собраны для учёбы, а не для геодезии.',
+    'Контуры департаментов: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/france.departments">France departments map</a>, автор Victor Cazanave (svg-maps), лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Карта-локатор: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (общественное достояние). Исторические телефонные зоны: <a href="https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html">план нумерации ARCEP</a> и таблица кодов во французской Википедии. Координаты, русла рек и типы названий приблизительны и собраны для учёбы, а не для геодезии.',
   allAreas: 'Вся Франция',
   phoneHint:
     'С 2023 года в метрополии Франции префикс стационарного номера не обязательно соответствует местоположению. Префикс на вывеске — подсказка, а не доказательство.',

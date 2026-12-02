@@ -3,6 +3,7 @@ import type { CountryCopy } from '../../types/geo';
 /** Guatemala's interface text in English (the source language). */
 export const copyEn: CountryCopy = {
   countryName: 'Guatemala',
+  area: 'Central America',
   subtitle: 'Departments, cities and rivers: learn them, then drill until they stick.',
   setLabels: {
     dep: 'Departments',

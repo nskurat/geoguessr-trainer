@@ -108,6 +108,8 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | other numbers of a road (E 45 on the A 7); formerly | іншыя нумары; «{ref} — таксама {refs}»; раней | Hunspell be-official; refs undeclined as above, so the dash construction avoids a case |
 | median (time) | медыянны | Hunspell be-official; be.wikipedia article «Медыяна (статыстыка)» |
 | locator map | «{country} на карце: {area}» (area from the country's copy, nominative) | own wording, avoids declining the continent's name |
+| crosshair (keyboard answer point on the map); screen reader | прыцэл; чытальнік экрана | own wording, not looked up (web blocked): прыцэл is the sight of a gun and the usual Belarusian word for a crosshair; spelling to be checked against Hunspell be-official |
+| Search and click; Which road?; Find the A 7; That is the A 5 | «Пошук на карце»; «Якая дарога?» (kind label) and «Што гэта за дарога?» (question); «Знайдзіце {ref}»; «Гэта {ref}» | own wording from the entries above, in the structure of «Якая зона?» and «Знайдзіце…»; not looked up (web blocked) |
 
 ## The language switch (UX)
 

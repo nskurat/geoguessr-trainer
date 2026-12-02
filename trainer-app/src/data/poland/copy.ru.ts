@@ -10,6 +10,7 @@ const baltic = 'Балтийское море';
 
 export const copyRu: CountryCopy = {
   countryName: 'Польша',
+  area: 'Европа',
   subtitle:
     'Воеводства, города, реки и окончания названий: изучите их, а потом тренируйтесь, пока не запомните.',
   setLabels: {

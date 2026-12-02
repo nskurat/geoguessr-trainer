@@ -2,6 +2,7 @@
 import { codesShown } from './items';
 import { OUTCOME_COLORS, learnPattern } from './mapStyle';
 import type { MapState } from './mapState';
+import { revealed } from './round';
 
 /** Learn-mode department labels: numbers when zoomed out, names when zoomed in (where codes are shown). */
 export function departmentLabelMode(s: MapState): 'off' | 'name' | 'num' {
@@ -11,7 +12,8 @@ export function departmentLabelMode(s: MapState): 'off' | 'name' | 'num' {
   return settings.labels;
 }
 
-const shown = (s: MapState, u: string) => !!s.round && s.round.shown[u] != null;
+/** Whether the map shows the item's practice outcome (see `revealed`). */
+const shown = (s: MapState, u: string) => !!s.round && revealed(s.round, u);
 
 /** A department's label text, or null when hidden. */
 export function departmentLabel(s: MapState, code: string): string | null {
@@ -90,7 +92,11 @@ export function cityStyle(s: MapState, id: string): CityStyle {
   const inScope = settings.scope === 'all' || c.region === settings.scope;
   let dot = false;
   let text = false;
-  if (settings.set === 'city' && inScope) {
+  if (settings.set === 'road') {
+    // The big cities orient the roads; their labels are what the shields keep clear of.
+    dot = c.tier === 1;
+    text = c.tier === 1;
+  } else if (settings.set === 'city' && inScope) {
     if (learn) {
       dot = true;
       text = c.tier === 1 || z >= 2 || settings.scope !== 'all';

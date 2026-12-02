@@ -18,6 +18,7 @@ const into = {
 
 export const copyBe: CountryCopy = {
   countryName: 'Францыя',
+  area: 'Еўропа',
   subtitle:
     'Рэгіёны, дэпартаменты, гарады, рэкі, тэлефонныя зоны і заканчэнні назваў: вывучыце іх, а потым трэніруйцеся, пакуль не запомніце.',
   setLabels: {
@@ -42,7 +43,7 @@ export const copyBe: CountryCopy = {
   plateLabel: 'Нумарныя знакі заканчваюцца на',
   codeLabel: 'Нумар дэпартамента',
   credits:
-    'Контуры дэпартаментаў: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/france.departments">France departments map</a>, аўтар Victor Cazanave (svg-maps), ліцэнзія <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Гістарычныя тэлефонныя зоны: <a href="https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html">план нумарацыі ARCEP</a> і табліца кодаў у французскай Вікіпедыі. Каардынаты, рэчышчы рэк і тыпы назваў прыблізныя і сабраныя для вучобы, а не для геадэзіі.',
+    'Контуры дэпартаментаў: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/france.departments">France departments map</a>, аўтар Victor Cazanave (svg-maps), ліцэнзія <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Мапа-локатар: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (грамадскі набытак). Гістарычныя тэлефонныя зоны: <a href="https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html">план нумарацыі ARCEP</a> і табліца кодаў у французскай Вікіпедыі. Каардынаты, рэчышчы рэк і тыпы назваў прыблізныя і сабраныя для вучобы, а не для геадэзіі.',
   allAreas: 'Уся Францыя',
   phoneHint:
     'З 2023 года ў метраполіі Францыі прэфікс стацыянарнага нумара не абавязкова адпавядае месцазнаходжанню. Прэфікс на шыльдзе — падказка, а не доказ.',

@@ -10,6 +10,7 @@ const pacific = 'Тихий океан';
 
 export const copyRu: CountryCopy = {
   countryName: 'Перу',
+  area: 'Южная Америка',
   subtitle:
     'Регионы, города, телефонные коды и долины рек: изучите их, а потом тренируйтесь, пока не запомните.',
   setLabels: {

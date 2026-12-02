@@ -23,6 +23,14 @@
   --sea: light-dark(#dce6f3, #09101d);
   --river: light-dark(#1769d1, #5aa8ff);
   --hl: light-dark(#d6336c, #ff6b9a);
+  --road-casing: light-dark(#3b3f4a, #0b0f19);
+  --road-core: light-dark(#ffffff, #c9d1e3);
+  --road-sel: var(--hl);
+  --shield-blue: #1e5aa8;
+  --shield-red: #c8102e;
+  --shield-yellow: #ffd500;
+  --shield-green: #00734a;
+  --shield-white: #ffffff;
   --rs: 55%;
   --rl: 80%;
 }
@@ -160,6 +168,27 @@ label.l {
   align-items: center;
   gap: 6px;
 }
+/* The locator map (an image): left of the "Country" label on desktop, between the two
+   pickers in the phone row (the 600 px query). */
+.locator {
+  order: -1;
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 48px;
+  background: var(--sea);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.locator .lo-nb {
+  fill: var(--land);
+  stroke: var(--line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.locator .lo-me {
+  fill: var(--blue);
+}
 .country-flag {
   width: 20px;
   height: 15px;
@@ -285,6 +314,195 @@ select:focus-visible {
 }
 .rv.hov .ln {
   stroke: var(--hl);
+}
+/* Roads: cased lines (a dark casing under a light core, wider for class 1) at the width they
+   are drawn at any zoom, with shields in the colours of the real signs. */
+.rdl path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.rdl .rc {
+  stroke: var(--road-casing);
+}
+.rdl .rk {
+  stroke: var(--road-core);
+}
+.rdl.c1 .rc {
+  stroke-width: 6px;
+}
+.rdl.c1 .rk {
+  stroke-width: 3.4px;
+}
+.rdl.c2 .rc {
+  stroke-width: 4.2px;
+}
+.rdl.c2 .rk {
+  stroke-width: 2px;
+}
+.rdl.hi .rc,
+.rdl.hov .rc {
+  stroke-width: 8px;
+}
+.rdl.hi .rk,
+.rdl.hov .rk {
+  stroke-width: 5px;
+}
+.rdl.hov:not(.hi) .rk {
+  stroke: var(--road-sel);
+}
+.rdl.faint {
+  opacity: 0.45;
+}
+.rdl {
+  animation: rdin 0.15s ease-out;
+}
+@keyframes rdin {
+  from {
+    opacity: 0;
+  }
+}
+.rdl.pulse .rk {
+  stroke: var(--road-sel);
+  animation: rdp 0.7s ease-in-out 3;
+}
+.rdl.blink .rc {
+  animation: rdb 0.6s ease-in-out 3;
+}
+@keyframes rdp {
+  50% {
+    stroke-width: 6px;
+  }
+}
+@keyframes rdb {
+  50% {
+    stroke: var(--road-sel);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rdl,
+  .rdl.pulse .rk,
+  .rdl.blink .rc {
+    animation: none;
+  }
+  .rdl.blink .rc {
+    stroke: var(--road-sel);
+  }
+}
+.rsh {
+  pointer-events: none;
+}
+.sh rect {
+  stroke: var(--border);
+  stroke-width: 1px;
+  fill: var(--shield-white);
+}
+.sh text,
+.sh-badge {
+  font:
+    700 11px Archivo,
+    "Golos Text",
+    sans-serif;
+}
+.sh text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #14213d;
+  pointer-events: none;
+}
+.sh.blue rect {
+  fill: var(--shield-blue);
+}
+.sh.red rect {
+  fill: var(--shield-red);
+}
+.sh.yellow rect {
+  fill: var(--shield-yellow);
+}
+.sh.green rect {
+  fill: var(--shield-green);
+}
+.sh.blue text,
+.sh.red text,
+.sh.green text {
+  fill: #fff;
+}
+.sh-badge {
+  display: inline-block;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-size: 16px;
+  line-height: 1.4;
+  background: var(--shield-white);
+  color: #14213d;
+}
+.sh-badge.blue {
+  background: var(--shield-blue);
+  color: #fff;
+}
+.sh-badge.red {
+  background: var(--shield-red);
+  color: #fff;
+}
+.sh-badge.yellow {
+  background: var(--shield-yellow);
+}
+.sh-badge.green {
+  background: var(--shield-green);
+  color: #fff;
+}
+.target .sh-badge {
+  font-size: inherit;
+  padding: 0 14px;
+}
+.rhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rhead p {
+  margin: 0;
+}
+.mute {
+  color: var(--mute);
+  font-size: 14px;
+}
+#rt text {
+  font-weight: 600;
+}
+.xh {
+  filter: drop-shadow(0 0 2px var(--card));
+  pointer-events: none;
+}
+.xh circle,
+.xh path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+.xh circle {
+  stroke-width: 2.5px;
+}
+#map:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.rhint {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--ink);
 }
 #zl text {
   font-weight: 800;
@@ -419,6 +637,16 @@ h1 .country {
 }
 .fb.mid {
   color: var(--or);
+}
+/* Road answers say what happened in words and an icon, not in colour alone. */
+.fb.road.ok::before {
+  content: "✓ ";
+}
+.fb.road.no::before {
+  content: "✗ ";
+}
+.fb.road.mid::before {
+  content: "~ ";
 }
 .choices {
   display: grid;
@@ -607,6 +835,14 @@ kbd {
   .prefs {
     justify-content: space-between;
   }
+  .locator {
+    order: 0;
+    width: 44px;
+    height: 36px;
+  }
+  .sh text {
+    font-size: 10px;
+  }
   .prefs .l > span {
     position: absolute;
     width: 1px;
@@ -665,5 +901,10 @@ kbd {
   }
   .seg button {
     padding: 0 11px;
+  }
+}
+@media print {
+  .locator {
+    display: none;
   }
 }

@@ -9,7 +9,7 @@
  * (warnings alone do not fail). To validate another country, add it to COUNTRIES.
  * Every country must have copy in every interface language (types/i18n.ts LANGS).
  * Road files (`roads.json`, `roads.osm.json`, `roadCourses.json`) and the picker's
- * `locator.json` are read from each country's folder when present.
+ * `locator.json` are read from each country's folder when present (the locator must be exported too).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -20,7 +20,7 @@ import { germany } from '../trainer-app/src/data/germany/index';
 import { guatemala } from '../trainer-app/src/data/guatemala/index';
 import { poland } from '../trainer-app/src/data/poland/index';
 import { peru } from '../trainer-app/src/data/peru/index';
-import { LocatorSchema, validateCountry, validateRoadFiles } from '../trainer-app/src/services/country/schema';
+import { validateCountry, validateRoadFiles } from '../trainer-app/src/services/country/schema';
 import type { Country } from '../trainer-app/src/types/geo';
 import { LANGS } from '../trainer-app/src/types/i18n';
 import { validateFlags } from './validate-flags';
@@ -58,11 +58,7 @@ for (const country of COUNTRIES) {
   if (country.sets.includes('road') && roads === undefined) errors.push('offers road but has no roads.json');
   const locator = readData(country.id, 'locator.json');
   if (locator === undefined) warnings.push('no locator.json (npm run build:locator)');
-  else {
-    const parsed = LocatorSchema.safeParse(locator);
-    if (!parsed.success)
-      for (const issue of parsed.error.issues) errors.push(`locator.json.${issue.path.join('.')}: ${issue.message}`);
-  }
+  else if (!country.locator) errors.push('locator.json is not exported by the country (data/<id>/index.ts)');
   console.log(`${country.name} (${country.id}): ${errors.length} error(s), ${warnings.length} warning(s)`);
   for (const e of errors) console.log(`  error:   ${e}`);
   for (const w of warnings) console.log(`  warning: ${w}`);

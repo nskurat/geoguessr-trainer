@@ -14,10 +14,19 @@ out of scope you notice as a short entry: what, where, why.
   `build:roads`, `build:locator` and `locator.json` for all four countries, the engine
   (types, validation, `services/roads/`, settings, i18n keys), and `roads.osm.json` (OSM
   courses, `data/germany/RESEARCH.md` §7; OSM suggests no altRefs, so E-routes and the A 8 / A 81
-  shared stretch at Leonberg stay unrecorded until a second source lists them). Open:
-  - **Road UI** (spec §6 steps 5–7): locator in the header (then France's copy gains the
-    Natural Earth credit), Learn road layer, Practice kinds; then add `road` to Germany's
-    `sets` with labels and tips.
+  shared stretch at Leonberg stay unrecorded until a second source lists them).
+  Part 2 done (issue #33): the locator map in the header (all countries), Germany's Learn road
+  layer (`RoadLayer`, `RoadShield`, `RoadPicker`, `RoadCard`) and road Practice (find and name,
+  `roadClass`, keyboard crosshair, live region); `road` is in Germany's `sets`. Open:
+  - Other countries' roads (Guatemala, Peru, France) once their data exists; each adds `road`
+    to its `sets` with a label and tip, nothing else in the UI.
+  - Road town labels (`#rt`) can overlap the tier-1 city labels under them and each other
+    (e.g. "Neumünster" over "Rostock", "Kempten (Allgäu)" / "Füssen"), as river towns do;
+    `labelCollision` could place them.
+  - The Belarusian road wording of part 2 (rows marked "not looked up" in `i18n/README.md`)
+    was written with only the Hunspell dictionary; a native check is due.
+  - Find's stored hint and feedback keep the language they were written in after a live
+    language switch, as every `feedback` does; the live region does not repeat identical text.
 - Peru department route prefixes (AR-, CU-…) as a possible drill, once the full list is
   verified (roads spec, owner decision 6). Km-marker question kinds: a follow-up spec after the
   Germany roads pilot (decision 9).
@@ -104,7 +113,8 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   has no stroke width, so its outline scales with zoom (ported as is from the artifact).
 - The smoke test does not exercise touch: the small-unit touch targets and cluster zoom
   (`services/trainer/hitArea.ts`) are covered by unit tests and a manual probe only. A
-  touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them.
+  touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them; the same
+  holds for the road tap tolerance of a coarse pointer (20 px, `services/roads/tap.ts`).
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
 - `docs/specs/roads.md` wireframes still show the "[Macro-regions]" set button, which no
@@ -136,6 +146,10 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   Kreis codes don't follow state borders. The validator only requires a phone zone per
   department when a country offers `tel`.
 
+- Practice: an item that is still due in the round (the question on screen, or queued for a
+  retry) is never shown on the map by its earlier outcome (colour, label, dot) beyond the
+  feedback right after answering; it shows its outcome once finished (`revealed` in
+  `services/trainer/round.ts`, used by `mapStyle` and `mapLabels`).
 - No framework in the first cut, to keep behaviour identical to the artifact.
 - Map outlines are bundled from npm (`@svg-maps/france.departments`) instead of loaded from
   a CDN at runtime.

@@ -14,6 +14,7 @@ import { copyBe } from './copy.be';
 import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departements.json';
+import locator from './locator.json';
 import namePatterns from './placeNames.json';
 import phone from './phone.json';
 import localPrefixes from './phonePrefixes.json';
@@ -43,5 +44,6 @@ export const france: Country = {
     rivers: rivers.rivers.map((r) => ({ ...r, course: r.course as LatLon[] })),
     towns: rivers.towns,
   } satisfies RiverData,
+  locator,
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

@@ -78,6 +78,7 @@ const DataTextSchema = z.object({
 /** A country's interface text in one language. */
 export const CountryCopySchema = z.object({
   countryName: nonEmpty,
+  area: nonEmpty.optional(),
   subtitle: nonEmpty,
   setLabels: z.partialRecord(StudySetSchema, nonEmpty),
   regionTerm: TermSchema.optional(),
@@ -289,6 +290,7 @@ export function validateCountry(country: Country): ValidationResult {
   check('namePatterns', NamePatternSchema, country.namePatterns);
   check('rivers', RiverSchema, country.rivers.rivers);
   check('riverTowns', RiverTownSchema, country.rivers.towns);
+  if (country.locator) check('locator', LocatorSchema, [country.locator]);
   // Everything below indexes into the data, so stop here if its shape is wrong.
   if (errors.length) return { errors, warnings };
 
@@ -353,6 +355,15 @@ export function validateCountry(country: Country): ValidationResult {
   }
   for (const key of Object.keys(country.regionLabelOffsets ?? {}))
     if (!regions.some((r) => r.key === key)) errors.push(`regionLabelOffsets names unknown region ${key}`);
+
+  // The locator map's accessible name needs the area in every language.
+  for (const lang of LANGS) {
+    const area = country.copy[lang].area;
+    if (country.locator && !area) errors.push(`copy.${lang}.area is required when the country has a locator`);
+    if (!country.locator && area) errors.push(`copy.${lang}.area is set but the country has no locator`);
+  }
+  if (country.locator && country.copy[SOURCE_LANG].area !== country.locator.area)
+    errors.push(`copy.${SOURCE_LANG}.area "${country.copy[SOURCE_LANG].area}" differs from locator.json area "${country.locator.area}"`);
 
   // Phone zones: every department needs one only when the phone set is offered.
   const zones = new Set(country.phone.zones.map((z) => z.zone));
@@ -483,6 +494,17 @@ function roadErrors(
   for (const d of duplicates(data.roads, (r) => r.id)) errors.push(`duplicate road id "${d}"`);
   for (const d of duplicates(data.roads, (r) => normalizeRef(r.ref))) errors.push(`duplicate road ref "${d}"`);
   for (const d of duplicates(data.towns, (t) => t.id)) errors.push(`duplicate road town id "${d}"`);
+  // Item ids share one namespace in the trainer (`nameOf`): a road id must not be another item's.
+  const otherIds = new Set<string>([
+    ...country.departments.map((d) => d.code),
+    ...(country.regions ?? []).map((r) => r.key),
+    ...country.cities.map((c) => c.id),
+    ...country.rivers.rivers.map((r) => r.id),
+    ...country.rivers.towns.map((t) => t.id),
+    ...country.namePatterns.map((p) => p.id),
+    ...country.namePatterns.flatMap((p) => p.towns.map((t) => t.id)),
+  ]);
+  for (const id of roadIds) if (otherIds.has(id)) errors.push(`road id "${id}" is also the id of another item`);
   for (const n of data.networks)
     for (const d of duplicates(n.rules, (r) => r.id)) errors.push(`network ${n.id} has duplicate rule "${d}"`);
 

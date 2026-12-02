@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { CountryPicker, LanguagePicker } from '../components/Prefs';
 import { Header } from '../components/Header';
+import { LocatorMap } from '../components/LocatorMap';
 import { t } from '../i18n';
 import { indexCountry } from '../services/country/countryIndex';
 import { LocalTrainerStorage } from '../services/storage/trainerStorage';
@@ -22,6 +23,7 @@ export function App({ countryId }: { countryId: string }) {
   const prefs = (
     <>
       <CountryPicker current={countryId} />
+      <LocatorMap ix={ix} />
       <LanguagePicker />
     </>
   );

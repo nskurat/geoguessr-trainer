@@ -10,6 +10,7 @@ const caribbean = 'Карибское море';
 
 export const copyRu: CountryCopy = {
   countryName: 'Гватемала',
+  area: 'Центральная Америка',
   subtitle: 'Департаменты, города и реки: изучите их, а потом тренируйтесь, пока не запомните.',
   setLabels: {
     dep: 'Департаменты',

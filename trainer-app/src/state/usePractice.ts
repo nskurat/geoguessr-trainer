@@ -2,6 +2,8 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { t } from '../i18n';
 import type { CountryIndex } from '../services/country/countryIndex';
 import { haversineKm } from '../services/geo/projection';
+import { pickRoadDecoys } from '../services/roads/decoys';
+import type { RoadTap } from '../services/roads/tap';
 import { recordOutcome } from '../services/practice/round';
 import {
   CITY_DISTANCE_BANDS,
@@ -25,7 +27,8 @@ import {
   zoneOfQuestion,
   type NameStyle,
 } from '../services/trainer/items';
-import { choicesFor, rightChoice } from '../services/trainer/practice';
+import { choicesFor, isRightChoice, rightChoice } from '../services/trainer/practice';
+import { roadFindStep } from '../services/trainer/roadPractice';
 import { cloneRound, newPracticeRound, type PracticeRound } from '../services/trainer/round';
 import type { Outcome } from '../types/trainer';
 import type { Rng } from '../utils/random';
@@ -52,8 +55,8 @@ const NOTHING: ReadonlySet<string> = new Set();
  */
 export function usePractice({ ix, settings, geometry, progress, record, rng = Math.random, now = Date.now }: Options) {
   const [round, setRound] = useState<PracticeRound | null>(null);
-  /** A wrong answer, briefly red; `token` restarts the timer for the same item. */
-  const [flash, setFlash] = useState<{ unit: string; token: number } | null>(null);
+  /** A wrong answer, briefly red; `token` restarts the timer for the same item; `id` and `seq` say which question it belongs to. */
+  const [flash, setFlash] = useState<{ unit: string; token: number; id: number; seq: number } | null>(null);
   const rounds = useRef(0);
   const flashes = useRef(0);
   const placed = geometry?.placed ?? NOTHING;
@@ -66,6 +69,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
 
   /** `r` moved on to the next question (or to the results when none is left). */
   const advance = (r0: PracticeRound, s: Settings = settings): PracticeRound => {
+    setFlash(null);
     const r = cloneRound(r0);
     r.pending = null;
     r.guess = null;
@@ -80,10 +84,17 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     r.waiting = false;
     r.wrong = [];
     r.feedback = null;
+    r.hint = null;
+    r.pulse = [];
+    r.nudge = null;
+    r.decoys = [];
+    r.shownAt = now();
     r.seq++;
     r.askBy =
       s.set === 'dep' && codesShown(ix) ? (s.ask === 'mix' ? (rng() < 0.5 ? 'num' : 'name') : s.ask) : 'name';
     if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng);
+    // Roads, find: the target's lookalikes lose their shields too, so it cannot be found by elimination.
+    else if (s.set === 'road') r.decoys = pickRoadDecoys(ix.roadById[r.current], ix.roads, 3 + Math.floor(rng() * 3), rng);
     return r;
   };
 
@@ -96,14 +107,22 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
   };
 
   const next = () => {
-    if (round) setRound(advance(round));
+    if (!round) return;
+    // A road revealed after three misses and continued with Next counts as missed.
+    if (settings.set === 'road' && round.locked && round.current) {
+      const r = cloneRound(round);
+      finishItem(r, 3);
+      setRound(advance(r));
+      return;
+    }
+    setRound(advance(round));
   };
 
   const clear = useCallback(() => setRound(null), []);
 
-  const flashUnit = (unit: string) => {
+  const flashUnit = (unit: string, r: PracticeRound) => {
     flashes.current++;
-    setFlash({ unit, token: flashes.current });
+    setFlash({ unit, token: flashes.current, id: r.id, seq: r.seq });
   };
 
   /** A zone-set answer: right on try `o + 1`, or missed (3). */
@@ -147,7 +166,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
       }
       const r = cloneRound(r0);
       r.tries++;
-      flashUnit(unit);
+      flashUnit(unit, r);
       if (r.tries >= 3) {
         r.feedback = { text: t('fb.notThere'), tone: 'no' };
         r.pending = { action: 'reveal', ms: 660 };
@@ -210,12 +229,21 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     }
     r.tries++;
     r.feedback = { text: t('fb.thats', { name: nameOf(ix, unit, 'full') }), tone: 'no' };
-    flashUnit(unit);
+    flashUnit(unit, r);
     if (r.tries >= 3) {
       r.locked = true;
       r.feedback = { text: t('fb.blinking'), tone: 'no' };
     }
     setRound(r);
+  };
+
+  /** A tap on the map in a Roads find question (`resolveRoadTap`'s answer). */
+  const tapRoad = (tap: RoadTap) => {
+    if (!round || !round.current || settings.set !== 'road' || settings.kind !== 'find') return;
+    const step = roadFindStep(ix, round, tap, now(), (r, o) => finishItem(r, o));
+    if (step.round === round) return;
+    if (step.flash) flashUnit(step.flash, step.round);
+    setRound(step.next ? advance(step.round) : step.round);
   };
 
   /** An answer option of a name-it question. */
@@ -225,7 +253,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     const how: NameStyle = settings.set === 'dep' || settings.set === 'tel' ? 'full' : '';
     const right = rightChoice(ix, settings, r0.current);
     const r = cloneRound(r0);
-    if (u === right) {
+    if (isRightChoice(ix, settings, r0.current, u)) {
       const o = r.tries as Outcome;
       finishItem(r, o);
       r.waiting = true;
@@ -267,6 +295,8 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     return () => clearTimeout(id);
   }, [flash]);
 
-  return { round, flash: flash?.unit ?? null, start, next, clear, click, choose };
-}
+  // A wrong tap's red is dropped when the round moves on, so it never marks the next question's answer.
+  const flashed = flash && flash.id === round?.id && flash.seq === round.seq ? flash.unit : null;
 
+  return { round, flash: flashed, start, next, clear, click, tapRoad, choose };
+}
