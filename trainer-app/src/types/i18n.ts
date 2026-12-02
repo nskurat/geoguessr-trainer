@@ -1,5 +1,5 @@
 /** Interface languages, in picker order. `en` is the source language and the fallback. */
-export const LANGS = ['en', 'be'] as const;
+export const LANGS = ['en', 'be', 'ru'] as const;
 export type Lang = (typeof LANGS)[number];
 export const SOURCE_LANG: Lang = 'en';
 

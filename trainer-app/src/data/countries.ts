@@ -9,26 +9,26 @@ import type { Lang } from '../types/i18n';
 export const COUNTRIES: { id: string; name: Record<Lang, string>; flag: string; load: () => Promise<Country> }[] = [
   {
     id: 'france',
-    name: { en: 'France', be: 'Францыя' },
+    name: { en: 'France', be: 'Францыя', ru: 'Франция' },
     flag: new URL('./france/flag.svg', import.meta.url).href,
     load: () => import('./france').then((m) => m.france),
   },
-  { id: 'peru', name: { en: 'Peru', be: 'Перу' }, flag: new URL('./peru/flag.svg', import.meta.url).href, load: () => import('./peru').then((m) => m.peru) },
+  { id: 'peru', name: { en: 'Peru', be: 'Перу', ru: 'Перу' }, flag: new URL('./peru/flag.svg', import.meta.url).href, load: () => import('./peru').then((m) => m.peru) },
   {
     id: 'germany',
-    name: { en: 'Germany', be: 'Германія' },
+    name: { en: 'Germany', be: 'Германія', ru: 'Германия' },
     flag: new URL('./germany/flag.svg', import.meta.url).href,
     load: () => import('./germany').then((m) => m.germany),
   },
   {
     id: 'poland',
-    name: { en: 'Poland', be: 'Польшча' },
+    name: { en: 'Poland', be: 'Польшча', ru: 'Польша' },
     flag: new URL('./poland/flag.svg', import.meta.url).href,
     load: () => import('./poland').then((m) => m.poland),
   },
   {
     id: 'guatemala',
-    name: { en: 'Guatemala', be: 'Гватэмала' },
+    name: { en: 'Guatemala', be: 'Гватэмала', ru: 'Гватемала' },
     flag: new URL('./guatemala/flag.svg', import.meta.url).href,
     load: () => import('./guatemala').then((m) => m.guatemala),
   },

@@ -11,6 +11,7 @@ import type {
 } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
+import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departements.json';
 import namePatterns from './placeNames.json';
@@ -42,5 +43,5 @@ export const france: Country = {
     rivers: rivers.rivers.map((r) => ({ ...r, course: r.course as LatLon[] })),
     towns: rivers.towns,
   } satisfies RiverData,
-  copy: { en: copyEn, be: copyBe },
+  copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

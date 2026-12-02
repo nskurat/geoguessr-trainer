@@ -1,6 +1,7 @@
 import type { City, Country, Department, LatLon, Region } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
+import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departments.json';
 import outline from './outline.json';
@@ -39,5 +40,5 @@ export const guatemala: Country = {
     })),
     towns: rivers.towns,
   },
-  copy: { en: copyEn, be: copyBe },
+  copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

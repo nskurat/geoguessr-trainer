@@ -1,3 +1,4 @@
+import { LANGS } from '../../../types/i18n';
 import { describe, expect, it } from 'vitest';
 import { germany } from '../../../data/germany';
 import roadsJson from '../../../data/germany/roads.json';
@@ -84,7 +85,7 @@ describe("Germany's roads.json", () => {
     const c = withOsmCredit();
     c.roads = joinRoads(f, townCourses(f, true));
     c.sets = [...c.sets, 'road'];
-    for (const lang of ['en', 'be'] as const) {
+    for (const lang of LANGS) {
       c.copy[lang].setLabels.road = 'Roads';
       c.copy[lang].tips.road = 'Tip';
     }

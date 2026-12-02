@@ -5,8 +5,8 @@ import { useCountry } from '../useCountry';
 
 const fake = { id: 'atlantis' } as Country;
 const countries = [
-  { id: 'atlantis', name: { en: 'Atlantis', be: 'Атлантыда' }, flag: '', load: () => Promise.resolve(fake) },
-  { id: 'mu', name: { en: 'Mu', be: 'Му' }, flag: '', load: () => Promise.reject(new Error('offline')) },
+  { id: 'atlantis', name: { en: 'Atlantis', be: 'Атлантыда', ru: 'Атлантида' }, flag: '', load: () => Promise.resolve(fake) },
+  { id: 'mu', name: { en: 'Mu', be: 'Му', ru: 'Му' }, flag: '', load: () => Promise.reject(new Error('offline')) },
 ];
 
 describe('useCountry', () => {

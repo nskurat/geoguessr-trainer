@@ -50,7 +50,7 @@ describe('LanguageProvider', () => {
     expect(p.data[LANG_KEY]).toBe('en');
     expect(new URL(location.href).searchParams.get('lang')).toBe('en');
     // Each language is listed by its own name.
-    expect([...select.options].map((o) => o.textContent)).toEqual(['English', 'Беларуская']);
+    expect([...select.options].map((o) => o.textContent)).toEqual(['English', 'Беларуская', 'Русский']);
   });
 
   it('lists countries in the active language', async () => {
