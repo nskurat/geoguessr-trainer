@@ -224,29 +224,103 @@ only.
   - Copernicus DEM, excluded until its own licence is checked.
 - Excluded: OpenStreetMap land use (owner decision 2026-11-28); anything from Google.
 
-## 7. Risks and owner decisions
+## 7. Owner decisions (status 2026-12-02)
 
-1. **D1:** amend visual-meta so that a Learn-only relief layer appears on every set, in addition
-   to the `land` set. This is a change to an approved spec.
-2. **D2:** may the `land` set use the NE1 land-cover raster as an unlabelled backdrop under the
-   zones, after geoguessr-pro signs it off per country? Or zones only?
-3. **D3:** `sharp` as a devDependency.
-4. **D4:** commit ~20–75 KB per country under `public/relief/`.
-5. **France gate:** if the fitted alignment is poor at the coast or the Alps, France ships without
-   relief, or waits for its own generated outline.
-6. **Unmeasured:** pan performance, Safari blend modes, label contrast. Each is a gate in
-   the implementation PR, not an assumption.
+1. **D1, approved:** a Learn-only relief layer on every set, toggled on the map (visual-meta decision 9).
+2. **D2, open:** may the `land` set use a colour raster as an unlabelled backdrop under the zones?
+   Decide in phase 3, with a better source than NE1 (§8).
+3. **D3, approved:** `sharp` as a devDependency (build script only).
+4. **D4, approved:** relief images are committed, in `data/<id>/relief.webp` (not `public/`), at
+   18–72 KB each.
+5. **France gate, passed:** the Alps, the Pyrenees and the Rhône valley sit where the fitted
+   outline says.
+6. **Measured in mobile QA:** WebKit blend and clip work; pan costs 0–20% more. Still open: a real
+   iPhone, and contrast for Germany, Poland and Guatemala (`docs/backlog.md`).
 
-## 8. Next steps (if approved)
+## 8. Next phases (the plan to pick up later)
 
-1. `build:relief` plus `relief.json` schema and validation; build France first (gate), then the
-   rest. Unit tests.
-2. The `#relief` group, the clip, the blend, the Relief button, `settings.relief` and
-   normalization, i18n (en / be / ru), credit lines. Component tests.
-3. Smoke: relief-on shots for every country and theme at 1280 and 390, and a pan timing.
-4. `add-country` skill: add a "run build:relief, check the look" step.
-5. Separately, by visual-meta: Peru's costa / sierra / selva zones in the `land` set, deciding
-   D2. Then a card "Landscape:" line per place: hand-written and sourced, never derived from pixels.
+Phase 1 is done: the relief layer, PR #42. Start every later phase with the
+`implementation-spec` skill. Start a phase marked **spike first** the way this one was run:
+geoguessr-pro and ux-expert views, a prototype, a memo, then a critic review.
+
+### Phase 2: Peru `land` set pilot (costa / sierra / selva). Ready to plan.
+
+- **What:** the approved [visual-meta](../../specs/visual-meta.md) pilot.
+  - Hand-drawn, deliberately fuzzy zones are shown one layer at a time over the relief.
+  - Learn: overlay, legend, zone cards with our own drawings.
+  - Practice: point → zone and find zone, on curated points well inside a zone only.
+- **Already decided:** owner decisions 1–8 in visual-meta (fuzzy borders, drawings only, a
+  150 KB image budget, M/L facts Learn-only).
+- **Open:**
+  - whether the relief is on by default inside the `land` set (proposal: yes);
+  - geoguessr-pro research: two sources per zone, ten or more checked examples including edges,
+    and a list of excluded ambiguous points.
+- **Then:** Guatemala's six landscape groups (already its Area filter) as the second country.
+
+### Phase 3: forest and green vs dry. Spike first.
+
+The first draft's NE1 land-cover colours were rejected (§1, critic B1): German farmland came out
+the same pale yellow as Peru's desert, and the whole sierra read as barren, with no legend to
+back the colours. The spike should test sources that measure one property each, so that the
+legend can say exactly what the colour means.
+
+| Layer | Candidate source (licence to verify per release) | What the legend can say |
+|---|---|---|
+| **Forest** | MODIS VCF MOD44B tree cover, 250 m (NASA, believed public domain) or Hansen Global Forest Change `treecover2000`, 30 m (CC BY 4.0) | "Share of ground under trees (year)" |
+| **Green vs dry** | Mean annual NDVI from MODIS MOD13 (NASA, believed public domain), or the CGIAR Global Aridity Index v3 (believed CC BY 4.0) | "Average greenness of vegetation (years)" or "dry ↔ humid climate" |
+| Excluded until checked | Köppen–Geiger (Beck et al.), WWF ecoregions, ESA WorldCover (believed CC BY 4.0, but its classes reintroduce the farmland-vs-desert problem) | — |
+
+- **Spike tasks:**
+  1. Bake each candidate through the `build:relief` pipeline, which is reusable since it is the
+     same projection and the same placement.
+  2. Show it as a continuous tint multiplied with the relief.
+  3. Screenshot all five countries.
+  4. Run the myth checks: does the sierra read as barren? Farmland as desert? Plantations as
+     natural forest?
+- **geoguessr-pro value:**
+  - Peru: selva vs costa, the eastern-slope transition.
+  - Guatemala: Petén and the Verapaces vs the dry east.
+  - France: Landes pines, Mediterranean scrub.
+  - Germany and Poland: the forest blocks (Black Forest, Harz, Masuria).
+  - **Caveat for every country:** green land is not covered land (Amazon, Petén); say it in text.
+- **UX question for the spike:** the map's button stack is already crowded on small iPhones
+  (backlog). Options:
+  - a single Landscape button opening a small menu (Off / Relief / Relief + forest / Relief + greenness);
+  - cycling one button through the states;
+  - a second button, which is the least wanted.
+
+  The Learn legend appears only with a colour layer on.
+- **Owner decisions needed:**
+  - D2 (colour as a backdrop in the `land` set);
+  - whether a colour layer is offered on every set like relief, or only in `land`;
+  - any CC BY credit text.
+
+### Phase 4: a "Landscape:" line on cards
+
+- **What:** a short, hand-written, sourced line on region and city cards, for example "Cusco:
+  high Andean valley, dry winters".
+- **Where:** in `copy.<lang>.ts` `data`, every language.
+- **Never** derived from raster pixels.
+- Learn only. It gives the relief and colour layers a text channel, so colour is never the only
+  carrier of information.
+
+### Phase 5: terrain → place in Practice
+
+- **What:** the game's own direction: show a terrain cue (drawing, description, later a cleared
+  photo) and ask where.
+- **Where:** in the `land` set, after the phase 2 evaluation (visual-meta: "image → place, later").
+- The relief stays Learn-only until a question kind is designed for it, because progress records
+  don't note whether relief was on.
+
+### Smaller follow-ups (any time)
+
+- Sharper relief for Guatemala (soft from 2× zoom): GMTED2010 7.5″ (USGS, believed public domain)
+  through the same script.
+- The zoom-stack layout on small phones.
+- A real-iPhone check.
+- `.webp` churn on a `sharp` upgrade.
+
+All are in `docs/backlog.md`.
 
 ## 9. Changes after the critic review
 

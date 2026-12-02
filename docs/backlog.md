@@ -5,8 +5,12 @@ out of scope you notice as a short entry: what, where, why.
 
 ## Multi-country follow-ups
 
-- Design for landscape and other visual signals: [visual meta spec](specs/visual-meta.md)
-  (approved 2026-11-28; Peru costa / sierra / selva pilot; unblocked: the React port is done).
+- Landscape roadmap: [landscape spike §8](spikes/landscape/README.md) (phases 2–5). Phase 1, relief, is done
+  (#42). Next, ready to plan with the `implementation-spec` skill: the Peru costa / sierra / selva `land` set
+  pilot per the [visual meta spec](specs/visual-meta.md) (approved 2026-11-28). Then a forest and
+  green-vs-dry colour layer, which needs a spike first (tree cover, NDVI or aridity sources, licence check,
+  myth checks, Landscape button menu; owner decision D2). Then a sourced "Landscape:" card line, and a
+  terrain → place question kind.
 - Relief layer: built (map Relief button, Learn only, all five countries; owner approved
   2026-12-02; [spike](spikes/landscape/README.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-
