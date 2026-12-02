@@ -265,6 +265,17 @@ describe('validateCountry on missing translations', () => {
     expect(errorsOf((c) => delete c.locator)).toContain('copy.en.area is set but the country has no locator');
     expect(errorsOf((c) => (c.locator!.viewBox = '640 480')).some((e) => e.startsWith('locator[0].viewBox'))).toBe(true);
   });
+
+  it('flags a relief layer baked at another latitude, or one that does not cover the map', () => {
+    expect(errorsOf((c) => (c.relief!.refLat = 40))).toContain(
+      'relief.refLat 40 differs from projectionRefLat 46.5 (rebuild: npm run build:relief)',
+    );
+    expect(errorsOf((c) => (c.relief!.bounds = [0, -60, 1, -59]))).toContain(
+      'relief.bounds do not cover the map (rebuild: npm run build:relief)',
+    );
+    expect(errorsOf((c) => (c.relief!.bounds = [1, 0, 0, 1])).some((e) => e.startsWith('relief[0].bounds'))).toBe(true);
+    expect(errorsOf((c) => delete c.relief)).toEqual([]);
+  });
 });
 
 describe('schemas', () => {

@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import type { Country, RoadCourses, RoadData, RoadEntry, RoadsFile } from '../../types/geo';
 import { LANGS, SOURCE_LANG } from '../../types/i18n';
-import { haversineKm } from '../geo/projection';
+import { haversineKm, projectionFromAffine } from '../geo/projection';
+import { boundsCover, reliefPlane } from '../geo/relief';
 import { ROAD_CLASS_THRESHOLDS } from '../roads/visibility';
 import { joinRoads, normalizeRef, osmRefMatches } from './roads';
 
@@ -224,6 +225,42 @@ export const LocatorSchema = z
   })
   .strict();
 
+/** `data/<country>/relief.json` plus the image URL (`npm run build:relief`). */
+export const ReliefSchema = z
+  .object({
+    href: nonEmpty,
+    source: nonEmpty,
+    refLat: lat,
+    bounds: z
+      .tuple([z.number(), z.number(), z.number(), z.number()])
+      .refine(([u0, v0, u1, v1]) => u0 < u1 && v0 < v1, 'bounds must be [u0, v0, u1, v1] with u0 < u1 and v0 < v1'),
+    size: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+    flat: z.number().positive(),
+    gamma: z.number().positive(),
+  })
+  .strict();
+
+/**
+ * Relief checks beyond the schema: baked at the country's reference latitude, and covering
+ * the map (the outline's corners when it has an affine, otherwise every city).
+ */
+function reliefErrors(country: Country): string[] {
+  const relief = country.relief;
+  if (!relief) return [];
+  const refLat = country.projectionRefLat;
+  if (relief.refLat !== refLat) return [`relief.refLat ${relief.refLat} differs from projectionRefLat ${refLat} (rebuild: npm run build:relief)`];
+  const { affine, viewBox } = country.outline;
+  let points: [number, number][];
+  if (affine) {
+    const [, , w, h] = viewBox.split(/[ ,]+/).map(Number);
+    const proj = projectionFromAffine(affine, refLat);
+    points = [proj.unproject(0, 0), proj.unproject(w, 0), proj.unproject(0, h), proj.unproject(w, h)].map(([la, lo]) =>
+      reliefPlane(la, lo, refLat),
+    );
+  } else points = country.cities.map((c) => reliefPlane(c.lat, c.lon, refLat));
+  return boundsCover(relief.bounds, points) ? [] : ['relief.bounds do not cover the map (rebuild: npm run build:relief)'];
+}
+
 export interface ValidationResult {
   errors: string[];
   warnings: string[];
@@ -291,8 +328,11 @@ export function validateCountry(country: Country): ValidationResult {
   check('rivers', RiverSchema, country.rivers.rivers);
   check('riverTowns', RiverTownSchema, country.rivers.towns);
   if (country.locator) check('locator', LocatorSchema, [country.locator]);
+  if (country.relief) check('relief', ReliefSchema, [country.relief]);
   // Everything below indexes into the data, so stop here if its shape is wrong.
   if (errors.length) return { errors, warnings };
+
+  errors.push(...reliefErrors(country));
 
   // Unique ids / codes / keys.
   const unique = (label: string, list: string[]) => {

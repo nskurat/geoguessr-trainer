@@ -56,6 +56,25 @@ describe('Trainer', () => {
     expect((container.querySelector('#scopeL') as HTMLElement).style.display).toBe('none');
   });
 
+  it('toggles relief on the Learn map, saves it, and hides it in Practice', async () => {
+    const { container, storage } = await renderTrainer(france, { set: 'riv', mode: 'learn' });
+    fireEvent.click(screen.getByRole('button', { name: 'Relief' }));
+    expect(storage.settings).toMatchObject({ relief: true });
+    expect(container.querySelector('#relief image')).not.toBeNull();
+    expect(container.querySelector('.credits + .credits')!.textContent).toContain('Natural Earth');
+    fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+    expect(screen.queryByRole('button', { name: 'Relief' })).toBeNull();
+    expect(container.querySelector('#relief')).toBeNull();
+    // The choice is kept for the next visit to Learn.
+    fireEvent.click(screen.getByRole('button', { name: 'Learn' }));
+    expect(container.querySelector('#relief image')).not.toBeNull();
+  });
+
+  it('has no Relief button for a country without a relief layer', async () => {
+    await renderTrainer({ ...poland, relief: undefined }, { set: 'dep' });
+    expect(screen.queryByRole('button', { name: 'Relief' })).toBeNull();
+  });
+
   it('selects from the info card chips', async () => {
     const { container } = await renderTrainer(poland, { set: 'nom' });
     const second = poland.namePatterns[1];

@@ -1,5 +1,6 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { memo, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { t } from '../../i18n';
+import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
 import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
@@ -9,6 +10,7 @@ import { OUTCOME_COLORS, departmentStyle, layersShown, riverStyle } from '../../
 import type { RoadShieldMark } from '../../services/trainer/roadShields';
 import type { RoadView } from '../../services/trainer/roadView';
 import { useLanguage } from '../../state/LanguageContext';
+import type { Relief } from '../../types/geo';
 import { RoadLayer, RoadShields, RoadTowns } from './RoadLayer';
 
 /** The tooltip: text and position inside the map box. */
@@ -50,6 +52,8 @@ interface Props {
   road?: { view: RoadView; shields: RoadShieldMark[] };
   /** Keys pressed on the map when it can be focused (the Roads set). */
   onKeyDown?: (e: React.KeyboardEvent<SVGSVGElement>) => void;
+  /** The relief layer and its button; absent when the country has none or outside Learn. */
+  relief?: { on: boolean; onToggle: () => void };
 }
 
 const hidden = (show: boolean) => (show ? undefined : { display: 'none' });
@@ -215,6 +219,7 @@ export function MapView(props: Props) {
         preserveAspectRatio="xMidYMid meet"
         aria-label={t('map.label', { country: ix.copy.countryName })}
         className={dragging ? 'drag' : undefined}
+        data-relief={props.relief?.on ? '' : undefined}
         {...(roads && {
           tabIndex: 0,
           'aria-describedby': 'roadKeys',
@@ -297,6 +302,9 @@ export function MapView(props: Props) {
             </g>
           ))}
         </g>
+        {props.relief?.on && geometry && ix.country.relief && (
+          <ReliefLayer relief={ix.country.relief} affine={geometry.projection.affine} outline={ix.country.outline.locations} />
+        )}
         {roads && (
           <RoadLayer state={state} geometry={geometry} roadView={road.view} flash={flash} hovered={set === 'road' ? hovered : null} />
         )}
@@ -461,10 +469,64 @@ export function MapView(props: Props) {
         <button id="zre" aria-label={t('map.reset')} style={{ fontSize: 15 }} onClick={props.onReset}>
           ⤢
         </button>
+        {props.relief && (
+          <button
+            id="zrel"
+            aria-label={t('map.relief')}
+            title={t('map.relief')}
+            aria-pressed={props.relief.on}
+            onClick={props.relief.onToggle}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M2 19 9 7l4 6.5L15.5 10 22 19Z" fill="currentColor" />
+            </svg>
+          </button>
+        )}
       </div>
     </div>
   );
 }
+
+/**
+ * The relief image, placed with the country's affine (`services/geo/relief.ts`), clipped to the
+ * outline and multiplied over the fills below it, so region and answer colours keep their meaning.
+ * Rendered only while shown, so the image is fetched on the first use; memoized, as its props
+ * (country data, the geometry's affine) stay the same while the map pans and zooms.
+ */
+const ReliefLayer = memo(function ReliefLayer({
+  relief,
+  affine,
+  outline,
+}: {
+  relief: Relief;
+  affine: number[][];
+  outline: { id: string; path: string }[];
+}) {
+  // useId's characters (colons, guillemets) are not safe inside url(#…).
+  const clip = 'reliefClip' + useId().replace(/[^\w-]/g, '');
+  const [u0, v0, u1, v1] = relief.bounds;
+  return (
+    <g id="relief" aria-hidden="true">
+      {/* One path per unit: outline paths may start with a relative move, so they cannot be joined. */}
+      <clipPath id={clip}>
+        {outline.map((l) => (
+          <path key={l.id} d={l.path} />
+        ))}
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <image
+          href={relief.href}
+          x={u0}
+          y={v0}
+          width={u1 - u0}
+          height={v1 - v0}
+          preserveAspectRatio="none"
+          transform={`matrix(${reliefMatrix(affine).join(' ')})`}
+        />
+      </g>
+    </g>
+  );
+});
 
 /** Whether the map was focused with the keyboard (a mouse press focuses it without showing the crosshair). */
 function isKeyboardFocus(el: Element): boolean {

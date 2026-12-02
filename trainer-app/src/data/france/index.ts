@@ -7,6 +7,7 @@ import type {
   NamePattern,
   PhoneData,
   Region,
+  Relief,
   RiverData,
 } from '../../types/geo';
 import cities from './cities.json';
@@ -15,6 +16,7 @@ import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departements.json';
 import locator from './locator.json';
+import relief from './relief.json';
 import namePatterns from './placeNames.json';
 import phone from './phone.json';
 import localPrefixes from './phonePrefixes.json';
@@ -45,5 +47,6 @@ export const france: Country = {
     towns: rivers.towns,
   } satisfies RiverData,
   locator,
+  relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

@@ -62,6 +62,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
       riverIds: country.rivers.rivers.map((r) => r.id),
       roadIds: country.roads?.roads.map((r) => r.id) ?? [],
       sets: country.sets,
+      relief: !!country.relief,
     }),
     [country],
   );
@@ -420,6 +421,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
             setTip(null);
           }}
           onReset={() => zoomView()}
+          relief={country.relief && learn ? { on: settings.relief, onToggle: () => update({ relief: !settings.relief }) } : undefined}
           road={roadView ? { view: roadView, shields } : undefined}
           onKeyDown={onMapKey}
         />
@@ -438,6 +440,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
         <div id="more">{geometry && (learn ? <LearnMore {...panel} /> : round && <PracticeMore {...panel} />)}</div>
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
+      {country.relief && <p className="hint credits">{t('credits.relief')}</p>}
     </>
   );
 }

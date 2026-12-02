@@ -27,8 +27,15 @@ describe('normalizeSettings', () => {
       phoneFilter: 'all',
       road: 'a44',
       roadClass: '2',
+      relief: false,
     };
     expect(normalizeSettings(raw, valid)).toEqual(raw);
+  });
+
+  it('keeps relief on only when the country has a relief layer', () => {
+    expect(normalizeSettings({ relief: true }, { ...valid, relief: true }).relief).toBe(true);
+    expect(normalizeSettings({ relief: true }, valid).relief).toBe(false);
+    expect(normalizeSettings({ relief: 'yes' }, { ...valid, relief: true }).relief).toBe(false);
   });
 
   it('keeps valid fields while replacing invalid ones', () => {

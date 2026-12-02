@@ -18,7 +18,12 @@ function boxes(): Record<string, Box> {
   return Object.fromEntries(ix.departments.map((d) => [d.code, { x: 0, y: 0, w: 10, h: 10, cx: 5, cy: 5 }]));
 }
 
-async function renderMap(patch: Partial<Settings>, z = 1, geometry = buildGeometry(ix, boxes())) {
+async function renderMap(
+  patch: Partial<Settings>,
+  z = 1,
+  geometry = buildGeometry(ix, boxes()),
+  relief?: { on: boolean; onToggle: () => void },
+) {
   const onMeasure = vi.fn();
   const onReset = vi.fn();
   const onZoom = vi.fn();
@@ -42,6 +47,7 @@ async function renderMap(patch: Partial<Settings>, z = 1, geometry = buildGeomet
         onZoom={onZoom}
         onPan={() => {}}
         onReset={onReset}
+        relief={relief}
       />
     </LanguageProvider>,
   );
@@ -106,5 +112,60 @@ describe('MapView', () => {
     expect(onZoom.mock.calls[0][0]).toBe(0.66);
     fireEvent.click(screen.getByRole('button', { name: 'Reset view' }));
     expect(onReset).toHaveBeenCalled();
+  });
+
+  it('shows no Relief button and no relief layer without the relief prop', async () => {
+    const { container } = await renderMap({ set: 'dep' });
+    expect(screen.queryByRole('button', { name: 'Relief' })).toBeNull();
+    expect(container.querySelector('#relief')).toBeNull();
+  });
+
+  it('toggles relief from the map: the button is pressed and the layer is drawn only when on', async () => {
+    const onToggle = vi.fn();
+    const { container, rerender } = await renderMap({ set: 'riv' }, 1, buildGeometry(ix, boxes()), { on: false, onToggle });
+    const button = screen.getByRole('button', { name: 'Relief' });
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    expect(container.querySelector('#relief')).toBeNull();
+    fireEvent.click(button);
+    expect(onToggle).toHaveBeenCalledOnce();
+    rerender(
+      <LanguageProvider initial="en" preferences={prefs}>
+        <MapView
+          state={{ ix, settings: { ...DEFAULT_SETTINGS, set: 'riv' }, round: null, selected: null, z: 1 }}
+          groups={groups}
+          geometry={buildGeometry(ix, boxes())}
+          view={parseViewBox(germany.outline.viewBox)}
+          hovered={null}
+          flash={null}
+          tip={null}
+          svgRef={createRef()}
+          boxRef={createRef()}
+          onMeasure={() => {}}
+          onResize={() => {}}
+          onHover={() => {}}
+          onLeave={() => {}}
+          onTap={() => {}}
+          onZoom={() => {}}
+          onPan={() => {}}
+          onReset={() => {}}
+          relief={{ on: true, onToggle }}
+        />
+      </LanguageProvider>,
+    );
+    expect(screen.getByRole('button', { name: 'Relief' }).getAttribute('aria-pressed')).toBe('true');
+    const layer = container.querySelector('#relief')!;
+    expect(layer.getAttribute('aria-hidden')).toBe('true');
+    // Clipped to every unit's outline, drawn after the fills, placed with the country's affine.
+    expect(layer.querySelectorAll('clipPath path')).toHaveLength(germany.departments.length);
+    expect(container.querySelector('#land')!.compareDocumentPosition(layer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const image = layer.querySelector('image')!;
+    expect(image.getAttribute('href')).toBe(germany.relief!.href);
+    const [u0, v0, u1, v1] = germany.relief!.bounds;
+    expect([image.getAttribute('x'), image.getAttribute('y')]).toEqual([String(u0), String(v0)]);
+    expect(Number(image.getAttribute('width'))).toBeCloseTo(u1 - u0, 9);
+    expect(Number(image.getAttribute('height'))).toBeCloseTo(v1 - v0, 9);
+    const [a, b, c, d, e, f] = germany.outline.affine!.flat();
+    expect(image.getAttribute('transform')).toBe(`matrix(${[a, d, -b, -e, c, f].join(' ')})`);
+    expect(container.querySelector('#map')!.hasAttribute('data-relief')).toBe(true);
   });
 });
