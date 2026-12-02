@@ -3,9 +3,9 @@ import type { Messages } from './en';
 /*
  * Russian interface strings. Typed against the English catalogue, so a missing key is a
  * type error. Quotes: «ёлочки». Grammar mirrors be.ts:
- * - Country terms ({term}) come from the country's copy in the nominative; sentences put
- *   them only where the accusative equals the nominative (masculine inanimate:
- *   регион, департамент). "The blue X" is phrased "Синим на карте" to avoid agreement.
+ * - Country terms ({term}) come from the country's copy in the nominative and may be any
+ *   gender (департамент, провинция), so sentences use them only as labels ("{term}: номер"),
+ *   never inflected: "Tap a {term}" is "Нажмите туда, где…", "The blue X" is "Синим на карте".
  * - Counts use plural forms (one / few / many; other for fractions).
  * - Try numbers avoid "с/со" before a digit: "Правильно, попытка 2".
  */
@@ -82,7 +82,7 @@ export const ru: Messages = {
   'q.find': 'Найдите',
   'q.placeTown': 'Покажите, где этот город',
   'q.name': 'Назовите',
-  'q.telFind': 'Нажмите на {term}, где стационарные номера начинаются с',
+  'q.telFind': 'Нажмите туда, где стационарные номера начинаются с',
   'q.telName': 'Какая телефонная зона?',
   'q.nomFind': 'Где часто встречаются такие названия?',
   'q.nomTown': 'Где может быть этот населённый пункт?',

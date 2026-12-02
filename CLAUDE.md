@@ -5,7 +5,7 @@ it is loaded into every session. Open work and settled decisions live in `docs/b
 
 ## What this is
 
-A static, client-only map trainer for GeoGuessr-style geography, for France, Peru and Germany:
+A static, client-only map trainer for GeoGuessr-style geography, for France, Peru, Germany, Poland, Guatemala and Thailand:
 regions, departments, cities, rivers, landline phone zones and place-name endings (each
 country offers only the topics worth drilling there). Numbered roads are the next study set
 (`road`, spec `docs/specs/roads.md`): engine and Germany's data exist, no country offers it
@@ -37,6 +37,7 @@ Run from the repo root. There is no nested `package.json`.
 | `npm run build:roads -- <id> [--refresh] [--input f]` | Road courses from OpenStreetMap (Overpass) into `roads.osm.json`, with the Natural Earth cross-check and gap/size report |
 | `npm run build:locator [-- <id>]` | The picker's locator map (`locator.json`) from Natural Earth admin-0 |
 | `npm run build:relief -- <id>` | The Learn map's relief layer (`relief.webp` + `relief.json`) from Natural Earth shaded relief |
+| `npm run render:outline -- <id> [--out f]` | PNG of a country's outline, river courses and city dots (default `.cache/render/<id>.png`), to look at before building on it |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke test of every set, language and question kind; screenshots; Learn-mode snapshot diff |
 
 ## Layout
@@ -49,6 +50,7 @@ scripts/build-outline.ts      Builds a country's outline + river courses from Na
 scripts/build-roads.ts        OSM road courses for roads.json's roads -> roads.osm.json (ODbL), report
 scripts/build-locator.ts      locator.json per country (Natural Earth admin-0); lib/naturalEarth.ts shared
 scripts/build-relief.ts       relief.webp + relief.json per country (Natural Earth SR_HR hillshade, sharp)
+scripts/render-outline.ts     outline + rivers + cities -> PNG for a visual check (sharp)
 scripts/smoke.ts              Browser smoke test of the build (relies on the DOM ids below: #map, #labD, #cty, #prompt...)
 trainer-app/
   index.html            Fonts and the empty .wrap#root the app renders into

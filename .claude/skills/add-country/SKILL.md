@@ -16,7 +16,12 @@ smaller country.
 `AGENTS.md` (layout, conventions, "Adding a country", "Interface languages"), `docs/backlog.md`,
 `trainer-app/src/types/geo.ts`, `trainer-app/src/data/peru/` (index.ts, copy.en.ts, copy.be.ts,
 RESEARCH.md) and `scripts/build-outline.ts`. Load the `geoguessr-pro` and `ux-expert` skills
-(`.claude/skills/`); this skill sequences them, they hold the judgement.
+(`.claude/skills/`); this skill sequences them, they hold the judgement. Guatemala and Thailand
+are the most recent end-to-end examples (RESEARCH.md structure, copy, decisions).
+
+Plan the work with the `implementation-spec` skill once §1 is settled: Opus decides the sets,
+the data and the wording; Sonnet runs scripts, wiring and QA passes; Haiku does the mechanical
+edits (registry lines, README rows, backlog entries) and runs the checks.
 
 ## 1. Brief and study sets (geoguessr-pro) — gate
 
@@ -27,6 +32,12 @@ for Street View usefulness, and a table of the six sets (`reg`, `dep`, `city`, `
 - Enable only what helps place yourself **inside** the country on Street View. Peru skipped
   name endings (Quechua endings blanket the whole sierra); France keeps rivers because town
   names carry them ("-sur-Seine").
+- **Rivers must pass a test before `riv` is enabled:** does knowing the river narrow where a
+  panorama is? Yes when town names carry river names (France, Germany), when a valley looks
+  distinctive and carries the road (Peru's Callejón de Huaylas), or when border rivers pin an
+  edge. No when rivers cross plains that look alike for hundreds of km and signs name them in a
+  script players cannot read (Thailand skipped `riv`). One useful river fact (Thailand's Mekong
+  on the Laos border) goes in a tip, not a set. Write the test's answer in RESEARCH.md.
 - **Unit granularity decides `tel` and plates.** The map's units are what Natural Earth
   admin-1 offers (Germany: 16 Länder; Peru: 25 regions). If area codes or plate codes follow
   finer units (Germany's Vorwahl zones and Kfz districts do), mapping them onto coarse units
@@ -52,14 +63,16 @@ with the sources your environment can reach. Say exactly what you need.
 Use an `@svg-maps/<country>` package if one exists with matching ids (France). Otherwise add an
 entry to `COUNTRIES` in `scripts/build-outline.ts` and run `npm run build:outline -- <id>`
 (Natural Earth 1:10m, public domain; writes `outline.json` with the exact projection `affine`
-and `riverCourses.json`). Then look at it (render outline + rivers with Playwright) before
-building on it. Known Natural Earth pitfalls:
+and `riverCourses.json`). Then look at it before building on it: `npm run render:outline -- <id>` writes a PNG of
+the outline, river courses and city dots (`.cache/render/<id>.png`; open it with the Read
+tool). Known Natural Earth pitfalls:
 
 - Ids: use ISO 3166-2 suffixes; NE sometimes tags two features alike (Peru's Lima Province and
   Lima region both PE-LIM: override one).
 - Wrong or tiny units: merge with `merge: { ID: { from: [...], name } }` when a unit is wrong
   and indistinguishable on Street View (Peru merged Callao into Lima Metropolitana).
-- Rivers: NE names can be wrong ("Tumbes" is the Chira) and lines can bundle several rivers
+- Rivers: NE names can be wrong ("Tumbes" is the Chira; Thailand's Nan is labelled "Yom", the
+  real Yom is missing) and lines can bundle several rivers
   (NE "Ucayali" starts at the Apurímac's source) or run mouth → source: check each one on the
   render, use `mouth`/`from`/`to` in the river spec, and hand-research courses NE lacks.
 - Tiny units must stay clickable; note in the backlog if they are hard to hit.
@@ -135,7 +148,9 @@ keep. If yes:
 Also run `npm run build:locator` for the new country (add it to `FRAMES` in
 `scripts/build-locator.ts`): the picker's locator map from Natural Earth admin-0.
 
-And run `npm run build:relief -- <id>` (after the outline): the Learn map's relief layer
+And run `npm run build:relief -- <id>` (after the outline, and after the country is in
+`data/countries.ts`: the script loads it from the registry, so write `index.ts` without
+`relief` first, register it, build, then import `relief.json`): the Learn map's relief layer
 (`relief.webp` + `relief.json`, Natural Earth shaded relief, one shading curve for all countries).
 Import both in `index.ts` as the other countries do (`relief: { ...relief, href: new URL(...) }`).
 In the browser check, turn on the map's Relief button and confirm the mountains sit where the
@@ -147,7 +162,7 @@ Countries with roads: Germany (Autobahn classes 1–2 with E-route and shared-st
 
 ## 4. Copy in every interface language
 
-One `copy.<lang>.ts` per language in `types/i18n.ts` `LANGS` (today `en`, `be`): country name,
+One `copy.<lang>.ts` per language in `types/i18n.ts` `LANGS` (today `en`, `be`, `ru`): country name,
 subtitle, set labels, terms (`Term.counted` plural forms for Belarusian), seat label, tips (2–3
 actionable sentences per enabled set, in the voice of France's and Peru's), phone hint,
 credits (attribution is a licence requirement), and `data` translations of the JSON's English

@@ -1,0 +1,210 @@
+{
+  "zones": [
+    {
+      "zone": "02",
+      "name": "Bangkok",
+      "description": "Bangkok and its three neighbours (Nonthaburi, Pathum Thani, Samut Prakan); also Phutthamonthon district of Nakhon Pathom.",
+      "hue": 215
+    },
+    {
+      "zone": "032",
+      "name": "Ratchaburi",
+      "description": "Ratchaburi, Phetchaburi, Prachuap Khiri Khan (Hua Hin, Cha-am)",
+      "hue": 255
+    },
+    {
+      "zone": "034",
+      "name": "Nakhon Pathom",
+      "description": "Kanchanaburi, Nakhon Pathom, Samut Sakhon, Samut Songkhram",
+      "hue": 185
+    },
+    {
+      "zone": "035",
+      "name": "Ayutthaya",
+      "description": "Phra Nakhon Si Ayutthaya, Ang Thong, Suphan Buri",
+      "hue": 285
+    },
+    {
+      "zone": "036",
+      "name": "Lop Buri",
+      "description": "Lop Buri, Sing Buri, Saraburi",
+      "hue": 200
+    },
+    {
+      "zone": "037",
+      "name": "Prachin Buri",
+      "description": "Prachin Buri, Nakhon Nayok, Sa Kaeo (Aranyaprathet)",
+      "hue": 240
+    },
+    {
+      "zone": "038",
+      "name": "Chon Buri",
+      "description": "Chon Buri (Pattaya, Si Racha), Rayong, Chachoengsao",
+      "hue": 165
+    },
+    {
+      "zone": "039",
+      "name": "Chanthaburi",
+      "description": "Chanthaburi, Trat",
+      "hue": 270
+    },
+    {
+      "zone": "042",
+      "name": "Udon Thani",
+      "description": "The Mekong side of Isan: Udon Thani, Nong Khai, Bueng Kan, Nong Bua Lamphu, Loei, Sakon Nakhon, Nakhon Phanom, Mukdahan",
+      "hue": 48
+    },
+    {
+      "zone": "043",
+      "name": "Khon Kaen",
+      "description": "Khon Kaen, Maha Sarakham, Roi Et, Kalasin; also Nam Nao district of Phetchabun",
+      "hue": 22
+    },
+    {
+      "zone": "044",
+      "name": "Nakhon Ratchasima",
+      "description": "Nakhon Ratchasima, Buri Ram, Surin, Chaiyaphum",
+      "hue": 62
+    },
+    {
+      "zone": "045",
+      "name": "Ubon Ratchathani",
+      "description": "Ubon Ratchathani, Si Sa Ket, Yasothon, Amnat Charoen",
+      "hue": 0
+    },
+    {
+      "zone": "053",
+      "name": "Chiang Mai",
+      "description": "Chiang Mai, Chiang Rai, Lamphun, Mae Hong Son; newer numbers also start 052",
+      "hue": 120
+    },
+    {
+      "zone": "054",
+      "name": "Lampang",
+      "description": "Lampang, Phrae, Nan, Phayao",
+      "hue": 95
+    },
+    {
+      "zone": "055",
+      "name": "Phitsanulok",
+      "description": "Phitsanulok, Uttaradit, Sukhothai, Kamphaeng Phet, Tak (Mae Sot); also Sam Ngam and Wachirabarami districts of Phichit",
+      "hue": 140
+    },
+    {
+      "zone": "056",
+      "name": "Nakhon Sawan",
+      "description": "Nakhon Sawan, Chai Nat, Uthai Thani, Phichit, Phetchabun",
+      "hue": 80
+    },
+    {
+      "zone": "073",
+      "name": "Pattani",
+      "description": "The deep south: Pattani, Yala (Betong), Narathiwat (Su-ngai Kolok)",
+      "hue": 345
+    },
+    {
+      "zone": "074",
+      "name": "Songkhla",
+      "description": "Songkhla (Hat Yai, Sadao), Satun, Phatthalung",
+      "hue": 300
+    },
+    {
+      "zone": "075",
+      "name": "Nakhon Si Thammarat",
+      "description": "Nakhon Si Thammarat, Krabi, Trang",
+      "hue": 325
+    },
+    {
+      "zone": "076",
+      "name": "Phuket",
+      "description": "Phuket, Phang Nga (Takua Pa, Khao Lak)",
+      "hue": 280
+    },
+    {
+      "zone": "077",
+      "name": "Surat Thani",
+      "description": "Surat Thani (Ko Samui), Ranong, Chumphon",
+      "hue": 305
+    }
+  ],
+  "zoneByDepartement": {
+    "10": "02",
+    "11": "02",
+    "12": "02",
+    "13": "02",
+    "14": "035",
+    "15": "035",
+    "16": "036",
+    "17": "036",
+    "18": "056",
+    "19": "036",
+    "20": "038",
+    "21": "038",
+    "22": "039",
+    "23": "039",
+    "24": "038",
+    "25": "037",
+    "26": "037",
+    "27": "037",
+    "30": "044",
+    "31": "044",
+    "32": "044",
+    "33": "045",
+    "34": "045",
+    "35": "045",
+    "36": "044",
+    "37": "045",
+    "38": "042",
+    "39": "042",
+    "40": "043",
+    "41": "042",
+    "42": "042",
+    "43": "042",
+    "44": "043",
+    "45": "043",
+    "46": "043",
+    "47": "042",
+    "48": "042",
+    "49": "042",
+    "50": "053",
+    "51": "053",
+    "52": "054",
+    "53": "055",
+    "54": "054",
+    "55": "054",
+    "56": "054",
+    "57": "053",
+    "58": "053",
+    "60": "056",
+    "61": "056",
+    "62": "055",
+    "63": "055",
+    "64": "055",
+    "65": "055",
+    "66": "056",
+    "67": "056",
+    "70": "032",
+    "71": "034",
+    "72": "035",
+    "73": "034",
+    "74": "034",
+    "75": "034",
+    "76": "032",
+    "77": "032",
+    "80": "075",
+    "81": "075",
+    "82": "076",
+    "83": "076",
+    "84": "077",
+    "85": "077",
+    "86": "077",
+    "90": "074",
+    "91": "074",
+    "92": "075",
+    "93": "074",
+    "94": "073",
+    "95": "073",
+    "96": "073"
+  },
+  "borderDepartements": []
+}

@@ -19,6 +19,7 @@ import { COUNTRIES as REGISTRY } from '../trainer-app/src/data/countries';
 import { france } from '../trainer-app/src/data/france/index';
 import { germany } from '../trainer-app/src/data/germany/index';
 import { guatemala } from '../trainer-app/src/data/guatemala/index';
+import { thailand } from '../trainer-app/src/data/thailand/index';
 import { poland } from '../trainer-app/src/data/poland/index';
 import { peru } from '../trainer-app/src/data/peru/index';
 import { validateCountry, validateRoadFiles } from '../trainer-app/src/services/country/schema';
@@ -26,7 +27,7 @@ import type { Country } from '../trainer-app/src/types/geo';
 import { LANGS } from '../trainer-app/src/types/i18n';
 import { validateFlags } from './validate-flags';
 
-const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala];
+const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala, thailand];
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../trainer-app/src/data');
 
 /** A JSON file of the country's folder, or undefined when it does not exist. */

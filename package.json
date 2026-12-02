@@ -19,7 +19,8 @@
     "build:roads": "tsx scripts/build-roads.ts",
     "build:locator": "tsx scripts/build-locator.ts",
     "smoke": "tsx scripts/smoke.ts",
-    "build:relief": "tsx scripts/build-relief.ts"
+    "build:relief": "tsx scripts/build-relief.ts",
+    "render:outline": "tsx scripts/render-outline.ts"
   },
   "dependencies": {
     "@svg-maps/france.departments": "^1.0.1",

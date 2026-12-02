@@ -80,6 +80,18 @@ out of scope you notice as a short entry: what, where, why.
   and -tenango: a prefix/infix pattern kind would let `nom` be enabled. **Rivers**: the Samalá,
   Suchiate (Pacific slope) and Cahabón are not in Natural Earth 1:10m and not drawn (the Cuilco and
   Sarstún are, but were left out: no length source, sparse course); the Chixoy and Usumacinta river-town lists are short and the Paz's Zapotitlán is low confidence.
+- Thailand (see `data/thailand/RESEARCH.md`): **roads** — the first-digit rule (1 north, 2 north-east,
+  3 centre/east/upper south, 4 south) and the trunks 1–4 from Bangkok make Thailand the best `road`
+  candidate after Germany; needs the OSM extract. **Name patterns** — Mae- (north), Nong- (Isan),
+  Bang-/Khlong- (central plain) are prefixes; with Guatemala's Xe-/Chi- and El/La/Los this is the second
+  country that needs a prefix pattern kind for `nom`. **Sign code field** — the rural-road prefix
+  (ชม. for Chiang Mai) is stored in `plate` with the Thai name; a dedicated `signCode` field and label
+  would be cleaner. **Visual meta** the engine can't express: landscape and crop zones (rubber and oil palm
+  south, red soil Isan, pine and teak north), insulator and crossbar types (one insulator south of
+  Ranong/Chumphon), three-reflector bollards (Chiang Mai, Mae Hong Son), city street-sign styles (Bangkok,
+  Pattaya, Chiang Rai), taxis and songthaews, internet cabinet province codes, wind turbines. **Rivers**
+  skipped by the rivers test; Natural Earth labels the Nan "Yom" and lacks the Yom, Wang, Pa Sak and
+  peninsula rivers. **Mae Sariang** is not in GeoNames as a town, so it is missing from the cities.
 - Outlines generated before the `build-outline.ts` conformal fix (Peru's `outline.json`) are
   about 1% squashed horizontally (x was scaled by cos(refLat) twice). Regenerate with
   `npm run build:outline -- peru` when convenient and re-check its label nudges.
@@ -108,8 +120,6 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   official orthography. Needs its own catalogue and copies (дэпартамэнт, ідэнтычнасьць…).
 - Belarusian text was checked against dictionaries (`src/i18n/README.md`), not by a native
   reviewer; a native read of the tips and name-pattern texts is worth doing.
-- Belarusian sentences assume masculine inanimate country terms (accusative = nominative).
-  A country whose term is feminine (e.g. правінцыя) needs case forms in `Term`.
 - After a live language switch, the feedback line of the question on screen stays in the
   previous language until the next question (it is computed when answering).
 - Optional Belarusian exonyms for well-known places (Парыж, Луара) as a learner aid; place
@@ -166,6 +176,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   West, Süd, Ost = former GDR + Berlin) used as the Area filter only (no `reg` set). No phone codes or plates: area-code zones and
   Kreis codes don't follow state borders. The validator only requires a phone zone per
   department when a country offers `tel`.
+- Thailand: the 77 provinces are the departments, grouped into the six official geographic regions
+  (1977 system) as the Area filter only (no `reg` set). Sets `dep`, `city`, `tel` (area codes group whole
+  provinces). No rivers (they fail the rivers test: owner, 2026-12-02) and no name patterns (prefixes).
 
 - Practice: an item that is still due in the round (the question on screen, or queued for a
   retry) is never shown on the map by its earlier outcome (colour, label, dot) beyond the

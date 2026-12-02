@@ -25,7 +25,8 @@ decisive and concrete; say what to drill, what to skip and why.
    with its own labels in `copy`. Question kinds: find on map, name it (multiple choice),
    place towns by distance, pick the dot.
 3. Research with web sources when available: Plonk It guides, GeoHints, community Geomastr
-   resources, Wikipedia for administrative facts (codes, plate and phone systems). Prefer two
+   resources, Wikipedia for administrative facts (codes, plate and phone systems). Plonk It
+   is a JavaScript app: read a guide in a browser (`get_page_text`), never by probing its API. Prefer two
    independent sources for anything that becomes data. Behind a firewall, data dumps mirrored
    on GitHub work well (GeoNames cities and postal codes, libphonenumber's area-code metadata,
    Natural Earth); say which source each fact came from.
@@ -50,7 +51,13 @@ decisive and concrete; say what to drill, what to skip and why.
   teaches wrong answers: skip the set, keep at most a hint in a tip, log a backlog entry.
 - **Plates are usually blurred on Street View**: low value unless the clue is large and
   stable (France's département number). Peru's registry letters were left out as unsettled.
-- **Calibration from the countries so far:** France offers all six sets (rivers name towns,
+- **Rivers earn their set.** Ask whether knowing the river narrows a panorama's position: town
+  names carrying rivers, a distinctive valley that carries the road, a border river. If the
+  rivers cross look-alike plains and their names are rarely readable on signs, skip `riv` and
+  put the one useful fact in a tip (Thailand: the Mekong means the Laos border).
+- **Calibration from the countries so far:** Thailand skips rivers (above) and name patterns
+  (its signals are prefixes: Mae-, Nong-, Bang-) but its area codes group whole provinces, so
+  `tel` is strong; France offers all six sets (rivers name towns,
   "-sur-Seine"); Peru skips name endings (Quechua endings blanket the sierra) and keeps rivers
   only as road valleys; Germany skips phone and plates (zones cut across Länder) but rivers
   ("Frankfurt am Main") and endings (-ow/-itz, -ing, -ingen, -büll) are strong.

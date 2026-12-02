@@ -246,6 +246,33 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Panajachel', lat: 14.742, lon: -91.157, id: 'SO' },
     ],
   },
+  thailand: {
+    adm0: 'THA',
+    isoPrefix: 'TH-',
+    // RTGS names as on the province's road signs and in the Royal Gazette.
+    nameOverrides: { 'Bangkok Metropolis': 'Bangkok', Phangnga: 'Phang Nga', 'Nong Bua Lam Phu': 'Nong Bua Lamphu' },
+    expectedUnits: 77,
+    // No river set (data/thailand/RESEARCH.md §3): town names do not carry river names and the
+    // big rivers cross plains that look alike; the Mekong border is a tip. Notes if one is ever
+    // added: NE names the Nan "Yom" (its line runs through Nan province and the Sirikit
+    // reservoir); NE's "Mae Klong" starts up the Khwae Yai (cut at Kanchanaburi, 14.03, 99.52);
+    // NE's second "Chao Phraya" line is the Tha Chin; the real Yom, Wang, Pa Sak and every
+    // peninsula river are missing from 1:10m; only the Mekong's Isan stretch survives the clip.
+    rivers: [],
+    checks: [
+      { name: 'Bangkok', lat: 13.756, lon: 100.502, id: '10' },
+      { name: 'Nonthaburi', lat: 13.862, lon: 100.514, id: '12' },
+      { name: 'Ayutthaya', lat: 14.354, lon: 100.568, id: '14' },
+      { name: 'Chiang Mai', lat: 18.788, lon: 98.985, id: '50' },
+      { name: 'Khon Kaen', lat: 16.432, lon: 102.836, id: '40' },
+      { name: 'Udon Thani', lat: 17.415, lon: 102.787, id: '41' },
+      { name: 'Pattaya', lat: 12.927, lon: 100.877, id: '20' },
+      { name: 'Mae Sot', lat: 16.713, lon: 98.575, id: '63' },
+      { name: 'Surat Thani', lat: 9.14, lon: 99.333, id: '84' },
+      { name: 'Hat Yai', lat: 7.007, lon: 100.474, id: '90' },
+      { name: 'Phuket', lat: 7.89, lon: 98.398, id: '83' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
