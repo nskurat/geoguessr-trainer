@@ -17,38 +17,30 @@ plain words.
 2. **Check out the branch in a worktree** (never on top of your own work):
    `git fetch origin <branch> && git worktree add -B <branch> <scratch>/wt origin/<branch>`,
    then `npm ci` there.
-3. **Run everything**: `npm run typecheck`, `npm run lint`, `npm test`, `npm run validate:data`,
-   `npm run build`, then `npm run smoke -- <country> --shots` and look at the screenshots in
-   `.cache/smoke/<country>/` (labels readable, rivers on their real courses, dots on the right
-   side of borders, small units reachable, Belarusian fits).
-4. **Prove other countries are unchanged**: on main, `npm run build && npm run smoke --
-   --snapshot main.json`; on the branch, `npm run smoke -- --compare main.json`. Explain any
-   difference (intended or a regression).
-5. **Read shared-code changes line by line** (`app/`, `services/`, `scripts/`, `types/`). Agents
-   fix real bugs there (Copilot found the outline builder's horizontal squash) but also change
-   rules to make their data pass: a validator change must be a correct general rule.
-6. **Verify facts against sources** your environment can reach (Wikipedia, slounik.org /
+3. **Run the `ai-sdlc` QA commands** (checks, `smoke --shots` for the country, `--compare`
+   against a `main` snapshot) and look at the screenshots yourself: labels readable, rivers on
+   their courses, dots on the right side of borders, small units reachable, Cyrillic text fits.
+   Explain every snapshot difference (intended or a regression).
+4. **Read shared-code changes line by line** (`app/`, `services/`, `scripts/`, `types/`). Agents
+   fix real bugs there but also change rules to make their data pass: a validator change must
+   be a correct general rule.
+5. **Verify facts against sources** your environment can reach (Wikipedia, slounik.org /
    skarnik.by for Belarusian, GeoNames, Natural Earth). Agents often work behind a firewall
    and fill gaps from memory; check what their RESEARCH.md marks L/M.
-7. **Check licences** against `docs/licensing.md` for every new data source, asset, image,
+6. **Check licences** against `docs/licensing.md` for every new data source, asset, image,
    font or npm dependency: allowed licence, recorded in RESEARCH.md, credited in every
    `copy.<lang>.ts`, and no text or images copied from guides.
-8. **Common data mistakes seen so far**: `lengthIsTotal` set on domestic rivers (only rivers
+7. **Common data mistakes seen so far**: `lengthIsTotal` set on domestic rivers (only rivers
    that leave the country); a label of an enclosing unit sitting on the enclosed one (use
    `departmentLabelOffsets`, e.g. Brandenburg/Berlin); Belarusian numeral forms (5 зямель, not
    земляў: check the grammar dictionary); copy that mentions a set the country does not offer.
 
-9. **Road PRs** (`docs/specs/roads.md`, `docs/licensing.md` "OpenStreetMap road data"):
-   OSM-derived geometry only in `*.osm.json` (never merged into `roads.json`, which holds our
-   ids, rules, neighbours and towns); the OSM credit ("Roads © OpenStreetMap contributors,
-   ODbL" + https://www.openstreetmap.org/copyright) in **every** `copy.<lang>.ts`; the extract
-   recorded in RESEARCH.md (source, date, query, tags, tolerance, sizes); the class 1–2 course
-   file within its size budget (≤ 15 KB gzip for Germany); the `build:roads` report (gaps, ref
-   mismatches, Natural Earth cross-check, sizes) in the PR description. Geometry drawn by hand
-   where OSM was unreachable is a blocker. Spot-check `between` neighbours on the map.
-   `altRefs` (several numbers per road) must be sourced in RESEARCH.md with their stretches,
-   with concurrencies on both roads. The report's "suggested altRefs" must be verified, not
-   pasted in.
+8. **Road PRs:** check them against `add-country` §3b and `geoguessr-pro`'s roads review
+   items, and also that:
+   - the class 1–2 course file fits its size budget (≤ 15 KB gzip for Germany);
+   - the `build:roads` report is in the PR description.
+
+   Hand-drawn geometry is a blocker.
 
 ## Feedback and finishing
 
