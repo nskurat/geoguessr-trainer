@@ -66,6 +66,10 @@ alternative you rejected.
     attempt (`services/trainer/hitArea.ts`). Mouse hits stay exact.
 - Enclosed units (Berlin in Brandenburg): nudge the enclosing label with
   `departmentLabelOffsets`.
+- Department labels go through the same collision pass as region labels (2026-12-02,
+  Thailand's 77 provinces overlapped): the bigger unit on screen keeps its label, others move
+  within their box or get `collide` (opacity 0) until zooming in. Check label density at the
+  full view for any country with ~40+ units or long names, in every language.
 - Top-level regions are optional per country (2026-11-28). **Without regions** (Poland): no
   `reg` button, the **Area filter is hidden** and "All of <country>" is the only scope (no
   empty one-option select), cards drop the region line, and Learn colours each department
@@ -144,3 +148,7 @@ signals, which wording on tips, which units are confusable) before fixing labels
 hierarchy; it defers presentation to you. Hand the engineers a component list and the
 state owners, and QA the states to verify. If a design needs data the engine lacks, add a
 backlog entry rather than working around it.
+
+In the `ai-sdlc` process you are mandatory at the spec stage for anything players see, and you
+write the screen checklist that Sonnet's QA stage runs: states, widths, themes, languages,
+and density and hit-target risks.

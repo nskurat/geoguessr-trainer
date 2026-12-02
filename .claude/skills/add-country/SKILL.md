@@ -19,9 +19,11 @@ RESEARCH.md) and `scripts/build-outline.ts`. Load the `geoguessr-pro` and `ux-ex
 (`.claude/skills/`); this skill sequences them, they hold the judgement. Guatemala and Thailand
 are the most recent end-to-end examples (RESEARCH.md structure, copy, decisions).
 
-Plan the work with the `implementation-spec` skill once §1 is settled: Opus decides the sets,
-the data and the wording; Sonnet runs scripts, wiring and QA passes; Haiku does the mechanical
-edits (registry lines, README rows, backlog entries) and runs the checks.
+Run it as the `ai-sdlc` process. Stage 1 (Opus) covers §1–4 here: the sets, the data, the
+sources and the wording. `geoguessr-pro` reviews the finished RESEARCH.md in a fresh context.
+Then the owner gate. Stage 2: `implementation-spec` tasks; Sonnet runs scripts and wiring,
+Haiku does the batched mechanical edits (registry lines, README rows, backlog entries).
+Stage 3: Sonnet runs §5–6 as QA. Stage 4: Opus reviews. Then §7.
 
 ## 1. Brief and study sets (geoguessr-pro) — gate
 

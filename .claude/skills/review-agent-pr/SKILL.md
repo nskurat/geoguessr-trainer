@@ -67,3 +67,4 @@ plain words.
 Use `geoguessr-pro` to judge set decisions and facts, `ux-expert` for what the screenshots
 should look like, and `add-country` as the checklist the agent should have followed. When a
 review finds a mistake that could recur, add it to the relevant skill instead of only fixing it.
+This is stage 4 of the `ai-sdlc` process, applied to a PR another agent opened.

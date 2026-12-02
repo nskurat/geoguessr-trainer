@@ -195,10 +195,14 @@ with the gates where to stop and ask on the issue.
 
 ## Specs and model routing
 
-Features that touch several files get an **implementation plan** before code: Opus writes it with
-the `implementation-spec` skill (decisions, exact contracts, file-by-file tasks, known pitfalls,
-done-when commands), so that Sonnet (code + tests) and Haiku (mechanical edits, checks) can build
-it task by task with little context. Opus reviews the whole diff at the end.
+Follow the `ai-sdlc` skill:
+1. Spec: Opus, with `ux-expert`, `geoguessr-pro` and `add-country` as they apply.
+2. Owner gate.
+3. Implementation: Sonnet and Haiku, from an `implementation-spec` plan.
+4. QA: Sonnet, browser and phone.
+5. Review: Opus, before the PR.
+
+Small fixes take the light path: done inline, no spec or subagents.
 
 ## Where things are recorded
 
@@ -206,6 +210,7 @@ it task by task with little context. Opus reviews the whole diff at the end.
 - What content may be bundled and how it is credited: `docs/licensing.md`.
 - Role skills: `.claude/skills/geoguessr-pro` (which signals to drill per country, country
   briefs, data review) and `.claude/skills/ux-expert` (map and quiz experience specs).
+  `.claude/skills/ai-sdlc` is the delivery process (stages, models, gates, token rules);
   `.claude/skills/add-country` runs the whole add-a-country pipeline; `.claude/skills/review-agent-pr`
   reviews and finishes another agent's PR (the Copilot coding agent can be assigned issues). The GitHub Copilot
   coding agent's environment is prepared by `.github/workflows/copilot-setup-steps.yml`.
