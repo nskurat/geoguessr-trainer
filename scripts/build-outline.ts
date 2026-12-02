@@ -59,9 +59,29 @@ interface RiverSpec {
   to?: LatLon;
 }
 
+/** Admin-1 units from a GeoJSON other than Natural Earth (used where NE's boundaries are wrong). */
+interface UnitSource {
+  /** Pinned download URL (a snapshot, so a rebuild is reproducible). */
+  url: string;
+  /** File name in the cache (`.cache/<file>`). */
+  file: string;
+  /** Credit recorded in outline.json `source`. */
+  credit: string;
+  /** Feature properties holding the ISO 3166-2 code and the unit's name. */
+  isoProp: string;
+  nameProp: string;
+}
+
 interface CountryConfig {
   /** Natural Earth `adm0_a3` code. */
   adm0: string;
+  /**
+   * Take the admin-1 units from this source instead of Natural Earth. Features sharing an ISO
+   * code (an island group published apart) become one unit; `expectedUnits` counts units.
+   */
+  unitSource?: UnitSource;
+  /** Drop polygons lying wholly east of this longitude (remote island groups with no coverage). */
+  dropEastOf?: number;
   /** Prefix stripped from `iso_3166_2` to make an id. */
   isoPrefix: string;
   /** Overrides keyed by Natural Earth admin-1 `name`. */
@@ -273,6 +293,45 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Phuket', lat: 7.89, lon: 98.398, id: '83' },
     ],
   },
+  vietnam: {
+    adm0: 'VNM',
+    isoPrefix: 'VN-',
+    // The 63 provinces before the 1 July 2025 merger (data/vietnam/RESEARCH.md §0). Natural Earth
+    // is not used for the units: its Cần Thơ is shifted ~15 km north (Sa Đéc, Lai Vung, Lấp Vò of
+    // Đồng Tháp in it; Ninh Kiều, Phong Điền, Thới Lai in Hậu Giang) and it names three units after
+    // macro-regions. geoBoundaries gbOpen VNM ADM1 (public domain, 2008 boundaries = the 63) is
+    // right there; its Côn Đảo is a separate VN-43 feature, grouped into Bà Rịa–Vũng Tàu.
+    unitSource: {
+      url: 'https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/VNM/ADM1/geoBoundaries-VNM-ADM1.geojson',
+      file: 'geoboundaries-VNM-ADM1.geojson',
+      credit: 'geoBoundaries gbOpen VNM ADM1 (public domain)',
+      isoProp: 'shapeISO',
+      nameProp: 'shapeName',
+    },
+    nameOverrides: { 'Ho Chi Minh': 'TP Hồ Chí Minh', 'Côn Đảo': 'Bà Rịa–Vũng Tàu' },
+    // geoBoundaries puts the Paracel Islands in Đà Nẵng and the Spratly Islands in Khánh Hòa. They
+    // have no coverage and are not drawn (owner decision, RESEARCH.md §10); the mainland ends
+    // at 109.5° E, Phú Quý and Côn Đảo are west of 109° E.
+    dropEastOf: 110,
+    expectedUnits: 63,
+    // No river set (RESEARCH.md §3): the deltas are recognised by landscape, not by the river.
+    rivers: [],
+    checks: [
+      { name: 'Hà Nội', lat: 21.028, lon: 105.854, id: 'HN' },
+      { name: 'TP Hồ Chí Minh', lat: 10.776, lon: 106.701, id: 'SG' },
+      { name: 'Hải Phòng', lat: 20.845, lon: 106.688, id: 'HP' },
+      { name: 'Đà Nẵng', lat: 16.054, lon: 108.202, id: 'DN' },
+      { name: 'Cần Thơ', lat: 10.045, lon: 105.746, id: 'CT' },
+      { name: 'Huế', lat: 16.463, lon: 107.585, id: '26' },
+      { name: 'Biên Hòa', lat: 10.957, lon: 106.843, id: '39' },
+      { name: 'Bắc Kạn', lat: 22.147, lon: 105.834, id: '53' },
+      { name: 'Mỹ Hào', lat: 20.93, lon: 106.06, id: '66' },
+      { name: 'Sa Pa', lat: 22.336, lon: 103.844, id: '02' },
+      { name: 'Vinh', lat: 18.679, lon: 105.681, id: '22' },
+      { name: 'Đà Lạt', lat: 11.94, lon: 108.458, id: '35' },
+      { name: 'Nha Trang', lat: 12.245, lon: 109.194, id: '34' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -305,6 +364,18 @@ async function loadNE(name: string): Promise<FeatureCollection> {
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   }
   return JSON.parse(readFileSync(file, 'utf8')) as FeatureCollection;
+}
+
+async function loadCached(url: string, file: string): Promise<FeatureCollection> {
+  const path = join(ROOT, '.cache', file);
+  if (!existsSync(path)) {
+    console.log(`Downloading ${url}`);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, Buffer.from(await res.arrayBuffer()));
+  }
+  return JSON.parse(readFileSync(path, 'utf8')) as FeatureCollection;
 }
 
 // ---------- geometry helpers ----------
@@ -524,16 +595,29 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
 
   // Admin-1 units
-  const admin1 = await loadNE('admin_1_states_provinces');
-  const units = admin1.features
-    .filter((f) => f.properties?.adm0_a3 === cfg.adm0)
+  const src = cfg.unitSource;
+  const admin1 = src ? await loadCached(src.url, src.file) : await loadNE('admin_1_states_provinces');
+  const raw = admin1.features
+    .filter((f) => src || f.properties?.adm0_a3 === cfg.adm0)
     .map((f) => {
-      const p = f.properties as { name: string; iso_3166_2: string };
-      const id = cfg.idOverrides?.[p.name] ?? p.iso_3166_2.replace(cfg.isoPrefix, '');
-      const name = cfg.nameOverrides?.[p.name] ?? p.name;
-      return { id, name, polys: polygonsOf(f.geometry) };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+      const p = f.properties as Record<string, string>;
+      const neName = String(p[src?.nameProp ?? 'name']).trim();
+      const iso = String(p[src?.isoProp ?? 'iso_3166_2']).trim();
+      const id = cfg.idOverrides?.[neName] ?? iso.replace(cfg.isoPrefix, '');
+      const name = cfg.nameOverrides?.[neName] ?? neName;
+      const polys = polygonsOf(f.geometry).filter(
+        (pl) => cfg.dropEastOf === undefined || pl[0].some(([lon]) => lon <= cfg.dropEastOf!),
+      );
+      return { id, name, polys };
+    });
+  // A source may publish an island group apart under its unit's code: one unit per id.
+  const byId = new Map<string, { id: string; name: string; polys: Position[][][] }>();
+  for (const u of raw) {
+    const prev = byId.get(u.id);
+    if (prev) prev.polys.push(...u.polys);
+    else byId.set(u.id, { ...u, polys: [...u.polys] });
+  }
+  const units = (src ? [...byId.values()] : raw).sort((a, b) => a.name.localeCompare(b.name, 'es'));
   if (units.length !== cfg.expectedUnits) throw new Error(`Expected ${cfg.expectedUnits} units, got ${units.length}`);
   const ids = new Set(units.map((u) => u.id));
   if (ids.size !== units.length) throw new Error(`Duplicate ids: ${units.map((u) => u.id).join(',')}`);
@@ -626,7 +710,7 @@ async function main() {
       [0, -s, f],
     ],
     refLat,
-    source: SOURCE,
+    source: cfg.unitSource?.credit ?? SOURCE,
   };
   const outlineFile = join(outDir, 'outline.json');
   writeFileSync(outlineFile, JSON.stringify(outline) + '\n');
