@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   areaFilterShown,
   isDistanceQuestion,
+  localCode,
   nameOf,
   pool,
   progressKeyOf,
@@ -53,6 +54,33 @@ describe('item ids and names', () => {
   it('writes phone tooltips with the zone', () => {
     expect(tipText(fr, 'tel', '29')).toMatch(/^29 · Finistère → 02/);
     expect(tipText(fr, 'dep', '29')).toBe('29 · Finistère');
+  });
+
+  it('prints a zone with a local prefix, joined by a space unless the country says otherwise', () => {
+    expect(localCode(fr, '01', '40')).toBe('01 40');
+    const vn = {
+      ...fr,
+      country: {
+        ...fr.country,
+        phone: { ...fr.country.phone, localPrefixJoin: '' },
+      },
+    };
+    expect(localCode(vn, '021', '4')).toBe('0214');
+  });
+
+  it('writes the local prefixes in phone tooltips with the join', () => {
+    const code = Object.keys(fr.country.phone.localPrefixes ?? {})[0];
+    const zone = fr.zoneOfDepartment[code];
+    const prefixes = fr.country.phone.localPrefixes![code].join('/');
+    expect(tipText(fr, 'tel', code)).toMatch(new RegExp(' → ' + zone + ' ' + prefixes + '$'));
+    const vn = {
+      ...fr,
+      country: {
+        ...fr.country,
+        phone: { ...fr.country.phone, localPrefixJoin: '' },
+      },
+    };
+    expect(tipText(vn, 'tel', code)).toMatch(new RegExp(' → ' + zone + prefixes + '$'));
   });
 
   it('knows the distance questions', () => {

@@ -1,5 +1,5 @@
 import { t, termFor } from '../../i18n';
-import { codesShown, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
+import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
 import { RoadCard, RoadCardEmpty } from './RoadCard';
@@ -58,7 +58,7 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         <h3>{nameOf(ix, d.code, 'full')}</h3>
         <HtmlP k="info.landlines" params={{ zone: z, name: ix.phoneZoneById[z].name }} />
         {local.length > 0 && (
-          <HtmlP k="info.localPrefixes" params={{ prefixes: local.map((p) => z + ' ' + p).join(', ') }} />
+          <HtmlP k="info.localPrefixes" params={{ prefixes: local.map((p) => localCode(ix, z, p)).join(', ') }} />
         )}
       </>,
     );
@@ -75,7 +75,7 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
   }
   if (d) {
     const cities = ix.cities.filter((c) => c.code === d.code);
-    const { seatLabel, plateLabel } = ix.copy;
+    const { seatLabel, plateLabel, successorLabel } = ix.copy;
     return card(
       <>
         <h3>{nameOf(ix, d.code, 'full')}</h3>
@@ -86,6 +86,11 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         {plateLabel && d.plate && (
           <p>
             {plateLabel + ' '}<b>{d.plate}</b>
+          </p>
+        )}
+        {successorLabel && d.successor && (
+          <p>
+            {successorLabel + ' '}<b>{d.successor}</b>
           </p>
         )}
         {cities.length > 0 && <HtmlP k="info.citiesHere" params={{ cities: cities.map((c) => c.name).join(', ') }} />}

@@ -32,6 +32,7 @@ export const DepartmentSchema = z.object({
   lat,
   lon,
   plate: nonEmpty.optional(),
+  successor: nonEmpty.optional(),
 });
 
 export const CitySchema = z.object({
@@ -55,6 +56,7 @@ export const PhoneDataSchema = z.object({
   zoneByDepartement: z.record(z.string(), z.string()),
   borderDepartements: z.array(z.string()),
   localPrefixes: z.record(z.string(), z.array(nonEmpty).min(1)).optional(),
+  localPrefixJoin: z.string().optional(),
 });
 
 const StudySetSchema = z.enum(['reg', 'dep', 'city', 'riv', 'tel', 'nom', 'road']);
@@ -86,6 +88,7 @@ export const CountryCopySchema = z.object({
   departmentTerm: TermSchema,
   seatLabel: nonEmpty,
   plateLabel: nonEmpty.optional(),
+  successorLabel: nonEmpty.optional(),
   codeLabel: nonEmpty.optional(),
   allAreas: nonEmpty,
   tips: z.partialRecord(StudySetSchema, nonEmpty),
@@ -471,7 +474,13 @@ export function validateCountry(country: Country): ValidationResult {
       warnings.push(`copy.${lang}.plateLabel is set but no department has a plate`);
     if (!!country.copy[lang].plateLabel !== !!country.copy[SOURCE_LANG].plateLabel)
       errors.push(`copy.${lang}.plateLabel must be set exactly when copy.${SOURCE_LANG}.plateLabel is`);
+    if (country.copy[lang].successorLabel && !country.departments.some((d) => d.successor))
+      warnings.push(`copy.${lang}.successorLabel is set but no department has a successor`);
+    if (!!country.copy[lang].successorLabel !== !!country.copy[SOURCE_LANG].successorLabel)
+      errors.push(`copy.${lang}.successorLabel must be set exactly when copy.${SOURCE_LANG}.successorLabel is`);
   }
+  if (country.departments.some((d) => d.successor) && !country.copy[SOURCE_LANG].successorLabel)
+    errors.push('departments have a successor but copy.en.successorLabel is missing');
 
   // The outline against the data (compared upper-cased: outline ids may differ in case).
   const outlineIds = new Set(country.outline.locations.map((l) => l.id.toUpperCase()));

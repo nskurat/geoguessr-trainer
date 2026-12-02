@@ -56,6 +56,10 @@ export const zoneOfChoice = (ix: CountryIndex, u: string): string | undefined =>
 /** Finer local prefixes of a department (France: the two digits after 0Z); shown, never quizzed. */
 export const localPrefixes = (ix: CountryIndex, code: string) => ix.country.phone.localPrefixes?.[code] ?? [];
 
+/** A zone and one local prefix as printed together: "01 40" (France), "0214" (Vietnam). */
+export const localCode = (ix: CountryIndex, zone: string, p: string) =>
+  zone + (ix.country.phone.localPrefixJoin ?? ' ') + p;
+
 /** A pattern label without its parenthesised note, e.g. "-o, -acciu". */
 export const shortPattern = (label: string) => label.split(' (')[0];
 
@@ -103,7 +107,8 @@ export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
   const d = ix.departmentByCode[u];
   if (set === 'tel' && d) {
     const local = localPrefixes(ix, u);
-    return nameOf(ix, u, 'full') + ' → ' + ix.zoneOfDepartment[u] + (local.length ? ' ' + local.join('/') : '');
+    const join = ix.country.phone.localPrefixJoin ?? ' ';
+    return nameOf(ix, u, 'full') + ' → ' + ix.zoneOfDepartment[u] + (local.length ? join + local.join('/') : '');
   }
   if (set === 'nom' && d) {
     const ps = patternsIn(ix, u);
