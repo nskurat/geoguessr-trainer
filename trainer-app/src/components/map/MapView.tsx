@@ -189,6 +189,26 @@ export function MapView(props: Props) {
     );
   }, [geometry, set, ix, z, labelWidths]);
 
+  // Department labels go through the same pass: the unit with the bigger box on screen keeps
+  // its spot, the others move inside their own box or fade out until zooming in separates them.
+  const departmentLabelPlacement = useMemo(() => {
+    if (!geometry || set !== 'dep') return { hidden: new Set<string>(), moved: {} };
+    const fontSize = 10.5;
+    return placeLabels(
+      geometry.departmentLabels.flatMap((l) => {
+        const text = departmentLabel(state, l.code);
+        const b = geometry.boxes[l.code];
+        if (text === null || !b) return [];
+        const x = l.x * z;
+        const y = l.y * z;
+        const size = estimateLabelSize(text, fontSize);
+        const inside = (px: number, py: number) =>
+          px >= b.x * z && px <= (b.x + b.w) * z && py >= b.y * z && py <= (b.y + b.h) * z;
+        return [{ key: l.code, x, y, ...size, priority: b.w * b.h * z * z, alternatives: nudges({ x, y, ...size }, inside) }];
+      }),
+    );
+  }, [geometry, set, state, z]);
+
   const rivers = useMemo(() => {
     if (!geometry) return [];
     const styled = geometry.rivers.map((r) => ({ ...r, style: riverStyle(state, r.id) }));
@@ -391,7 +411,14 @@ export function MapView(props: Props) {
           {geometry?.departmentLabels.map((l) => {
             const text = departmentLabel(state, l.code);
             return (
-              <text key={l.code} data-code={l.code} x={l.x} y={l.y} style={hidden(text !== null)}>
+              <text
+                key={l.code}
+                className={departmentLabelPlacement.hidden.has(l.code) ? 'collide' : undefined}
+                data-code={l.code}
+                x={l.x + (departmentLabelPlacement.moved[l.code]?.dx ?? 0) / z}
+                y={l.y + (departmentLabelPlacement.moved[l.code]?.dy ?? 0) / z}
+                style={hidden(text !== null)}
+              >
                 {text}
               </text>
             );
