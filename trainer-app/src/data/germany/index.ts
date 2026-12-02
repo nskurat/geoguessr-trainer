@@ -2,6 +2,7 @@ import type { City, Country, Department, LatLon, NamePattern, Region, RoadCourse
 import { joinRoads } from '../../services/country/roads';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
+import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departments.json';
 import locator from './locator.json';
@@ -49,5 +50,5 @@ export const germany: Country = {
   },
   roads: joinRoads(roads as RoadsFile, roadCourses as unknown as RoadCourses),
   locator,
-  copy: { en: copyEn, be: copyBe },
+  copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

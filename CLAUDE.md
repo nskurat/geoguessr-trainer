@@ -11,7 +11,7 @@ country offers only the topics worth drilling there). Numbered roads are the nex
 (`road`, spec `docs/specs/roads.md`): engine and Germany's data exist, no country offers it
 until the road UI lands. Each topic has a Learn mode (explore the map) and a Practice mode (several question types,
 rounds, spaced repetition in a Leitner system kept in localStorage). The interface is in
-English and Belarusian; Belarusian is the default (`?lang=en` for English). It began as a single-file claude.ai artifact. No backend. More countries will follow: the code is
+English, Belarusian and Russian; Belarusian is the default (`?lang=en`, `?lang=ru`). It began as a single-file claude.ai artifact. No backend. More countries will follow: the code is
 country-agnostic and each country is a data folder. Deployed to GitHub Pages at
 `https://nskurat.github.io/geoguessr-trainer/` by `.github/workflows/deploy.yml` on push to `main`.
 

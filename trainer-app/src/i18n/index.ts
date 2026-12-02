@@ -14,6 +14,7 @@ import { en, type MessageKey, type Messages } from './en';
 export const LANGUAGES: Record<Lang, { name: string; load: () => Promise<Messages> }> = {
   en: { name: 'English', load: () => Promise.resolve(en) },
   be: { name: 'Беларуская', load: () => import('./be').then((m) => m.be) },
+  ru: { name: 'Русский', load: () => import('./ru').then((m) => m.ru) },
 };
 
 let lang: Lang = SOURCE_LANG;

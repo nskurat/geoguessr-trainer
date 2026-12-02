@@ -10,14 +10,26 @@ translators and reviewers.
 |---|---|
 | Interface strings, English (source of truth, defines every key) | `en.ts` |
 | Interface strings, Belarusian (typed `Messages`: a missing key fails `npm run typecheck`) | `be.ts` |
+| Interface strings, Russian (typed `Messages`) | `ru.ts` |
 | Active language, `t()` / `th()` (the language switch is `state/LanguageContext.tsx`) | `index.ts` |
 | Plural selection, interpolation, language negotiation (pure, tested) | `services/i18n/` |
 | Country text per language: title, set labels, terms, tips, credits, data text | `data/<country>/copy.<lang>.ts` |
 
 Messages use `{param}` placeholders. A message whose wording depends on a number is an
 object of CLDR plural forms chosen by `count` (`Intl.PluralRules`): Belarusian needs
-`one` (1, 21, 31…), `few` (2–4, 22–24…), `many` (0, 5–20, 25…) and `other` (fractions).
+`one` (1, 21, 31…), `few` (2–4, 22–24…), `many` (0, 5–20, 25…) and `other` (fractions);
+Russian has the same categories.
 Keys used with `th()` are trusted HTML (`<b>`, `<span>` only); their parameters are escaped.
+
+## Russian conventions
+
+- Standard orthography with ё written out (тренажёр, всё); quotes «ёлочки»; dash —.
+- Same sentence rules as Belarusian: `{term}` only where accusative = nominative
+  (регион, департамент), "the blue X" as «Синим на карте», place names kept official.
+- `Term.counted`: `few` is the genitive singular (2 региона, 3 департамента), unlike
+  Belarusian's nominative plural (2 рэгіёны); `many` genitive plural; `other` = `few`.
+- Try numbers avoid «с/со» before a digit: «Правильно, попытка 2».
+- Not dictionary-checked like Belarusian; written to match be/en, then reviewed once.
 
 ## Belarusian conventions
 
@@ -120,7 +132,7 @@ Decided with the `ux-expert` skill:
   rest of the bar; the title is plain text again. On phones (≤ 600 px) they are the first
   row of the page (country left, language right, 40 px tall) with their visible labels
   hidden (still the accessible names). Languages are listed by their own names (English,
-  Беларуская), so anyone can find theirs.
+  Беларуская, Русский), so anyone can find theirs.
   Rejected: the country name in the title as a picker (a weak affordance that read as a
   broken heading, and it split the Belarusian «Францыя:» from its colon); the language
   picker in the study bar (mixed with study controls, below the sets); an EN/BE segmented

@@ -83,6 +83,11 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Interface languages follow-ups
 
+- Russian (`ru`) text has had one review pass but no native read; worth a skim of the tips.
+- France's r8 `flowsInto` is the English exonym 'Rhine' in en/be/ru copies; by the
+  place-name rule it should be 'Rhin' (or 'Rhein', as Germany uses).
+- Guatemala `copy.be.ts` dep tip says «трысняг» where en has sugar cane (цукровы трыснёг).
+
 - Taraškievica (`be-tarask`) as a separate language variant; the current Belarusian is the
   official orthography. Needs its own catalogue and copies (дэпартамэнт, ідэнтычнасьць…).
 - Belarusian text was checked against dictionaries (`src/i18n/README.md`), not by a native

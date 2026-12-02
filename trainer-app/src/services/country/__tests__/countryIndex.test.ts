@@ -88,6 +88,18 @@ function fixture(): Country {
         phoneHint: '',
         credits: 'Test data.',
       },
+      ru: {
+        countryName: 'Тестленд',
+        subtitle: 'Тестовая страна.',
+        setLabels: { reg: 'Регионы', dep: 'Единицы' },
+        regionTerm: { one: 'Регион', many: 'Регионы' },
+        departmentTerm: { one: 'Единица', many: 'Единицы' },
+        seatLabel: 'Центр',
+        allAreas: 'Всё',
+        tips: { reg: 'Совет.', dep: 'Совет.' },
+        phoneHint: '',
+        credits: 'Тестовые данные.',
+      },
       be: {
         countryName: 'Тэстленд',
         subtitle: 'Тэставая краіна.',
