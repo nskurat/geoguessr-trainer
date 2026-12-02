@@ -1,0 +1,316 @@
+{
+  "zones": [
+    {
+      "zone": "020",
+      "name": "North-east",
+      "description": "Quảng Ninh, Bắc Giang, Lạng Sơn, Cao Bằng, Tuyên Quang, Thái Nguyên, Bắc Kạn: the north-eastern hills and the coast up to the Chinese border.",
+      "hue": 205
+    },
+    {
+      "zone": "021",
+      "name": "North-west and the upper Red River",
+      "description": "Phú Thọ, Vĩnh Phúc, Sơn La, Lai Châu, Lào Cai, Điện Biên, Yên Bái, Hòa Bình, Hà Giang: the north-western mountains, plus Hà Giang in the far north and Phú Thọ and Vĩnh Phúc at the head of the delta.",
+      "hue": 140
+    },
+    {
+      "zone": "022",
+      "name": "Red River Delta",
+      "description": "Hải Dương, Hưng Yên, Bắc Ninh, Hải Phòng, Hà Nam, Thái Bình, Nam Định, Ninh Bình: the flat delta around Hà Nội (which has its own 024).",
+      "hue": 45
+    },
+    {
+      "zone": "023",
+      "name": "North Central Coast and Quảng Nam",
+      "description": "Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị, Thừa Thiên Huế, Đà Nẵng, Quảng Nam: from Thanh Hóa down the narrow centre to Quảng Nam.",
+      "hue": 275
+    },
+    {
+      "zone": "024",
+      "name": "Hà Nội",
+      "description": "Hà Nội: 024 followed by an operator digit.",
+      "hue": 25
+    },
+    {
+      "zone": "025",
+      "name": "South Central Coast, Đồng Nai and Vũng Tàu",
+      "description": "Quảng Ngãi, Bình Định, Phú Yên, Khánh Hòa, Ninh Thuận, Bình Thuận on the coast, but also Đồng Nai and Bà Rịa–Vũng Tàu east of TP Hồ Chí Minh: not one piece.",
+      "hue": 180
+    },
+    {
+      "zone": "026",
+      "name": "Central Highlands",
+      "description": "Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông, Lâm Đồng.",
+      "hue": 12
+    },
+    {
+      "zone": "027",
+      "name": "South-east and upper Mekong Delta",
+      "description": "Bình Phước, Bình Dương, Tây Ninh around TP Hồ Chí Minh, and Long An, Tiền Giang, Đồng Tháp, Vĩnh Long, Bến Tre in the upper delta.",
+      "hue": 320
+    },
+    {
+      "zone": "028",
+      "name": "TP Hồ Chí Minh",
+      "description": "TP Hồ Chí Minh: 028 followed by an operator digit.",
+      "hue": 295
+    },
+    {
+      "zone": "029",
+      "name": "Lower Mekong Delta",
+      "description": "Cần Thơ, Hậu Giang, Sóc Trăng, Trà Vinh, An Giang, Kiên Giang, Bạc Liêu, Cà Mau.",
+      "hue": 88
+    }
+  ],
+  "zoneByDepartement": {
+    "13": "020",
+    "14": "021",
+    "18": "022",
+    "20": "022",
+    "21": "023",
+    "22": "023",
+    "23": "023",
+    "24": "023",
+    "25": "023",
+    "26": "023",
+    "27": "023",
+    "28": "026",
+    "29": "025",
+    "30": "026",
+    "31": "025",
+    "32": "025",
+    "33": "026",
+    "34": "025",
+    "35": "026",
+    "36": "025",
+    "37": "027",
+    "39": "025",
+    "40": "025",
+    "41": "027",
+    "43": "025",
+    "44": "029",
+    "45": "027",
+    "46": "027",
+    "47": "029",
+    "49": "027",
+    "50": "027",
+    "51": "029",
+    "52": "029",
+    "53": "020",
+    "54": "020",
+    "55": "029",
+    "56": "022",
+    "57": "027",
+    "58": "027",
+    "59": "029",
+    "61": "022",
+    "63": "022",
+    "66": "022",
+    "67": "022",
+    "68": "021",
+    "69": "020",
+    "70": "021",
+    "71": "021",
+    "72": "026",
+    "73": "029",
+    "01": "021",
+    "02": "021",
+    "03": "021",
+    "04": "020",
+    "05": "021",
+    "06": "021",
+    "07": "020",
+    "09": "020",
+    "CT": "029",
+    "DN": "023",
+    "HN": "024",
+    "HP": "022",
+    "SG": "028"
+  },
+  "borderDepartements": [],
+  "localPrefixJoin": "",
+  "localPrefixes": {
+    "13": [
+      "3"
+    ],
+    "14": [
+      "8"
+    ],
+    "18": [
+      "9"
+    ],
+    "20": [
+      "7"
+    ],
+    "21": [
+      "7"
+    ],
+    "22": [
+      "8"
+    ],
+    "23": [
+      "9"
+    ],
+    "24": [
+      "2"
+    ],
+    "25": [
+      "3"
+    ],
+    "26": [
+      "4"
+    ],
+    "27": [
+      "5"
+    ],
+    "28": [
+      "0"
+    ],
+    "29": [
+      "5"
+    ],
+    "30": [
+      "9"
+    ],
+    "31": [
+      "6"
+    ],
+    "32": [
+      "7"
+    ],
+    "33": [
+      "2"
+    ],
+    "34": [
+      "8"
+    ],
+    "35": [
+      "3"
+    ],
+    "36": [
+      "9"
+    ],
+    "37": [
+      "6"
+    ],
+    "39": [
+      "1"
+    ],
+    "40": [
+      "2"
+    ],
+    "41": [
+      "2"
+    ],
+    "43": [
+      "4"
+    ],
+    "44": [
+      "6"
+    ],
+    "45": [
+      "7"
+    ],
+    "46": [
+      "3"
+    ],
+    "47": [
+      "7"
+    ],
+    "49": [
+      "0"
+    ],
+    "50": [
+      "5"
+    ],
+    "51": [
+      "4"
+    ],
+    "52": [
+      "9"
+    ],
+    "53": [
+      "9"
+    ],
+    "54": [
+      "4"
+    ],
+    "55": [
+      "1"
+    ],
+    "56": [
+      "2"
+    ],
+    "57": [
+      "4"
+    ],
+    "58": [
+      "1"
+    ],
+    "59": [
+      "0"
+    ],
+    "61": [
+      "0"
+    ],
+    "63": [
+      "6"
+    ],
+    "66": [
+      "1"
+    ],
+    "67": [
+      "8"
+    ],
+    "68": [
+      "0"
+    ],
+    "69": [
+      "8"
+    ],
+    "70": [
+      "1"
+    ],
+    "71": [
+      "5"
+    ],
+    "72": [
+      "1"
+    ],
+    "73": [
+      "3"
+    ],
+    "01": [
+      "3"
+    ],
+    "02": [
+      "4"
+    ],
+    "03": [
+      "9"
+    ],
+    "04": [
+      "6"
+    ],
+    "05": [
+      "2"
+    ],
+    "06": [
+      "6"
+    ],
+    "07": [
+      "7"
+    ],
+    "09": [
+      "5"
+    ],
+    "CT": [
+      "2"
+    ],
+    "DN": [
+      "6"
+    ],
+    "HP": [
+      "5"
+    ]
+  }
+}

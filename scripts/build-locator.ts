@@ -47,6 +47,7 @@ const FRAMES: Record<string, { iso: string; frame: Frame }> = {
   peru: { iso: 'PER', frame: SOUTH_AMERICA },
   guatemala: { iso: 'GTM', frame: CENTRAL_AMERICA },
   thailand: { iso: 'THA', frame: SOUTHEAST_ASIA },
+  vietnam: { iso: 'VNM', frame: SOUTHEAST_ASIA },
 };
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));

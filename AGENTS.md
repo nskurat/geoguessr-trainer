@@ -5,7 +5,7 @@ it is loaded into every session. Open work and settled decisions live in `docs/b
 
 ## What this is
 
-A static, client-only map trainer for GeoGuessr-style geography, for France, Peru, Germany, Poland, Guatemala and Thailand:
+A static, client-only map trainer for GeoGuessr-style geography, for France, Peru, Germany, Poland, Guatemala, Thailand and Vietnam:
 regions, departments, cities, rivers, landline phone zones and place-name endings (each
 country offers only the topics worth drilling there). Numbered roads (`road`, spec
 `docs/specs/roads.md`) are offered by Germany only so far (its Autobahns). Each topic has a Learn mode (explore the map) and a Practice mode (several question types,
@@ -45,6 +45,7 @@ Run from the repo root. There is no nested `package.json`.
 vite.config.js          Vite + React plugin + Vitest projects (root: trainer-app, base /geoguessr-trainer/ for build/preview)
 scripts/validate-content.ts   Validates every country's data (npm run validate:data)
 scripts/build-outline.ts      Builds a country's outline + river courses from Natural Earth
+                              (or a pinned geoBoundaries snapshot: `unitSource`, Vietnam)
                               (npm run build:outline -- <country>; cache in .cache/, git-ignored)
 scripts/build-roads.ts        OSM road courses for roads.json's roads -> roads.osm.json (ODbL), report
 scripts/build-locator.ts      locator.json per country (Natural Earth admin-0); lib/naturalEarth.ts shared

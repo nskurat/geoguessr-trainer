@@ -77,6 +77,13 @@ tool). Known Natural Earth pitfalls:
   real Yom is missing) and lines can bundle several rivers
   (NE "Ucayali" starts at the Apurímac's source) or run mouth → source: check each one on the
   render, use `mouth`/`from`/`to` in the river spec, and hand-research courses NE lacks.
+- Wrong boundaries: NE admin-1 can be shifted by 10+ km (Vietnam's Cần Thơ swallowed part of Đồng
+  Tháp and lost its own centre to Hậu Giang). Before building on an outline, test every unit
+  capital by point-in-polygon (the build's `checks` cover a dozen; a throwaway script covers all).
+  If NE is wrong, set `unitSource` to a pinned public-domain snapshot (geoBoundaries gbOpen, check
+  its `boundaryLicense` and year) and `dropEastOf` for remote islands; never patch NE by hand.
+- GeoNames admin-1 follows the current units: after a reform (Vietnam 2025) assign towns to the
+  outline's units by point-in-polygon, not by GeoNames' admin code.
 - Tiny units must stay clickable; note in the backlog if they are hard to hit.
 - Rivers split under several names or missing tributaries: `ne: ['Rhein', 'Rhine']`, and
   `extraRiverLayers: ['rivers_europe']`; continue NE lines that stop short (tidal estuaries) with

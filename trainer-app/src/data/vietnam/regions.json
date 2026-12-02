@@ -1,0 +1,129 @@
+[
+  {
+    "key": "ne",
+    "name": "Đông Bắc",
+    "capital": "Thái Nguyên",
+    "hue": 205,
+    "codes": [
+      "54",
+      "53",
+      "04",
+      "03",
+      "09",
+      "68",
+      "13",
+      "69",
+      "07"
+    ]
+  },
+  {
+    "key": "nw",
+    "name": "Tây Bắc",
+    "capital": "Sơn La",
+    "hue": 135,
+    "codes": [
+      "71",
+      "14",
+      "01",
+      "02",
+      "05",
+      "06"
+    ]
+  },
+  {
+    "key": "rrd",
+    "name": "Đồng bằng sông Hồng",
+    "capital": "Hà Nội",
+    "hue": 42,
+    "codes": [
+      "56",
+      "63",
+      "HN",
+      "61",
+      "HP",
+      "66",
+      "67",
+      "18",
+      "20",
+      "70"
+    ]
+  },
+  {
+    "key": "nc",
+    "name": "Bắc Trung Bộ",
+    "capital": "Thanh Hóa",
+    "hue": 275,
+    "codes": [
+      "23",
+      "22",
+      "24",
+      "25",
+      "21",
+      "26"
+    ]
+  },
+  {
+    "key": "scc",
+    "name": "Duyên hải Nam Trung Bộ",
+    "capital": "Đà Nẵng",
+    "hue": 180,
+    "codes": [
+      "31",
+      "40",
+      "DN",
+      "34",
+      "36",
+      "32",
+      "27",
+      "29"
+    ]
+  },
+  {
+    "key": "ch",
+    "name": "Tây Nguyên",
+    "capital": "Buôn Ma Thuột",
+    "hue": 12,
+    "codes": [
+      "33",
+      "72",
+      "30",
+      "28",
+      "35"
+    ]
+  },
+  {
+    "key": "se",
+    "name": "Đông Nam Bộ",
+    "capital": "TP Hồ Chí Minh",
+    "hue": 320,
+    "codes": [
+      "43",
+      "57",
+      "58",
+      "39",
+      "SG",
+      "37"
+    ]
+  },
+  {
+    "key": "mk",
+    "name": "Đồng bằng sông Cửu Long",
+    "capital": "Cần Thơ",
+    "hue": 88,
+    "codes": [
+      "44",
+      "50",
+      "55",
+      "59",
+      "CT",
+      "45",
+      "73",
+      "47",
+      "41",
+      "52",
+      "46",
+      "51",
+      "49"
+    ]
+  }
+]

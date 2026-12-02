@@ -1,0 +1,714 @@
+[
+  {
+    "id": "c0",
+    "name": "An Khê",
+    "code": "30",
+    "lat": 13.95,
+    "lon": 108.65,
+    "tier": 2
+  },
+  {
+    "id": "c1",
+    "name": "Bà Rịa",
+    "code": "43",
+    "lat": 10.496,
+    "lon": 107.169,
+    "tier": 2
+  },
+  {
+    "id": "c2",
+    "name": "Bạc Liêu",
+    "code": "55",
+    "lat": 9.294,
+    "lon": 105.728,
+    "tier": 2
+  },
+  {
+    "id": "c3",
+    "name": "Bảo Lộc",
+    "code": "35",
+    "lat": 11.548,
+    "lon": 107.808,
+    "tier": 2
+  },
+  {
+    "id": "c4",
+    "name": "Bắc Giang",
+    "code": "54",
+    "lat": 21.273,
+    "lon": 106.195,
+    "tier": 2
+  },
+  {
+    "id": "c5",
+    "name": "Bắc Kạn",
+    "code": "53",
+    "lat": 22.147,
+    "lon": 105.835,
+    "tier": 2
+  },
+  {
+    "id": "c6",
+    "name": "Bắc Ninh",
+    "code": "56",
+    "lat": 21.186,
+    "lon": 106.076,
+    "tier": 2
+  },
+  {
+    "id": "c7",
+    "name": "Bến Tre",
+    "code": "50",
+    "lat": 10.241,
+    "lon": 106.376,
+    "tier": 2
+  },
+  {
+    "id": "c8",
+    "name": "Biên Hòa",
+    "code": "39",
+    "lat": 10.945,
+    "lon": 106.824,
+    "tier": 2
+  },
+  {
+    "id": "c9",
+    "name": "Buôn Hồ",
+    "code": "33",
+    "lat": 12.952,
+    "lon": 108.296,
+    "tier": 2
+  },
+  {
+    "id": "c10",
+    "name": "Buôn Ma Thuột",
+    "code": "33",
+    "lat": 12.667,
+    "lon": 108.038,
+    "tier": 1
+  },
+  {
+    "id": "c11",
+    "name": "Cà Mau",
+    "code": "59",
+    "lat": 9.177,
+    "lon": 105.152,
+    "tier": 1
+  },
+  {
+    "id": "c12",
+    "name": "Cam Ranh",
+    "code": "34",
+    "lat": 11.921,
+    "lon": 109.159,
+    "tier": 2
+  },
+  {
+    "id": "c13",
+    "name": "Cao Bằng",
+    "code": "04",
+    "lat": 22.666,
+    "lon": 106.258,
+    "tier": 2
+  },
+  {
+    "id": "c14",
+    "name": "Cao Lãnh",
+    "code": "45",
+    "lat": 10.46,
+    "lon": 105.633,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Cẩm Phả",
+    "code": "13",
+    "lat": 21.01,
+    "lon": 107.273,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Cần Thơ",
+    "code": "CT",
+    "lat": 10.037,
+    "lon": 105.788,
+    "tier": 1
+  },
+  {
+    "id": "c17",
+    "name": "Châu Đốc",
+    "code": "44",
+    "lat": 10.7,
+    "lon": 105.117,
+    "tier": 2
+  },
+  {
+    "id": "c18",
+    "name": "Côn Sơn",
+    "code": "43",
+    "lat": 8.686,
+    "lon": 106.608,
+    "tier": 2
+  },
+  {
+    "id": "c19",
+    "name": "Cửa Lò",
+    "code": "22",
+    "lat": 18.817,
+    "lon": 105.717,
+    "tier": 2
+  },
+  {
+    "id": "c20",
+    "name": "Dương Đông",
+    "code": "47",
+    "lat": 10.217,
+    "lon": 103.959,
+    "tier": 2
+  },
+  {
+    "id": "c21",
+    "name": "Đà Lạt",
+    "code": "35",
+    "lat": 11.946,
+    "lon": 108.442,
+    "tier": 1
+  },
+  {
+    "id": "c22",
+    "name": "Đà Nẵng",
+    "code": "DN",
+    "lat": 16.068,
+    "lon": 108.221,
+    "tier": 1
+  },
+  {
+    "id": "c23",
+    "name": "Điện Biên Phủ",
+    "code": "71",
+    "lat": 21.386,
+    "lon": 103.023,
+    "tier": 1
+  },
+  {
+    "id": "c24",
+    "name": "Đông Hà",
+    "code": "25",
+    "lat": 16.816,
+    "lon": 107.1,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Đồng Hới",
+    "code": "24",
+    "lat": 17.469,
+    "lon": 106.622,
+    "tier": 1
+  },
+  {
+    "id": "c26",
+    "name": "Đồng Xoài",
+    "code": "58",
+    "lat": 11.535,
+    "lon": 106.883,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Gia Nghĩa",
+    "code": "72",
+    "lat": 12.004,
+    "lon": 107.691,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Gò Công",
+    "code": "46",
+    "lat": 10.367,
+    "lon": 106.667,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Hà Giang",
+    "code": "03",
+    "lat": 22.823,
+    "lon": 104.984,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Hạ Long",
+    "code": "13",
+    "lat": 20.95,
+    "lon": 107.073,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Hà Nội",
+    "code": "HN",
+    "lat": 21.025,
+    "lon": 105.841,
+    "tier": 1
+  },
+  {
+    "id": "c32",
+    "name": "Hà Tiên",
+    "code": "47",
+    "lat": 10.383,
+    "lon": 104.488,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Hà Tĩnh",
+    "code": "23",
+    "lat": 18.343,
+    "lon": 105.906,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Hải Dương",
+    "code": "61",
+    "lat": 20.941,
+    "lon": 106.333,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Hải Phòng",
+    "code": "HP",
+    "lat": 20.865,
+    "lon": 106.683,
+    "tier": 1
+  },
+  {
+    "id": "c36",
+    "name": "Hòa Bình",
+    "code": "14",
+    "lat": 20.817,
+    "lon": 105.338,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Hội An",
+    "code": "27",
+    "lat": 15.879,
+    "lon": 108.335,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Hồng Ngự",
+    "code": "45",
+    "lat": 10.8,
+    "lon": 105.35,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Huế",
+    "code": "26",
+    "lat": 16.462,
+    "lon": 107.595,
+    "tier": 1
+  },
+  {
+    "id": "c40",
+    "name": "Hưng Yên",
+    "code": "66",
+    "lat": 20.646,
+    "lon": 106.051,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Kon Tum",
+    "code": "28",
+    "lat": 14.355,
+    "lon": 108.008,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Lai Châu",
+    "code": "01",
+    "lat": 22.396,
+    "lon": 103.458,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Lạng Sơn",
+    "code": "09",
+    "lat": 21.853,
+    "lon": 106.761,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Lao Bảo",
+    "code": "25",
+    "lat": 16.614,
+    "lon": 106.601,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Lào Cai",
+    "code": "02",
+    "lat": 22.486,
+    "lon": 103.971,
+    "tier": 1
+  },
+  {
+    "id": "c46",
+    "name": "Long Khánh",
+    "code": "39",
+    "lat": 10.927,
+    "lon": 107.248,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Long Xuyên",
+    "code": "44",
+    "lat": 10.386,
+    "lon": 105.435,
+    "tier": 2
+  },
+  {
+    "id": "c48",
+    "name": "Móng Cái",
+    "code": "13",
+    "lat": 21.525,
+    "lon": 107.966,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Mộc Châu",
+    "code": "05",
+    "lat": 20.852,
+    "lon": 104.622,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Mũi Né",
+    "code": "40",
+    "lat": 10.933,
+    "lon": 108.283,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Mỹ Tho",
+    "code": "46",
+    "lat": 10.36,
+    "lon": 106.36,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Nam Định",
+    "code": "67",
+    "lat": 20.434,
+    "lon": 106.177,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Ngã Bảy",
+    "code": "73",
+    "lat": 9.814,
+    "lon": 105.821,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Nha Trang",
+    "code": "34",
+    "lat": 12.245,
+    "lon": 109.194,
+    "tier": 1
+  },
+  {
+    "id": "c55",
+    "name": "Ninh Bình",
+    "code": "18",
+    "lat": 20.258,
+    "lon": 105.98,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Phan Rang–Tháp Chàm",
+    "code": "36",
+    "lat": 11.564,
+    "lon": 108.989,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Phan Thiết",
+    "code": "40",
+    "lat": 10.929,
+    "lon": 108.102,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Phủ Lý",
+    "code": "63",
+    "lat": 20.545,
+    "lon": 105.912,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Pleiku",
+    "code": "30",
+    "lat": 13.983,
+    "lon": 108,
+    "tier": 1
+  },
+  {
+    "id": "c60",
+    "name": "Quảng Ngãi",
+    "code": "29",
+    "lat": 15.12,
+    "lon": 108.792,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Quy Nhơn",
+    "code": "31",
+    "lat": 13.776,
+    "lon": 109.224,
+    "tier": 1
+  },
+  {
+    "id": "c62",
+    "name": "Rạch Giá",
+    "code": "47",
+    "lat": 10.012,
+    "lon": 105.081,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Sa Đéc",
+    "code": "45",
+    "lat": 10.291,
+    "lon": 105.756,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Sa Pa",
+    "code": "02",
+    "lat": 22.34,
+    "lon": 103.844,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Sầm Sơn",
+    "code": "21",
+    "lat": 19.733,
+    "lon": 105.9,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Sóc Trăng",
+    "code": "52",
+    "lat": 9.6,
+    "lon": 105.972,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Sơn La",
+    "code": "05",
+    "lat": 21.326,
+    "lon": 103.919,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Sơn Tây",
+    "code": "HN",
+    "lat": 21.141,
+    "lon": 105.507,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Tam Điệp",
+    "code": "18",
+    "lat": 20.156,
+    "lon": 105.917,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Tam Kỳ",
+    "code": "27",
+    "lat": 15.574,
+    "lon": 108.474,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Tân An",
+    "code": "41",
+    "lat": 10.536,
+    "lon": 106.414,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Tây Ninh",
+    "code": "37",
+    "lat": 11.31,
+    "lon": 106.098,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Thái Bình",
+    "code": "20",
+    "lat": 20.45,
+    "lon": 106.34,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Thái Nguyên",
+    "code": "69",
+    "lat": 21.594,
+    "lon": 105.848,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Thanh Hóa",
+    "code": "21",
+    "lat": 19.8,
+    "lon": 105.767,
+    "tier": 1
+  },
+  {
+    "id": "c76",
+    "name": "Thủ Dầu Một",
+    "code": "57",
+    "lat": 10.98,
+    "lon": 106.652,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "TP Hồ Chí Minh",
+    "code": "SG",
+    "lat": 10.823,
+    "lon": 106.63,
+    "tier": 1
+  },
+  {
+    "id": "c78",
+    "name": "Trà Vinh",
+    "code": "51",
+    "lat": 9.947,
+    "lon": 106.342,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Tuy Hòa",
+    "code": "32",
+    "lat": 13.095,
+    "lon": 109.321,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Tuyên Quang",
+    "code": "07",
+    "lat": 21.824,
+    "lon": 105.214,
+    "tier": 2
+  },
+  {
+    "id": "c81",
+    "name": "Uông Bí",
+    "code": "13",
+    "lat": 21.034,
+    "lon": 106.77,
+    "tier": 2
+  },
+  {
+    "id": "c82",
+    "name": "Vị Thanh",
+    "code": "73",
+    "lat": 9.784,
+    "lon": 105.47,
+    "tier": 2
+  },
+  {
+    "id": "c83",
+    "name": "Việt Trì",
+    "code": "68",
+    "lat": 21.323,
+    "lon": 105.402,
+    "tier": 2
+  },
+  {
+    "id": "c84",
+    "name": "Vinh",
+    "code": "22",
+    "lat": 18.673,
+    "lon": 105.692,
+    "tier": 1
+  },
+  {
+    "id": "c85",
+    "name": "Vĩnh Long",
+    "code": "49",
+    "lat": 10.254,
+    "lon": 105.972,
+    "tier": 2
+  },
+  {
+    "id": "c86",
+    "name": "Vĩnh Yên",
+    "code": "70",
+    "lat": 21.309,
+    "lon": 105.605,
+    "tier": 2
+  },
+  {
+    "id": "c87",
+    "name": "Vũng Tàu",
+    "code": "43",
+    "lat": 10.346,
+    "lon": 107.084,
+    "tier": 2
+  },
+  {
+    "id": "c88",
+    "name": "Yên Bái",
+    "code": "06",
+    "lat": 21.723,
+    "lon": 104.911,
+    "tier": 2
+  }
+]

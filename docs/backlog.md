@@ -92,6 +92,16 @@ out of scope you notice as a short entry: what, where, why.
   Pattaya, Chiang Rai), taxis and songthaews, internet cabinet province codes, wind turbines. **Rivers**
   skipped by the rivers test; Natural Earth labels the Nan "Yom" and lacks the Yom, Wang, Pa Sak and
   peninsula rivers. **Mae Sariang** is not in GeoNames as a town, so it is missing from the cities.
+- Vietnam (see `data/vietnam/RESEARCH.md` §9): **plate-code quiz** (code → province, several codes per
+  province; France's numbers would use it too) and an **exact area-code quiz** (0214 → Lào Cai) beyond
+  the zone set. **Second grouping level**: a quiz on the 34 provinces since 2025 (today only a card line,
+  `Department.successor`). **Name patterns** are prefixes: the third country (after Guatemala and
+  Thailand) that needs a prefix pattern kind. **Visual meta**: poles by region, Red River vs Mekong houses,
+  roof spires (north only), crops (tea, coffee, pepper, rubber, dragonfruit), Khasi pines, wind farms.
+  **Roads**: QL numbers on waystones, QL1 along the coast. **Area codes** may converge after the merger
+  (MST 2784/BKHCN-CVT): re-check yearly. **Pre-2017 area codes** per province (tip only today).
+  **Đồng Văn** and **Đồng Đăng** are not in GeoNames as towns, so missing from the cities. The
+  geoBoundaries outline is coarse at a few border towns (Hưng Yên, Uông Bí: city dot assigned by hand).
 - Outlines generated before the `build-outline.ts` conformal fix (Peru's `outline.json`) are
   about 1% squashed horizontally (x was scaled by cos(refLat) twice). Regenerate with
   `npm run build:outline -- peru` when convenient and re-check its label nudges.
@@ -179,6 +189,12 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - Thailand: the 77 provinces are the departments, grouped into the six official geographic regions
   (1977 system) as the Area filter only (no `reg` set). Sets `dep`, `city`, `tel` (area codes group whole
   provinces). No rivers (they fail the rivers test: owner, 2026-12-02) and no name patterns (prefixes).
+- Vietnam: the 63 provinces before the 1 July 2025 merger are the departments (imagery, addresses, area
+  and plate codes follow them); each card names its province since 2025 (`Department.successor`). The
+  eight traditional regions are the Area filter only (owner, 2026-12-02: the 34 new provinces as the
+  grouping were rejected as a weak filter). Outline from geoBoundaries, not Natural Earth (NE's Cần Thơ
+  is shifted ~15 km); the Paracel and Spratly Islands are not drawn. Sets `dep`, `city`, `tel` (ten zones
+  by the digit after 02, the last digit shown per province).
 
 - Practice: an item that is still due in the round (the question on screen, or queued for a
   retry) is never shown on the map by its earlier outcome (colour, label, dot) beyond the
