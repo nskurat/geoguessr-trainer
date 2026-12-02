@@ -68,7 +68,7 @@ export const copyRu: CountryCopy = {
     namePatterns: {
       p0: {
         where: 'Bretagne, преимущественно запад (бретоноязычная Нижняя Бретань)',
-        origin: 'Бретонские слова: plou — приход, ker — деревня, tré — хутор, lan — скит, loc — святое место',
+        origin: 'Бретонские слова: plou — приход, ker — деревня, tré — хутор, lan — обитель, loc — святое место',
       },
       p1: {
         where: 'Alsace и немецкоязычный восток Moselle',
