@@ -55,10 +55,8 @@ for Street View usefulness, and a table of the six sets (`reg`, `dep`, `city`, `
   and the UI hides the Area filter.
 - Facts that become data need a source; mark confidence. Leave out what you cannot verify
   (Peru left out plate letters: unsettled and blurred on Street View).
-- **Check the outline source before the gate.** Which boundary source to use is a spec decision:
-  run the capital point-in-polygon check of §2 now (seconds) and record the result in
-  RESEARCH.md. Vietnam found Natural Earth's Cần Thơ shifted only during implementation and had
-  to switch sources mid-build.
+- **Check the outline before the gate:** the boundary source is a spec decision, so run §2's
+  capital check now and record it in RESEARCH.md.
 
 **Stop and ask on the issue** (comment, then wait) if: no usable outline exists for sensible
 units; the grouping or a set decision is genuinely contested; or key facts cannot be verified
@@ -81,13 +79,11 @@ tool). Known Natural Earth pitfalls:
   real Yom is missing) and lines can bundle several rivers
   (NE "Ucayali" starts at the Apurímac's source) or run mouth → source: check each one on the
   render, use `mouth`/`from`/`to` in the river spec, and hand-research courses NE lacks.
-- Wrong boundaries: NE admin-1 can be shifted by 10+ km (Vietnam's Cần Thơ swallowed part of Đồng
-  Tháp and lost its own centre to Hậu Giang). Before building on an outline, test every unit
-  capital by point-in-polygon (the build's `checks` cover a dozen; a throwaway script covers all).
-  If NE is wrong, set `unitSource` to a pinned public-domain snapshot (geoBoundaries gbOpen, check
-  its `boundaryLicense` and year) and `dropEastOf` for remote islands; never patch NE by hand.
-- GeoNames admin-1 follows the current units: after a reform (Vietnam 2025) assign towns to the
-  outline's units by point-in-polygon, not by GeoNames' admin code.
+- Wrong boundaries: NE admin-1 can be off by 10+ km (Vietnam's Cần Thơ). Test every unit capital
+  by point-in-polygon (the build's `checks` cover a dozen). If NE is wrong, use `unitSource` (a
+  pinned public-domain snapshot, e.g. geoBoundaries gbOpen; check licence and year) and
+  `dropEastOf` for remote islands; never hand-patch.
+- GeoNames admin-1 follows today's units: after a reform, assign towns by point-in-polygon.
 - Tiny units must stay clickable; note in the backlog if they are hard to hit.
 - Rivers split under several names or missing tributaries: `ne: ['Rhein', 'Rhine']`, and
   `extraRiverLayers: ['rivers_europe']`; continue NE lines that stop short (tidal estuaries) with

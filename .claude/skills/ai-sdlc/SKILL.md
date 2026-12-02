@@ -40,19 +40,16 @@ the problem.
   country brief: do the sets, question kinds, meta and tips make sense for players. Use Sonnet
   for completeness: is every name in the contracts, and does every task have done-when
   commands. Skip the review for small specs.
-- **Reviewer brief:** list the sources the author has already read (and what each gave), and
-  name the claims to check, each with a source the reviewer can reach. A reviewer without a
-  browser cannot read JavaScript guides (Plonk It): pass it the facts read there, marked as
-  author-read, instead of letting it re-mark them unverified (Vietnam).
+- **Reviewer brief:** the sources already read and the claims to check; facts from sources it
+  cannot reach (Plonk It needs a browser) go in as author-read.
 - `ux-expert` writes the screen checklist QA will use: states, widths, languages, and density
   risks such as many small units or long names.
 
 ### A · Owner gate
 
 Implementation starts only after the owner has approved the spec, or the decisions that are
-theirs. When you ask one decision and take the others as recommended, say so in the question
-("the others as recommended unless you object"); never record an assumed approval the owner did
-not see. When the owner says to pause after the spec, stop there.
+theirs. If you ask one decision and assume the rest, say so in the question; never record an
+approval the owner did not see. When the owner says to pause after the spec, stop there.
 
 ### 2 · Implementation (Sonnet and Haiku)
 
@@ -79,20 +76,16 @@ Rules:
   screenshot nobody looked at is not a check.
 - **For each automated check, say what it cannot detect.** For example, `smoke --compare`
   reads `display`, so a label hidden with `opacity` passes unseen.
-- **Shot list, not the matrix:** the brief names the 8–10 risky screens (densest area, phone,
-  longest language, dark, the new card or legend); `smoke --shots` already covers the matrix.
-  In the Vietnam run QA took 36+ shots and opened 8.
-- **Leave a re-check kit** in the scratchpad: the `main` smoke snapshot and the Playwright
-  script, so the re-check after fixes is a few calls, not a new QA pass.
+- **Shot list:** the brief names the 8–10 risky screens (densest area, phone, longest language,
+  dark, new UI); `smoke --shots` covers the matrix.
+- Keep the `main` smoke snapshot and the Playwright script in the scratchpad for the re-check.
 - Report in one page: pass or fail per command, screenshot paths, and findings, each with its
   screenshot. Do not fix anything.
 
 ### 4 · Review (Opus)
 
-- Read the diff, not the reports. Always read the main logic (services, components, scripts
-  that build data) in full. Schema boilerplate and test-only changes are read by judgement
-  (new validation semantics, a shared test helper changing what other tests prove). Say in the
-  review what was read and what was skipped, and why (owner, 2026-12-03).
+- Read the diff, not the reports: always the main logic (services, components, data scripts);
+  schema boilerplate and tests by judgement. Say what you skipped and why.
 - Look yourself at 3–6 screenshots chosen as the worst cases: the densest area, the phone,
   the longest language, dark mode.
 - Re-check anything QA flagged or could not see.
@@ -104,16 +97,14 @@ Rules:
 ### 5 · PR and CI
 
 Commit in logical steps, open the PR with the body the feature's skill asks for, and turn on
-Auto-fix. Merge only on the owner's word: a "merge it if green" covers that PR. Auto mode's
-permission check may block turning on Auto-fix or `gh pr merge` even then: do not retry or work
-around it; tell the owner it is theirs to do from the PR bar (or to allow in their settings).
+Auto-fix. Merge only on the owner's word: a "merge it if green" covers that PR. If auto mode
+blocks Auto-fix or the merge, do not retry or work around it: hand it to the owner.
 
 ## Token rules
 
-- **A subagent costs about 90k tokens before it does anything** (system prompt, tools,
-  `AGENTS.md`). Delegate only when the task would cost Opus more than that in context, or
-  when parallel work saves real time. Vietnam: a four-file Haiku doc edit cost 110k, inline
-  about 10k; so Haiku is for large mechanical batches only, and small edits stay inline.
+- **A subagent costs ~90k tokens before it starts.** Delegate only work bigger than that, or
+  parallel work that saves real time; small edits stay inline (a 4-file Haiku edit: 110k vs
+  ~10k inline).
 - Subagents start cold: give them `file:line` pointers, copy the contracts into the prompt,
   give the scratchpad path, and never say "explore the repo".
 - Their reports land in Opus's context: ask for short reports, never file dumps.

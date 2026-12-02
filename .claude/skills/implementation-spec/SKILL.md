@@ -68,7 +68,7 @@ Sizing and the choice of model:
 
 | Model | Give it | Never give it |
 |---|---|---|
-| **Haiku** | Large batches of mechanical edits with every value given: i18n keys in three languages, doc pointer lines, JSON entries, renames, running checks, taking screenshots and reporting | Anything that needs a judgment, an unstated name, or maths; a source, provenance cell or H/M/L mark it did not get word for word |
+| **Haiku** | Large batches of mechanical edits with every value given: i18n keys in three languages, doc pointer lines, JSON entries, renames, running checks, taking screenshots and reporting | Anything that needs a judgment, an unstated name, or maths; any source or confidence mark |
 | **Sonnet** | A service plus its unit tests, a component plus its jsdom test, a build script, wiring a feature through hooks, a review or a QA pass with a checklist | Open design questions, geography or licensing judgments, Belarusian wording |
 | **Opus** | The plan, geometry and projection maths, the geoguessr-pro and ux-expert judgments, final review of the whole diff | Typing in what the plan already decides |
 
@@ -87,12 +87,9 @@ Sizing and the choice of model:
   - "read `AGENTS.md`";
   - the Contracts and Known pitfalls sections, copied in;
   - "do not commit; report the files changed and the command output";
-  - "never run a formatter (the repo has no prettier config) and keep the diff to the lines the
-    task changes; report any deviation from the task". A Vietnam task ran prettier and
-    re-wrapped five files, which cost the review several repair calls.
-- Sources and confidence marks come from Opus, written out in full: never ask a cheaper model to
-  fill a "source" column with a plausible value. A Vietnam doc task was told to put
-  "skarnik.by" there and so claimed dictionary checks that never happened.
+  - "never run a formatter; keep the diff to the task's lines; report any deviation".
+- Sources and confidence marks come only from Opus: never have a cheaper model fill a source
+  column.
 - Run independent tasks in parallel. Run tasks that touch the same file one after another.
 - Keep the scratchpad for screenshots and throwaway scripts. Never let a task write outside
   its Change list.
