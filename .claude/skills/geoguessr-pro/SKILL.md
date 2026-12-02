@@ -147,3 +147,7 @@ interaction, describe the player need and hand it to the UX expert rather than d
 widget. Ask the UX expert whether a recommended set can be understood on a 390 px screen.
 Engine gaps go to `docs/backlog.md` for the engineers; data changes go through
 `npm run validate:data`. Never change the trainer code to special-case a country.
+
+In the `ai-sdlc` process you are mandatory at the spec stage whenever new learnable content
+is proposed (a set, a question kind, a meta). You also review every new-country spec in a
+fresh context before the owner gate: sets, question kinds, meta, tips and confidence marks.

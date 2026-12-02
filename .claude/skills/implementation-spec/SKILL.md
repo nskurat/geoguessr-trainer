@@ -10,6 +10,9 @@ data looks like, what could go wrong. The cheap part is **typing it in**. Opus d
 once, in writing, so that Sonnet and Haiku can do the second without re-reading the codebase or
 re-deciding anything. A good spec makes every task a short, closed, checkable job.
 
+This skill covers the plan (end of stage 1) and the dispatch (stage 2) of the `ai-sdlc`
+process; QA (stage 3) and review (stage 4) follow that skill's rules.
+
 The design specs in `docs/specs/` (owner-approved: what and why) stay as they are. This skill
 writes the **implementation plan** (how, in which order, by whom) as a final section of the
 spec, or as `docs/specs/<feature>-plan.md` when the spec is long.
@@ -91,6 +94,9 @@ Sizing and the choice of model:
   back or re-spec it: the plan was wrong, not the model.
 
 ## 5. Review and finish (Opus)
+
+QA and review follow `ai-sdlc` stages 3–4 (every reported screenshot looked at, each check's
+blind spots named, Opus views the worst-case shots itself). In short:
 
 1. Read the whole diff, not the reports. Run `npm run typecheck && npm run lint && npm test &&
    npm run validate:data`, then `npm run build && npm run smoke`.
