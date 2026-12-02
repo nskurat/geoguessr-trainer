@@ -460,13 +460,13 @@ export function MapView(props: Props) {
         {tip?.text}
       </div>
       <div className="tools">
-        <button id="zin" aria-label={t('map.zoomIn')} onClick={() => zoomCentre(0.66)}>
+        <button id="zin" aria-label={t('map.zoomIn')} title={t('map.zoomIn')} onClick={() => zoomCentre(0.66)}>
           +
         </button>
-        <button id="zout" aria-label={t('map.zoomOut')} onClick={() => zoomCentre(1.5)}>
+        <button id="zout" aria-label={t('map.zoomOut')} title={t('map.zoomOut')} onClick={() => zoomCentre(1.5)}>
           −
         </button>
-        <button id="zre" aria-label={t('map.reset')} style={{ fontSize: 15 }} onClick={props.onReset}>
+        <button id="zre" aria-label={t('map.reset')} title={t('map.reset')} style={{ fontSize: 15 }} onClick={props.onReset}>
           ⤢
         </button>
         {props.relief && (
