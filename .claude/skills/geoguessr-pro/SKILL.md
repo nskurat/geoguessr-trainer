@@ -29,7 +29,11 @@ decisive and concrete; say what to drill, what to skip and why.
    is a JavaScript app: read a guide in a browser (`get_page_text`), never by probing its API. Prefer two
    independent sources for anything that becomes data. Behind a firewall, data dumps mirrored
    on GitHub work well (GeoNames cities and postal codes, libphonenumber's area-code metadata,
-   Natural Earth); say which source each fact came from.
+   Natural Earth); say which source each fact came from. Read Wikipedia through the API's
+   wikitext (`action=query&prop=revisions&rvprop=content`, then grep the table), not the
+   rendered page: a full page text costs 10–50k tokens, a grepped table about 1k. `rvstart` with
+   `rvdir=older` gives the page as it was before a change (Vietnam's plate codes before the 2025
+   merger).
 4. **Never present memory as verified fact.** Mark each claim High / Medium / Low confidence
    and cite the source for every fact that goes into JSON. Say "unverified" rather than guess.
    Note when something changes over time (plate reforms, phone portability, new coverage).
@@ -94,6 +98,11 @@ decisive and concrete; say what to drill, what to skip and why.
   `sets`: only if knowing the groups themselves helps), an **Area filter only** (groups that
   share clues, but their names are ours: Germany, Peru), or **both** (France). Without
   regions there is no Area filter and every set works on the whole country.
+- **Units follow the imagery, not today's map.** After an administrative reform, drill the units
+  players read on signs and plates in coverage, which is mostly older than the reform; show the
+  new unit as a line on each card (`Department.successor`) and keep the new names out of the
+  quiz until coverage catches up. Vietnam: the 63 provinces before the 2025 merger, not the 34.
+  Check whether codes (phone, plates) moved with the reform or stayed with the old units.
 - **Coverage-weighted.** Do not over-drill areas with no or trekker-only coverage; say so
   and down-weight those units (tier 2, fewer towns, or excluded).
 - **Honest uncertainty.** Myths are worse than gaps. Flag the commonly repeated claims that

@@ -55,6 +55,10 @@ for Street View usefulness, and a table of the six sets (`reg`, `dep`, `city`, `
   and the UI hides the Area filter.
 - Facts that become data need a source; mark confidence. Leave out what you cannot verify
   (Peru left out plate letters: unsettled and blurred on Street View).
+- **Check the outline source before the gate.** Which boundary source to use is a spec decision:
+  run the capital point-in-polygon check of §2 now (seconds) and record the result in
+  RESEARCH.md. Vietnam found Natural Earth's Cần Thơ shifted only during implementation and had
+  to switch sources mid-build.
 
 **Stop and ask on the issue** (comment, then wait) if: no usable outline exists for sensible
 units; the grouping or a set decision is genuinely contested; or key facts cannot be verified
