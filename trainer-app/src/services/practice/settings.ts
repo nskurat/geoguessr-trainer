@@ -30,6 +30,8 @@ export interface Settings {
   /** Road id (Roads set picker), or 'all'. */
   road: string;
   roadClass: RoadClassFilter;
+  /** The relief layer under the Learn map (the map's Relief button); false when the country has none. */
+  relief: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -44,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   phoneFilter: 'border',
   road: 'all',
   roadClass: 'all',
+  relief: false,
 };
 
 const oneOf = <T extends string>(allowed: readonly T[], value: unknown, fallback: T): T =>
@@ -56,7 +59,7 @@ const oneOf = <T extends string>(allowed: readonly T[], value: unknown, fallback
  */
 export function normalizeSettings(
   raw: unknown,
-  valid: { regionKeys: string[]; riverIds: string[]; roadIds?: string[]; sets?: readonly StudySet[] },
+  valid: { regionKeys: string[]; riverIds: string[]; roadIds?: string[]; sets?: readonly StudySet[]; relief?: boolean },
 ): Settings {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const d = DEFAULT_SETTINGS;
@@ -72,6 +75,7 @@ export function normalizeSettings(
     phoneFilter: oneOf(['border', 'all'] as const, r.phoneFilter, d.phoneFilter),
     road: oneOf(['all', ...(valid.roadIds ?? [])], r.road, d.road),
     roadClass: oneOf(['all', '1', '2', '3'] as const, r.roadClass, d.roadClass),
+    relief: valid.relief === true && r.relief === true,
   };
 }
 

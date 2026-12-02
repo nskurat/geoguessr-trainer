@@ -347,3 +347,7 @@ wireframe is a pixel-perfect rendering.
 8. **Licensing review (2026-11-28, after the OSM road exception):** CC BY images and data of
    any version are allowed with credit; OpenStreetMap beyond roads (land use, volcanoes,
    places) is not used for now, in favour of public-domain or CC BY alternatives (§4).
+9. **Relief on every map (2026-12-02):** a Learn-only greyscale relief layer, toggled by a
+   button on the map, is offered on every study set, not only in the `land` set
+   ([landscape spike](../spikes/landscape/README.md)). It shows terrain only; dry / green colour and
+   anything graded stay in the `land` set as specified above.

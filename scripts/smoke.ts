@@ -9,6 +9,8 @@
  *     Area filter must show exactly for the departments and cities of a country with regions
  *     (never for Roads); the locator map beside the country picker is labelled and, on a
  *     phone, clear of the flag; the Roads set shows its lines, shields, picker and card;
+ *     the map's Relief button (countries with a relief layer) draws a decodable image and its
+ *     credit, and a second press removes it;
  *   - plays a short Practice round of every question kind of every set, answering at random
  *     (seeded), and fails on any page error; for Roads it also taps the right road (found
  *     from the shield in the question), then misses to the hint and the reveal, and drives
@@ -251,6 +253,28 @@ async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[n
   await page.emulateMedia({ media: 'screen' });
 }
 
+/** The map's Relief button: draws the relief image (served and decodable) and its credit; a second press removes it. */
+async function checkRelief(page: Page, label: string, shot: string | null, errors: string[]): Promise<void> {
+  const button = page.locator('#zrel');
+  if (!(await button.count())) return void errors.push(`${label}: no Relief button`);
+  await button.click();
+  const image = page.locator('#relief image');
+  await image.waitFor({ state: 'attached', timeout: 5000 }).catch(() => {});
+  if ((await button.getAttribute('aria-pressed')) !== 'true') errors.push(`${label}: Relief button not pressed after a click`);
+  const ok = await image
+    .evaluate(async (el) => {
+      const res = await fetch((el as SVGImageElement).href.baseVal);
+      if (!res.ok) return false;
+      return (await createImageBitmap(await res.blob())).width > 0;
+    })
+    .catch(() => false);
+  if (!ok) errors.push(`${label}: the relief image is missing or does not decode`);
+  if (!(await page.getByText('Natural Earth', { exact: false }).last().isVisible())) errors.push(`${label}: no relief credit`);
+  if (shot) await page.screenshot({ path: shot });
+  await button.click();
+  if (await image.count()) errors.push(`${label}: relief still drawn after the second press`);
+}
+
 async function main(): Promise<void> {
   const countries = COUNTRIES.filter((c) => !wanted.length || wanted.includes(c.id));
   if (!countries.length) throw new Error(`Unknown country: ${wanted.join(', ')}`);
@@ -318,6 +342,8 @@ async function main(): Promise<void> {
             if (view === 'desktop') {
               await checkLocator(page, country, lang, `${country.id}/${lang}/${set}/${view}`, errors);
               if (set === 'road') await checkRoadLearn(page, country, `${country.id}/${lang}/road/learn`, errors);
+              if (country.relief && set === country.sets[0])
+                await checkRelief(page, `${country.id}/${lang}/relief`, flag('--shots') ? join(shotsDir, `relief-${lang}-desktop.png`) : null, errors);
             }
             await context.close();
           }

@@ -21,6 +21,8 @@ export const en = {
   'map.zoomIn': 'Zoom in',
   'map.zoomOut': 'Zoom out',
   'map.reset': 'Reset view',
+  'map.relief': 'Relief',
+  'credits.relief': 'Relief shading: Natural Earth (public domain), generalized.',
 
   // Control bar
   'bar.whatToStudy': 'What to study',

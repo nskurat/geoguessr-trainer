@@ -135,6 +135,13 @@ keep. If yes:
 Also run `npm run build:locator` for the new country (add it to `FRAMES` in
 `scripts/build-locator.ts`): the picker's locator map from Natural Earth admin-0.
 
+And run `npm run build:relief -- <id>` (after the outline): the Learn map's relief layer
+(`relief.webp` + `relief.json`, Natural Earth shaded relief, one shading curve for all countries).
+Import both in `index.ts` as the other countries do (`relief: { ...relief, href: new URL(...) }`).
+In the browser check, turn on the map's Relief button and confirm the mountains sit where the
+outline says (coast, borders, rivers in their valleys); for a fitted outline (no `affine`) this is
+the alignment check. Never tune the curve per country.
+
 Countries with roads: Germany (Autobahn classes 1–2 with E-route and shared-stretch
 `altRefs`, `roads.json` only; courses pending the OSM extract, set not offered yet). France and Peru are next (spec §6).
 

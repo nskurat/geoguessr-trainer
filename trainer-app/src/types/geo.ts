@@ -297,6 +297,26 @@ export interface Locator {
   country: string;
 }
 
+/**
+ * The relief layer (`relief.json` + `relief.webp`, `npm run build:relief`): a greyscale
+ * hillshade, white where flat, baked in the relief plane of `services/geo/relief.ts` and
+ * placed with the country's affine. Learn-only; the map's Relief button shows it.
+ */
+export interface Relief {
+  /** URL of `relief.webp` (Vite asset; fetched only when the layer is shown). */
+  href: string;
+  source: string;
+  /** Must equal the country's `projectionRefLat`: the plane the image was baked in. */
+  refLat: number;
+  /** [u0, v0, u1, v1]: the image's box in the relief plane. */
+  bounds: [number, number, number, number];
+  /** Image size in pixels. */
+  size: [number, number];
+  /** Shading curve used (`reliefShade`), recorded for review. */
+  flat: number;
+  gamma: number;
+}
+
 /** Interface text that depends on the country, in one language. */
 export interface CountryCopy {
   /** The country's name in this language (exonym), for the title and picker. */
@@ -362,6 +382,8 @@ export interface Country {
   roads?: RoadData;
   /** The locator map beside the country picker. */
   locator?: Locator;
+  /** The Learn map's relief layer; without it the Relief button is hidden. */
+  relief?: Relief;
   /** Interface text per language (`data/<country>/copy.<lang>.ts`); every language is required. */
   copy: Record<Lang, CountryCopy>;
 }

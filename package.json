@@ -18,7 +18,8 @@
     "build:outline": "tsx scripts/build-outline.ts",
     "build:roads": "tsx scripts/build-roads.ts",
     "build:locator": "tsx scripts/build-locator.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "build:relief": "tsx scripts/build-relief.ts"
   },
   "dependencies": {
     "@svg-maps/france.departments": "^1.0.1",
@@ -45,6 +46,7 @@
     "globals": "^17.7.0",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
+    "sharp": "^0.34.5",
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",

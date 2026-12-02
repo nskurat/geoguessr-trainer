@@ -19,6 +19,8 @@ export const ru: Messages = {
   'map.zoomIn': 'Увеличить',
   'map.zoomOut': 'Уменьшить',
   'map.reset': 'Сбросить масштаб',
+  'map.relief': 'Рельеф',
+  'credits.relief': 'Отмывка рельефа: Natural Earth (общественное достояние), обобщённая.',
 
   // Control bar
   'bar.whatToStudy': 'Что изучать',

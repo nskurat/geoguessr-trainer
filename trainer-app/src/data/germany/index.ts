@@ -1,4 +1,4 @@
-import type { City, Country, Department, LatLon, NamePattern, Region, RoadCourses, RoadsFile } from '../../types/geo';
+import type { City, Country, Department, LatLon, NamePattern, Region, Relief, RoadCourses, RoadsFile } from '../../types/geo';
 import { joinRoads } from '../../services/country/roads';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
@@ -6,6 +6,7 @@ import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departments.json';
 import locator from './locator.json';
+import relief from './relief.json';
 import outline from './outline.json';
 import namePatterns from './placeNames.json';
 import regions from './regions.json';
@@ -50,5 +51,6 @@ export const germany: Country = {
   },
   roads: joinRoads(roads as RoadsFile, roadCourses as unknown as RoadCourses),
   locator,
+  relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

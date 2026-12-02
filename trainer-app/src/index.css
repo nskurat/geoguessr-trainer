@@ -565,6 +565,27 @@ h1 .country {
   cursor: pointer;
   box-shadow: 0 2px 8px #0002;
 }
+.tools button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--card);
+  border-color: var(--ink);
+}
+.tools button svg {
+  display: block;
+  margin: auto;
+}
+/* The relief layer (MapView ReliefLayer): multiplied over the fills, never hit-tested. The
+   blend sits on the outer group: the inner clipped group is isolated and would blend with nothing. */
+#relief {
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+/* Multiplied shading barely shows on the dark theme's near-black land: lift the land a little
+   while relief is on. Fills mixed with --land (highlight, answer zones) lighten with it, so
+   they shift slightly in the dark theme; hues and their order stay. */
+#map[data-relief] {
+  --land: light-dark(#e6e9f0, #3a4766);
+}
 .tip {
   position: absolute;
   pointer-events: none;

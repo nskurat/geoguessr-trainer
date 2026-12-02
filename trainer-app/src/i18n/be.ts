@@ -22,6 +22,8 @@ export const be: Messages = {
   'map.zoomIn': 'Павялічыць',
   'map.zoomOut': 'Паменшыць',
   'map.reset': 'Скінуць маштаб',
+  'map.relief': 'Рэльеф',
+  'credits.relief': 'Зацяненне рэльефу: Natural Earth (грамадскі набытак), абагульненае.',
 
   // Control bar
   'bar.whatToStudy': 'Што вывучаць',

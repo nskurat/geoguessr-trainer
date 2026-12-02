@@ -9,7 +9,8 @@
  * (warnings alone do not fail). To validate another country, add it to COUNTRIES.
  * Every country must have copy in every interface language (types/i18n.ts LANGS).
  * Road files (`roads.json`, `roads.osm.json`, `roadCourses.json`) and the picker's
- * `locator.json` are read from each country's folder when present (the locator must be exported too).
+ * `locator.json` and `relief.json` / `relief.webp` are read from each country's folder when present
+ * (both must be exported too).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -59,6 +60,12 @@ for (const country of COUNTRIES) {
   const locator = readData(country.id, 'locator.json');
   if (locator === undefined) warnings.push('no locator.json (npm run build:locator)');
   else if (!country.locator) errors.push('locator.json is not exported by the country (data/<id>/index.ts)');
+  // The relief layer is optional; when built, both files must be there and exported.
+  const relief = readData(country.id, 'relief.json');
+  const reliefImage = existsSync(join(DATA, country.id, 'relief.webp'));
+  if (relief !== undefined && !country.relief) errors.push('relief.json is not exported by the country (data/<id>/index.ts)');
+  if (country.relief && !reliefImage) errors.push('relief.webp is missing (npm run build:relief)');
+  if (relief === undefined && reliefImage) errors.push('relief.webp without relief.json');
   console.log(`${country.name} (${country.id}): ${errors.length} error(s), ${warnings.length} warning(s)`);
   for (const e of errors) console.log(`  error:   ${e}`);
   for (const w of warnings) console.log(`  warning: ${w}`);

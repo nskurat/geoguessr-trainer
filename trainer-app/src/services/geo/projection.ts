@@ -37,6 +37,8 @@ export interface Anchor {
 export interface Projection {
   project(lat: number, lon: number): Point;
   unproject(x: number, y: number): LatLon;
+  /** The affine [[a, b, c], [d, e, f]] applied to `mercatorPlane` (the relief layer is placed with it). */
+  affine: number[][];
 }
 
 /**
@@ -99,6 +101,7 @@ export function projectionFromAffine(A: number[][], refLat: number): Projection 
   const k = Math.cos(refLat * RAD);
 
   return {
+    affine: A,
     project: (lat, lon) => apply(mercatorPlane(lat, lon, refLat)),
     unproject: (x, y) => {
       const u = x - A[0][2];

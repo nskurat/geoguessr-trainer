@@ -7,6 +7,18 @@ out of scope you notice as a short entry: what, where, why.
 
 - Design for landscape and other visual signals: [visual meta spec](specs/visual-meta.md)
   (approved 2026-11-28; Peru costa / sierra / selva pilot; unblocked: the React port is done).
+- Relief layer: built (map Relief button, Learn only, all five countries; owner approved
+  2026-12-02; [spike](spikes/landscape/README.md)). Mobile QA 2026-12-02 (Playwright WebKit and
+  Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-
+  thread time to pan and pinch at 4× CPU throttle, no frame over 50 ms. Open: a real iPhone (Safari
+  GPU, two-finger pinch), contrast for countries other than Peru and France, and the `.webp` files
+  churning when a `sharp` upgrade changes libwebp. Green / dry colour stays with the visual-meta
+  `land` set (spike D2).
+- Phones (iPhone SE / 13): on first load the map's zoom stack, now with the Relief button last,
+  can sit at the bottom edge of the viewport, and 1–2 labels (France "Corse", south Peru) sit under
+  the stack. Consider a two-column stack or moving it to the top right on small screens.
+- `AGENTS.md` and `CLAUDE.md` have drifted apart (roads offered, Russian, components list);
+  decide which is the source and make the other a copy or a link.
 - Road numbers as a study set (zoom-dependent road layer, search-and-click practice) and a
   country locator map: [roads spec](specs/roads.md) (approved 2026-11-28: pattern-based search on
   a labelled network; pilot Germany's Autobahns; unblocked: the React port is done).

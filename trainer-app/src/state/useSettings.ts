@@ -9,6 +9,8 @@ export interface ValidValues {
   riverIds: string[];
   roadIds?: string[];
   sets?: readonly StudySet[];
+  /** Whether the country has a relief layer. */
+  relief?: boolean;
 }
 
 /**
