@@ -191,6 +191,13 @@ with the gates where to stop and ask on the issue.
   `data/countries.ts`; typecheck and `validate:data` list everything missing. Check plural
   forms with `Intl.PluralRules(<lang>)` and record term choices in `i18n/README.md`.
 
+## Specs and model routing
+
+Features that touch several files get an **implementation plan** before code: Opus writes it with
+the `implementation-spec` skill (decisions, exact contracts, file-by-file tasks, known pitfalls,
+done-when commands), so that Sonnet (code + tests) and Haiku (mechanical edits, checks) can build
+it task by task with little context. Opus reviews the whole diff at the end.
+
 ## Where things are recorded
 
 - Open work, known issues, deferred ideas and settled decisions: `docs/backlog.md` (the only tracker).
