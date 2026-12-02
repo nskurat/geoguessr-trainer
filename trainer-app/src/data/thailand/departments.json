@@ -1,0 +1,618 @@
+[
+  {
+    "code": "10",
+    "name": "Bangkok",
+    "prefecture": "Bangkok",
+    "lat": 13.754,
+    "lon": 100.501,
+    "plate": "กรุงเทพมหานคร"
+  },
+  {
+    "code": "11",
+    "name": "Samut Prakan",
+    "prefecture": "Samut Prakan",
+    "lat": 13.598,
+    "lon": 100.597,
+    "plate": "สมุทรปราการ · สป."
+  },
+  {
+    "code": "12",
+    "name": "Nonthaburi",
+    "prefecture": "Nonthaburi",
+    "lat": 13.861,
+    "lon": 100.515,
+    "plate": "นนทบุรี · นบ."
+  },
+  {
+    "code": "13",
+    "name": "Pathum Thani",
+    "prefecture": "Pathum Thani",
+    "lat": 14.013,
+    "lon": 100.53,
+    "plate": "ปทุมธานี · ปท."
+  },
+  {
+    "code": "14",
+    "name": "Phra Nakhon Si Ayutthaya",
+    "prefecture": "Ayutthaya",
+    "lat": 14.352,
+    "lon": 100.577,
+    "plate": "พระนครศรีอยุธยา · อย."
+  },
+  {
+    "code": "15",
+    "name": "Ang Thong",
+    "prefecture": "Ang Thong",
+    "lat": 14.588,
+    "lon": 100.453,
+    "plate": "อ่างทอง · อท."
+  },
+  {
+    "code": "16",
+    "name": "Lop Buri",
+    "prefecture": "Lop Buri",
+    "lat": 14.798,
+    "lon": 100.654,
+    "plate": "ลพบุรี · ลบ."
+  },
+  {
+    "code": "17",
+    "name": "Sing Buri",
+    "prefecture": "Sing Buri",
+    "lat": 14.888,
+    "lon": 100.405,
+    "plate": "สิงห์บุรี · สห."
+  },
+  {
+    "code": "18",
+    "name": "Chai Nat",
+    "prefecture": "Chai Nat",
+    "lat": 15.186,
+    "lon": 100.124,
+    "plate": "ชัยนาท · ชน."
+  },
+  {
+    "code": "19",
+    "name": "Saraburi",
+    "prefecture": "Saraburi",
+    "lat": 14.533,
+    "lon": 100.917,
+    "plate": "สระบุรี · สบ."
+  },
+  {
+    "code": "20",
+    "name": "Chon Buri",
+    "prefecture": "Chon Buri",
+    "lat": 13.362,
+    "lon": 100.983,
+    "plate": "ชลบุรี · ชบ."
+  },
+  {
+    "code": "21",
+    "name": "Rayong",
+    "prefecture": "Rayong",
+    "lat": 12.681,
+    "lon": 101.258,
+    "plate": "ระยอง · รย."
+  },
+  {
+    "code": "22",
+    "name": "Chanthaburi",
+    "prefecture": "Chanthaburi",
+    "lat": 12.61,
+    "lon": 102.104,
+    "plate": "จันทบุรี · จบ."
+  },
+  {
+    "code": "23",
+    "name": "Trat",
+    "prefecture": "Trat",
+    "lat": 12.244,
+    "lon": 102.515,
+    "plate": "ตราด · ตร."
+  },
+  {
+    "code": "24",
+    "name": "Chachoengsao",
+    "prefecture": "Chachoengsao",
+    "lat": 13.688,
+    "lon": 101.072,
+    "plate": "ฉะเชิงเทรา · ฉช."
+  },
+  {
+    "code": "25",
+    "name": "Prachin Buri",
+    "prefecture": "Prachin Buri",
+    "lat": 14.05,
+    "lon": 101.369,
+    "plate": "ปราจีนบุรี · ปจ."
+  },
+  {
+    "code": "26",
+    "name": "Nakhon Nayok",
+    "prefecture": "Nakhon Nayok",
+    "lat": 14.205,
+    "lon": 101.213,
+    "plate": "นครนายก · นย."
+  },
+  {
+    "code": "27",
+    "name": "Sa Kaeo",
+    "prefecture": "Sa Kaeo",
+    "lat": 13.814,
+    "lon": 102.072,
+    "plate": "สระแก้ว · สก."
+  },
+  {
+    "code": "30",
+    "name": "Nakhon Ratchasima",
+    "prefecture": "Nakhon Ratchasima",
+    "lat": 14.971,
+    "lon": 102.102,
+    "plate": "นครราชสีมา · นม."
+  },
+  {
+    "code": "31",
+    "name": "Buri Ram",
+    "prefecture": "Buri Ram",
+    "lat": 14.994,
+    "lon": 103.104,
+    "plate": "บุรีรัมย์ · บร."
+  },
+  {
+    "code": "32",
+    "name": "Surin",
+    "prefecture": "Surin",
+    "lat": 14.882,
+    "lon": 103.494,
+    "plate": "สุรินทร์ · สร."
+  },
+  {
+    "code": "33",
+    "name": "Si Sa Ket",
+    "prefecture": "Si Sa Ket",
+    "lat": 15.115,
+    "lon": 104.329,
+    "plate": "ศรีสะเกษ · ศก."
+  },
+  {
+    "code": "34",
+    "name": "Ubon Ratchathani",
+    "prefecture": "Ubon Ratchathani",
+    "lat": 15.238,
+    "lon": 104.849,
+    "plate": "อุบลราชธานี · อบ."
+  },
+  {
+    "code": "35",
+    "name": "Yasothon",
+    "prefecture": "Yasothon",
+    "lat": 15.794,
+    "lon": 104.145,
+    "plate": "ยโสธร · ยส."
+  },
+  {
+    "code": "36",
+    "name": "Chaiyaphum",
+    "prefecture": "Chaiyaphum",
+    "lat": 15.81,
+    "lon": 102.029,
+    "plate": "ชัยภูมิ · ชย."
+  },
+  {
+    "code": "37",
+    "name": "Amnat Charoen",
+    "prefecture": "Amnat Charoen",
+    "lat": 15.859,
+    "lon": 104.629,
+    "plate": "อำนาจเจริญ · อจ."
+  },
+  {
+    "code": "38",
+    "name": "Bueng Kan",
+    "prefecture": "Bueng Kan",
+    "lat": 18.363,
+    "lon": 103.652,
+    "plate": "บึงกาฬ · บก."
+  },
+  {
+    "code": "39",
+    "name": "Nong Bua Lamphu",
+    "prefecture": "Nong Bua Lamphu",
+    "lat": 17.204,
+    "lon": 102.441,
+    "plate": "หนองบัวลำภู · นภ."
+  },
+  {
+    "code": "40",
+    "name": "Khon Kaen",
+    "prefecture": "Khon Kaen",
+    "lat": 16.447,
+    "lon": 102.833,
+    "plate": "ขอนแก่น · ขก."
+  },
+  {
+    "code": "41",
+    "name": "Udon Thani",
+    "prefecture": "Udon Thani",
+    "lat": 17.416,
+    "lon": 102.786,
+    "plate": "อุดรธานี · อด."
+  },
+  {
+    "code": "42",
+    "name": "Loei",
+    "prefecture": "Loei",
+    "lat": 17.491,
+    "lon": 101.727,
+    "plate": "เลย · ลย."
+  },
+  {
+    "code": "43",
+    "name": "Nong Khai",
+    "prefecture": "Nong Khai",
+    "lat": 17.878,
+    "lon": 102.742,
+    "plate": "หนองคาย · นค."
+  },
+  {
+    "code": "44",
+    "name": "Maha Sarakham",
+    "prefecture": "Maha Sarakham",
+    "lat": 16.185,
+    "lon": 103.301,
+    "plate": "มหาสารคาม · มค."
+  },
+  {
+    "code": "45",
+    "name": "Roi Et",
+    "prefecture": "Roi Et",
+    "lat": 16.057,
+    "lon": 103.653,
+    "plate": "ร้อยเอ็ด · รอ."
+  },
+  {
+    "code": "46",
+    "name": "Kalasin",
+    "prefecture": "Kalasin",
+    "lat": 16.433,
+    "lon": 103.507,
+    "plate": "กาฬสินธุ์ · กส."
+  },
+  {
+    "code": "47",
+    "name": "Sakon Nakhon",
+    "prefecture": "Sakon Nakhon",
+    "lat": 17.161,
+    "lon": 104.147,
+    "plate": "สกลนคร · สน."
+  },
+  {
+    "code": "48",
+    "name": "Nakhon Phanom",
+    "prefecture": "Nakhon Phanom",
+    "lat": 17.411,
+    "lon": 104.779,
+    "plate": "นครพนม · นพ."
+  },
+  {
+    "code": "49",
+    "name": "Mukdahan",
+    "prefecture": "Mukdahan",
+    "lat": 16.545,
+    "lon": 104.724,
+    "plate": "มุกดาหาร · มห."
+  },
+  {
+    "code": "50",
+    "name": "Chiang Mai",
+    "prefecture": "Chiang Mai",
+    "lat": 18.79,
+    "lon": 98.985,
+    "plate": "เชียงใหม่ · ชม."
+  },
+  {
+    "code": "51",
+    "name": "Lamphun",
+    "prefecture": "Lamphun",
+    "lat": 18.581,
+    "lon": 99.007,
+    "plate": "ลำพูน · ลพ."
+  },
+  {
+    "code": "52",
+    "name": "Lampang",
+    "prefecture": "Lampang",
+    "lat": 18.292,
+    "lon": 99.493,
+    "plate": "ลำปาง · ลป."
+  },
+  {
+    "code": "53",
+    "name": "Uttaradit",
+    "prefecture": "Uttaradit",
+    "lat": 17.626,
+    "lon": 100.094,
+    "plate": "อุตรดิตถ์ · อต."
+  },
+  {
+    "code": "54",
+    "name": "Phrae",
+    "prefecture": "Phrae",
+    "lat": 18.146,
+    "lon": 100.141,
+    "plate": "แพร่ · พร."
+  },
+  {
+    "code": "55",
+    "name": "Nan",
+    "prefecture": "Nan",
+    "lat": 18.784,
+    "lon": 100.779,
+    "plate": "น่าน · นน."
+  },
+  {
+    "code": "56",
+    "name": "Phayao",
+    "prefecture": "Phayao",
+    "lat": 19.192,
+    "lon": 99.879,
+    "plate": "พะเยา · พย."
+  },
+  {
+    "code": "57",
+    "name": "Chiang Rai",
+    "prefecture": "Chiang Rai",
+    "lat": 19.909,
+    "lon": 99.832,
+    "plate": "เชียงราย · ชร."
+  },
+  {
+    "code": "58",
+    "name": "Mae Hong Son",
+    "prefecture": "Mae Hong Son",
+    "lat": 19.3,
+    "lon": 97.969,
+    "plate": "แม่ฮ่องสอน · มส."
+  },
+  {
+    "code": "60",
+    "name": "Nakhon Sawan",
+    "prefecture": "Nakhon Sawan",
+    "lat": 15.705,
+    "lon": 100.137,
+    "plate": "นครสวรรค์ · นว."
+  },
+  {
+    "code": "61",
+    "name": "Uthai Thani",
+    "prefecture": "Uthai Thani",
+    "lat": 15.379,
+    "lon": 100.025,
+    "plate": "อุทัยธานี · อน."
+  },
+  {
+    "code": "62",
+    "name": "Kamphaeng Phet",
+    "prefecture": "Kamphaeng Phet",
+    "lat": 16.483,
+    "lon": 99.522,
+    "plate": "กำแพงเพชร · กพ."
+  },
+  {
+    "code": "63",
+    "name": "Tak",
+    "prefecture": "Tak",
+    "lat": 16.87,
+    "lon": 99.129,
+    "plate": "ตาก · ตก."
+  },
+  {
+    "code": "64",
+    "name": "Sukhothai",
+    "prefecture": "Sukhothai",
+    "lat": 17.008,
+    "lon": 99.823,
+    "plate": "สุโขทัย · สท."
+  },
+  {
+    "code": "65",
+    "name": "Phitsanulok",
+    "prefecture": "Phitsanulok",
+    "lat": 16.825,
+    "lon": 100.259,
+    "plate": "พิษณุโลก · พล."
+  },
+  {
+    "code": "66",
+    "name": "Phichit",
+    "prefecture": "Phichit",
+    "lat": 16.442,
+    "lon": 100.349,
+    "plate": "พิจิตร · พจ."
+  },
+  {
+    "code": "67",
+    "name": "Phetchabun",
+    "prefecture": "Phetchabun",
+    "lat": 16.419,
+    "lon": 101.161,
+    "plate": "เพชรบูรณ์ · พช."
+  },
+  {
+    "code": "70",
+    "name": "Ratchaburi",
+    "prefecture": "Ratchaburi",
+    "lat": 13.537,
+    "lon": 99.817,
+    "plate": "ราชบุรี · รบ."
+  },
+  {
+    "code": "71",
+    "name": "Kanchanaburi",
+    "prefecture": "Kanchanaburi",
+    "lat": 14.004,
+    "lon": 99.548,
+    "plate": "กาญจนบุรี · กจ."
+  },
+  {
+    "code": "72",
+    "name": "Suphan Buri",
+    "prefecture": "Suphan Buri",
+    "lat": 14.474,
+    "lon": 100.122,
+    "plate": "สุพรรณบุรี · สพ."
+  },
+  {
+    "code": "73",
+    "name": "Nakhon Pathom",
+    "prefecture": "Nakhon Pathom",
+    "lat": 13.82,
+    "lon": 100.044,
+    "plate": "นครปฐม · นฐ."
+  },
+  {
+    "code": "74",
+    "name": "Samut Sakhon",
+    "prefecture": "Samut Sakhon",
+    "lat": 13.548,
+    "lon": 100.274,
+    "plate": "สมุทรสาคร · สค."
+  },
+  {
+    "code": "75",
+    "name": "Samut Songkhram",
+    "prefecture": "Samut Songkhram",
+    "lat": 13.415,
+    "lon": 100.003,
+    "plate": "สมุทรสงคราม · สส."
+  },
+  {
+    "code": "76",
+    "name": "Phetchaburi",
+    "prefecture": "Phetchaburi",
+    "lat": 13.112,
+    "lon": 99.945,
+    "plate": "เพชรบุรี · พบ."
+  },
+  {
+    "code": "77",
+    "name": "Prachuap Khiri Khan",
+    "prefecture": "Prachuap Khiri Khan",
+    "lat": 11.821,
+    "lon": 99.784,
+    "plate": "ประจวบคีรีขันธ์ · ปข."
+  },
+  {
+    "code": "80",
+    "name": "Nakhon Si Thammarat",
+    "prefecture": "Nakhon Si Thammarat",
+    "lat": 8.433,
+    "lon": 99.967,
+    "plate": "นครศรีธรรมราช · นศ."
+  },
+  {
+    "code": "81",
+    "name": "Krabi",
+    "prefecture": "Krabi",
+    "lat": 8.073,
+    "lon": 98.911,
+    "plate": "กระบี่ · กบ."
+  },
+  {
+    "code": "82",
+    "name": "Phang Nga",
+    "prefecture": "Phang Nga",
+    "lat": 8.451,
+    "lon": 98.53,
+    "plate": "พังงา · พง."
+  },
+  {
+    "code": "83",
+    "name": "Phuket",
+    "prefecture": "Phuket",
+    "lat": 7.891,
+    "lon": 98.398,
+    "plate": "ภูเก็ต · ภก."
+  },
+  {
+    "code": "84",
+    "name": "Surat Thani",
+    "prefecture": "Surat Thani",
+    "lat": 9.14,
+    "lon": 99.333,
+    "plate": "สุราษฎร์ธานี · สฎ."
+  },
+  {
+    "code": "85",
+    "name": "Ranong",
+    "prefecture": "Ranong",
+    "lat": 9.966,
+    "lon": 98.635,
+    "plate": "ระนอง · รน."
+  },
+  {
+    "code": "86",
+    "name": "Chumphon",
+    "prefecture": "Chumphon",
+    "lat": 10.496,
+    "lon": 99.18,
+    "plate": "ชุมพร · ชพ."
+  },
+  {
+    "code": "90",
+    "name": "Songkhla",
+    "prefecture": "Songkhla",
+    "lat": 7.199,
+    "lon": 100.595,
+    "plate": "สงขลา · สข."
+  },
+  {
+    "code": "91",
+    "name": "Satun",
+    "prefecture": "Satun",
+    "lat": 6.623,
+    "lon": 100.067,
+    "plate": "สตูล · สต."
+  },
+  {
+    "code": "92",
+    "name": "Trang",
+    "prefecture": "Trang",
+    "lat": 7.556,
+    "lon": 99.611,
+    "plate": "ตรัง · ตง."
+  },
+  {
+    "code": "93",
+    "name": "Phatthalung",
+    "prefecture": "Phatthalung",
+    "lat": 7.618,
+    "lon": 100.078,
+    "plate": "พัทลุง · พท."
+  },
+  {
+    "code": "94",
+    "name": "Pattani",
+    "prefecture": "Pattani",
+    "lat": 6.868,
+    "lon": 101.25,
+    "plate": "ปัตตานี · ปน."
+  },
+  {
+    "code": "95",
+    "name": "Yala",
+    "prefecture": "Yala",
+    "lat": 6.54,
+    "lon": 101.281,
+    "plate": "ยะลา · ยล."
+  },
+  {
+    "code": "96",
+    "name": "Narathiwat",
+    "prefecture": "Narathiwat",
+    "lat": 6.426,
+    "lon": 101.823,
+    "plate": "นราธิวาส · นธ."
+  }
+]

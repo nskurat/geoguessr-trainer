@@ -1,0 +1,786 @@
+[
+  {
+    "id": "c0",
+    "name": "Ayutthaya",
+    "code": "14",
+    "lat": 14.352,
+    "lon": 100.577,
+    "tier": 1
+  },
+  {
+    "id": "c1",
+    "name": "Bangkok",
+    "code": "10",
+    "lat": 13.754,
+    "lon": 100.501,
+    "tier": 1
+  },
+  {
+    "id": "c2",
+    "name": "Chiang Mai",
+    "code": "50",
+    "lat": 18.79,
+    "lon": 98.985,
+    "tier": 1
+  },
+  {
+    "id": "c3",
+    "name": "Chiang Rai",
+    "code": "57",
+    "lat": 19.909,
+    "lon": 99.832,
+    "tier": 1
+  },
+  {
+    "id": "c4",
+    "name": "Hat Yai",
+    "code": "90",
+    "lat": 7.008,
+    "lon": 100.477,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Hua Hin",
+    "code": "77",
+    "lat": 12.571,
+    "lon": 99.959,
+    "tier": 1
+  },
+  {
+    "id": "c6",
+    "name": "Kanchanaburi",
+    "code": "71",
+    "lat": 14.004,
+    "lon": 99.548,
+    "tier": 1
+  },
+  {
+    "id": "c7",
+    "name": "Khon Kaen",
+    "code": "40",
+    "lat": 16.447,
+    "lon": 102.833,
+    "tier": 1
+  },
+  {
+    "id": "c8",
+    "name": "Lampang",
+    "code": "52",
+    "lat": 18.292,
+    "lon": 99.493,
+    "tier": 1
+  },
+  {
+    "id": "c9",
+    "name": "Mae Sot",
+    "code": "63",
+    "lat": 16.717,
+    "lon": 98.567,
+    "tier": 1
+  },
+  {
+    "id": "c10",
+    "name": "Nakhon Ratchasima",
+    "code": "30",
+    "lat": 14.971,
+    "lon": 102.102,
+    "tier": 1
+  },
+  {
+    "id": "c11",
+    "name": "Nakhon Sawan",
+    "code": "60",
+    "lat": 15.705,
+    "lon": 100.137,
+    "tier": 1
+  },
+  {
+    "id": "c12",
+    "name": "Nakhon Si Thammarat",
+    "code": "80",
+    "lat": 8.433,
+    "lon": 99.967,
+    "tier": 1
+  },
+  {
+    "id": "c13",
+    "name": "Nong Khai",
+    "code": "43",
+    "lat": 17.878,
+    "lon": 102.742,
+    "tier": 1
+  },
+  {
+    "id": "c14",
+    "name": "Pattaya",
+    "code": "20",
+    "lat": 12.933,
+    "lon": 100.883,
+    "tier": 1
+  },
+  {
+    "id": "c15",
+    "name": "Phitsanulok",
+    "code": "65",
+    "lat": 16.825,
+    "lon": 100.259,
+    "tier": 1
+  },
+  {
+    "id": "c16",
+    "name": "Phuket",
+    "code": "83",
+    "lat": 7.891,
+    "lon": 98.398,
+    "tier": 1
+  },
+  {
+    "id": "c17",
+    "name": "Rayong",
+    "code": "21",
+    "lat": 12.681,
+    "lon": 101.258,
+    "tier": 1
+  },
+  {
+    "id": "c18",
+    "name": "Surat Thani",
+    "code": "84",
+    "lat": 9.14,
+    "lon": 99.333,
+    "tier": 1
+  },
+  {
+    "id": "c19",
+    "name": "Ubon Ratchathani",
+    "code": "34",
+    "lat": 15.238,
+    "lon": 104.849,
+    "tier": 1
+  },
+  {
+    "id": "c20",
+    "name": "Udon Thani",
+    "code": "41",
+    "lat": 17.416,
+    "lon": 102.786,
+    "tier": 1
+  },
+  {
+    "id": "c21",
+    "name": "Amnat Charoen",
+    "code": "37",
+    "lat": 15.859,
+    "lon": 104.629,
+    "tier": 2
+  },
+  {
+    "id": "c22",
+    "name": "Ang Thong",
+    "code": "15",
+    "lat": 14.588,
+    "lon": 100.453,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Aranyaprathet",
+    "code": "27",
+    "lat": 13.693,
+    "lon": 102.501,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Betong",
+    "code": "95",
+    "lat": 5.774,
+    "lon": 101.072,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Bueng Kan",
+    "code": "38",
+    "lat": 18.363,
+    "lon": 103.652,
+    "tier": 2
+  },
+  {
+    "id": "c26",
+    "name": "Buri Ram",
+    "code": "31",
+    "lat": 14.994,
+    "lon": 103.104,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Chachoengsao",
+    "code": "24",
+    "lat": 13.688,
+    "lon": 101.072,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Chai Nat",
+    "code": "18",
+    "lat": 15.186,
+    "lon": 100.124,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Chaiyaphum",
+    "code": "36",
+    "lat": 15.81,
+    "lon": 102.029,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Chanthaburi",
+    "code": "22",
+    "lat": 12.61,
+    "lon": 102.104,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Chiang Khan",
+    "code": "42",
+    "lat": 17.894,
+    "lon": 101.66,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Chiang Khong",
+    "code": "57",
+    "lat": 20.261,
+    "lon": 100.405,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Chiang Saen",
+    "code": "57",
+    "lat": 20.275,
+    "lon": 100.087,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Chon Buri",
+    "code": "20",
+    "lat": 13.362,
+    "lon": 100.983,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Chum Phae",
+    "code": "40",
+    "lat": 16.544,
+    "lon": 102.099,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Chumphon",
+    "code": "86",
+    "lat": 10.496,
+    "lon": 99.18,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Kalasin",
+    "code": "46",
+    "lat": 16.433,
+    "lon": 103.507,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Kamphaeng Phet",
+    "code": "62",
+    "lat": 16.483,
+    "lon": 99.522,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Khong Chiam",
+    "code": "34",
+    "lat": 15.319,
+    "lon": 105.495,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Ko Samui",
+    "code": "84",
+    "lat": 9.536,
+    "lon": 99.936,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Krabi",
+    "code": "81",
+    "lat": 8.073,
+    "lon": 98.911,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Lamphun",
+    "code": "51",
+    "lat": 18.581,
+    "lon": 99.007,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Loei",
+    "code": "42",
+    "lat": 17.491,
+    "lon": 101.727,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Lom Sak",
+    "code": "67",
+    "lat": 16.78,
+    "lon": 101.242,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Lop Buri",
+    "code": "16",
+    "lat": 14.798,
+    "lon": 100.654,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Mae Hong Son",
+    "code": "58",
+    "lat": 19.3,
+    "lon": 97.969,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Mae Sai",
+    "code": "57",
+    "lat": 20.434,
+    "lon": 99.876,
+    "tier": 2
+  },
+  {
+    "id": "c48",
+    "name": "Maha Sarakham",
+    "code": "44",
+    "lat": 16.185,
+    "lon": 103.301,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Mukdahan",
+    "code": "49",
+    "lat": 16.545,
+    "lon": 104.724,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Nakhon Nayok",
+    "code": "26",
+    "lat": 14.205,
+    "lon": 101.213,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Nakhon Pathom",
+    "code": "73",
+    "lat": 13.82,
+    "lon": 100.044,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Nakhon Phanom",
+    "code": "48",
+    "lat": 17.411,
+    "lon": 104.779,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Nan",
+    "code": "55",
+    "lat": 18.784,
+    "lon": 100.779,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Narathiwat",
+    "code": "96",
+    "lat": 6.426,
+    "lon": 101.823,
+    "tier": 2
+  },
+  {
+    "id": "c55",
+    "name": "Nong Bua Lamphu",
+    "code": "39",
+    "lat": 17.204,
+    "lon": 102.441,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Nonthaburi",
+    "code": "12",
+    "lat": 13.861,
+    "lon": 100.515,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Pai",
+    "code": "50",
+    "lat": 19.362,
+    "lon": 98.44,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Pak Chong",
+    "code": "30",
+    "lat": 14.708,
+    "lon": 101.416,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Pathum Thani",
+    "code": "13",
+    "lat": 14.013,
+    "lon": 100.53,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Pattani",
+    "code": "94",
+    "lat": 6.868,
+    "lon": 101.25,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Phang Nga",
+    "code": "82",
+    "lat": 8.451,
+    "lon": 98.53,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Phatthalung",
+    "code": "93",
+    "lat": 7.618,
+    "lon": 100.078,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Phayao",
+    "code": "56",
+    "lat": 19.192,
+    "lon": 99.879,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Phetchabun",
+    "code": "67",
+    "lat": 16.419,
+    "lon": 101.161,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Phetchaburi",
+    "code": "76",
+    "lat": 13.112,
+    "lon": 99.945,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Phichit",
+    "code": "66",
+    "lat": 16.442,
+    "lon": 100.349,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Phrae",
+    "code": "54",
+    "lat": 18.146,
+    "lon": 100.141,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Prachin Buri",
+    "code": "25",
+    "lat": 14.05,
+    "lon": 101.369,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Prachuap Khiri Khan",
+    "code": "77",
+    "lat": 11.821,
+    "lon": 99.784,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Ranong",
+    "code": "85",
+    "lat": 9.966,
+    "lon": 98.635,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Ratchaburi",
+    "code": "70",
+    "lat": 13.537,
+    "lon": 99.817,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Roi Et",
+    "code": "45",
+    "lat": 16.057,
+    "lon": 103.653,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Sa Kaeo",
+    "code": "27",
+    "lat": 13.814,
+    "lon": 102.072,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Sadao",
+    "code": "90",
+    "lat": 6.639,
+    "lon": 100.423,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Sakon Nakhon",
+    "code": "47",
+    "lat": 17.161,
+    "lon": 104.147,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Samut Prakan",
+    "code": "11",
+    "lat": 13.598,
+    "lon": 100.597,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "Samut Sakhon",
+    "code": "74",
+    "lat": 13.548,
+    "lon": 100.274,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "Samut Songkhram",
+    "code": "75",
+    "lat": 13.415,
+    "lon": 100.003,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Saraburi",
+    "code": "19",
+    "lat": 14.533,
+    "lon": 100.917,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Satun",
+    "code": "91",
+    "lat": 6.623,
+    "lon": 100.067,
+    "tier": 2
+  },
+  {
+    "id": "c81",
+    "name": "Si Racha",
+    "code": "20",
+    "lat": 13.173,
+    "lon": 100.932,
+    "tier": 2
+  },
+  {
+    "id": "c82",
+    "name": "Si Sa Ket",
+    "code": "33",
+    "lat": 15.115,
+    "lon": 104.329,
+    "tier": 2
+  },
+  {
+    "id": "c83",
+    "name": "Sing Buri",
+    "code": "17",
+    "lat": 14.888,
+    "lon": 100.405,
+    "tier": 2
+  },
+  {
+    "id": "c84",
+    "name": "Songkhla",
+    "code": "90",
+    "lat": 7.199,
+    "lon": 100.595,
+    "tier": 2
+  },
+  {
+    "id": "c85",
+    "name": "Su-ngai Kolok",
+    "code": "96",
+    "lat": 6.03,
+    "lon": 101.966,
+    "tier": 2
+  },
+  {
+    "id": "c86",
+    "name": "Sukhothai",
+    "code": "64",
+    "lat": 17.008,
+    "lon": 99.823,
+    "tier": 2
+  },
+  {
+    "id": "c87",
+    "name": "Suphan Buri",
+    "code": "72",
+    "lat": 14.474,
+    "lon": 100.122,
+    "tier": 2
+  },
+  {
+    "id": "c88",
+    "name": "Surin",
+    "code": "32",
+    "lat": 14.882,
+    "lon": 103.494,
+    "tier": 2
+  },
+  {
+    "id": "c89",
+    "name": "Tak",
+    "code": "63",
+    "lat": 16.87,
+    "lon": 99.129,
+    "tier": 2
+  },
+  {
+    "id": "c90",
+    "name": "Takua Pa",
+    "code": "82",
+    "lat": 8.87,
+    "lon": 98.344,
+    "tier": 2
+  },
+  {
+    "id": "c91",
+    "name": "Thung Song",
+    "code": "80",
+    "lat": 8.165,
+    "lon": 99.68,
+    "tier": 2
+  },
+  {
+    "id": "c92",
+    "name": "Trang",
+    "code": "92",
+    "lat": 7.556,
+    "lon": 99.611,
+    "tier": 2
+  },
+  {
+    "id": "c93",
+    "name": "Trat",
+    "code": "23",
+    "lat": 12.244,
+    "lon": 102.515,
+    "tier": 2
+  },
+  {
+    "id": "c94",
+    "name": "Uthai Thani",
+    "code": "61",
+    "lat": 15.379,
+    "lon": 100.025,
+    "tier": 2
+  },
+  {
+    "id": "c95",
+    "name": "Uttaradit",
+    "code": "53",
+    "lat": 17.626,
+    "lon": 100.094,
+    "tier": 2
+  },
+  {
+    "id": "c96",
+    "name": "Yala",
+    "code": "95",
+    "lat": 6.54,
+    "lon": 101.281,
+    "tier": 2
+  },
+  {
+    "id": "c97",
+    "name": "Yasothon",
+    "code": "35",
+    "lat": 15.794,
+    "lon": 104.145,
+    "tier": 2
+  }
+]

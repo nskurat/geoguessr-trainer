@@ -44,10 +44,9 @@ Keys used with `th()` are trusted HTML (`<b>`, `<span>` only); their parameters 
   (Ла-Манш, Ціхі акіян), and English exonyms in descriptions (Гасконь, Французская
   Фландрыя, Ніжняя Брэтань, Свяшчэнная даліна) are Belarusian. Latin-script names are
   treated as indeclinable: «упадае ў Loire».
-- Country terms (`{term}`, from the country's copy) appear only where the accusative equals
-  the nominative (masculine inanimate: рэгіён, дэпартамент, макрарэгіён). "The blue X" is
-  rendered «Сінім на карце» to avoid adjective agreement. A future country with a feminine
-  term needs case forms in `Term` (backlog).
+- Country terms (`{term}`, from the country's copy) may be any gender (дэпартамент, зямля,
+  правінцыя), so sentences use them only as labels («{term}: нумар») and never inflect them:
+  "Tap a {term} where…" is «Націсніце туды, дзе…», "The blue X" is «Сінім на карце».
 - Counts after numerals use `Term.counted`: 1 дэпартамент, 3 дэпартаменты, 13
   дэпартаментаў. Ordinals: «з 2-й спробы» (= другой).
 - UI labels quoted in tips must match the controls: «Тэрыторыя», «Рака», «Пытаць: Нумар»,
@@ -105,6 +104,12 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | Caribbean Sea, Gulf of Mexico | Карыбскае мора, Мексіканскі заліў | be.wikipedia article titles (checked 2026-11-29) |
 | Honduras, Mexico (river mouths, borders) | Гандурас (Гандурасам), Мексіка (праз Мексіку) | be.wikipedia «Гандурас», «Мексіка»; the Gulf of Honduras has no be.wikipedia article, so the Motagua's mouth is described as «каля мяжы з Гандурасам» |
 | river names (Motagua, Polochic, Usumacinta…), lakes | kept in Latin script and undeclined, like place names: «возера Izabal», «Usumacinta, які ўтвараецца пры зліцці з Pasión» | no checkable Belarusian forms; avoids declining names |
+| Thailand | Тайланд (м.: «Увесь Тайланд»); ru Таиланд | skarnik.by «Таиланд» → Тайланд, -да, м. р.; be.wikipedia «Тайланд» (checked 2026-12-02) |
+| province (Thailand, changwat) | правінцыя, мн. правінцыі, Р. мн. правінцый (ж.); ru провинция | skarnik.by «провинция» → правінцыя, -цыі, ж. р. (checked 2026-12-02); feminine, so `{term}` is never inflected |
+| cassava, durian | маніёк (м.), дурыян | skarnik.by «маниок» → маніёк, -ку; be.wikipedia «Маніёк», «Дурыян» (checked 2026-12-02) |
+| Mekong, Myanmar, Laos, Southeast Asia | Меконг, М’янма, Лаос, Паўднёва-Усходняя Азія | be.wikipedia article titles (checked 2026-12-02); the Mekong is an English exonym, so it is translated |
+| Jawi script | арабскае пісьмо (джаві) | no be.wikipedia article for Jawi; described as Arabic script with the name in brackets |
+| Thai place names | RTGS romanisation as on green road signs (Chiang Mai, Nakhon Ratchasima), undeclined | like other place names; Thai script only in the info card (`plate`) |
 | plates start with | нумарныя знакі пачынаюцца з | own wording; нумарны знак is the Belarusian term for a licence plate (spelling only, web blocked) |
 | Baltic Sea, Black Sea | Балтыйскае мора, Чорнае мора | Hunspell be-official (spelling only; article titles not re-checked, web blocked) |
 | German regions (Altbayern, Ostfriesland, Pfalz, Harz…) | kept in German, like place names | no checkable Belarusian forms (not in the dictionary, web blocked) |
