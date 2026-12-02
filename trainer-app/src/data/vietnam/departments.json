@@ -1,0 +1,569 @@
+[
+  {
+    "code": "01",
+    "name": "Lai Châu",
+    "prefecture": "Lai Châu",
+    "lat": 22.396,
+    "lon": 103.458,
+    "plate": "25",
+    "successor": "Lai Châu"
+  },
+  {
+    "code": "02",
+    "name": "Lào Cai",
+    "prefecture": "Lào Cai",
+    "lat": 22.486,
+    "lon": 103.971,
+    "plate": "24",
+    "successor": "Lào Cai"
+  },
+  {
+    "code": "03",
+    "name": "Hà Giang",
+    "prefecture": "Hà Giang",
+    "lat": 22.823,
+    "lon": 104.984,
+    "plate": "23",
+    "successor": "Tuyên Quang"
+  },
+  {
+    "code": "04",
+    "name": "Cao Bằng",
+    "prefecture": "Cao Bằng",
+    "lat": 22.666,
+    "lon": 106.258,
+    "plate": "11",
+    "successor": "Cao Bằng"
+  },
+  {
+    "code": "05",
+    "name": "Sơn La",
+    "prefecture": "Sơn La",
+    "lat": 21.326,
+    "lon": 103.919,
+    "plate": "26",
+    "successor": "Sơn La"
+  },
+  {
+    "code": "06",
+    "name": "Yên Bái",
+    "prefecture": "Yên Bái",
+    "lat": 21.723,
+    "lon": 104.911,
+    "plate": "21",
+    "successor": "Lào Cai"
+  },
+  {
+    "code": "07",
+    "name": "Tuyên Quang",
+    "prefecture": "Tuyên Quang",
+    "lat": 21.824,
+    "lon": 105.214,
+    "plate": "22",
+    "successor": "Tuyên Quang"
+  },
+  {
+    "code": "09",
+    "name": "Lạng Sơn",
+    "prefecture": "Lạng Sơn",
+    "lat": 21.853,
+    "lon": 106.761,
+    "plate": "12",
+    "successor": "Lạng Sơn"
+  },
+  {
+    "code": "13",
+    "name": "Quảng Ninh",
+    "prefecture": "Hạ Long",
+    "lat": 20.95,
+    "lon": 107.073,
+    "plate": "14",
+    "successor": "Quảng Ninh"
+  },
+  {
+    "code": "14",
+    "name": "Hòa Bình",
+    "prefecture": "Hòa Bình",
+    "lat": 20.817,
+    "lon": 105.338,
+    "plate": "28",
+    "successor": "Phú Thọ"
+  },
+  {
+    "code": "18",
+    "name": "Ninh Bình",
+    "prefecture": "Ninh Bình",
+    "lat": 20.258,
+    "lon": 105.98,
+    "plate": "35",
+    "successor": "Ninh Bình"
+  },
+  {
+    "code": "20",
+    "name": "Thái Bình",
+    "prefecture": "Thái Bình",
+    "lat": 20.45,
+    "lon": 106.34,
+    "plate": "17",
+    "successor": "Hưng Yên"
+  },
+  {
+    "code": "21",
+    "name": "Thanh Hóa",
+    "prefecture": "Thanh Hóa",
+    "lat": 19.8,
+    "lon": 105.767,
+    "plate": "36",
+    "successor": "Thanh Hóa"
+  },
+  {
+    "code": "22",
+    "name": "Nghệ An",
+    "prefecture": "Vinh",
+    "lat": 18.673,
+    "lon": 105.692,
+    "plate": "37",
+    "successor": "Nghệ An"
+  },
+  {
+    "code": "23",
+    "name": "Hà Tĩnh",
+    "prefecture": "Hà Tĩnh",
+    "lat": 18.343,
+    "lon": 105.906,
+    "plate": "38",
+    "successor": "Hà Tĩnh"
+  },
+  {
+    "code": "24",
+    "name": "Quảng Bình",
+    "prefecture": "Đồng Hới",
+    "lat": 17.469,
+    "lon": 106.622,
+    "plate": "73",
+    "successor": "Quảng Trị"
+  },
+  {
+    "code": "25",
+    "name": "Quảng Trị",
+    "prefecture": "Đông Hà",
+    "lat": 16.816,
+    "lon": 107.1,
+    "plate": "74",
+    "successor": "Quảng Trị"
+  },
+  {
+    "code": "26",
+    "name": "Thừa Thiên Huế",
+    "prefecture": "Huế",
+    "lat": 16.462,
+    "lon": 107.595,
+    "plate": "75",
+    "successor": "Huế"
+  },
+  {
+    "code": "27",
+    "name": "Quảng Nam",
+    "prefecture": "Tam Kỳ",
+    "lat": 15.574,
+    "lon": 108.474,
+    "plate": "92",
+    "successor": "Đà Nẵng"
+  },
+  {
+    "code": "28",
+    "name": "Kon Tum",
+    "prefecture": "Kon Tum",
+    "lat": 14.355,
+    "lon": 108.008,
+    "plate": "82",
+    "successor": "Quảng Ngãi"
+  },
+  {
+    "code": "29",
+    "name": "Quảng Ngãi",
+    "prefecture": "Quảng Ngãi",
+    "lat": 15.12,
+    "lon": 108.792,
+    "plate": "76",
+    "successor": "Quảng Ngãi"
+  },
+  {
+    "code": "30",
+    "name": "Gia Lai",
+    "prefecture": "Pleiku",
+    "lat": 13.983,
+    "lon": 108,
+    "plate": "81",
+    "successor": "Gia Lai"
+  },
+  {
+    "code": "31",
+    "name": "Bình Định",
+    "prefecture": "Quy Nhơn",
+    "lat": 13.776,
+    "lon": 109.224,
+    "plate": "77",
+    "successor": "Gia Lai"
+  },
+  {
+    "code": "32",
+    "name": "Phú Yên",
+    "prefecture": "Tuy Hòa",
+    "lat": 13.095,
+    "lon": 109.321,
+    "plate": "78",
+    "successor": "Đắk Lắk"
+  },
+  {
+    "code": "33",
+    "name": "Đắk Lắk",
+    "prefecture": "Buôn Ma Thuột",
+    "lat": 12.667,
+    "lon": 108.038,
+    "plate": "47",
+    "successor": "Đắk Lắk"
+  },
+  {
+    "code": "34",
+    "name": "Khánh Hòa",
+    "prefecture": "Nha Trang",
+    "lat": 12.245,
+    "lon": 109.194,
+    "plate": "79",
+    "successor": "Khánh Hòa"
+  },
+  {
+    "code": "35",
+    "name": "Lâm Đồng",
+    "prefecture": "Đà Lạt",
+    "lat": 11.946,
+    "lon": 108.442,
+    "plate": "49",
+    "successor": "Lâm Đồng"
+  },
+  {
+    "code": "36",
+    "name": "Ninh Thuận",
+    "prefecture": "Phan Rang–Tháp Chàm",
+    "lat": 11.564,
+    "lon": 108.989,
+    "plate": "85",
+    "successor": "Khánh Hòa"
+  },
+  {
+    "code": "37",
+    "name": "Tây Ninh",
+    "prefecture": "Tây Ninh",
+    "lat": 11.31,
+    "lon": 106.098,
+    "plate": "70",
+    "successor": "Tây Ninh"
+  },
+  {
+    "code": "39",
+    "name": "Đồng Nai",
+    "prefecture": "Biên Hòa",
+    "lat": 10.945,
+    "lon": 106.824,
+    "plate": "39, 60",
+    "successor": "Đồng Nai"
+  },
+  {
+    "code": "40",
+    "name": "Bình Thuận",
+    "prefecture": "Phan Thiết",
+    "lat": 10.929,
+    "lon": 108.102,
+    "plate": "86",
+    "successor": "Lâm Đồng"
+  },
+  {
+    "code": "41",
+    "name": "Long An",
+    "prefecture": "Tân An",
+    "lat": 10.536,
+    "lon": 106.414,
+    "plate": "62",
+    "successor": "Tây Ninh"
+  },
+  {
+    "code": "43",
+    "name": "Bà Rịa–Vũng Tàu",
+    "prefecture": "Bà Rịa",
+    "lat": 10.496,
+    "lon": 107.169,
+    "plate": "72",
+    "successor": "TP Hồ Chí Minh"
+  },
+  {
+    "code": "44",
+    "name": "An Giang",
+    "prefecture": "Long Xuyên",
+    "lat": 10.386,
+    "lon": 105.435,
+    "plate": "67",
+    "successor": "An Giang"
+  },
+  {
+    "code": "45",
+    "name": "Đồng Tháp",
+    "prefecture": "Cao Lãnh",
+    "lat": 10.46,
+    "lon": 105.633,
+    "plate": "66",
+    "successor": "Đồng Tháp"
+  },
+  {
+    "code": "46",
+    "name": "Tiền Giang",
+    "prefecture": "Mỹ Tho",
+    "lat": 10.36,
+    "lon": 106.36,
+    "plate": "63",
+    "successor": "Đồng Tháp"
+  },
+  {
+    "code": "47",
+    "name": "Kiên Giang",
+    "prefecture": "Rạch Giá",
+    "lat": 10.012,
+    "lon": 105.081,
+    "plate": "68",
+    "successor": "An Giang"
+  },
+  {
+    "code": "49",
+    "name": "Vĩnh Long",
+    "prefecture": "Vĩnh Long",
+    "lat": 10.254,
+    "lon": 105.972,
+    "plate": "64",
+    "successor": "Vĩnh Long"
+  },
+  {
+    "code": "50",
+    "name": "Bến Tre",
+    "prefecture": "Bến Tre",
+    "lat": 10.241,
+    "lon": 106.376,
+    "plate": "71",
+    "successor": "Vĩnh Long"
+  },
+  {
+    "code": "51",
+    "name": "Trà Vinh",
+    "prefecture": "Trà Vinh",
+    "lat": 9.947,
+    "lon": 106.342,
+    "plate": "84",
+    "successor": "Vĩnh Long"
+  },
+  {
+    "code": "52",
+    "name": "Sóc Trăng",
+    "prefecture": "Sóc Trăng",
+    "lat": 9.6,
+    "lon": 105.972,
+    "plate": "83",
+    "successor": "Cần Thơ"
+  },
+  {
+    "code": "53",
+    "name": "Bắc Kạn",
+    "prefecture": "Bắc Kạn",
+    "lat": 22.147,
+    "lon": 105.835,
+    "plate": "97",
+    "successor": "Thái Nguyên"
+  },
+  {
+    "code": "54",
+    "name": "Bắc Giang",
+    "prefecture": "Bắc Giang",
+    "lat": 21.273,
+    "lon": 106.195,
+    "plate": "98",
+    "successor": "Bắc Ninh"
+  },
+  {
+    "code": "55",
+    "name": "Bạc Liêu",
+    "prefecture": "Bạc Liêu",
+    "lat": 9.294,
+    "lon": 105.728,
+    "plate": "94",
+    "successor": "Cà Mau"
+  },
+  {
+    "code": "56",
+    "name": "Bắc Ninh",
+    "prefecture": "Bắc Ninh",
+    "lat": 21.186,
+    "lon": 106.076,
+    "plate": "99",
+    "successor": "Bắc Ninh"
+  },
+  {
+    "code": "57",
+    "name": "Bình Dương",
+    "prefecture": "Thủ Dầu Một",
+    "lat": 10.98,
+    "lon": 106.652,
+    "plate": "61",
+    "successor": "TP Hồ Chí Minh"
+  },
+  {
+    "code": "58",
+    "name": "Bình Phước",
+    "prefecture": "Đồng Xoài",
+    "lat": 11.535,
+    "lon": 106.883,
+    "plate": "93",
+    "successor": "Đồng Nai"
+  },
+  {
+    "code": "59",
+    "name": "Cà Mau",
+    "prefecture": "Cà Mau",
+    "lat": 9.177,
+    "lon": 105.152,
+    "plate": "69",
+    "successor": "Cà Mau"
+  },
+  {
+    "code": "61",
+    "name": "Hải Dương",
+    "prefecture": "Hải Dương",
+    "lat": 20.941,
+    "lon": 106.333,
+    "plate": "34",
+    "successor": "Hải Phòng"
+  },
+  {
+    "code": "63",
+    "name": "Hà Nam",
+    "prefecture": "Phủ Lý",
+    "lat": 20.545,
+    "lon": 105.912,
+    "plate": "90",
+    "successor": "Ninh Bình"
+  },
+  {
+    "code": "66",
+    "name": "Hưng Yên",
+    "prefecture": "Hưng Yên",
+    "lat": 20.646,
+    "lon": 106.051,
+    "plate": "89",
+    "successor": "Hưng Yên"
+  },
+  {
+    "code": "67",
+    "name": "Nam Định",
+    "prefecture": "Nam Định",
+    "lat": 20.434,
+    "lon": 106.177,
+    "plate": "18",
+    "successor": "Ninh Bình"
+  },
+  {
+    "code": "68",
+    "name": "Phú Thọ",
+    "prefecture": "Việt Trì",
+    "lat": 21.323,
+    "lon": 105.402,
+    "plate": "19",
+    "successor": "Phú Thọ"
+  },
+  {
+    "code": "69",
+    "name": "Thái Nguyên",
+    "prefecture": "Thái Nguyên",
+    "lat": 21.594,
+    "lon": 105.848,
+    "plate": "20",
+    "successor": "Thái Nguyên"
+  },
+  {
+    "code": "70",
+    "name": "Vĩnh Phúc",
+    "prefecture": "Vĩnh Yên",
+    "lat": 21.309,
+    "lon": 105.605,
+    "plate": "88",
+    "successor": "Phú Thọ"
+  },
+  {
+    "code": "71",
+    "name": "Điện Biên",
+    "prefecture": "Điện Biên Phủ",
+    "lat": 21.386,
+    "lon": 103.023,
+    "plate": "27",
+    "successor": "Điện Biên"
+  },
+  {
+    "code": "72",
+    "name": "Đắk Nông",
+    "prefecture": "Gia Nghĩa",
+    "lat": 12.004,
+    "lon": 107.691,
+    "plate": "48",
+    "successor": "Lâm Đồng"
+  },
+  {
+    "code": "73",
+    "name": "Hậu Giang",
+    "prefecture": "Vị Thanh",
+    "lat": 9.784,
+    "lon": 105.47,
+    "plate": "95",
+    "successor": "Cần Thơ"
+  },
+  {
+    "code": "CT",
+    "name": "Cần Thơ",
+    "prefecture": "Cần Thơ",
+    "lat": 10.037,
+    "lon": 105.788,
+    "plate": "65",
+    "successor": "Cần Thơ"
+  },
+  {
+    "code": "DN",
+    "name": "Đà Nẵng",
+    "prefecture": "Đà Nẵng",
+    "lat": 16.068,
+    "lon": 108.221,
+    "plate": "43",
+    "successor": "Đà Nẵng"
+  },
+  {
+    "code": "HN",
+    "name": "Hà Nội",
+    "prefecture": "Hà Nội",
+    "lat": 21.025,
+    "lon": 105.841,
+    "plate": "29–33, 40",
+    "successor": "Hà Nội"
+  },
+  {
+    "code": "HP",
+    "name": "Hải Phòng",
+    "prefecture": "Hải Phòng",
+    "lat": 20.865,
+    "lon": 106.683,
+    "plate": "15, 16",
+    "successor": "Hải Phòng"
+  },
+  {
+    "code": "SG",
+    "name": "TP Hồ Chí Minh",
+    "prefecture": "TP Hồ Chí Minh",
+    "lat": 10.823,
+    "lon": 106.63,
+    "plate": "41, 50–59",
+    "successor": "TP Hồ Chí Minh"
+  }
+]

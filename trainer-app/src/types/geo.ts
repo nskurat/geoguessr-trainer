@@ -36,6 +36,8 @@ export interface Department {
   lon: number;
   /** What its licence plates show (France: the code at the right; Peru: none verified). */
   plate?: string;
+  /** The unit it belongs to since a later reform (Vietnam: its province since 2025); shown on the info card, never quizzed. */
+  successor?: string;
 }
 
 export interface City {
@@ -69,6 +71,8 @@ export interface PhoneData {
    * labels in learn mode and in the info card; never quizzed.
    */
   localPrefixes?: Record<string, string[]>;
+  /** Text between the zone and a local prefix when printed together; default ' ' (France "01 40"), '' for "0214". */
+  localPrefixJoin?: string;
 }
 
 export interface NameTown {
@@ -335,6 +339,8 @@ export interface CountryCopy {
   seatLabel: string;
   /** Label before `Department.plate`, e.g. "Plates end in". */
   plateLabel?: string;
+  /** Label before `Department.successor`, e.g. "Since July 2025, part of". */
+  successorLabel?: string;
   /** Under a department code asked by number; defaults to "<Term> number" (`sub.codeNumber`). */
   codeLabel?: string;
   /** Label of the "whole country" option of the Area filter (the only scope without regions). */

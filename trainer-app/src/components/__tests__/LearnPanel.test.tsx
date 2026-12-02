@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { france } from '../../data/france';
 import { setLanguage } from '../../i18n';
@@ -61,6 +61,21 @@ describe('LearnPrompt', () => {
     expect(container.querySelectorAll('.zleg > div')).toHaveLength(ix.phoneZones.length);
     fireEvent.click(screen.getByRole('button', { name: 'Start practising' }));
     expect(p.onPractise).toHaveBeenCalled();
+  });
+
+  it('shows the successor line only when the copy has a label', () => {
+    const withSuccessor = (label?: string) => {
+      const c = structuredClone(france);
+      c.departments.find((d) => d.code === '29')!.successor = 'Lâm Đồng';
+      if (label) c.copy.en.successorLabel = label;
+      return indexCountry(c, 'en');
+    };
+    const card = (x: typeof ix) =>
+      render(<LearnPrompt {...{ ...props({ set: 'dep' }, '29'), ix: x }} />).container.querySelector('.info')!
+        .textContent!;
+    expect(card(withSuccessor('Since July 2025, part of'))).toContain('Since July 2025, part of Lâm Đồng');
+    cleanup();
+    expect(card(withSuccessor())).not.toContain('Lâm Đồng');
   });
 
   it('asks before resetting progress, and forgets the question on a redraw', () => {

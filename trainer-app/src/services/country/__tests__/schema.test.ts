@@ -266,6 +266,37 @@ describe('validateCountry on missing translations', () => {
     expect(errorsOf((c) => (c.locator!.viewBox = '640 480')).some((e) => e.startsWith('locator[0].viewBox'))).toBe(true);
   });
 
+  it('accepts a successor with its label in every language', () => {
+    const c = clone();
+    c.departments[0].successor = 'Lâm Đồng';
+    for (const lang of ['en', 'be', 'ru'] as const) c.copy[lang].successorLabel = 'Since 2025, part of';
+    const { errors, warnings } = validateCountry(c);
+    expect(errors).toEqual([]);
+    expect(warnings.filter((w) => w.includes('successor'))).toEqual([]);
+  });
+
+  it('warns about a successor label when no department has a successor', () => {
+    const c = clone();
+    for (const lang of ['en', 'be', 'ru'] as const) c.copy[lang].successorLabel = 'Since 2025, part of';
+    expect(validateCountry(c).warnings).toContain('copy.en.successorLabel is set but no department has a successor');
+  });
+
+  it('flags a successor label present in one language only', () => {
+    const c = clone();
+    c.departments[0].successor = 'Lâm Đồng';
+    c.copy.en.successorLabel = 'Since 2025, part of';
+    c.copy.ru.successorLabel = 'С 2025 в составе';
+    expect(validateCountry(c).errors).toContain(
+      'copy.be.successorLabel must be set exactly when copy.en.successorLabel is',
+    );
+  });
+
+  it('flags departments with a successor but no source label', () => {
+    const c = clone();
+    c.departments[0].successor = 'Lâm Đồng';
+    expect(validateCountry(c).errors).toContain('departments have a successor but copy.en.successorLabel is missing');
+  });
+
   it('flags a relief layer baked at another latitude, or one that does not cover the map', () => {
     expect(errorsOf((c) => (c.relief!.refLat = 40))).toContain(
       'relief.refLat 40 differs from projectionRefLat 46.5 (rebuild: npm run build:relief)',
