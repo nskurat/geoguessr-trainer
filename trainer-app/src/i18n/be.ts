@@ -6,9 +6,9 @@ import type { Messages } from './en';
  * «ёлачкі». Terms and the dictionary checks behind them: ./README.md.
  *
  * Grammar notes for editors:
- * - Country terms ({term}) come from the country's copy in the nominative; sentences put
- *   them only where the accusative equals the nominative (masculine inanimate:
- *   рэгіён, дэпартамент). "The blue X" is phrased "Сінім на карце" to avoid agreement.
+ * - Country terms ({term}) come from the country's copy in the nominative and may be any
+ *   gender (дэпартамент, правінцыя), so sentences use them only as labels ("{term}: нумар"),
+ *   never inflected: "Tap a {term}" is "Націсніце туды, дзе…", "The blue X" is "Сінім на карце".
  * - Counts use plural forms (one / few / many; other for fractions).
  * - Ordinals after "з": "з 2-й спробы" (другой), "з 3-й спробы" (трэцяй).
  */
@@ -85,7 +85,7 @@ export const be: Messages = {
   'q.find': 'Знайдзіце',
   'q.placeTown': 'Пакажыце, дзе гэты горад',
   'q.name': 'Назавіце',
-  'q.telFind': 'Націсніце на {term}, дзе стацыянарныя нумары пачынаюцца з',
+  'q.telFind': 'Націсніце туды, дзе стацыянарныя нумары пачынаюцца з',
   'q.telName': 'Якая тэлефонная зона?',
   'q.nomFind': 'Дзе часта сустракаюцца такія назвы?',
   'q.nomTown': 'Дзе можа быць гэты населены пункт?',
