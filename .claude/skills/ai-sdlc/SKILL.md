@@ -77,7 +77,8 @@ context are done inline. Parallel tasks only when their files do not overlap.
 ### 5 · PR and CI
 
 Commit in logical steps, open the PR with the body the feature's skill asks for, and turn on
-Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR. If auto mode blocks
+Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, data PRs
+included (owner, 2026-12-03). If auto mode blocks
 Auto-fix or the merge, do not retry or work around it: hand it to the owner.
 
 ## Token rules
