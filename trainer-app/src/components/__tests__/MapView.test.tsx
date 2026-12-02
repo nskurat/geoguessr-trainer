@@ -1,11 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { france } from '../../data/france';
 import { germany } from '../../data/germany';
 import { setLanguage } from '../../i18n';
 import { indexCountry } from '../../services/country/countryIndex';
 import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/settings';
 import type { PreferenceStorage } from '../../services/storage/preferences';
+import { placeLabels } from '../../services/trainer/labelCollision';
 import { buildGeometry, landGroups, parseViewBox, type Box } from '../../services/trainer/geometry';
 import { LanguageProvider } from '../../state/LanguageContext';
 import { MapView } from '../map/MapView';
@@ -23,6 +25,7 @@ async function renderMap(
   z = 1,
   geometry = buildGeometry(ix, boxes()),
   relief?: { on: boolean; onToggle: () => void },
+  index = ix,
 ) {
   const onMeasure = vi.fn();
   const onReset = vi.fn();
@@ -30,8 +33,8 @@ async function renderMap(
   const view = render(
     <LanguageProvider initial="en" preferences={prefs}>
       <MapView
-        state={{ ix, settings: { ...DEFAULT_SETTINGS, ...patch }, round: null, selected: null, z }}
-        groups={groups}
+        state={{ ix: index, settings: { ...DEFAULT_SETTINGS, ...patch }, round: null, selected: null, z }}
+        groups={index === ix ? groups : landGroups(france)}
         geometry={geometry}
         view={parseViewBox(germany.outline.viewBox)}
         hovered={null}
@@ -104,6 +107,27 @@ describe('MapView', () => {
     expect(labels).toHaveLength(germany.regions!.length);
     expect(shown(container.querySelectorAll('#labR text'))).toHaveLength(labels.length);
     expect(labels.filter((l) => !l.classList.contains('collide'))).toHaveLength(1);
+  });
+
+  it('keeps every tel zone and prefix label in the DOM, hiding colliding ones', async () => {
+    const fr = indexCountry(france, 'en');
+    const frBoxes = Object.fromEntries(fr.departments.map((d) => [d.code, { x: 0, y: 0, w: 10, h: 10, cx: 5, cy: 5 }]));
+    const geometry = buildGeometry(fr, frBoxes);
+    const { container } = await renderMap({ set: 'tel' }, 1, geometry, undefined, fr);
+    expect(container.querySelectorAll('#zl text')).toHaveLength(geometry.zoneLabels.length);
+    expect(container.querySelectorAll('#lp text')).toHaveLength(geometry.prefixLabels.length);
+    expect(container.querySelector('#zl')).not.toBeNull();
+    expect(container.querySelector('#lp')).not.toBeNull();
+    expect(container.querySelectorAll('#zl text.collide').length).toBeGreaterThan(0);
+  });
+
+  it('moves or hides the lower-priority of two labels at the same point', () => {
+    const a = { key: 'a', x: 50, y: 50, width: 30, height: 30, priority: 2 };
+    const b = { key: 'b', x: 50, y: 50, width: 30, height: 30, priority: 1, alternatives: [{ dx: 0, dy: 40 }] };
+    const r = placeLabels([b, a]);
+    expect(r.moved.a).toBeUndefined();
+    expect(r.moved.b).toEqual({ dx: 0, dy: 40 });
+    expect(placeLabels([a, { ...b, alternatives: [] }]).hidden.has('b')).toBe(true);
   });
 
   it('zooms with the buttons and resets', async () => {

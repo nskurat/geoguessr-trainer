@@ -209,6 +209,47 @@ export function MapView(props: Props) {
     );
   }, [geometry, set, state, z]);
 
+  // Phone-zone labels and local-prefix labels share one pass (zones first): the bigger unit on
+  // screen keeps its spot, the others move inside their own area or fade out until zoomed in.
+  const telLabelPlacement = useMemo(() => {
+    if (!geometry || set !== 'tel') return { hidden: new Set<string>(), moved: {} };
+    const zoneFont = ix.phoneZones.length <= 8 ? 30 : 15;
+    const inBox = (b: { x: number; y: number; w: number; h: number }, px: number, py: number) =>
+      px >= b.x * z && px <= (b.x + b.w) * z && py >= b.y * z && py <= (b.y + b.h) * z;
+    const zones = geometry.zoneLabels.map((l) => {
+      const boxes = (ix.departmentsInZone[l.zone] ?? []).map((c) => geometry.boxes[c]).filter(Boolean);
+      const x = l.x * z;
+      const y = l.y * z;
+      const size = estimateLabelSize(l.zone, zoneFont);
+      return {
+        key: `z:${l.zone}`,
+        x,
+        y,
+        ...size,
+        priority: 1e9 + boxes.reduce((a, b) => a + b.w * b.h, 0) * z * z,
+        alternatives: nudges({ x, y, ...size }, (px, py) => boxes.some((b) => inBox(b, px, py))),
+      };
+    });
+    const prefixes = geometry.prefixLabels.flatMap((l) => {
+      const b = geometry.boxes[l.code];
+      if (!b) return [];
+      const x = l.x * z;
+      const y = l.y * z;
+      const size = estimateLabelSize(l.text, 8);
+      return [
+        {
+          key: `p:${l.code}`,
+          x,
+          y,
+          ...size,
+          priority: b.w * b.h * z * z,
+          alternatives: nudges({ x, y, ...size }, (px, py) => inBox(b, px, py)),
+        },
+      ];
+    });
+    return placeLabels([...zones, ...prefixes]);
+  }, [geometry, set, ix, z]);
+
   const rivers = useMemo(() => {
     if (!geometry) return [];
     const styled = geometry.rivers.map((r) => ({ ...r, style: riverStyle(state, r.id) }));
@@ -384,14 +425,24 @@ export function MapView(props: Props) {
           style={hidden(layers.zones)}
         >
           {geometry?.zoneLabels.map((l) => (
-            <text key={l.zone} x={l.x} y={l.y}>
+            <text
+              key={l.zone}
+              className={telLabelPlacement.hidden.has(`z:${l.zone}`) ? 'collide' : undefined}
+              x={l.x + (telLabelPlacement.moved[`z:${l.zone}`]?.dx ?? 0) / z}
+              y={l.y + (telLabelPlacement.moved[`z:${l.zone}`]?.dy ?? 0) / z}
+            >
               {l.zone}
             </text>
           ))}
         </g>
         <g id="lp" className="lab" fontSize={8 / z} strokeWidth={2.5 / z} style={hidden(layers.prefixes)}>
           {geometry?.prefixLabels.map((l) => (
-            <text key={l.code} x={l.x} y={l.y}>
+            <text
+              key={l.code}
+              className={telLabelPlacement.hidden.has(`p:${l.code}`) ? 'collide' : undefined}
+              x={l.x + (telLabelPlacement.moved[`p:${l.code}`]?.dx ?? 0) / z}
+              y={l.y + (telLabelPlacement.moved[`p:${l.code}`]?.dy ?? 0) / z}
+            >
               {l.text}
             </text>
           ))}
