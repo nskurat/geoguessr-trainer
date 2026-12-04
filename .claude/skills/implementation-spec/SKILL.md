@@ -5,27 +5,20 @@ description: Plan a feature with the strongest model (Opus) as an implementation
 
 # Implementation spec: plan with Opus, build with Sonnet and Haiku
 
-The expensive part of a feature is **deciding**: what to build, which interfaces, what the
-data looks like, what could go wrong. The cheap part is **typing it in**. Opus does the first
-once, in writing, so that Sonnet and Haiku can do the second without re-reading the codebase or
-re-deciding anything. A good spec makes every task a short, closed, checkable job.
-
-This skill covers the plan (end of stage 1) and the dispatch (stage 2) of the `ai-sdlc`
-process; QA (stage 3) and review (stage 4) follow that skill's rules.
-
-The design specs in `docs/specs/` (owner-approved: what and why) stay as they are. This skill
-writes the **implementation plan** (how, in which order, by whom) as a final section of the
-spec, or as `docs/specs/<feature>-plan.md` when the spec is long.
+Opus decides once, in writing (interfaces, data, pitfalls), so Sonnet and Haiku can type it in
+without re-reading the codebase or re-deciding. Every task becomes a short, closed, checkable
+job. This skill is the plan (end of `ai-sdlc` stage 1) and the dispatch (stage 2); QA and review
+follow `ai-sdlc`. The plan (how, in which order, by whom) goes at the end of the design spec, or
+in `docs/specs/<feature>-plan.md` when the spec is long.
 
 ## 1. Before writing (Opus)
 
 1. Read `AGENTS.md`, `docs/backlog.md`, the design spec if there is one, and the code the
    feature touches. Run `npm test` and note the count so tasks can say "N + k tests".
-2. Settle every open question now. Ask the owner the questions that are theirs (scope, UX
-   trade-offs, licences, new dependencies, Belarusian wording); decide the rest yourself. A
-   question left in the plan becomes a cheap model guessing.
-3. Spike anything uncertain (an algorithm, a library, a browser behaviour) before writing
-   tasks around it. A plan built on an untested assumption costs more than the spike.
+2. Settle every open question (the owner's go to the gate): a question left in the plan becomes
+   a cheap model guessing.
+3. Spike anything uncertain (an algorithm, a library, a browser behaviour) before writing tasks
+   around it.
 
 ## 2. What the plan contains
 
@@ -68,9 +61,9 @@ Sizing and the choice of model:
 
 | Model | Give it | Never give it |
 |---|---|---|
-| **Haiku** | Mechanical edits with every value given: i18n keys in three languages, doc pointer lines, JSON entries, renames, running checks, taking screenshots and reporting | Anything that needs a judgment, an unstated name, or maths |
-| **Sonnet** | A service plus its unit tests, a component plus its jsdom test, a build script, wiring a feature through hooks, a review or a QA pass with a checklist | Open design questions, geography or licensing judgments, Belarusian wording |
-| **Opus** | The plan, geometry and projection maths, the geoguessr-pro and ux-expert judgments, final review of the whole diff | Typing in what the plan already decides |
+| **Haiku** | Large batches of mechanical edits in one task, exact old and new strings, as few tool calls as possible: i18n keys in three languages, doc pointer lines, JSON entries, renames, running checks, taking screenshots and reporting | Anything that needs a judgment, an unstated name, or maths; any source or confidence mark |
+| **Sonnet** | A service plus its unit tests, a component plus its jsdom test, a build script, wiring through hooks, a QA pass with a checklist | Open design questions, geography or licensing judgments, Belarusian or Russian wording |
+| **Opus** | The plan, geometry and projection maths, data and sources, wording, the geoguessr-pro and ux-expert judgments, the review | Typing in what the plan already decides |
 
 - Each task touches about 1–4 files and finishes in one sitting. Split anything bigger.
 - Put pure logic first (services and tests), then wiring, then the UI, then docs. Mark the
@@ -86,26 +79,20 @@ Sizing and the choice of model:
   - repo path;
   - "read `AGENTS.md`";
   - the Contracts and Known pitfalls sections, copied in;
-  - "do not commit; report the files changed and the command output".
+  - "do not commit; keep the diff to the task's lines (no formatter); report the files changed,
+    any deviation from the task, and the command output".
+- Sources and confidence marks come only from Opus: never have a cheaper model fill a source
+  column.
 - Run independent tasks in parallel. Run tasks that touch the same file one after another.
 - Keep the scratchpad for screenshots and throwaway scripts. Never let a task write outside
   its Change list.
 - On failure, give the same model one retry with the error. If it fails again, take the task
   back or re-spec it: the plan was wrong, not the model.
 
-## 5. Review and finish (Opus)
+## 5. Finish
 
-QA and review follow `ai-sdlc` stages 3–4 (every reported screenshot looked at, each check's
-blind spots named, Opus views the worst-case shots itself). In short:
-
-1. Read the whole diff, not the reports. Run `npm run typecheck && npm run lint && npm test &&
-   npm run validate:data`, then `npm run build && npm run smoke`.
-2. With UI changes, look at real screenshots: light and dark, 1280 px and 390 px, every
-   language.
-3. Optionally ask a Sonnet subagent for an adversarial review and a mobile QA pass, in
-   parallel, with the checklist from the plan's Gates.
-4. Fix what the reviews confirm. Record what stays open in `docs/backlog.md`. Update
-   `AGENTS.md` when the layout or commands change.
+QA and review follow `ai-sdlc` stages 3–4. Record what stays open in `docs/backlog.md`; update
+`AGENTS.md` when the layout or commands change.
 
 ## Checklist for the plan
 
