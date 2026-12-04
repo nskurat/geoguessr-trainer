@@ -38,6 +38,7 @@ const EUROPE: Frame = { area: 'Europe', lon: [-12, 36], lat: 50 };
 const SOUTH_AMERICA: Frame = { area: 'South America', lon: [-94, -30], lat: -16 };
 const CENTRAL_AMERICA: Frame = { area: 'Central America', lon: [-98, -78], lat: 15 };
 const SOUTHEAST_ASIA: Frame = { area: 'Southeast Asia', lon: [88, 124], lat: 12 };
+const MARITIME_SOUTHEAST_ASIA: Frame = { area: 'Southeast Asia', lon: [90, 146], lat: -2 };
 
 /** Country id → Natural Earth ISO_A3 and frame. */
 const FRAMES: Record<string, { iso: string; frame: Frame }> = {
@@ -48,6 +49,7 @@ const FRAMES: Record<string, { iso: string; frame: Frame }> = {
   guatemala: { iso: 'GTM', frame: CENTRAL_AMERICA },
   thailand: { iso: 'THA', frame: SOUTHEAST_ASIA },
   vietnam: { iso: 'VNM', frame: SOUTHEAST_ASIA },
+  indonesia: { iso: 'IDN', frame: MARITIME_SOUTHEAST_ASIA },
 };
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
