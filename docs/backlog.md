@@ -106,6 +106,17 @@ out of scope you notice as a short entry: what, where, why.
   about 1% squashed horizontally (x was scaled by cos(refLat) twice). Regenerate with
   `npm run build:outline -- peru` when convenient and re-check its label nudges.
 
+- Indonesia (see `data/indonesia/RESEARCH.md` §9): **kabupaten** (~417 covered regencies, the strongest
+  regional clue on signs) as a second-level set, from COD-AB admin-2 (CC BY-IGO, approved for outlines);
+  a **no-coverage flag** (`Department.coverage: 'none'`: drawn and in Learn, card says so, left out of
+  Practice) for Papua and Papua Barat, also Peru's and Guatemala's gaps; Ci- / Suka- for the **prefix**
+  pattern kind (with Guatemala, Thailand, Vietnam); **visual meta**: poles by region, roof types (tiles vs
+  metal, Minang, Batak, Toraja, Bugis, Bali), oil palm vs rice, dry Nusa Tenggara; postal-code first digit.
+- Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
+  whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
+  zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum
+  height) or fitting the scope with less padding; check every country, it changes all layouts.
+
 ## Community requests (planned, not built)
 
 The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
@@ -195,6 +206,11 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   grouping were rejected as a weak filter). Outline from geoBoundaries, not Natural Earth (NE's Cần Thơ
   is shifted ~15 km); the Paracel and Spratly Islands are not drawn. Sets `dep`, `city`, `tel` (ten zones
   by the digit after 02, the last digit shown per province).
+- Indonesia: the 34 provinces of 2012–2022 are the departments (Papua's 2022 split is all outside
+  coverage); outline from OCHA COD-AB (BPS, CC BY-IGO 3.0, owner-approved exception) because Natural Earth
+  lacks Kalimantan Utara and geoBoundaries is OSM. Seven island groups as the Area filter only. Sets `dep`,
+  `city`, `tel` (seven zones by the first digit after 0, the next digit shown per province); Papua is
+  quizzed like any province (owner, 2026-12-04). No plates (blurred, finer than provinces in Java).
 
 - Practice: an item that is still due in the round (the question on screen, or queued for a
   retry) is never shown on the map by its earlier outcome (colour, label, dot) beyond the
