@@ -43,10 +43,15 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
 
 - Ids are ISO 3166-2 suffixes; NE sometimes tags two features alike (Peru's Lima): `idOverrides`.
 - A wrong unit indistinguishable on Street View: `merge` (Peru's Callao into Lima).
-- Wrong boundaries: NE admin-1 can be off by 10+ km (Vietnam's Cần Thơ). Test every unit capital
-  by point-in-polygon (the build's `checks` cover a dozen). If NE is wrong, use `unitSource` (a
-  pinned public-domain snapshot, e.g. geoBoundaries gbOpen; check licence and year) and
+- Wrong or missing units: NE admin-1 can be off by 10+ km (Vietnam's Cần Thơ) or miss a unit
+  created since. Test every unit capital by point-in-polygon (the build's `checks` cover a
+  dozen). If NE is wrong, use `unitSource` (a pinned snapshot; check licence and year) and
   `dropEastOf` for remote islands; never hand-patch.
+  - geoBoundaries gbOpen's licence differs per country: read `boundaryLicense` in its API, as
+    OSM-derived ones are ODbL. Next try OCHA COD-AB on HDX (government data, often CC BY-IGO,
+    which needs the owner's approval per dataset: `docs/licensing.md`).
+  - A source without ISO codes gets its ids from `idOverrides` by name; `zipEntry` reads a zipped
+    download; `minTriangleArea` tames detailed coasts (keep `outline.json` near 100–150 KB).
 - GeoNames admin-1 follows today's units: after a reform, assign towns by point-in-polygon.
 - Rivers: NE names can be wrong (its "Tumbes" is the Chira; Thailand's Nan is labelled "Yom"),
   lines can bundle rivers or run mouth → source: check each on the render, use `mouth` / `from`
@@ -59,8 +64,9 @@ Shapes in `types/geo.ts`:
 - `departments.json`: `plate` only if verified; `successor` only after a reform.
 - `regions.json`: only with a grouping, which must partition `dep`. Without one there is no
   `regions`, no `regionTerm` and no `reg`, and the UI hides the Area filter.
-- `cities.json`: 60–90 entries. Tier 1 is about 20, always labelled; check the full view for
-  overlaps. Include all unit capitals and prefer towns on covered roads.
+- `cities.json`: 60–90 entries. Tier 1 is about 15–18, always labelled; at most two or three
+  in a dense cluster (QA has cut 22 to 17 twice). Check the full view for overlaps.
+  Include all unit capitals and prefer towns on covered roads.
 - Only for enabled sets:
   - `phone.json`;
   - `placeNames.json`: 4–8 example towns and 2–5 `extra` towns per pattern;
@@ -71,7 +77,8 @@ Rules for every file:
   Earth populated places.
 - Ids are stable counters (`c0`, `t0`, `n0`, `p0`, `r0`).
 - Place names keep their official spelling and accents.
-- An enclosing unit's label sitting on the enclosed one gets `departmentLabelOffsets`.
+- `departmentLabelOffsets` for a label at its box centre that lands wrong: on an enclosed unit,
+  or in open sea for a unit of scattered islands (put it on the main island).
 - Every source passes `docs/licensing.md` and is listed with its licence in RESEARCH.md.
 
 `index.ts` exports the `Country` (pattern: `data/vietnam/index.ts`; `departmentCodes: 'shown'`

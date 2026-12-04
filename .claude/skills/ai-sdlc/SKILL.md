@@ -60,6 +60,8 @@ context are done inline. Parallel tasks only when their files do not overlap.
 - **Look at every screenshot you report on**, or list the ones you did not.
 - **For each automated check, say what it cannot detect** (e.g. `smoke --compare` reads
   `display`, so an opacity-hidden or overlapping label passes).
+- **A probe that finds nothing proves nothing** until it has found a known case (an overlap
+  probe with a wrong selector reports "no overlaps").
 - Keep the `main` snapshot and the Playwright script in the scratchpad for the re-check.
 - Report in one page: pass or fail per command, findings each with a screenshot, what was not
   checked. Fix nothing.

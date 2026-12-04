@@ -32,6 +32,8 @@ what to drill, what to skip, why.
   pole, language, landscape) and what splits the country; nationwide signals get a tip at most.
 - **Rank by frequency × sharpness.** Area codes matter only where printed on signs and regional;
   plates are usually blurred, so they're worth it only when large and stable (France's number).
+  Zones that nearly repeat the Area grouping teach little: keep `tel` only if the next digits
+  narrow it to units, and make the card and tip teach those digits.
 - **Unit granularity decides `tel` and plates.** If codes follow units finer than the map's
   (German Vorwahl, Kfz districts), mapping them onto coarse units teaches wrong answers: skip
   the set, keep a tip, log a backlog entry. Never force one zone per unit.
