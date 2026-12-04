@@ -33,6 +33,7 @@
  * Adding a country: add an entry to COUNTRIES (Natural Earth adm0_a3 code, id/name
  * overrides, merges, rivers with a hint of where each one's downstream end lies, check points).
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,6 +66,8 @@ interface UnitSource {
   url: string;
   /** File name in the cache (`.cache/<file>`). */
   file: string;
+  /** When `url` is a zip: the GeoJSON entry to extract from it into `.cache/<file>`. */
+  zipEntry?: string;
   /** Credit recorded in outline.json `source`. */
   credit: string;
   /** Feature properties holding the ISO 3166-2 code and the unit's name. */
@@ -89,6 +92,8 @@ interface CountryConfig {
   nameOverrides?: Record<string, string>;
   /** Units dissolved into one location: output id → source ids (after idOverrides) and name. */
   merge?: Record<string, { from: string[]; name: string }>;
+  /** Simplification threshold overriding MIN_TRIANGLE_AREA (a detailed source with long coasts). */
+  minTriangleArea?: number;
   /** Expected number of Natural Earth admin-1 units, before merging (sanity check). */
   expectedUnits: number;
   rivers: RiverSpec[];
@@ -332,6 +337,52 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Nha Trang', lat: 12.245, lon: 109.194, id: '34' },
     ],
   },
+  indonesia: {
+    adm0: 'IDN',
+    isoPrefix: 'ID-',
+    // The 34 provinces of 2012–2022 (data/indonesia/RESEARCH.md §1, §6): the 2022 split of Papua is
+    // all outside coverage. Natural Earth has 33 (no Kalimantan Utara); geoBoundaries gbOpen is OSM
+    // (ODbL). OCHA COD-AB (BPS boundaries of 2020, CC BY-IGO 3.0, owner-approved exception in
+    // docs/licensing.md) has the 34 with BPS pcodes, no ISO codes: ids come from idOverrides by name.
+    unitSource: {
+      url: 'https://data.humdata.org/dataset/84a1d98a-790b-4d66-9d14-bbfa48500802/resource/e1421da4-8f48-47d2-ac49-79ff5bfa4d24/download/idn_admin_boundaries.geojson.zip',
+      file: 'cod-ab-idn/idn_admin1.geojson',
+      zipEntry: 'idn_admin1.geojson',
+      credit: 'BPS – Statistics Indonesia via OCHA COD-AB (HDX), CC BY-IGO 3.0',
+      isoProp: 'adm1_pcode',
+      nameProp: 'adm1_name',
+    },
+    idOverrides: {
+      Aceh: 'AC', 'Sumatera Utara': 'SU', 'Sumatera Barat': 'SB', Riau: 'RI', 'Kepulauan Riau': 'KR', Jambi: 'JA',
+      'Sumatera Selatan': 'SS', 'Kepulauan Bangka Belitung': 'BB', Bengkulu: 'BE', Lampung: 'LA', 'Dki Jakarta': 'JK',
+      Banten: 'BT', 'Jawa Barat': 'JB', 'Jawa Tengah': 'JT', 'Daerah Istimewa Yogyakarta': 'YO', 'Jawa Timur': 'JI',
+      Bali: 'BA', 'Nusa Tenggara Barat': 'NB', 'Nusa Tenggara Timur': 'NT', 'Kalimantan Barat': 'KB',
+      'Kalimantan Tengah': 'KT', 'Kalimantan Selatan': 'KS', 'Kalimantan Timur': 'KI', 'Kalimantan Utara': 'KU',
+      'Sulawesi Utara': 'SA', Gorontalo: 'GO', 'Sulawesi Tengah': 'ST', 'Sulawesi Barat': 'SR', 'Sulawesi Selatan': 'SN',
+      'Sulawesi Tenggara': 'SG', Maluku: 'MA', 'Maluku Utara': 'MU', Papua: 'PA', 'Papua Barat': 'PB',
+    },
+    nameOverrides: { 'Dki Jakarta': 'Jakarta', 'Daerah Istimewa Yogyakarta': 'Yogyakarta', 'Kepulauan Bangka Belitung': 'Bangka Belitung' },
+    // COD-AB's coasts are far more detailed than Natural Earth's: 0.01 gives 206 KB.
+    minTriangleArea: 0.03,
+    expectedUnits: 34,
+    // No river set (RESEARCH.md §3): town names do not carry the Kapuas, Mahakam, Musi or Barito.
+    rivers: [],
+    checks: [
+      { name: 'Jakarta', lat: -6.175, lon: 106.827, id: 'JK' },
+      { name: 'Tangerang', lat: -6.178, lon: 106.63, id: 'BT' },
+      { name: 'Bekasi', lat: -6.234, lon: 106.99, id: 'JB' },
+      { name: 'Yogyakarta', lat: -7.797, lon: 110.369, id: 'YO' },
+      { name: 'Surakarta', lat: -7.567, lon: 110.817, id: 'JT' },
+      { name: 'Surabaya', lat: -7.25, lon: 112.75, id: 'JI' },
+      { name: 'Denpasar', lat: -8.65, lon: 115.216, id: 'BA' },
+      { name: 'Medan', lat: 3.585, lon: 98.676, id: 'SU' },
+      { name: 'Batam', lat: 1.13, lon: 104.05, id: 'KR' },
+      { name: 'Tanjung Selor', lat: 2.837, lon: 117.367, id: 'KU' },
+      { name: 'Samarinda', lat: -0.502, lon: 117.154, id: 'KI' },
+      { name: 'Gorontalo', lat: 0.543, lon: 123.057, id: 'GO' },
+      { name: 'Makassar', lat: -5.147, lon: 119.432, id: 'SN' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -366,14 +417,18 @@ async function loadNE(name: string): Promise<FeatureCollection> {
   return JSON.parse(readFileSync(file, 'utf8')) as FeatureCollection;
 }
 
-async function loadCached(url: string, file: string): Promise<FeatureCollection> {
+async function loadCached(url: string, file: string, zipEntry?: string): Promise<FeatureCollection> {
   const path = join(ROOT, '.cache', file);
   if (!existsSync(path)) {
-    console.log(`Downloading ${url}`);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, Buffer.from(await res.arrayBuffer()));
+    const download = zipEntry ? `${path}.zip` : path;
+    if (!existsSync(download)) {
+      console.log(`Downloading ${url}`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(download, Buffer.from(await res.arrayBuffer()));
+    }
+    if (zipEntry) writeFileSync(path, execFileSync('unzip', ['-p', download, zipEntry], { maxBuffer: 1 << 30 }));
   }
   return JSON.parse(readFileSync(path, 'utf8')) as FeatureCollection;
 }
@@ -596,7 +651,7 @@ async function main() {
 
   // Admin-1 units
   const src = cfg.unitSource;
-  const admin1 = src ? await loadCached(src.url, src.file) : await loadNE('admin_1_states_provinces');
+  const admin1 = src ? await loadCached(src.url, src.file, src.zipEntry) : await loadNE('admin_1_states_provinces');
   const raw = admin1.features
     .filter((f) => src || f.properties?.adm0_a3 === cfg.adm0)
     .map((f) => {
@@ -665,7 +720,7 @@ async function main() {
     })),
   };
   type UnitsTopology = Topology<{ units: GeometryCollection<{ id: string }> }>;
-  const topo = simplify(presimplify(topology({ units: projected }) as UnitsTopology), MIN_TRIANGLE_AREA);
+  const topo = simplify(presimplify(topology({ units: projected }) as UnitsTopology), cfg.minTriangleArea ?? MIN_TRIANGLE_AREA);
   const simplified = feature(topo, topo.objects.units);
 
   // Output units: merged groups dissolved on the topology, the rest as they are.

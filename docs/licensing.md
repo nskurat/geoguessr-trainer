@@ -48,6 +48,14 @@ files**:
 
 Other OSM data (places, boundaries, land use) still needs the owner's approval.
 
+## Approved exceptions
+
+- **CC BY-IGO 3.0** (Creative Commons Attribution 3.0 IGO, a CC BY port for intergovernmental
+  organisations with an arbitration clause): approved by the owner on 2026-12-04 for Indonesia's
+  province outlines (BPS – Statistics Indonesia via OCHA COD-AB on HDX, `data/indonesia/outline.json`).
+  Same obligation as CC BY: the credit line with the licence link in every `copy.<lang>.ts`.
+  Other CC BY-IGO data needs its own approval.
+
 ## Facts versus expression
 
 Facts are not copyrightable: a city's coordinates, a river's length, which area code belongs
