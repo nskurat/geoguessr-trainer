@@ -1,0 +1,240 @@
+[
+  {
+    "code": "AC",
+    "name": "Aceh",
+    "prefecture": "Banda Aceh",
+    "lat": 5.542,
+    "lon": 95.333
+  },
+  {
+    "code": "BA",
+    "name": "Bali",
+    "prefecture": "Denpasar",
+    "lat": -8.65,
+    "lon": 115.217
+  },
+  {
+    "code": "BB",
+    "name": "Bangka Belitung",
+    "prefecture": "Pangkalpinang",
+    "lat": -2.129,
+    "lon": 106.114
+  },
+  {
+    "code": "BT",
+    "name": "Banten",
+    "prefecture": "Serang",
+    "lat": -6.115,
+    "lon": 106.154
+  },
+  {
+    "code": "BE",
+    "name": "Bengkulu",
+    "prefecture": "Bengkulu",
+    "lat": -3.8,
+    "lon": 102.266
+  },
+  {
+    "code": "GO",
+    "name": "Gorontalo",
+    "prefecture": "Gorontalo",
+    "lat": 0.538,
+    "lon": 123.063
+  },
+  {
+    "code": "JK",
+    "name": "Jakarta",
+    "prefecture": "Jakarta",
+    "lat": -6.215,
+    "lon": 106.845
+  },
+  {
+    "code": "JA",
+    "name": "Jambi",
+    "prefecture": "Jambi",
+    "lat": -1.6,
+    "lon": 103.617
+  },
+  {
+    "code": "JB",
+    "name": "Jawa Barat",
+    "prefecture": "Bandung",
+    "lat": -6.922,
+    "lon": 107.607
+  },
+  {
+    "code": "JT",
+    "name": "Jawa Tengah",
+    "prefecture": "Semarang",
+    "lat": -6.993,
+    "lon": 110.421
+  },
+  {
+    "code": "JI",
+    "name": "Jawa Timur",
+    "prefecture": "Surabaya",
+    "lat": -7.249,
+    "lon": 112.751
+  },
+  {
+    "code": "KB",
+    "name": "Kalimantan Barat",
+    "prefecture": "Pontianak",
+    "lat": -0.032,
+    "lon": 109.325
+  },
+  {
+    "code": "KS",
+    "name": "Kalimantan Selatan",
+    "prefecture": "Banjarbaru",
+    "lat": -3.441,
+    "lon": 114.837
+  },
+  {
+    "code": "KT",
+    "name": "Kalimantan Tengah",
+    "prefecture": "Palangka Raya",
+    "lat": -2.208,
+    "lon": 113.917
+  },
+  {
+    "code": "KI",
+    "name": "Kalimantan Timur",
+    "prefecture": "Samarinda",
+    "lat": -0.492,
+    "lon": 117.146
+  },
+  {
+    "code": "KU",
+    "name": "Kalimantan Utara",
+    "prefecture": "Tanjung Selor",
+    "lat": 2.838,
+    "lon": 117.365
+  },
+  {
+    "code": "KR",
+    "name": "Kepulauan Riau",
+    "prefecture": "Tanjung Pinang",
+    "lat": 0.917,
+    "lon": 104.458
+  },
+  {
+    "code": "LA",
+    "name": "Lampung",
+    "prefecture": "Bandar Lampung",
+    "lat": -5.429,
+    "lon": 105.261
+  },
+  {
+    "code": "MA",
+    "name": "Maluku",
+    "prefecture": "Ambon",
+    "lat": -3.696,
+    "lon": 128.183
+  },
+  {
+    "code": "MU",
+    "name": "Maluku Utara",
+    "prefecture": "Sofifi",
+    "lat": 0.737,
+    "lon": 127.559
+  },
+  {
+    "code": "NB",
+    "name": "Nusa Tenggara Barat",
+    "prefecture": "Mataram",
+    "lat": -8.583,
+    "lon": 116.117
+  },
+  {
+    "code": "NT",
+    "name": "Nusa Tenggara Timur",
+    "prefecture": "Kupang",
+    "lat": -10.171,
+    "lon": 123.607
+  },
+  {
+    "code": "PA",
+    "name": "Papua",
+    "prefecture": "Jayapura",
+    "lat": -2.534,
+    "lon": 140.718
+  },
+  {
+    "code": "PB",
+    "name": "Papua Barat",
+    "prefecture": "Manokwari",
+    "lat": -0.863,
+    "lon": 134.064
+  },
+  {
+    "code": "RI",
+    "name": "Riau",
+    "prefecture": "Pekanbaru",
+    "lat": 0.517,
+    "lon": 101.442
+  },
+  {
+    "code": "SR",
+    "name": "Sulawesi Barat",
+    "prefecture": "Mamuju",
+    "lat": -2.681,
+    "lon": 118.886
+  },
+  {
+    "code": "SN",
+    "name": "Sulawesi Selatan",
+    "prefecture": "Makassar",
+    "lat": -5.149,
+    "lon": 119.432
+  },
+  {
+    "code": "ST",
+    "name": "Sulawesi Tengah",
+    "prefecture": "Palu",
+    "lat": -0.908,
+    "lon": 119.871
+  },
+  {
+    "code": "SG",
+    "name": "Sulawesi Tenggara",
+    "prefecture": "Kendari",
+    "lat": -3.978,
+    "lon": 122.515
+  },
+  {
+    "code": "SA",
+    "name": "Sulawesi Utara",
+    "prefecture": "Manado",
+    "lat": 1.482,
+    "lon": 124.849
+  },
+  {
+    "code": "SB",
+    "name": "Sumatera Barat",
+    "prefecture": "Padang",
+    "lat": -0.949,
+    "lon": 100.354
+  },
+  {
+    "code": "SS",
+    "name": "Sumatera Selatan",
+    "prefecture": "Palembang",
+    "lat": -2.917,
+    "lon": 104.746
+  },
+  {
+    "code": "SU",
+    "name": "Sumatera Utara",
+    "prefecture": "Medan",
+    "lat": 3.583,
+    "lon": 98.667
+  },
+  {
+    "code": "YO",
+    "name": "Yogyakarta",
+    "prefecture": "Yogyakarta",
+    "lat": -7.801,
+    "lon": 110.365
+  }
+]

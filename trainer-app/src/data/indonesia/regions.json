@@ -1,0 +1,92 @@
+[
+  {
+    "key": "id-sum",
+    "name": "Sumatera",
+    "capital": "Medan",
+    "hue": 25,
+    "codes": [
+      "AC",
+      "SU",
+      "SB",
+      "RI",
+      "KR",
+      "JA",
+      "SS",
+      "BB",
+      "BE",
+      "LA"
+    ]
+  },
+  {
+    "key": "id-jaw",
+    "name": "Jawa",
+    "capital": "Jakarta",
+    "hue": 205,
+    "codes": [
+      "JK",
+      "BT",
+      "JB",
+      "JT",
+      "YO",
+      "JI"
+    ]
+  },
+  {
+    "key": "id-nus",
+    "name": "Bali–Nusa Tenggara",
+    "capital": "Denpasar",
+    "hue": 45,
+    "codes": [
+      "BA",
+      "NB",
+      "NT"
+    ]
+  },
+  {
+    "key": "id-kal",
+    "name": "Kalimantan",
+    "capital": "Banjarmasin",
+    "hue": 140,
+    "codes": [
+      "KB",
+      "KT",
+      "KS",
+      "KI",
+      "KU"
+    ]
+  },
+  {
+    "key": "id-sul",
+    "name": "Sulawesi",
+    "capital": "Makassar",
+    "hue": 275,
+    "codes": [
+      "SA",
+      "GO",
+      "ST",
+      "SR",
+      "SN",
+      "SG"
+    ]
+  },
+  {
+    "key": "id-mal",
+    "name": "Maluku",
+    "capital": "Ambon",
+    "hue": 320,
+    "codes": [
+      "MA",
+      "MU"
+    ]
+  },
+  {
+    "key": "id-pap",
+    "name": "Papua",
+    "capital": "Jayapura",
+    "hue": 180,
+    "codes": [
+      "PA",
+      "PB"
+    ]
+  }
+]

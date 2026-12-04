@@ -1,0 +1,722 @@
+[
+  {
+    "id": "c0",
+    "name": "Ambon",
+    "code": "MA",
+    "lat": -3.696,
+    "lon": 128.183,
+    "tier": 1
+  },
+  {
+    "id": "c1",
+    "name": "Atambua",
+    "code": "NT",
+    "lat": -9.106,
+    "lon": 124.893,
+    "tier": 2
+  },
+  {
+    "id": "c2",
+    "name": "Balige",
+    "code": "SU",
+    "lat": 2.333,
+    "lon": 99.066,
+    "tier": 2
+  },
+  {
+    "id": "c3",
+    "name": "Balikpapan",
+    "code": "KI",
+    "lat": -1.268,
+    "lon": 116.829,
+    "tier": 2
+  },
+  {
+    "id": "c4",
+    "name": "Banda Aceh",
+    "code": "AC",
+    "lat": 5.542,
+    "lon": 95.333,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Bandar Lampung",
+    "code": "LA",
+    "lat": -5.429,
+    "lon": 105.261,
+    "tier": 1
+  },
+  {
+    "id": "c6",
+    "name": "Bandung",
+    "code": "JB",
+    "lat": -6.922,
+    "lon": 107.607,
+    "tier": 2
+  },
+  {
+    "id": "c7",
+    "name": "Banjarbaru",
+    "code": "KS",
+    "lat": -3.441,
+    "lon": 114.837,
+    "tier": 2
+  },
+  {
+    "id": "c8",
+    "name": "Banjarmasin",
+    "code": "KS",
+    "lat": -3.32,
+    "lon": 114.591,
+    "tier": 1
+  },
+  {
+    "id": "c9",
+    "name": "Banyuwangi",
+    "code": "JI",
+    "lat": -8.232,
+    "lon": 114.358,
+    "tier": 2
+  },
+  {
+    "id": "c10",
+    "name": "Batam",
+    "code": "KR",
+    "lat": 1.149,
+    "lon": 104.025,
+    "tier": 2
+  },
+  {
+    "id": "c11",
+    "name": "Baubau",
+    "code": "SG",
+    "lat": -5.463,
+    "lon": 122.602,
+    "tier": 2
+  },
+  {
+    "id": "c12",
+    "name": "Bengkulu",
+    "code": "BE",
+    "lat": -3.8,
+    "lon": 102.266,
+    "tier": 2
+  },
+  {
+    "id": "c13",
+    "name": "Bima",
+    "code": "NB",
+    "lat": -8.46,
+    "lon": 118.727,
+    "tier": 2
+  },
+  {
+    "id": "c14",
+    "name": "Bitung",
+    "code": "SA",
+    "lat": 1.441,
+    "lon": 125.128,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Bogor",
+    "code": "JB",
+    "lat": -6.594,
+    "lon": 106.789,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Bukittinggi",
+    "code": "SB",
+    "lat": -0.309,
+    "lon": 100.371,
+    "tier": 2
+  },
+  {
+    "id": "c17",
+    "name": "Cilacap",
+    "code": "JT",
+    "lat": -7.726,
+    "lon": 109.009,
+    "tier": 2
+  },
+  {
+    "id": "c18",
+    "name": "Cirebon",
+    "code": "JB",
+    "lat": -6.706,
+    "lon": 108.557,
+    "tier": 2
+  },
+  {
+    "id": "c19",
+    "name": "Denpasar",
+    "code": "BA",
+    "lat": -8.65,
+    "lon": 115.217,
+    "tier": 1
+  },
+  {
+    "id": "c20",
+    "name": "Dumai",
+    "code": "RI",
+    "lat": 1.667,
+    "lon": 101.443,
+    "tier": 2
+  },
+  {
+    "id": "c21",
+    "name": "Ende",
+    "code": "NT",
+    "lat": -8.843,
+    "lon": 121.662,
+    "tier": 2
+  },
+  {
+    "id": "c22",
+    "name": "Garut",
+    "code": "JB",
+    "lat": -7.245,
+    "lon": 107.921,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Gorontalo",
+    "code": "GO",
+    "lat": 0.538,
+    "lon": 123.063,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Jakarta",
+    "code": "JK",
+    "lat": -6.215,
+    "lon": 106.845,
+    "tier": 1
+  },
+  {
+    "id": "c25",
+    "name": "Jambi",
+    "code": "JA",
+    "lat": -1.6,
+    "lon": 103.617,
+    "tier": 2
+  },
+  {
+    "id": "c26",
+    "name": "Jayapura",
+    "code": "PA",
+    "lat": -2.534,
+    "lon": 140.718,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Jember",
+    "code": "JI",
+    "lat": -8.172,
+    "lon": 113.7,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Kediri",
+    "code": "JI",
+    "lat": -7.817,
+    "lon": 112.017,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Kendari",
+    "code": "SG",
+    "lat": -3.978,
+    "lon": 122.515,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Ketapang",
+    "code": "KB",
+    "lat": -1.839,
+    "lon": 109.977,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Kolaka",
+    "code": "SG",
+    "lat": -4.06,
+    "lon": 121.606,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Kudus",
+    "code": "JT",
+    "lat": -6.805,
+    "lon": 110.841,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Kupang",
+    "code": "NT",
+    "lat": -10.171,
+    "lon": 123.607,
+    "tier": 1
+  },
+  {
+    "id": "c34",
+    "name": "Labuan Bajo",
+    "code": "NT",
+    "lat": -8.496,
+    "lon": 119.888,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Lhokseumawe",
+    "code": "AC",
+    "lat": 5.18,
+    "lon": 97.151,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Lubuklinggau",
+    "code": "SS",
+    "lat": -3.294,
+    "lon": 102.861,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Luwuk",
+    "code": "ST",
+    "lat": -0.952,
+    "lon": 122.788,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Madiun",
+    "code": "JI",
+    "lat": -7.63,
+    "lon": 111.524,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Magelang",
+    "code": "JT",
+    "lat": -7.471,
+    "lon": 110.218,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Makassar",
+    "code": "SN",
+    "lat": -5.149,
+    "lon": 119.432,
+    "tier": 1
+  },
+  {
+    "id": "c41",
+    "name": "Malang",
+    "code": "JI",
+    "lat": -7.98,
+    "lon": 112.63,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Mamuju",
+    "code": "SR",
+    "lat": -2.681,
+    "lon": 118.886,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Manado",
+    "code": "SA",
+    "lat": 1.482,
+    "lon": 124.849,
+    "tier": 1
+  },
+  {
+    "id": "c44",
+    "name": "Manokwari",
+    "code": "PB",
+    "lat": -0.863,
+    "lon": 134.064,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Mataram",
+    "code": "NB",
+    "lat": -8.583,
+    "lon": 116.117,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Maumere",
+    "code": "NT",
+    "lat": -8.62,
+    "lon": 122.211,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Medan",
+    "code": "SU",
+    "lat": 3.583,
+    "lon": 98.667,
+    "tier": 1
+  },
+  {
+    "id": "c48",
+    "name": "Padang",
+    "code": "SB",
+    "lat": -0.949,
+    "lon": 100.354,
+    "tier": 1
+  },
+  {
+    "id": "c49",
+    "name": "Palangka Raya",
+    "code": "KT",
+    "lat": -2.208,
+    "lon": 113.917,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Palembang",
+    "code": "SS",
+    "lat": -2.917,
+    "lon": 104.746,
+    "tier": 1
+  },
+  {
+    "id": "c51",
+    "name": "Palopo",
+    "code": "SN",
+    "lat": -2.992,
+    "lon": 120.197,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Palu",
+    "code": "ST",
+    "lat": -0.908,
+    "lon": 119.871,
+    "tier": 1
+  },
+  {
+    "id": "c53",
+    "name": "Pamekasan",
+    "code": "JI",
+    "lat": -7.157,
+    "lon": 113.475,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Pangkalan Bun",
+    "code": "KT",
+    "lat": -2.683,
+    "lon": 111.626,
+    "tier": 2
+  },
+  {
+    "id": "c55",
+    "name": "Pangkalpinang",
+    "code": "BB",
+    "lat": -2.129,
+    "lon": 106.114,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Parepare",
+    "code": "SN",
+    "lat": -4.013,
+    "lon": 119.626,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Pekalongan",
+    "code": "JT",
+    "lat": -6.889,
+    "lon": 109.675,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Pekanbaru",
+    "code": "RI",
+    "lat": 0.517,
+    "lon": 101.442,
+    "tier": 1
+  },
+  {
+    "id": "c59",
+    "name": "Pematangsiantar",
+    "code": "SU",
+    "lat": 2.96,
+    "lon": 99.069,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Pontianak",
+    "code": "KB",
+    "lat": -0.032,
+    "lon": 109.325,
+    "tier": 1
+  },
+  {
+    "id": "c61",
+    "name": "Poso",
+    "code": "ST",
+    "lat": -1.396,
+    "lon": 120.752,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Praya",
+    "code": "NB",
+    "lat": -8.705,
+    "lon": 116.27,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Purwokerto",
+    "code": "JT",
+    "lat": -7.421,
+    "lon": 109.234,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Rantepao",
+    "code": "SN",
+    "lat": -2.97,
+    "lon": 119.898,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Ruteng",
+    "code": "NT",
+    "lat": -8.611,
+    "lon": 120.464,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Samarinda",
+    "code": "KI",
+    "lat": -0.492,
+    "lon": 117.146,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Sampit",
+    "code": "KT",
+    "lat": -2.531,
+    "lon": 112.95,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Semarang",
+    "code": "JT",
+    "lat": -6.993,
+    "lon": 110.421,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Serang",
+    "code": "BT",
+    "lat": -6.115,
+    "lon": 106.154,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Sibolga",
+    "code": "SU",
+    "lat": 1.74,
+    "lon": 98.781,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Singaraja",
+    "code": "BA",
+    "lat": -8.112,
+    "lon": 115.088,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Singkawang",
+    "code": "KB",
+    "lat": 0.909,
+    "lon": 108.985,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Sofifi",
+    "code": "MU",
+    "lat": 0.737,
+    "lon": 127.559,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Sukabumi",
+    "code": "JB",
+    "lat": -6.918,
+    "lon": 106.927,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Sumbawa Besar",
+    "code": "NB",
+    "lat": -8.493,
+    "lon": 117.42,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Surabaya",
+    "code": "JI",
+    "lat": -7.249,
+    "lon": 112.751,
+    "tier": 1
+  },
+  {
+    "id": "c77",
+    "name": "Surakarta",
+    "code": "JT",
+    "lat": -7.556,
+    "lon": 110.832,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "Takengon",
+    "code": "AC",
+    "lat": 4.621,
+    "lon": 96.847,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Tangerang",
+    "code": "BT",
+    "lat": -6.178,
+    "lon": 106.63,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Tanjung Pandan",
+    "code": "BB",
+    "lat": -2.734,
+    "lon": 107.635,
+    "tier": 2
+  },
+  {
+    "id": "c81",
+    "name": "Tanjung Pinang",
+    "code": "KR",
+    "lat": 0.917,
+    "lon": 104.458,
+    "tier": 2
+  },
+  {
+    "id": "c82",
+    "name": "Tanjung Selor",
+    "code": "KU",
+    "lat": 2.838,
+    "lon": 117.365,
+    "tier": 2
+  },
+  {
+    "id": "c83",
+    "name": "Tarakan",
+    "code": "KU",
+    "lat": 3.313,
+    "lon": 117.592,
+    "tier": 2
+  },
+  {
+    "id": "c84",
+    "name": "Tasikmalaya",
+    "code": "JB",
+    "lat": -7.327,
+    "lon": 108.221,
+    "tier": 2
+  },
+  {
+    "id": "c85",
+    "name": "Tegal",
+    "code": "JT",
+    "lat": -6.869,
+    "lon": 109.14,
+    "tier": 2
+  },
+  {
+    "id": "c86",
+    "name": "Ternate",
+    "code": "MU",
+    "lat": 0.791,
+    "lon": 127.384,
+    "tier": 2
+  },
+  {
+    "id": "c87",
+    "name": "Waingapu",
+    "code": "NT",
+    "lat": -9.657,
+    "lon": 120.264,
+    "tier": 2
+  },
+  {
+    "id": "c88",
+    "name": "Watampone",
+    "code": "SN",
+    "lat": -4.539,
+    "lon": 120.328,
+    "tier": 2
+  },
+  {
+    "id": "c89",
+    "name": "Yogyakarta",
+    "code": "YO",
+    "lat": -7.801,
+    "lon": 110.365,
+    "tier": 1
+  }
+]

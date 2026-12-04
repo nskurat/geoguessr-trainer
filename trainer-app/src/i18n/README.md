@@ -130,6 +130,9 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | relief (map button); relief shading (footer credit) | «Рэльеф»; «Зацяненне рэльефу» (ru «Рельеф»; «Отмывка рельефа», the Russian cartographic term) | owner's choice (2026-12-02) over «Ценяванне рэльефу»; рэльеф is the usual geographic term; «зацяненне» (shading) not checked against Hunspell be-official |
 | part of (since a reform) | у складзе (З ліпеня 2025 у складзе) | own wording, not looked up: «у складзе» is the usual phrase for membership (у складзе Беларусі) |
 | stilt house | дом на палях | own wording, not looked up: палі (stakes, piles) as in «дом на палях» |
+| regency (Indonesian kabupaten) | акруга (ru округ) | skarnik.by «округ» → акруга |
+| roof tile; tin (roof); saddle-shaped; oil (palm); shrubs | дахоўка; бляшаны; седлападобны; алейная пальма; кустоўе | skarnik.by (черепица, жестяной, седловидный, масличный, кустарник) |
+| bajaj; becak (Indonesian vehicles) | баджай; бечак (ru баджадж; бечак) | own transliteration, not looked up |
 
 ## The language switch (UX)
 
