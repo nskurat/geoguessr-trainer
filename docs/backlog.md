@@ -21,8 +21,6 @@ out of scope you notice as a short entry: what, where, why.
 - Phones (iPhone SE / 13): on first load the map's zoom stack, now with the Relief button last,
   can sit at the bottom edge of the viewport, and 1–2 labels (France "Corse", south Peru) sit under
   the stack. Consider a two-column stack or moving it to the top right on small screens.
-- `AGENTS.md` and `CLAUDE.md` have drifted apart (roads offered, Russian, components list);
-  decide which is the source and make the other a copy or a link.
 - Road numbers as a study set (zoom-dependent road layer, search-and-click practice) and a
   country locator map: [roads spec](specs/roads.md) (approved 2026-11-28: pattern-based search on
   a labelled network; pilot Germany's Autobahns; unblocked: the React port is done).
