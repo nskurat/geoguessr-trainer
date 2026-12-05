@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { germany } from '../../../data/germany';
 import { projectionFromAffine } from '../../geo/projection';
 import { parseViewBox } from '../geometry';
-import { ROAD_ZOOM_CAP, kmPerUnit, roadViewState, visibleRect } from '../roadView';
-import { zoomAround } from '../view';
+import { fullWidthKm, kmPerUnit, roadFrame, roadViewState, roadZoomCap, visibleRect } from '../roadView';
+import { MAX_ZOOM, zoomAround } from '../view';
 
 const projection = projectionFromAffine(germany.outline.affine!, germany.projectionRefLat);
 const full = parseViewBox(germany.outline.viewBox);
@@ -57,23 +57,61 @@ describe('roadViewState', () => {
 
   it('adds the regional class as the view narrows, then its shields', () => {
     const drawn = (f: number, size = phone) => roadViewState(projection, zoomed(f), full, size).visibility;
-    expect(drawn(0.5).drawn).toEqual([1]);
-    expect(drawn(0.4)).toEqual({ drawn: [1, 2], shields: [1] });
-    expect(drawn(0.2)).toEqual({ drawn: [1, 2], shields: [1, 2] });
+    expect(drawn(0.6).drawn).toEqual([1]);
+    expect(drawn(0.3)).toEqual({ drawn: [1, 2], shields: [1, 2] });
+    expect(drawn(0.15)).toEqual({ drawn: [1, 2, 3], shields: [1, 2, 3] });
   });
 
-  it('reaches every class and its shields at the deepest zoom the Roads set allows', () => {
+  it('reaches every class and its shields at the cap roadZoomCap gives', () => {
+    const cap = roadZoomCap(fullWidthKm(projection, full), [1, 2, 3]);
     let view = full;
-    for (let i = 0; i < 40; i++) view = zoomAround(view, full, 0.5, centre, ROAD_ZOOM_CAP);
-    expect(view.w).toBeCloseTo(full.w / ROAD_ZOOM_CAP);
-    const v = roadViewState(projection, view, full, phone);
+    for (let i = 0; i < 40; i++) view = zoomAround(view, full, 0.5, centre, cap);
+    expect(view.w).toBeCloseTo(full.w / cap);
+    const v = roadViewState(projection, view, full, phone, cap);
     expect(v.visibility.drawn).toEqual([1, 2, 3]);
     expect(v.visibility.shields).toEqual([1, 2, 3]);
   });
 
-  it('cannot reach that deep with the map\'s usual cap', () => {
+  it('defaults the cap to the map\'s usual one', () => {
     let view = full;
     for (let i = 0; i < 40; i++) view = zoomAround(view, full, 0.5, centre);
-    expect(view.w).toBeCloseTo(full.w / 14);
+    expect(view.w).toBeCloseTo(full.w / MAX_ZOOM);
+  });
+});
+
+describe('roadZoomCap', () => {
+  it('keeps the usual cap for a country wide enough', () => {
+    expect(roadZoomCap(1000, [1, 2])).toBe(14);
+    expect(roadZoomCap(1000, [1])).toBe(14);
+  });
+  it('goes deeper for a wide country', () => {
+    expect(roadZoomCap(5000, [1, 2])).toBeCloseTo(5000 / (220 / 1.5));
+  });
+});
+
+describe('roadFrame', () => {
+  const base = { kmPerUnit: 2, size: { width: 400, height: 600 } };
+  const at = { x: 500, y: 500 };
+
+  it('is widthKm wide with the size aspect, centred on at when the target is inside', () => {
+    const f = roadFrame({ ...base, target: [[[500, 480], [500, 520]]], at, widthKm: 200 });
+    expect(f).toEqual({ x: 450, y: 500 - 75, w: 100, h: 150 });
+  });
+
+  it('shifts so a far-left target ends inside the inner box', () => {
+    const f = roadFrame({ ...base, target: [[[300, 500], [300, 510]]], at, widthKm: 200 });
+    expect(300).toBeCloseTo(f.x + 0.15 * f.w);
+    expect(f.w).toBe(100);
+  });
+
+  it('keeps a point near the right edge at least inset + 15 % from it', () => {
+    const f = roadFrame({ ...base, target: [[[560, 500], [560, 510]]], at, widthKm: 200 });
+    const rightGap = f.x + f.w - 560;
+    expect(rightGap).toBeCloseTo(0.15 * f.w + 64 * (f.w / 400));
+  });
+
+  it('uses a square frame without a size', () => {
+    const f = roadFrame({ ...base, size: { width: 0, height: 0 }, target: [[[500, 500]]], at, widthKm: 200 });
+    expect(f.h).toBe(f.w);
   });
 });

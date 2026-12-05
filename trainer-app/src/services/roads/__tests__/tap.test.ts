@@ -58,3 +58,49 @@ describe('resolveRoadTap', () => {
     expect(resolveRoadTap({ point: [10, 0], z: 1, lines, target: 'h', targetDrawn: true }).kind).toBe('road');
   });
 });
+
+describe('resolveRoadTap: step 1, near', () => {
+  const near = { parts: [[[0, 0], [10, 0]] as [number, number][]], kmPerUnit: 2 };
+
+  it('grades a tap by its distance to the undrawn target, in km', () => {
+    expect(resolveRoadTap({ point: [5, 3], z: 1, lines, target: 't', targetDrawn: false, near })).toEqual({ kind: 'near', km: 6, at: [5, 3] });
+  });
+
+  it('measures to the end of the course past its ends', () => {
+    const r = resolveRoadTap({ point: [13, 4], z: 1, lines, target: 't', targetDrawn: false, near });
+    expect(r).toEqual({ kind: 'near', km: 10, at: [13, 4] });
+  });
+
+  it('grades a tap on no line by distance once the target is drawn, and answers a tap on a line', () => {
+    const far = resolveRoadTap({ point: [5, 500], z: 1, lines, target: 't', targetDrawn: true, near });
+    expect(far).toEqual({ kind: 'near', km: 1000, at: [5, 500] });
+    const onLine = resolveRoadTap({ point: [lines[0].parts[0][0][0], lines[0].parts[0][0][1]], z: 1, lines, target: 't', targetDrawn: true, near });
+    expect(onLine.kind).toBe('road');
+  });
+
+  it('is a zoom nudge without near', () => {
+    expect(resolveRoadTap({ point: [5, 3], z: 1, lines, target: 't', targetDrawn: false })).toEqual({ kind: 'zoom' });
+  });
+});
+
+describe('resolveRoadTap: blank shields', () => {
+  const blanks = [{ id: 'b1', at: [10, 30] as [number, number] }, { id: 'b2', at: [40, 30] as [number, number] }];
+
+  it('answers for the blank within 20 / z, even when another road is nearer', () => {
+    expect(resolveRoadTap({ point: [10, 10], z: 1, lines, target: 't', blanks: [{ id: 'b1', at: [10, 25] }] })).toEqual({ kind: 'road', id: 'b1' });
+    expect(resolveRoadTap({ point: [12, 28], z: 1, lines, target: 't', blanks })).toEqual({ kind: 'road', id: 'b1' });
+  });
+
+  it('scales the radius with the zoom', () => {
+    expect(resolveRoadTap({ point: [10, 40], z: 4, lines, target: 't', blanks }).kind).toBe('none');
+    expect(resolveRoadTap({ point: [10, 34], z: 4, lines, target: 't', blanks })).toEqual({ kind: 'road', id: 'b1' });
+  });
+
+  it('falls through to the lines when the blank is 25 px away', () => {
+    expect(resolveRoadTap({ point: [10, 5], z: 1, lines, target: 't', blanks: [{ id: 'b1', at: [10, 30] }] })).toEqual({ kind: 'road', id: 'twin' });
+  });
+
+  it('applies only when a target is given', () => {
+    expect(resolveRoadTap({ point: [12, 28], z: 1, lines, blanks })).toEqual({ kind: 'none' });
+  });
+});

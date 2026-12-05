@@ -16,8 +16,8 @@ export interface RoadClassThreshold {
  */
 export const ROAD_CLASS_THRESHOLDS: Readonly<Record<RoadClass, RoadClassThreshold>> = {
   1: { drawKm: Infinity, shieldKm: Infinity, minZoom: 1 },
-  2: { drawKm: 300, shieldKm: 200, minZoom: 1.3 },
-  3: { drawKm: 120, shieldKm: 80, minZoom: 1.3 },
+  2: { drawKm: 220, shieldKm: 220, minZoom: 1.3 },
+  3: { drawKm: 100, shieldKm: 100, minZoom: 1.3 },
 };
 
 export const ROAD_CLASSES: readonly RoadClass[] = [1, 2, 3];

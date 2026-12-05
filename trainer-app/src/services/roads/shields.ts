@@ -131,6 +131,12 @@ function pointAlong(segments: Segment[], distance: number): Point {
 const overlaps = (a: PixelRect, b: PixelRect, gap: number) =>
   Math.abs(a.x - b.x) * 2 < a.width + b.width + 2 * gap && Math.abs(a.y - b.y) * 2 < a.height + b.height + 2 * gap;
 
+/**
+ * Where along its first stretch (all of a short road) a road's first shield is tried, in order:
+ * the middle, then outwards in steps of 5 %.
+ */
+const FIRST_FRACTIONS = [0.5, ...Array.from({ length: 9 }, (_, i) => [0.45 - i * 0.05, 0.55 + i * 0.05]).flat()];
+
 /** The shield's own box must be at least this far from every other shield and avoided box. */
 const GAP = 3;
 
@@ -169,8 +175,14 @@ export function placeShields(lines: ShieldLine[], o: ShieldOptions): PlacedShiel
 
   const tryPlace = (item: (typeof sorted)[number], k: number): boolean => {
     const step = item.length / item.count;
-    for (const shift of [0, step / 4, -step / 4]) {
-      const d = Math.min(item.length, Math.max(0, step * (k + 0.5) + shift));
+    // A road's first shield tries its first stretch from the middle out, then the whole road (every
+    // road on screen gets a shield where one fits); later ones keep to their stretch.
+    const ds =
+      k === 0
+        ? [...FIRST_FRACTIONS.map((f) => step * f), ...(item.count > 1 ? FIRST_FRACTIONS.map((f) => item.length * f) : [])]
+        : [0, step / 4, -step / 4].map((shift) => step * (k + 0.5) + shift);
+    for (const raw of ds) {
+      const d = Math.min(item.length, Math.max(0, raw));
       const [x, y] = pointAlong(item.segments, d);
       const box = { x, y, width: item.line.width, height: o.height };
       if (blocked(box)) continue;

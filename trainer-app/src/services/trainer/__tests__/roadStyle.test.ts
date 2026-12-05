@@ -56,6 +56,7 @@ describe('roadStyle in learn mode', () => {
       flash: false,
       pulse: false,
       blink: false,
+      blank: false,
     });
   });
 
@@ -110,7 +111,8 @@ describe('roadStyle for a find question', () => {
       shield: true,
       color: 'var(--road-sel)',
     });
-    expect(roadStyle(s, ZOOMED, y, null)).toMatchObject({ shield: false, blink: false });
+    // The decoys wear their numbers again, unhighlighted.
+    expect(roadStyle(s, ZOOMED, y, null)).toMatchObject({ shield: true, blink: false, highlighted: false });
   });
 
   it('shows the target and decoys as every other road once the question is over', () => {
@@ -129,12 +131,41 @@ describe('roadStyle for a find question', () => {
   });
 });
 
+describe('roadStyle: blank shields in find step 2', () => {
+  it('blanks the drawn target and decoys once the road itself is asked', () => {
+    const s = find({ current: a1.id, decoys: [a2.id], findStep: 'road' });
+    expect(roadStyle(s, FULL, a1, null)).toMatchObject({ blank: true, shield: false });
+    expect(roadStyle(s, FULL, a2, null).blank).toBe(true);
+    expect(roadStyle(s, ZOOMED, x, null).blank).toBe(false);
+  });
+
+  it('blanks nothing in step 1, when the target is undrawn, or after the question', () => {
+    expect(roadStyle(find({ current: a1.id, decoys: [a2.id] }), FULL, a1, null).blank).toBe(false);
+    expect(roadStyle(find({ current: x.id, decoys: [], findStep: 'road' }), FULL, x, null).blank).toBe(false);
+    expect(roadStyle(find({ current: null, last: a1.id, decoys: [a2.id], findStep: 'road' }), FULL, a1, null).blank).toBe(false);
+  });
+
+  it('shows the number of a road in its red flash, and every number at the reveal', () => {
+    const asked = find({ current: a1.id, decoys: [a2.id], findStep: 'road' });
+    expect(roadStyle(asked, FULL, a2, a2.id)).toMatchObject({ blank: false, shield: true, flash: true });
+    const locked = find({ current: a1.id, decoys: [a2.id], findStep: 'road', locked: true });
+    expect(roadStyle(locked, FULL, a1, null)).toMatchObject({ blank: false, shield: true, blink: true });
+    expect(roadStyle(locked, FULL, a2, null)).toMatchObject({ blank: false, shield: true });
+  });
+});
+
 describe('roadStyle for a name question', () => {
-  it('highlights the road asked, drawn at any zoom, and fades and unlabels the others', () => {
+  it('highlights the road asked, drawn at any zoom, and leaves the others plain', () => {
     const s = name({ current: x.id });
     expect(roadStyle(s, FULL, x, null)).toMatchObject({ drawn: true, highlighted: true, shield: false, color: 'var(--road-sel)' });
-    expect(roadStyle(s, ZOOMED, a1, null)).toMatchObject({ faint: true, shield: false, drawn: true });
-    expect(roadStyle(s, FULL, y, null)).toMatchObject({ faint: true, drawn: false });
+    expect(roadStyle(s, ZOOMED, a1, null)).toMatchObject({ faint: false, shield: true, drawn: true });
+    expect(roadStyle(s, FULL, y, null)).toMatchObject({ faint: false, drawn: false });
+  });
+
+  it('keeps the shield off a choice road without fading it; others keep their class shield', () => {
+    const s = name({ current: x.id, choices: [x.id, a2.id] });
+    expect(roadStyle(s, ZOOMED, a2, null)).toMatchObject({ shield: false, faint: false });
+    expect(roadStyle(s, ZOOMED, a1, null)).toMatchObject({ shield: true, faint: false });
   });
 
   it('puts the right shield on the road once answered', () => {
