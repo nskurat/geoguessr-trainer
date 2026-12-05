@@ -3,6 +3,7 @@ import { t } from '../../i18n';
 import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
+import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
 import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
@@ -119,13 +120,25 @@ export function MapView(props: Props) {
     return () => svg.removeEventListener('wheel', listener);
   }, [svgRef]);
 
+  /** The last tap that answered, to tell a double tap from two taps. */
+  const lastTap = useRef<TapMark | null>(null);
   const up = (e: React.PointerEvent) => {
     const g = gesture.current;
     const was = pointers.current.has(e.pointerId);
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) g.pinch = null;
     setDragging(false);
-    if (was && !g.moved && e.type === 'pointerup' && pointers.current.size === 0) props.onTap(e);
+    if (was && !g.moved && e.type === 'pointerup' && pointers.current.size === 0) {
+      // The second tap of a double tap zooms in and never answers; the first acted at once.
+      const mark = { t: e.timeStamp, x: e.clientX, y: e.clientY };
+      if (isDoubleTap(lastTap.current, mark)) {
+        lastTap.current = null;
+        props.onZoom(0.5, e);
+      } else {
+        lastTap.current = mark;
+        props.onTap(e);
+      }
+    }
     if (pointers.current.size === 0) g.drag = null;
   };
 
@@ -281,6 +294,7 @@ export function MapView(props: Props) {
         aria-label={t('map.label', { country: ix.copy.countryName })}
         className={dragging ? 'drag' : undefined}
         data-relief={props.relief?.on ? '' : undefined}
+        data-set={set}
         {...(roads && {
           tabIndex: 0,
           'aria-describedby': 'roadKeys',

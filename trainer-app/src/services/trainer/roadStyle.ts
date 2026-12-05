@@ -28,6 +28,8 @@ export interface RoadStyle {
   pulse: boolean;
   /** The revealed target. */
   blink: boolean;
+  /** Find, step 2: a candidate wearing a blank shield (network prefix and a question mark). */
+  blank: boolean;
 }
 
 const SEL = 'var(--road-sel)';
@@ -54,6 +56,7 @@ export function roadStyle(
     flash: false,
     pulse: false,
     blink: false,
+    blank: false,
   };
 
   if (settings.mode === 'learn') {
@@ -72,7 +75,7 @@ export function roadStyle(
   const isAsked = id === asked;
 
   if (settings.kind === 'name') {
-    if (!isAsked) return { ...plain, shield: false, faint: true };
+    if (!isAsked) return round.choices?.includes(id) ? { ...plain, shield: false } : plain;
     return { ...plain, drawn: true, shield: round.waiting, highlighted: true, color: SEL };
   }
 
@@ -83,15 +86,19 @@ export function roadStyle(
   const revealed = round.locked && isAsked;
   const hinted = round.pulse.includes(id);
   const shown = round.shown[id];
+  const drawn = byClass.drawn || flashed || revealed || hinted || (over && isAsked);
   return {
-    drawn: byClass.drawn || flashed || revealed || hinted || (over && isAsked),
-    shield: flashed || revealed || (!unlabelled && byClass.shield),
+    drawn,
+    // Once the answer is shown, the decoys wear their numbers again: the player sees what they mixed it up with.
+    shield: flashed || revealed || ((!unlabelled || round.locked) && byClass.shield),
     color: flashed ? RED : revealed ? SEL : !unlabelled && shown != null ? OUTCOME_COLORS[shown] : '',
     highlighted: flashed || revealed,
     faint: false,
     flash: flashed,
     pulse: hinted,
     blink: revealed,
+    // A tapped road shows its number in the red flash, and the reveal shows every number.
+    blank: unlabelled && drawn && round.findStep === 'road' && !round.locked && !flashed,
   };
 }
 

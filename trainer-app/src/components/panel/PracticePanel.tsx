@@ -38,7 +38,14 @@ export function PracticePrompt(p: PanelProps) {
     if (kind === 'find') {
       heading = t('q.roadFind');
       target = <ShieldBadge ix={ix} road={road} />;
-      sub = r.nudge === 'none' ? t('sub.tapRoad') : r.nudge === 'zoom' ? t('sub.roadZoom') : t('sub.roadFind');
+      sub =
+        r.nudge === 'none'
+          ? t('sub.tapRoad')
+          : r.nudge === 'zoom'
+            ? t('sub.roadZoom')
+            : r.findStep === 'near'
+              ? t('sub.roadNear')
+              : t('sub.roadFind');
     } else {
       heading = t('q.roadName');
       target = t('target.pinkRoad');

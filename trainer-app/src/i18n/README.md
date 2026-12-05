@@ -121,6 +121,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | odd, even (numbers) | няцотны, цотны | Hunspell be-official |
 | ring road | кальцо | Hunspell be-official |
 | shield (road number sign) | шчыт | Hunspell be-official |
+| blank shield (find candidate); roughly; off (by N km); close enough | пусты шчыт (Р. мн. «адзін з пустых шчытоў»); прыблізна; «Міма, прыблізна {km} км»; «Блізка» (ru пустой щит; примерно; «Мимо, примерно {km} км»; «Близко») | own wording from Hunspell be-official forms (пусты, шчыт, прыблізна, міма, блізка); not looked up as phrases |
 | to cross (a road), to run (through, between) | перасякае; праходзіць (паміж, праз, побач з) | Hunspell be-official |
 | other numbers of a road (E 45 on the A 7); formerly | іншыя нумары; «{ref} — таксама {refs}»; раней | Hunspell be-official; refs undeclined as above, so the dash construction avoids a case |
 | median (time) | медыянны | Hunspell be-official; be.wikipedia article «Медыяна (статыстыка)» |

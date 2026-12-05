@@ -56,7 +56,7 @@ export function RoadLayer({ state, geometry, roadView, flash, hovered }: LinesPr
 export function RoadShield({ mark, z }: { mark: RoadShieldMark; z: number }) {
   const { width, height } = mark;
   return (
-    <g className={'sh ' + mark.style} data-road={mark.id} transform={`translate(${mark.at[0]} ${mark.at[1]}) scale(${1 / z})`}>
+    <g className={'sh ' + mark.style + (mark.blank ? ' blank' : '')} data-road={mark.id} transform={`translate(${mark.at[0]} ${mark.at[1]}) scale(${1 / z})`}>
       <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={4} />
       <text>{mark.ref}</text>
     </g>
@@ -77,7 +77,8 @@ export function RoadShields({
       {marks.map((m) => {
         const shape = geometry.roadById[m.id];
         // The view moved on since the shields were placed: a class no longer shown loses its shields at once.
-        if (!shape || !roadStyle(state, roadView, shape, flash).shield) return null;
+        const style = shape && roadStyle(state, roadView, shape, flash);
+        if (!style || !(style.shield || style.blank)) return null;
         return <RoadShield key={m.id + '@' + m.at[0].toFixed(1) + ',' + m.at[1].toFixed(1)} mark={m} z={state.z} />;
       })}
     </g>

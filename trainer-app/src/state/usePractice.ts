@@ -87,6 +87,8 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     r.hint = null;
     r.pulse = [];
     r.nudge = null;
+    r.findStep = 'near';
+    r.frameAt = null;
     r.decoys = [];
     r.shownAt = now();
     r.seq++;
@@ -240,10 +242,34 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
   /** A tap on the map in a Roads find question (`resolveRoadTap`'s answer). */
   const tapRoad = (tap: RoadTap) => {
     if (!round || !round.current || settings.set !== 'road' || settings.kind !== 'find') return;
-    const step = roadFindStep(ix, round, tap, now(), (r, o) => finishItem(r, o));
+    const step = roadFindStep(ix, round, tap, now(), (r, o) => finishItem(r, o), { bandAt: bandCentre(round.current) });
     if (step.round === round) return;
     if (step.flash) flashUnit(step.flash, step.round);
     setRound(step.next ? advance(step.round) : step.round);
+  };
+
+  /** The centre of the departments a road crosses: where step 2 is framed after two near misses. */
+  const bandCentre = (id: string): MapPoint | undefined => {
+    const codes = ix.roadById[id]?.codes ?? [];
+    const boxes = codes.map((c) => geometry?.boxes[c]).filter((b) => b !== undefined);
+    if (!boxes.length) return undefined;
+    const x0 = Math.min(...boxes.map((b) => b.x));
+    const y0 = Math.min(...boxes.map((b) => b.y));
+    const x1 = Math.max(...boxes.map((b) => b.x + b.w));
+    const y1 = Math.max(...boxes.map((b) => b.y + b.h));
+    return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+  };
+
+  /** Roads, find: the target is already drawn at the question's start view, so the road itself is asked (no near step). */
+  const skipNear = () => {
+    if (!round || !round.current || round.findStep !== 'near') return;
+    setRound({ ...round, findStep: 'road' });
+  };
+
+  /** Roads, find: the "zoom in" nudge no longer applies (the target is drawn). */
+  const clearNudge = () => {
+    if (!round || round.nudge !== 'zoom') return;
+    setRound({ ...round, nudge: null });
   };
 
   /** An answer option of a name-it question. */
@@ -298,5 +324,5 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
   // A wrong tap's red is dropped when the round moves on, so it never marks the next question's answer.
   const flashed = flash && flash.id === round?.id && flash.seq === round.seq ? flash.unit : null;
 
-  return { round, flash: flashed, start, next, clear, click, tapRoad, choose };
+  return { round, flash: flashed, start, next, clear, click, tapRoad, skipNear, clearNudge, choose };
 }

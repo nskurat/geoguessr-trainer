@@ -32,9 +32,10 @@ import type { AddressInfo } from 'node:net';
 import { extname, join, normalize, resolve } from 'node:path';
 import { chromium, devices, type Browser, type Page } from 'playwright';
 import { COUNTRIES } from '../trainer-app/src/data/countries';
-import type { Country } from '../trainer-app/src/types/geo';
+import type { Country, Road } from '../trainer-app/src/types/geo';
 import type { StudySet } from '../trainer-app/src/types/trainer';
 import { LANGS } from '../trainer-app/src/types/i18n';
+import { DOUBLE_TAP_MS } from '../trainer-app/src/services/trainer/doubleTap';
 
 const BASE = '/geoguessr-trainer/';
 const DIST = resolve('dist');
@@ -116,7 +117,8 @@ const roadPoint = (id: string) => `(() => {
   const line = document.querySelector('#rd [data-road="' + ${JSON.stringify(id)} + '"] .rk');
   if (!line) return null;
   const p = line.getPointAtLength(line.getTotalLength() / 2);
-  const m = line.getScreenCTM();
+  // The map's own matrix: a road of a class not drawn yet (display: none) has none of its own.
+  const m = document.querySelector('#map').getScreenCTM();
   return m ? { x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f } : null;
 })()`;
 
@@ -171,9 +173,17 @@ async function checkRoadPractice(page: Page, country: Country, kind: string, lab
     const ref = ((await page.locator('#prompt .sh-badge').first().textContent()) ?? '').trim();
     return roads.find((r) => r.ref === ref);
   };
+  // Two taps on one spot within DOUBLE_TAP_MS are a double tap (zoom in): space them out.
+  let lastClick = 0;
+  const click = async (x: number, y: number) => {
+    const wait = lastClick + DOUBLE_TAP_MS + 50 - Date.now();
+    if (wait > 0) await page.waitForTimeout(wait);
+    await page.mouse.click(x, y);
+    lastClick = Date.now();
+  };
   const tap = async (id: string): Promise<boolean> => {
     const at = await page.evaluate<{ x: number; y: number } | null>(roadPoint(id));
-    if (at) await page.mouse.click(at.x, at.y);
+    if (at) await click(at.x, at.y);
     return !!at;
   };
   const advance = async () => {
@@ -189,10 +199,51 @@ async function checkRoadPractice(page: Page, country: Country, kind: string, lab
     return;
   }
 
+  // Step 1 of a find question (the road's class not drawn yet): a tap on its course is near
+  // enough, frames it and gives the candidates blank shields. Returns whether there was a step 1.
+  let nearSteps = 0;
+  const near = async (target: Road): Promise<boolean> => {
+    const drawn = await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT);
+    if (drawn.includes(target.id)) return false;
+    nearSteps++;
+    await tap(target.id);
+    await page.waitForSelector('#prompt .fb.ok', { timeout: 1500 }).catch(() => null);
+    await settledViewBox(page);
+    if (!(await page.locator('#rds .sh.blank').count())) errors.push(`${label}: no blank shields after the near tap on ${target.ref}`);
+    if (!(await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)).includes(target.id))
+      errors.push(`${label}: ${target.ref} is not drawn after the near tap`);
+    return true;
+  };
+
+  // A wrong road: a decoy's blank shield when there is one (a framed view leaves most roads off
+  // screen), else the i-th other drawn road whose middle is on the map.
+  const miss = async (target: Road | undefined, i: number): Promise<boolean> => {
+    const decoy = page.locator(`#rds .sh.blank:not([data-road="${target?.id}"])`).first();
+    const at = (await decoy.count()) ? await decoy.boundingBox() : null;
+    if (at) {
+      await click(at.x + at.width / 2, at.y + at.height / 2);
+      return true;
+    }
+    const box = await page.locator('#map').boundingBox();
+    const others: string[] = [];
+    for (const id of await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)) {
+      if (id === target?.id) continue;
+      const p = await page.evaluate<{ x: number; y: number } | null>(roadPoint(id));
+      if (p && box && p.x > box.x && p.x < box.x + box.width && p.y > box.y && p.y < box.y + box.height) others.push(id);
+    }
+    const other = others[i % Math.max(1, others.length)];
+    return !!other && tap(other);
+  };
+
   // Tapping the right road is correct, whatever else is near it.
   for (let i = 0; i < 3; i++) {
     const target = await asked();
-    if (!target || !(await tap(target.id))) {
+    if (!target) {
+      errors.push(`${label}: could not find the road asked for`);
+      return;
+    }
+    await near(target);
+    if (!(await tap(target.id))) {
       errors.push(`${label}: could not find the road asked for`);
       return;
     }
@@ -205,17 +256,17 @@ async function checkRoadPractice(page: Page, country: Country, kind: string, lab
   let hinted = false;
   for (let i = 0; i < 8 && !hinted; i++) {
     const target = await asked();
-    const other = (await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)).filter((id) => id !== target?.id)[i];
-    if (!other || !(await tap(other))) continue;
+    if (target && (await near(target))) await page.waitForTimeout(100);
+    if (!(await miss(target, i))) continue;
     await page.waitForTimeout(120);
     if (await page.locator('#prompt .fb.ok, #prompt .fb.mid').count()) await advance();
     hinted = (await page.locator('#prompt .rhint').count()) > 0;
   }
+  if (!nearSteps && roads.some((r) => r.class === 2)) errors.push(`${label}: no find question asked for a regional road (no step 1 seen)`);
   if (!hinted) errors.push(`${label}: no pattern hint after two misses`);
   else {
     const target = await asked();
-    const other = (await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)).find((id) => id !== target?.id);
-    if (other) await tap(other);
+    await miss(target, 0);
     await page.waitForTimeout(150);
     if (!(await page.locator('#nextBtn').count())) errors.push(`${label}: the target was not revealed after three misses`);
     else await page.keyboard.press('Enter');
@@ -386,10 +437,12 @@ async function main(): Promise<void> {
               await page.waitForTimeout(80);
             }
             if (set === 'road') {
-              // Class 1 only: its roads are drawn at the full view, so a tap can reach the target at once.
+              // Find takes every class: class 1 is drawn at the full view and answered at once, class 2
+              // goes through step 1 (near, then which). Name takes class 1.
+              const roadClass = kind === 'find' ? 'all' : '1';
               await page.addInitScript(
                 ([k, v]) => localStorage.setItem(k, v),
-                [key, JSON.stringify({ set, mode: 'practice', kind, size: '10', roadClass: '1' })] as const,
+                [key, JSON.stringify({ set, mode: 'practice', kind, size: '10', roadClass })] as const,
               );
               await page.goto(url);
               await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');

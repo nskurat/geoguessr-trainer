@@ -30,6 +30,7 @@ async function renderMap(
   const onMeasure = vi.fn();
   const onReset = vi.fn();
   const onZoom = vi.fn();
+  const onTap = vi.fn();
   const view = render(
     <LanguageProvider initial="en" preferences={prefs}>
       <MapView
@@ -46,7 +47,7 @@ async function renderMap(
         onResize={() => {}}
         onHover={() => {}}
         onLeave={() => {}}
-        onTap={() => {}}
+        onTap={onTap}
         onZoom={onZoom}
         onPan={() => {}}
         onReset={onReset}
@@ -55,7 +56,7 @@ async function renderMap(
     </LanguageProvider>,
   );
   await screen.findByRole('button', { name: 'Zoom in' });
-  return { ...view, onMeasure, onReset, onZoom };
+  return { ...view, onMeasure, onReset, onZoom, onTap };
 }
 
 const shown = (els: NodeListOf<Element>) => [...els].filter((e) => (e as HTMLElement).style.display !== 'none');
@@ -136,6 +137,20 @@ describe('MapView', () => {
     expect(onZoom.mock.calls[0][0]).toBe(0.66);
     fireEvent.click(screen.getByRole('button', { name: 'Reset view' }));
     expect(onReset).toHaveBeenCalled();
+  });
+
+  it('zooms in on a double tap, answering only the first tap', async () => {
+    const { container, onZoom, onTap } = await renderMap({ set: 'dep' });
+    const map = container.querySelector('#map')!;
+    const tap = (x: number) => {
+      fireEvent.pointerDown(map, { pointerId: 1, clientX: x, clientY: 100 });
+      fireEvent.pointerUp(map, { pointerId: 1, clientX: x, clientY: 100 });
+    };
+    tap(100);
+    tap(104);
+    expect(onTap).toHaveBeenCalledTimes(1);
+    expect(onZoom).toHaveBeenCalledTimes(1);
+    expect(onZoom.mock.calls[0][0]).toBe(0.5);
   });
 
   it('shows no Relief button and no relief layer without the relief prop', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Outcome } from '../../../types/trainer';
-import { FIND_ADVANCE_MS, roadFindStep } from '../roadPractice';
+import { FIND_ADVANCE_MS, roadFindStep, roundKm } from '../roadPractice';
 import { newPracticeRound, type PracticeRound } from '../round';
 import { de } from './fixtures';
 
@@ -87,10 +87,60 @@ describe('roadFindStep: wrong roads', () => {
     const f = finish();
     const { round, flash } = roadFindStep(de, base({ tries: 2, hint: 'h', pulse: ['a5'] }), road('a3'), 2000, f);
     expect(flash).toBe('a3');
-    expect(round).toMatchObject({ tries: 3, locked: true, hint: 'h', pulse: ['a5'] });
+    expect(round).toMatchObject({ tries: 3, locked: true, hint: 'h', pulse: [] });
     expect(round.feedback).toEqual({ text: 'That’s the A 3. Here is the A 7. Tap it to continue.', tone: 'no' });
     expect(f).not.toHaveBeenCalled();
     expect(round.current).toBe('a7');
+  });
+});
+
+describe('roadFindStep: step 1, the target is not drawn', () => {
+  const near = (km: number) => ({ kind: 'near' as const, km, at: [10, 20] as [number, number] });
+
+  it('moves to the road step on a near tap, framed at the tap, free of charge', () => {
+    const { round, flash } = roadFindStep(de, base({ nudge: 'zoom' }), near(40), 2000, finish());
+    expect(flash).toBeNull();
+    expect(round).toMatchObject({ findStep: 'road', frameAt: { x: 10, y: 20 }, tries: 0, nudge: null });
+    expect(round.feedback?.tone).toBe('ok');
+  });
+
+  it('counts a far tap, says how far and repeats the rule', () => {
+    const { round, flash } = roadFindStep(de, base(), near(144), 2000, finish());
+    expect(flash).toBeNull();
+    expect(round).toMatchObject({ tries: 1, findStep: 'near', frameAt: null });
+    expect(round.feedback?.tone).toBe('no');
+    expect(round.feedback?.text).toContain('140');
+    const rule = de.roadNetworkById[de.roadById.a7.network].rules.find((x) => x.id === de.roadById.a7.rules[0])?.text;
+    if (rule) expect(round.feedback?.text).toContain(rule);
+  });
+
+  it('gives the hint and the road step after the second miss, framed at the band', () => {
+    const first = roadFindStep(de, base(), near(150), 2000, finish()).round;
+    const { round } = roadFindStep(de, first, near(150), 2100, finish(), { bandAt: { x: 5, y: 6 } });
+    expect(round).toMatchObject({ tries: 2, findStep: 'road', frameAt: { x: 5, y: 6 } });
+    expect(round.hint).toBeTruthy();
+    // The hint carries the rule now: the feedback line only says how far.
+    expect(round.feedback?.text).toBe('About 150 km off.');
+  });
+
+  it('leaves the frame empty without a band', () => {
+    const { round } = roadFindStep(de, base({ tries: 1 }), near(150), 2000, finish());
+    expect(round).toMatchObject({ findStep: 'road', frameAt: null });
+  });
+
+  it('ignores a near tap once locked', () => {
+    const locked = base({ tries: 3, locked: true });
+    expect(roadFindStep(de, locked, near(10), 2000, finish())).toEqual({ round: locked, flash: null, next: false });
+  });
+
+  it('clears the pulse when the third miss reveals the target', () => {
+    const { round } = roadFindStep(de, base({ tries: 2, pulse: ['a5'], findStep: 'road' }), road('a3'), 2000, finish());
+    expect(round).toMatchObject({ locked: true, pulse: [] });
+  });
+
+  it('rounds distances to ten km, at least ten', () => {
+    expect(roundKm(3)).toBe(10);
+    expect(roundKm(144)).toBe(140);
   });
 });
 

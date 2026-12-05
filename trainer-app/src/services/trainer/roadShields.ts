@@ -27,11 +27,17 @@ export interface ShieldLayout {
 
 export const shieldLayout = (phone: boolean): ShieldLayout =>
   phone
-    ? { fontSize: 10, height: 16, padX: 5, spacing: 160, max: 8 }
-    : { fontSize: 11, height: 18, padX: 6, spacing: 220, max: 12 };
+    ? { fontSize: 10, height: 16, padX: 5, spacing: 160, max: 10 }
+    : { fontSize: 11, height: 18, padX: 6, spacing: 220, max: 20 };
 
 /** A shield's width in px: its number in Archivo bold, with padding. */
 export const shieldWidth = (ref: string, l: ShieldLayout) => Math.ceil(ref.length * l.fontSize * 0.6 + 2 * l.padX);
+
+/** "A 7" → "A ?", "PE-1N" → "PE-?": the network prefix of a ref with a question mark. */
+export function blankRef(ref: string): string {
+  const prefix = ref.replace(/\d.*$/, '').trimEnd();
+  return prefix + (prefix.endsWith('-') ? '' : ' ') + '?';
+}
 
 export interface RoadShieldMark {
   id: string;
@@ -42,6 +48,8 @@ export interface RoadShieldMark {
   /** In px. */
   width: number;
   height: number;
+  /** A candidate of the find question: its number is hidden. */
+  blank?: true;
 }
 
 /** Priority of a shield: the road the question or the selection is about, then class 1, then class 2. */
@@ -86,19 +94,20 @@ export function roadShieldMarks({ state, geometry, full, view, size, layout, fla
   const z = screenScale(size, view);
   const focus = new Set<string>();
   const lines: ShieldLine[] = [];
-  const meta = new Map<string, { ref: string; style: ShieldStyle; width: number }>();
+  const meta = new Map<string, { ref: string; style: ShieldStyle; width: number; blank?: true }>();
   for (const shape of geometry.roads) {
     const style = roadStyle(state, roadView, shape, flash);
-    if (!style.drawn || !style.shield) continue;
+    if (!style.drawn || !(style.shield || style.blank)) continue;
     // Roads wholly off screen are skipped without walking their parts.
     const b = shape.bbox;
     if (b.x > visible.x + visible.w || b.x + b.w < visible.x || b.y > visible.y + visible.h || b.y + b.h < visible.y) continue;
     const road = ix.roadById[shape.id];
     const network = ix.roadNetworkById[road.network];
-    const width = shieldWidth(road.ref, layout);
-    const special = style.highlighted || style.flash || style.blink;
+    const ref = style.blank ? blankRef(road.ref) : road.ref;
+    const width = shieldWidth(ref, layout);
+    const special = style.highlighted || style.flash || style.blink || style.blank;
     if (special) focus.add(shape.id);
-    meta.set(shape.id, { ref: road.ref, style: network?.shield ?? 'white', width });
+    meta.set(shape.id, { ref, style: network?.shield ?? 'white', width, ...(style.blank ? { blank: true as const } : {}) });
     lines.push({
       id: shape.id,
       priority: special ? PRIORITY.focus : shape.class === 1 ? PRIORITY.class1 : shape.class === 2 ? PRIORITY.class2 : PRIORITY.class3,

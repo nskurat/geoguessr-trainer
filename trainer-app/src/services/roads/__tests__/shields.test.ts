@@ -102,6 +102,22 @@ describe('placeShields', () => {
     expect(ids(placeShields([a, wide], options({ spacing: 400 })))).toEqual(['a']);
   });
 
+  it('tries other spots along a road for its first shield when the middle is blocked', () => {
+    const l = line('a', 1, [[[100, 300], [900, 300]]]);
+    const middle = { x: 500, y: 300, width: 60, height: 40 };
+    const [s] = placeShields([l], options({ spacing: 2000, avoid: [middle] }));
+    expect(s.id).toBe('a');
+    expect(Math.abs(s.at[0] - 500)).toBeGreaterThan(30);
+  });
+
+  it('falls back to the whole road for its first shield when its first stretch is blocked', () => {
+    const l = line('a', 1, [[[0, 300], [900, 300]]]);
+    const firstHalf = { x: 225, y: 300, width: 450, height: 40 };
+    const out = placeShields([l], options({ spacing: 450, avoid: [firstHalf] }));
+    expect(out.length).toBeGreaterThan(0);
+    expect(out.every((s) => s.at[0] > 450)).toBe(true);
+  });
+
   it('keeps clear of the boxes to avoid, such as a city label', () => {
     const l = line('a', 1, [[[0, 100], [400, 100]]]);
     const city = { x: 200, y: 100, width: 80, height: 16 };

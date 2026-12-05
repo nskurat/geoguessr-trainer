@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildGeometry, parseViewBox } from '../geometry';
-import { cityBoxes, roadShieldMarks, shieldLayout, shieldWidth } from '../roadShields';
+import { blankRef, cityBoxes, roadShieldMarks, shieldLayout, shieldWidth } from '../roadShields';
 import { germany } from '../../../data/germany';
 import { roadViewState } from '../roadView';
 import { fitRoad, screenScale } from '../view';
@@ -16,8 +16,8 @@ const marks = (settings: object, view = full, extra: object = {}) =>
 
 describe('shield layout', () => {
   it('is smaller and fewer on phones', () => {
-    expect(shieldLayout(true)).toMatchObject({ fontSize: 10, spacing: 160, max: 8 });
-    expect(shieldLayout(false)).toMatchObject({ fontSize: 11, spacing: 220, max: 12 });
+    expect(shieldLayout(true)).toMatchObject({ fontSize: 10, spacing: 160, max: 10 });
+    expect(shieldLayout(false)).toMatchObject({ fontSize: 11, spacing: 220, max: 20 });
   });
 
   it('sizes a shield by its number', () => {
@@ -77,6 +77,14 @@ describe('roadShieldMarks', () => {
   });
 });
 
+describe('blankRef', () => {
+  it('keeps the network prefix and a question mark', () => {
+    expect(blankRef('A 7')).toBe('A ?');
+    expect(blankRef('PE-1N')).toBe('PE-?');
+    expect(blankRef('A 115')).toBe('A ?');
+  });
+});
+
 describe('roadShieldMarks: practice', () => {
   const round = (patch: object) => ({
     settings: { mode: 'practice', kind: 'find' },
@@ -94,5 +102,19 @@ describe('roadShieldMarks: practice', () => {
     const r = round({ locked: true });
     const list = marks(r.settings, full, { round: r.round });
     expect(list[0].id).toBe('a7');
+  });
+
+  it('places blank candidates first, whatever the budget', () => {
+    const decoy = de.roads.find((r) => r.class === 1 && r.id !== 'a7')!.id;
+    const r = round({ decoys: [decoy], findStep: 'road' });
+    const tight = { ...layout, max: 2 };
+    const list = roadShieldMarks({
+      state: stateOf(de, { settings: { set: 'road', ...r.settings } as never, round: r.round }),
+      geometry, full, view: full, size, layout: tight, flash: null,
+    });
+    const blanks = list.filter((m) => m.blank);
+    expect(blanks.map((m) => m.id).sort()).toEqual(['a7', decoy].sort());
+    for (const m of blanks) expect(m.ref).toBe('A ?');
+    expect(list[0].blank).toBe(true);
   });
 });

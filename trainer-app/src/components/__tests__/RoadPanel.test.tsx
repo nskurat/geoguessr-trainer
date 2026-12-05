@@ -113,6 +113,14 @@ describe('PracticePrompt: Roads', () => {
     expect(text(container.querySelector('.rhint'))).toBe('Hint: Odd numbers run north–south.');
   });
 
+  it('asks first where the road runs, then for one of the blank shields', () => {
+    const near = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, question())} />);
+    expect(text(near.container.querySelector('.target'))).toMatch(/Tap roughly where it runs/);
+    near.unmount();
+    const road = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, question({ findStep: 'road' }))} />);
+    expect(text(road.container.querySelector('.target'))).toMatch(/one of the blank shields/);
+  });
+
   it('shows the answer to a revealed road and what to do next', () => {
     const revealed = question({ tries: 3, locked: true, hint: 'x.' });
     const { container } = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, revealed)} />);

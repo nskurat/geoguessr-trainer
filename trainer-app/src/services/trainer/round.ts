@@ -40,6 +40,10 @@ export interface PracticeRound extends RoundState {
   pulse: string[];
   /** Roads, find: why the last tap counted for nothing ("none": no road there; "zoom": not drawn yet). */
   nudge: 'none' | 'zoom' | null;
+  /** Roads, find: 'near' while the target may need step 1, 'road' once the road itself is asked. */
+  findStep: 'near' | 'road';
+  /** Roads, find: where step 2 is framed (map units); null when the round does not frame it. */
+  frameAt: MapPoint | null;
   /** Roads, find: when the question was shown (ms since the epoch). */
   shownAt: number;
   /** Roads, find: how long each right tap of the round took (ms). */
@@ -68,6 +72,8 @@ export function newPracticeRound(id: number, items: string[], rng: Rng): Practic
     hint: null,
     pulse: [],
     nudge: null,
+    findStep: 'near',
+    frameAt: null,
     shownAt: 0,
     times: [],
   };
