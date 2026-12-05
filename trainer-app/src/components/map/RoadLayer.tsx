@@ -72,14 +72,25 @@ export function RoadShields({
   flash,
 }: Pick<LinesProps, 'state' | 'geometry' | 'roadView' | 'flash'> & { marks: RoadShieldMark[] }) {
   const { set } = state.settings;
+  // A shield keeps its element (key: road and its count along it) when it is placed again, so
+  // nothing is rebuilt; a road's style is read once, however many shields it wears.
+  const count = new Map<string, number>();
+  const wears = new Map<string, boolean>();
   return (
     <g id="rds" className="rsh" style={hidden(set === 'road')}>
       {marks.map((m) => {
-        const shape = geometry.roadById[m.id];
-        // The view moved on since the shields were placed: a class no longer shown loses its shields at once.
-        const style = shape && roadStyle(state, roadView, shape, flash);
-        if (!style || !(style.shield || style.blank)) return null;
-        return <RoadShield key={m.id + '@' + m.at[0].toFixed(1) + ',' + m.at[1].toFixed(1)} mark={m} z={state.z} />;
+        const k = count.get(m.id) ?? 0;
+        count.set(m.id, k + 1);
+        let on = wears.get(m.id);
+        if (on === undefined) {
+          const shape = geometry.roadById[m.id];
+          // The view moved on since the shields were placed: a class no longer shown loses its shields at once.
+          const style = shape && roadStyle(state, roadView, shape, flash);
+          on = !!style && (style.shield || style.blank);
+          wears.set(m.id, on);
+        }
+        if (!on) return null;
+        return <RoadShield key={m.id + '#' + k} mark={m} z={state.z} />;
       })}
     </g>
   );

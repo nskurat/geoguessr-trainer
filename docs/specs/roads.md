@@ -141,11 +141,18 @@ modelled on the real sign colours, which are themselves the recognition cue (§1
 rounded rectangle with the number (`A 7`, `PE-1N`) in Archivo bold 11 px (10 px on phones).
 The shield colour is a generic style named in data (`blue`, `red`, `yellow`, `green`,
 `white`), never a country in code. Placement: along the line, one shield per ≥ 220 px of
-on-screen length (≥ 160 px on phones), at most 20 on screen (10 on phones), placed by
-priority (selected or asked road > class 1 > class 2). **Coverage first:** every road on
-screen gets one shield before any road gets a second, and a road's first shield tries spots
-along its whole visible length (middle first) before it gives up; a shield is dropped only
-when every spot would overlap a tier-1 city dot or name or another shield. Towns on the
+on-screen length (≥ 160 px on phones), placed by priority (selected or asked road > class 1 >
+class 2). **Pinned to the road:** shields are placed along each whole road over the whole map
+at a zoom *level* (the full view's zoom × 1.5 per step, rounded down), so they move with the
+map like any SVG and a pan never re-places them; they are placed again only when a settled zoom
+reaches another level, and each keeps its element (road and count along it). The spacing and
+collision rules hold density: measured on Germany, at most 19 on screen on desktop and 15 on
+phones (the earlier hard cap of 20 / 10 per view would re-place shields on every pan).
+**Coverage first:** every road gets one shield before any road gets a second, and a road's
+first shield tries spots along its whole length (middle first) before it gives up; a shield is
+dropped only when every spot would overlap a tier-1 city dot or name or another shield. A road
+the question or the selection is about whose pinned shields all lie off screen gets one more,
+placed in the view. Towns on the
 selected road are drawn as river towns are.
 
 Lines and borders: in the Roads set the department borders are drawn dashed, so a border
@@ -183,9 +190,9 @@ never reads as a road; roads keep at least 3:1 against `--land` in both themes.
 
 Roads are a few hundred paths at most (Germany's 66 A routes are ≈ 7 KB gzip at 1 km
 tolerance, §4). Draw each road once as one path per part inside one `<g>` per class and
-toggle the group's `display` on zoom; lines are never re-rendered on pan. Shield placement
-re-runs when a zoom or pan settles (debounced, ~100 ms) on projected points cached in map
-units, only for roads intersecting the view. A finer geometry
+toggle the group's `display` on zoom (a class appearing fades in over 250 ms, as a new shield
+does); lines are never re-rendered on pan. Shield placement re-runs only when a settled zoom
+(~120 ms) changes the level, over every road (< 50 ms at the deepest level). A finer geometry
 file loads lazily the first time the view is narrower than 150 km (§4).
 
 ### Wireframes

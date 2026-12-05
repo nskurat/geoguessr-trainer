@@ -356,8 +356,10 @@ select:focus-visible {
 .rdl.faint {
   opacity: 0.45;
 }
-.rdl {
-  animation: rdin 0.15s ease-out;
+/* A class or a shield appearing with the zoom fades in rather than popping. */
+.rdl,
+.sh {
+  animation: rdin 0.25s ease-out;
 }
 @keyframes rdin {
   from {
@@ -386,6 +388,7 @@ select:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .rdl,
+  .sh,
   .rdl.pulse .rc,
   .rdl.blink .rc {
     animation: none;
