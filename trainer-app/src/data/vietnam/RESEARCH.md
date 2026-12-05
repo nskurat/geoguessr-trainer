@@ -140,6 +140,16 @@ Cai's Yên Bái, Quảng Trị's Đồng Hới — Wikipedia lists them by ward 
 Central Committee in July 2026, pending the National Assembly (M); names unchanged, nothing to model.
 Merger rows: 3 checked independently by the reviewer, the rest *verify* against Resolution 202.
 
+**Addendum 2026-12-05: the 34 as a study set (`suc`).** This section weighed the 34 only as the
+grouping and judged the quiz "low value today (few panoramas show new names)". That missed the
+other map: the guess is placed on Google Maps, which draws and labels the 34 (M, to re-check on
+Google Maps itself), so a player who reads "Tiền Giang" on a sign must find it inside a unit
+labelled "Đồng Tháp". The 34 are now `successors.json` (from the membership table above; capitals
+as listed, other new provinces keep their namesake member's capital; hues by adjacency, generated
+from the outline) and the `suc` set: Learn as Google draws it, Find, Name it, and "Old on new map"
+(the 63 on a map with only the new borders and names). The regions stay the Area filter. Spec:
+`docs/specs/successors.md`.
+
 If option A: hues by adjacency, old members share their new province's hue in Learn; region keys
 must not collide with department codes (the info card looks up regions first), so `vn-<slug>`.
 
@@ -232,7 +242,8 @@ throwaway script from the tables in this file; it is not kept in the repo.
   pepper, rubber, dragonfruit), Khasi pines, wind farms.
 - Roads: QL numbers on waystones; QL1 coast corridor.
 - Province abbreviations on signs (TG, TB…): no reliable list found; tip only.
-- If grouping B: a quiz on the 34 provinces since 2025 (a second grouping level).
+- If grouping B: a quiz on the 34 provinces since 2025 (a second grouping level). Done 2026-12-05 as
+  the `suc` set (§4 addendum).
 - Area-code convergence after the merger: re-check MST notices yearly and update `tel`.
 
 ## 10. Owner decisions
