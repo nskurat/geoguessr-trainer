@@ -99,8 +99,9 @@ out of scope you notice as a short entry: what, where, why.
   peninsula rivers. **Mae Sariang** is not in GeoNames as a town, so it is missing from the cities.
 - Vietnam (see `data/vietnam/RESEARCH.md` §9): **plate-code quiz** (code → province, several codes per
   province; France's numbers would use it too) and an **exact area-code quiz** (0214 → Lào Cai) beyond
-  the zone set. **Second grouping level**: a quiz on the 34 provinces since 2025 (today only a card line,
-  `Department.successor`). **Name patterns** are prefixes: the third country (after Guatemala and
+  the zone set. **Successors** (the `suc` set, done 2026-12-05): the Name-it distractors are random new
+  provinces; neighbours would be more confusable. The Learn tooltip names only the new province, not the
+  old one under the pointer. **Name patterns** are prefixes: the third country (after Guatemala and
   Thailand) that needs a prefix pattern kind. **Visual meta**: poles by region, Red River vs Mekong houses,
   roof spires (north only), crops (tea, coffee, pepper, rubber, dragonfruit), Khasi pines, wind farms.
   **Roads**: QL numbers on waystones, QL1 along the coast. **Area codes** may converge after the merger
@@ -117,6 +118,9 @@ out of scope you notice as a short entry: what, where, why.
   Practice) for Papua and Papua Barat, also Peru's and Guatemala's gaps; Ci- / Suka- for the **prefix**
   pattern kind (with Guatemala, Thailand, Vietnam); **visual meta**: poles by region, roof types (tiles vs
   metal, Minang, Batak, Toraja, Bugis, Bali), oil palm vs rice, dry Nusa Tenggara; postal-code first digit.
+  **Guess map** (the two-maps check of 2026-12-05): Google Maps draws Papua split into six provinces
+  (2022). A split needs finer units than `suc` (unions of whole provinces) and Papua has almost no
+  coverage, so skip unless that changes.
 - Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
   whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
   zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum
@@ -206,9 +210,11 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   (1977 system) as the Area filter only (no `reg` set). Sets `dep`, `city`, `tel` (area codes group whole
   provinces). No rivers (they fail the rivers test: owner, 2026-12-02) and no name patterns (prefixes).
 - Vietnam: the 63 provinces before the 1 July 2025 merger are the departments (imagery, addresses, area
-  and plate codes follow them); each card names its province since 2025 (`Department.successor`). The
-  eight traditional regions are the Area filter only (owner, 2026-12-02: the 34 new provinces as the
-  grouping were rejected as a weak filter). Outline from geoBoundaries, not Natural Earth (NE's Cần Thơ
+  and plate codes follow them); each card names its province since 2025. The eight traditional regions
+  are the Area filter only (owner, 2026-12-02: the 34 new provinces as the grouping were rejected as a
+  weak filter). The 34 are the `suc` set instead (2026-12-05, `docs/specs/successors.md`): the guess is
+  placed on Google Maps, which draws them, so Learn shows them Google-style and "Old on new map" asks
+  each old province on a map with only the new borders and names. Outline from geoBoundaries, not Natural Earth (NE's Cần Thơ
   is shifted ~15 km); the Paracel and Spratly Islands are not drawn. Sets `dep`, `city`, `tel` (ten zones
   by the digit after 02, the last digit shown per province).
 - Indonesia: the 34 provinces of 2012–2022 are the departments (Papua's 2022 split is all outside

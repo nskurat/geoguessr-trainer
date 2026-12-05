@@ -23,9 +23,11 @@ review; then §7.
 ## 1. Brief and study sets — gate
 
 Write `data/<id>/RESEARCH.md` first: coverage, regional signals ranked for Street View, and a
-table of the sets (`reg`, `dep`, `city`, `riv`, `tel`, `nom`, `road`) with enable/skip and why,
-applying `geoguessr-pro`'s principles. Record there: the rivers test's answer, whether codes
-follow the map's units, and the grouping decision (none / Area filter only / `reg` set / both).
+table of the sets (`reg`, `dep`, `suc`, `city`, `riv`, `tel`, `nom`, `road`) with enable/skip and
+why, applying `geoguessr-pro`'s principles. Record there: the rivers test's answer, whether codes
+follow the map's units, the grouping decision (none / Area filter only / `reg` set / both), and
+the guess map: whether Google Maps draws the same units as the panoramas show (a reform means
+`suc`).
 Every fact that becomes data has a source and an H/M/L mark; leave out what you cannot verify.
 
 Run §2's outline check now: the boundary source is a spec decision.
@@ -61,7 +63,10 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
 ## 3. Data files in `data/<id>/`
 
 Shapes in `types/geo.ts`:
-- `departments.json`: `plate` only if verified; `successor` only after a reform.
+- `departments.json`: `plate` only if verified.
+- `successors.json`: only after a reform; the new units as unions of whole departments (a reform
+  that split units needs the finer ones as `dep`), keys that are not department codes, hues by
+  adjacency; with `successorLabel` and `successorTerm` in every copy.
 - `regions.json`: only with a grouping, which must partition `dep`. Without one there is no
   `regions`, no `regionTerm` and no `reg`, and the UI hides the Area filter.
 - `cities.json`: 60–90 entries. Tier 1 is about 15–18, always labelled; at most two or three

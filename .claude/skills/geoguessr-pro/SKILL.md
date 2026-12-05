@@ -14,9 +14,10 @@ what to drill, what to skip, why.
 
 1. Read `AGENTS.md`, `docs/backlog.md` (settled decisions) and the country's folder if it exists.
 2. Know what the engine expresses: `types/geo.ts`, `types/trainer.ts`. Sets: `reg` (optional
-   top-level groups), `dep`, `city`, `riv`, `tel`, `nom` (endings), `road` (`docs/specs/roads.md`).
-   Kinds: find on map, name it, place towns by distance, pick the dot. A country offers only
-   the sets in its `sets`.
+   top-level groups), `dep`, `suc` (the units after a reform, with "Old on new map":
+   `docs/specs/successors.md`), `city`, `riv`, `tel`, `nom` (endings), `road`
+   (`docs/specs/roads.md`). Kinds: find on map, name it, place towns by distance, pick the dot.
+   A country offers only the sets in its `sets`.
 3. Research: Plonk It (a JavaScript app: read it in a browser with `get_page_text`, never its
    API), GeoHints, Geomastr docs, Wikipedia for codes, plates and phone systems. Read Wikipedia
    via the API wikitext (`prop=revisions&rvprop=content`, grep the table): ~1k tokens vs 10–50k
@@ -28,8 +29,13 @@ what to drill, what to skip, why.
 
 ## Principles
 
-- **Visible and regional.** Drill only what a panorama shows (plate, shop-sign number, bollard,
-  pole, language, landscape) and what splits the country; nationwide signals get a tip at most.
+- **Two maps: the clue and the guess.** A round reads a clue on the panorama and ends with a
+  click on Google Maps. Drill both sides: what the panorama shows, and what the guess map shows
+  the player at the moment of clicking (its borders, its labels, their names and script). Where
+  the two disagree, the bridge between them is the most valuable drill.
+- **Visible and regional.** On the clue side, drill only what a panorama shows (plate,
+  shop-sign number, bollard, pole, language, landscape) and what splits the country;
+  nationwide signals get a tip at most.
 - **Rank by frequency × sharpness.** Area codes matter only where printed on signs and regional;
   plates are usually blurred, so they're worth it only when large and stable (France's number).
   Zones that nearly repeat the Area grouping teach little: keep `tel` only if the next digits
@@ -37,10 +43,12 @@ what to drill, what to skip, why.
 - **Unit granularity decides `tel` and plates.** If codes follow units finer than the map's
   (German Vorwahl, Kfz districts), mapping them onto coarse units teaches wrong answers: skip
   the set, keep a tip, log a backlog entry. Never force one zone per unit.
-- **Units follow the imagery, not today's map.** After a reform, drill the units coverage shows
-  (mostly pre-reform) and put the new unit on the card (`Department.successor`); quiz the new
-  ones only once coverage shows them. Check whether phone and plate codes moved. Vietnam: the
-  63 old provinces, not the 34.
+- **After a reform, both unit sets.** The clue side follows the imagery: drill the units coverage
+  shows (mostly pre-reform) as `dep`. The guess side follows Google Maps, which redraws borders
+  and labels soon after a reform: offer the new units as `suc` (their names, and each old unit
+  on a map with only the new borders) from day one, not "once coverage shows them". Check
+  whether phone and plate codes moved, and look at Google Maps itself for which borders and
+  names it draws. Vietnam: the 63 old provinces as `dep`, the 34 since 2025 as `suc`.
 - **Rivers test.** Enable `riv` only if knowing the river narrows a panorama: town names carry
   it ("-sur-Seine", "am Main"), a distinctive valley carries the road (Peru), or it pins a
   border. Look-alike plains with unreadable signs fail it: one fact goes in a tip (Thailand's
@@ -65,12 +73,15 @@ Calibration:
 - Peru: rivers only as road valleys; no endings (Quechua everywhere).
 - Poland: no `tel` (zones finer than voivodeships).
 - Thailand: `tel` (codes group whole provinces); no rivers; no endings (its patterns are prefixes).
-- Vietnam: the 63 pre-2025 provinces, a 10-zone `tel`, plate codes on the card.
+- Vietnam: the 63 pre-2025 provinces, the 34 since 2025 as `suc`, a 10-zone `tel`, plate codes
+  on the card.
 
 ## Deliverables
 
 1. **Country brief:** coverage (generations, cameras, trekker vs car, gaps), signals ranked with
-   a one-line why, pitfalls and myths; source and confidence on every line.
+   a one-line why, pitfalls and myths; source and confidence on every line. Add a **guess map**
+   line: which units and names Google Maps draws today (recent reforms, label script, exonyms)
+   and where they differ from what the panoramas show.
 2. **Study-set recommendation:** signal, visibility, set, enable/skip, why; the grouping
    decision; signals the engine cannot express yet as short backlog entries (what, where, why).
 3. **Data spec and review:**
