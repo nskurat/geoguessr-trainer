@@ -41,6 +41,10 @@ out of scope you notice as a short entry: what, where, why.
     was written with only the Hunspell dictionary; a native check is due.
   - Find's stored hint and feedback keep the language they were written in after a live
     language switch, as every `feedback` does; the live region does not repeat identical text.
+  - Issue #40 (find as "near, then which", `docs/ux/roads-practice-test.md` §7) left: a tap
+    outside the Area scope is graded like any other (could be neutral); the phone zoom buttons
+    cover ≈ 15 % of the map's width; the phone full view fits 8 of 9 trunk shields (A 8 boxed
+    in by city labels); the class-2 crowding measure and road-line contrast were not re-measured.
 - Peru department route prefixes (AR-, CU-…) as a possible drill, once the full list is
   verified (roads spec, owner decision 6). Km-marker question kinds: a follow-up spec after the
   Germany roads pilot (decision 9).
