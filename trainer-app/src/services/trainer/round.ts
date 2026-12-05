@@ -50,9 +50,9 @@ export interface PracticeRound extends RoundState {
   times: number[];
 }
 
-export function newPracticeRound(id: number, items: string[], rng: Rng): PracticeRound {
+export function newPracticeRound(id: number, items: string[], rng: Rng, ordered = false): PracticeRound {
   return {
-    ...createRound(items, rng),
+    ...createRound(items, rng, ordered),
     id,
     current: null,
     last: null,

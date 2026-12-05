@@ -43,6 +43,18 @@ describe('LocalTrainerStorage', () => {
     expect(new LocalTrainerStorage('france', backing).loadProgress()).toEqual(progress);
   });
 
+  it('keeps the retried mark of a miss and drops anything else unknown', () => {
+    const backing = mapStorage();
+    new LocalTrainerStorage('france', backing).saveProgress({
+      a: { box: 0, seenAt: 5, retried: true },
+      b: { box: 1, seenAt: 6, extra: 1 } as never,
+    });
+    expect(new LocalTrainerStorage('france', backing).loadProgress()).toEqual({
+      a: { box: 0, seenAt: 5, retried: true },
+      b: { box: 1, seenAt: 6 },
+    });
+  });
+
   it('keeps countries separate', () => {
     const backing = mapStorage();
     const fr = new LocalTrainerStorage('france', backing);

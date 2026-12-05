@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   MAX_BOX,
   MISSED_SHARE,
+  RELEARN_MS,
   REVIEW_INTERVALS_MS,
   SOLID_BOX,
   isDue,
   pickRound,
   progressStats,
   recordAnswer,
+  recordRetry,
   type ProgressRecords,
 } from '../spacedRepetition';
 
@@ -33,6 +35,23 @@ describe('recordAnswer', () => {
   it('resets to box 0 on a miss, even for a new item', () => {
     expect(recordAnswer({ box: 4, seenAt: 5 }, true, NOW)).toEqual({ box: 0, seenAt: NOW });
     expect(recordAnswer(undefined, true, NOW)).toEqual({ box: 0, seenAt: NOW });
+  });
+});
+
+describe('recordRetry', () => {
+  it('marks a miss answered right on a retry and restarts its rest', () => {
+    expect(recordRetry({ box: 0, seenAt: 5 }, NOW)).toEqual({ box: 0, seenAt: NOW, retried: true });
+  });
+
+  it('leaves other records alone', () => {
+    const r = { box: 2, seenAt: 5 };
+    expect(recordRetry(r, NOW)).toBe(r);
+    expect(recordRetry(undefined, NOW)).toBeUndefined();
+  });
+
+  it('is cleared by the next first answer', () => {
+    expect(recordAnswer({ box: 0, seenAt: 5, retried: true }, true, NOW)).toEqual({ box: 0, seenAt: NOW });
+    expect(recordAnswer({ box: 0, seenAt: 5, retried: true }, false, NOW)).toEqual({ box: 1, seenAt: NOW });
   });
 });
 
@@ -78,13 +97,13 @@ describe('pickRound', () => {
 
   it('returns all items when the size is at least the length', () => {
     const items = ['a', 'b', 'c'];
-    expect(pickRound(items, 3, keyOf, {}, NOW, noRandom)).toEqual(items);
-    expect(pickRound(items, 10, keyOf, {}, NOW, noRandom)).toEqual(items);
+    expect(pickRound(items, 3, keyOf, {}, NOW, noRandom).sort()).toEqual(items);
+    expect(pickRound(items, 10, keyOf, {}, NOW, noRandom).sort()).toEqual(items);
   });
 
   it("returns all items for 'all'", () => {
     const items = ['a', 'b', 'c', 'd'];
-    expect(pickRound(items, 'all', keyOf, {}, NOW, noRandom)).toEqual(items);
+    expect(pickRound(items, 'all', keyOf, {}, NOW, noRandom).sort()).toEqual(items);
   });
 
   it('prefers overdue over new over not-yet-due', () => {
@@ -131,14 +150,46 @@ describe('pickRound', () => {
     expect(pickRound(['overdue', 'missed', 'fresh'], 1, keyOf, records, NOW, noRandom)).toEqual(['missed']);
   });
 
-  it('gives missed items at most half the round while new or due items remain', () => {
+  it('rests a miss answered right on a retry: after overdue items, before new ones, then first again', () => {
+    const records: ProgressRecords = {
+      'x|retried': { box: 0, seenAt: NOW - MIN, retried: true },
+      'x|overdue': { box: 1, seenAt: NOW - HOUR },
+    };
+    const items = ['fresh', 'retried', 'overdue'];
+    expect(pickRound(items, 1, keyOf, records, NOW, noRandom)).toEqual(['overdue']);
+    expect(pickRound(items, 2, keyOf, records, NOW, noRandom).sort()).toEqual(['overdue', 'retried']);
+    expect(pickRound(items, 1, keyOf, records, NOW - MIN + RELEARN_MS, noRandom)).toEqual(['retried']);
+  });
+
+  it('after a round missed in full and then got on retries, the next round is mostly new', () => {
+    const items = Array.from({ length: 90 }, (_, i) => 'c' + i);
+    const records: ProgressRecords = {};
+    const first = pickRound(items, 20, keyOf, records, NOW, noRandom);
+    for (const u of first) records[keyOf(u)] = recordRetry(recordAnswer(undefined, true, NOW), NOW + MIN)!;
+    const next = pickRound(items, 20, keyOf, records, NOW + 2 * MIN, noRandom);
+    expect(next.filter((u) => first.includes(u)).length).toBe(Math.ceil(20 * MISSED_SHARE));
+    expect(next.filter((u) => !records[keyOf(u)]).length).toBe(20 - Math.ceil(20 * MISSED_SHARE));
+  });
+
+  it('asks urgent items first in a pool that fits one round', () => {
+    const records: ProgressRecords = {
+      'x|missed': { box: 0, seenAt: NOW - MIN },
+      'x|overdue': { box: 2, seenAt: NOW - DAY },
+      'x|right': { box: 1, seenAt: NOW - MIN },
+    };
+    const round = pickRound(['right', 'fresh', 'overdue', 'missed'], 10, keyOf, records, NOW, Math.random);
+    expect(round.slice(0, 2).sort()).toEqual(['missed', 'overdue']);
+    expect(round.slice(2).sort()).toEqual(['fresh', 'right']);
+  });
+
+  it('gives missed items at most a third of the round while new or due items remain', () => {
     const records: ProgressRecords = {};
     const missed = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
     for (const m of missed) records[keyOf(m)] = { box: 0, seenAt: NOW - MIN };
     const fresh = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
-    const round = pickRound([...fresh, ...missed], 4, keyOf, records, NOW, noRandom);
-    expect(round.filter((u) => u.startsWith('m')).length).toBe(Math.ceil(4 * MISSED_SHARE));
-    expect(round.filter((u) => u.startsWith('f')).length).toBe(2);
+    const round = pickRound([...fresh, ...missed], 6, keyOf, records, NOW, noRandom);
+    expect(round.filter((u) => u.startsWith('m')).length).toBe(Math.ceil(6 * MISSED_SHARE));
+    expect(round.filter((u) => u.startsWith('f')).length).toBe(4);
   });
 
   it('fills with more missed items before items that are not yet due', () => {
