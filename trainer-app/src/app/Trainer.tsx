@@ -72,7 +72,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   // the header and the control bar (Area filter) keep the real index.
   const successorSet = settings.set === 'suc';
   const ix = useMemo(() => (successorSet ? successorView(base) : base), [base, successorSet]);
-  const { progress, record, resetSet, stats } = useProgress(storage);
+  const { progress, record, retried, resetSet, stats } = useProgress(storage);
 
   const groups = useMemo(
     () => landGroups(country, successorSet ? country.successors : country.regions),
@@ -90,7 +90,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     [geometry, settings.set, full],
   );
   const mapView = useMapView(full, zoomCap);
-  const practice = usePractice({ ix, settings, geometry, progress, record });
+  const practice = usePractice({ ix, settings, geometry, progress, record, retried });
   const { round } = practice;
 
   const [picked, setPicked] = useState<string | null>(null);

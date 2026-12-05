@@ -43,6 +43,8 @@ interface Options {
   geometry: Geometry | null;
   progress: ProgressRecords;
   record: (key: string, missed: boolean) => void;
+  /** A right answer on a retry; optional for callers that keep no progress. */
+  retried?: (key: string) => void;
   rng?: Rng;
   now?: () => number;
 }
@@ -54,7 +56,7 @@ const NOTHING: ReadonlySet<string> = new Set();
  * itself after a right answer is an effect keyed to the question, so it never fires for a
  * question that is no longer on screen.
  */
-export function usePractice({ ix, settings, geometry, progress, record, rng = Math.random, now = Date.now }: Options) {
+export function usePractice({ ix, settings, geometry, progress, record, retried, rng = Math.random, now = Date.now }: Options) {
   const [round, setRound] = useState<PracticeRound | null>(null);
   /** A wrong answer, briefly red; `token` restarts the timer for the same item; `id` and `seq` say which question it belongs to. */
   const [flash, setFlash] = useState<{ unit: string; token: number; id: number; seq: number } | null>(null);
@@ -65,7 +67,9 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
   /** Records the answer to the question on screen into `r` (a copy) and progress. */
   const finishItem = (r: PracticeRound, o: Outcome, s: Settings = settings) => {
     const u = r.current!;
-    if (recordOutcome(r, u, o, missed(s, o), rng)) record(progressKeyOf(ix, s.set, u), missed(s, o));
+    const key = progressKeyOf(ix, s.set, u);
+    if (recordOutcome(r, u, o, missed(s, o), rng)) record(key, missed(s, o));
+    else if (!missed(s, o)) retried?.(key);
   };
 
   /** `r` moved on to the next question (or to the results when none is left). */
@@ -106,7 +110,8 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
     const size = s.size === 'all' ? 'all' : Number(s.size);
     const items = list || pickRound(pool(ix, s, placed), size, (u) => progressKeyOf(ix, s.set, u), records, now(), rng);
     rounds.current++;
-    setRound(advance(newPracticeRound(rounds.current, items, rng), s));
+    // A picked round keeps the picker's order (urgent items first); a given list is shuffled.
+    setRound(advance(newPracticeRound(rounds.current, items, rng, !list), s));
   };
 
   const next = () => {

@@ -81,9 +81,9 @@ export class LocalTrainerStorage implements TrainerStorage {
     if (!raw || typeof raw !== 'object') return {};
     const out: ProgressRecords = {};
     for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
-      const r = value as { box?: unknown; seenAt?: unknown };
+      const r = value as { box?: unknown; seenAt?: unknown; retried?: unknown };
       if (typeof r?.box === 'number' && typeof r.seenAt === 'number')
-        out[key] = { box: r.box, seenAt: r.seenAt };
+        out[key] = r.retried === true ? { box: r.box, seenAt: r.seenAt, retried: true } : { box: r.box, seenAt: r.seenAt };
     }
     return out;
   }
