@@ -364,16 +364,19 @@ select:focus-visible {
     opacity: 0;
   }
 }
-.rdl.pulse .rk {
-  stroke: var(--road-sel);
-  animation: rdp 0.7s ease-in-out 3;
+/* The hint's neighbours: a dashed blue halo (never red-family, which reads as "wrong"). */
+.rdl.pulse .rc {
+  stroke: var(--blue);
+  stroke-width: 10px;
+  stroke-dasharray: 7 5;
+  animation: rdp 1.2s linear infinite;
 }
 .rdl.blink .rc {
   animation: rdb 0.6s ease-in-out 3;
 }
 @keyframes rdp {
-  50% {
-    stroke-width: 6px;
+  to {
+    stroke-dashoffset: -24;
   }
 }
 @keyframes rdb {
@@ -383,7 +386,7 @@ select:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .rdl,
-  .rdl.pulse .rk,
+  .rdl.pulse .rc,
   .rdl.blink .rc {
     animation: none;
   }
@@ -393,6 +396,16 @@ select:focus-visible {
 }
 .rsh {
   pointer-events: none;
+}
+/* A find candidate's blank shield ("A ?"): the network colour, a dashed outline to fill in. */
+.sh.blank rect {
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 2;
+}
+/* In the Roads set the borders are dashed, so a border never reads as a road. */
+#map[data-set="road"] .dep {
+  stroke-dasharray: 4 3;
 }
 .sh rect {
   stroke: var(--border);

@@ -19,9 +19,10 @@ import { learnSelection, type MapState } from '../services/trainer/mapState';
 import { needsNextButton } from '../services/trainer/practice';
 import { roadAnnouncement } from '../services/trainer/roadText';
 import { drawnRoadLines, targetDrawn } from '../services/trainer/roadStyle';
-import { ROAD_ZOOM_CAP, roadViewState } from '../services/trainer/roadView';
+import { ROAD_FRAME_KM, fullWidthKm, kmPerUnit, roadFrame, roadViewState, roadZoomCap, type Size } from '../services/trainer/roadView';
 import { MAX_ZOOM, fitDepartments, fitRiver, fitRoad, nearestWithin } from '../services/trainer/view';
 import { useLanguage } from '../state/LanguageContext';
+import { useAnchoredMap } from '../state/useAnchoredMap';
 import { useMapView } from '../state/useMapView';
 import { usePractice } from '../state/usePractice';
 import { useProgress } from '../state/useProgress';
@@ -73,7 +74,15 @@ export function Trainer({ ix, storage, prefs }: Props) {
   const [boxes, setBoxes] = useState<Record<string, Box> | null>(null);
   const geometry = useMemo(() => (boxes ? buildGeometry(ix, boxes) : null), [ix, boxes]);
   const full = useMemo(() => parseViewBox(country.outline.viewBox), [country]);
-  const mapView = useMapView(full, settings.set === 'road' ? ROAD_ZOOM_CAP : MAX_ZOOM);
+  // The Roads set zooms as deep as its deepest class needs (docs/specs/roads.md §2).
+  const zoomCap = useMemo(
+    () =>
+      geometry && settings.set === 'road'
+        ? roadZoomCap(fullWidthKm(geometry.projection, full), [...new Set(geometry.roads.map((r) => r.class))])
+        : MAX_ZOOM,
+    [geometry, settings.set, full],
+  );
+  const mapView = useMapView(full, zoomCap);
   const practice = usePractice({ ix, settings, geometry, progress, record });
   const { round } = practice;
 
@@ -93,8 +102,10 @@ export function Trainer({ ix, storage, prefs }: Props) {
   // The Roads set reads the view in km: which classes are drawn and wear shields follows from it.
   const roadView = useMemo(
     () =>
-      geometry && settings.set === 'road' ? roadViewState(geometry.projection, mapView.view, full, mapView.size) : null,
-    [geometry, settings.set, mapView.view, full, mapView.size],
+      geometry && settings.set === 'road'
+        ? roadViewState(geometry.projection, mapView.view, full, mapView.size, zoomCap)
+        : null,
+    [geometry, settings.set, mapView.view, full, mapView.size, zoomCap],
   );
   const shields = useRoadShields({
     state: mapState,
@@ -151,18 +162,51 @@ export function Trainer({ ix, storage, prefs }: Props) {
     if (round?.current) keepQuizInView();
   }, [round?.id, round?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Roads: a "Which road?" question shows its road; a find question starts from the whole map
-  // (or the Area) and, once three misses reveal the road, shows it.
+  // Roads (docs/specs/roads.md §3): each question sets its own view. "Which road?" frames its road
+  // with the neighbours around it; find starts at the whole map (or the Area) for the near step,
+  // or asks the road at once when it is already drawn there; step 2 is framed on the near tap;
+  // three misses frame the target.
   const frameRoad = useEffectEvent(() => {
     if (!geometry || settings.set !== 'road' || settings.mode !== 'practice' || !round?.current) return;
     const target = geometry.roadById[round.current];
-    if (settings.kind === 'name' || (round.locked && target)) {
-      if (target) mapView.show(fitRoad(target.bbox));
-    } else zoomView();
+    if (!target) return;
+    const frame = (kind: keyof typeof ROAD_FRAME_KM, at: { x: number; y: number }) => {
+      const size: Size = mapView.size.width > 0 ? mapView.size : { width: full.w, height: full.h };
+      const widths = ROAD_FRAME_KM[kind];
+      mapView.show(
+        roadFrame({
+          target: target.parts,
+          at,
+          widthKm: size.width <= 600 ? widths.phone : widths.desktop,
+          kmPerUnit: kmPerUnit(geometry.projection, at),
+          size,
+        }),
+      );
+    };
+    const centre = { x: target.bbox.x + target.bbox.w / 2, y: target.bbox.y + target.bbox.h / 2 };
+    if (settings.kind === 'name') frame('name', centre);
+    else if (round.locked) frame('find', centre);
+    else if (round.findStep === 'road') {
+      if (round.frameAt) frame('find', round.frameAt);
+    } else {
+      const start = fitDepartments(geometry.boxes, scopeCodes(ix, settings), full);
+      mapView.show(start);
+      const view = roadViewState(geometry.projection, start, full, mapView.size, zoomCap);
+      if (view.visibility.drawn.includes(target.class)) practice.skipNear();
+    }
   });
   useEffect(() => {
     frameRoad();
-  }, [round?.id, round?.seq, round?.locked]);
+  }, [round?.id, round?.seq, round?.locked, round?.findStep]);
+
+  // The "zoom in" nudge ends as soon as the target is on the map.
+  const nudgeDone = !!(round?.nudge === 'zoom' && roadView && geometry && targetDrawn(mapState, roadView, geometry));
+  useEffect(() => {
+    if (nudgeDone) practice.clearNudge();
+  }, [nudgeDone]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // On phones, feedback growing the prompt above the map never moves the map under the finger.
+  useAnchoredMap(boxRef, [round?.feedback?.text, round?.hint, round?.nudge, round?.findStep]);
 
   /** Settings changed: clear the selection, re-frame if asked, restart practice or go back to learning. */
   const changed = (patch: Partial<Settings>, rezoom: boolean) => {
@@ -248,13 +292,19 @@ export function Trainer({ ix, storage, prefs }: Props) {
   const roadTapAt = (point: Point, pointerType?: string): RoadTap | null => {
     if (!geometry || !roadView) return null;
     const find = settings.mode === 'practice' && settings.kind === 'find';
+    const target = find && round?.current ? geometry.roadById[round.current] : undefined;
     return resolveRoadTap({
       point,
       z: mapView.z,
       lines: drawnRoadLines(mapState, roadView, geometry, practice.flash),
       pointerType,
-      target: find ? (round?.current ?? undefined) : undefined,
+      target: target?.id,
       targetDrawn: targetDrawn(mapState, roadView, geometry),
+      blanks: shields.filter((m) => m.blank).map((m) => ({ id: m.id, at: m.at })),
+      near:
+        target && round?.findStep === 'near'
+          ? { parts: target.parts, kmPerUnit: kmPerUnit(geometry.projection, { x: point[0], y: point[1] }) }
+          : undefined,
     });
   };
 

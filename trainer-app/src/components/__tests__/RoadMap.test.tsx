@@ -9,6 +9,7 @@ import type { PreferenceStorage } from '../../services/storage/preferences';
 import { buildGeometry, landGroups, parseViewBox, type Box } from '../../services/trainer/geometry';
 import type { RoadShieldMark } from '../../services/trainer/roadShields';
 import { roadViewState } from '../../services/trainer/roadView';
+import { newPracticeRound, type PracticeRound } from '../../services/trainer/round';
 import { LanguageProvider } from '../../state/LanguageContext';
 import { MapView } from '../map/MapView';
 
@@ -32,13 +33,19 @@ const mark = (id: string, at: [number, number] = [100, 100]): RoadShieldMark => 
 
 async function renderRoads(
   patch: Partial<Settings> = {},
-  extra: { selected?: string | null; hovered?: string | null; shields?: RoadShieldMark[]; onKeyDown?: () => void } = {},
+  extra: {
+    selected?: string | null;
+    hovered?: string | null;
+    shields?: RoadShieldMark[];
+    onKeyDown?: () => void;
+    round?: PracticeRound | null;
+  } = {},
 ) {
   const settings = { ...DEFAULT_SETTINGS, set: 'road' as const, ...patch };
   const view = render(
     <LanguageProvider initial="en" preferences={prefs}>
       <MapView
-        state={{ ix, settings, round: null, selected: extra.selected ?? null, z: 1 }}
+        state={{ ix, settings, round: extra.round ?? null, selected: extra.selected ?? null, z: 1 }}
         groups={groups}
         geometry={geometry}
         view={full}
@@ -116,6 +123,23 @@ describe('MapView: roads', () => {
     expect(shields[0].classList.contains('blue')).toBe(true);
     expect(shields[0].textContent).toBe('A 7');
     expect(shields[0].getAttribute('transform')).toBe('translate(100 100) scale(1)');
+  });
+
+  it('gives the candidates of a find question blank shields in step 2 only', async () => {
+    const round = (findStep: 'near' | 'road'): PracticeRound => ({
+      ...newPracticeRound(1, ['a7'], () => 0.5),
+      current: 'a7',
+      decoys: ['a3'],
+      findStep,
+    });
+    const blank = { ...mark('a7'), ref: 'A ?', blank: true as const };
+    const near = await renderRoads({ mode: 'practice', kind: 'find' }, { round: round('near'), shields: [blank] });
+    expect(near.container.querySelector('.sh[data-road="a7"]')).toBeNull();
+    near.unmount();
+    const { container } = await renderRoads({ mode: 'practice', kind: 'find' }, { round: round('road'), shields: [blank] });
+    const sh = container.querySelector('.sh.blank[data-road="a7"]');
+    expect(sh).not.toBeNull();
+    expect(sh!.textContent).toBe('A ?');
   });
 
   it('hides the shields with the labels switched off', async () => {
