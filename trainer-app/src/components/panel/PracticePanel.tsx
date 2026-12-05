@@ -4,9 +4,11 @@ import { CITY_DISTANCE_BANDS, RIVER_TOWN_DISTANCE_BANDS } from '../../services/p
 import {
   depTerm,
   isDistanceQuestion,
+  isGroupSet,
   isZoneSet,
   missed,
   nameOf,
+  oldOnNew,
   pool,
   roadEnds,
   zoneOfQuestion,
@@ -30,6 +32,7 @@ export function PracticePrompt(p: PanelProps) {
   let heading = kind === 'find' || kind === 'dot' ? t('q.find') : kind === 'town' ? t('q.placeTown') : t('q.name');
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
+  if (oldOnNew(settings)) heading = t('q.find');
 
   let target: ReactNode;
   let sub: string;
@@ -55,6 +58,9 @@ export function PracticePrompt(p: PanelProps) {
           ? t('sub.pickRoadTouch')
           : t('sub.pickRoad', { count: r.choices?.length ?? 5 });
     }
+  } else if (oldOnNew(settings)) {
+    target = nameOf(ix, cur);
+    sub = t('sub.oldOnNew', { term: ix.copy.departmentTerm.one });
   } else if ((kind === 'find' || kind === 'dot') && !isZoneSet(set)) {
     target = set === 'dep' ? nameOf(ix, cur, r.askBy) : nameOf(ix, cur);
     sub =
@@ -100,7 +106,7 @@ export function PracticePrompt(p: PanelProps) {
     target =
       set === 'city'
         ? t('target.blueDot')
-        : set === 'reg'
+        : isGroupSet(set)
           ? t('target.blueTerm', { term: (ix.copy.regionTerm?.one ?? '').toLowerCase() })
           : set === 'riv'
             ? t('target.pinkRiver')

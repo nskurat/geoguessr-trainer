@@ -81,10 +81,11 @@ export function normalizeSettings(
 
 /**
  * `settings` with a question kind the study set offers: "Place towns" exists only for rivers
- * and place names, "Pick the dot" only for cities; otherwise it falls back to "Find on map".
+ * and place names (and as "Old on new map" for successors), "Pick the dot" only for cities;
+ * otherwise it falls back to "Find on map".
  */
 export function fitKindToSet(settings: Settings): Settings {
-  const townOk = settings.set === 'riv' || settings.set === 'nom';
+  const townOk = settings.set === 'riv' || settings.set === 'nom' || settings.set === 'suc';
   if ((settings.kind === 'town' && !townOk) || (settings.kind === 'dot' && settings.set !== 'city'))
     return { ...settings, kind: 'find' };
   return settings;

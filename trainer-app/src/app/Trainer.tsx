@@ -6,7 +6,7 @@ import { LearnMore, LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
 import { t } from '../i18n';
-import type { CountryIndex } from '../services/country/countryIndex';
+import { successorView, type CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import type { Point } from '../types/geo';
@@ -54,9 +54,9 @@ function keepQuizInView(): void {
 }
 
 /** Learn and practice for one country: the header's study sets, the control bar, the map and the panel. */
-export function Trainer({ ix, storage, prefs }: Props) {
+export function Trainer({ ix: base, storage, prefs }: Props) {
   const { lang } = useLanguage();
-  const { country } = ix;
+  const { country } = base;
   const valid = useMemo(
     () => ({
       regionKeys: (country.regions ?? []).map((r) => r.key),
@@ -68,9 +68,16 @@ export function Trainer({ ix, storage, prefs }: Props) {
     [country],
   );
   const { settings, update } = useSettings(storage, valid);
+  // The successors set reuses the regions' code paths on a view of the index (docs/specs/successors.md);
+  // the header and the control bar (Area filter) keep the real index.
+  const successorSet = settings.set === 'suc';
+  const ix = useMemo(() => (successorSet ? successorView(base) : base), [base, successorSet]);
   const { progress, record, retried, resetSet, stats } = useProgress(storage);
 
-  const groups = useMemo(() => landGroups(country), [country]);
+  const groups = useMemo(
+    () => landGroups(country, successorSet ? country.successors : country.regions),
+    [country, successorSet],
+  );
   const [boxes, setBoxes] = useState<Record<string, Box> | null>(null);
   const geometry = useMemo(() => (boxes ? buildGeometry(ix, boxes) : null), [ix, boxes]);
   const full = useMemo(() => parseViewBox(country.outline.viewBox), [country]);
@@ -355,6 +362,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
     }
     const u = unitAt(p);
     const { mode, kind, set } = settings;
+    // No hover on "Old on new map" (kind `town` of `suc`): it would outline the old province.
     const can = mode === 'learn' || (kind === 'find' && set !== 'city') || (kind === 'town' && set === 'nom');
     setHovered(can && u && !ix.cityById[u] ? u : null);
     if (mode === 'learn' && u) tipAt(u, p);
@@ -438,9 +446,9 @@ export function Trainer({ ix, storage, prefs }: Props) {
 
   return (
     <>
-      <Header prefs={prefs} ix={ix} set={settings.set} onSet={(set) => changed({ set }, true)} />
+      <Header prefs={prefs} ix={base} set={settings.set} onSet={(set) => changed({ set }, true)} />
       <ControlBar
-        ix={ix}
+        ix={base}
         settings={settings}
         onMode={(mode) => changed({ mode }, true)}
         onKind={(kind) => changed({ kind }, settings.set === 'riv')}

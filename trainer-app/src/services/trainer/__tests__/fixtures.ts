@@ -1,6 +1,7 @@
 import { france } from '../../../data/france';
 import { germany } from '../../../data/germany';
 import { poland } from '../../../data/poland';
+import { vietnam } from '../../../data/vietnam';
 import { indexCountry, type CountryIndex } from '../../country/countryIndex';
 import { MAX_REPEATS, recordOutcome } from '../../practice/round';
 import { DEFAULT_SETTINGS, type Settings } from '../../practice/settings';
@@ -12,6 +13,7 @@ import { cloneRound, newPracticeRound, type PracticeRound } from '../round';
 export const fr = indexCountry(france, 'en');
 export const pl = indexCountry(poland, 'en');
 export const de = indexCountry(germany, 'en');
+export const vn = indexCountry(vietnam, 'en');
 
 /** Fake department boxes: a 10×10 square around each department's seat, in degrees ×10. */
 export function fakeBoxes(ix: CountryIndex): Record<string, Box> {

@@ -4,6 +4,7 @@ import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
+import { groupAnswers, isGroupSet } from '../../services/trainer/items';
 import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
@@ -69,6 +70,8 @@ export function MapView(props: Props) {
   const { state, groups, geometry, view, hovered, flash, tip, svgRef, boxRef } = props;
   const { ix, settings, round, z } = state;
   const { set } = settings;
+  /** Answers and hover are whole groups (regions, or successors except "Old on new map"). */
+  const wholeGroups = groupAnswers(settings);
   useLanguage();
   const landRef = useRef<SVGGElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -150,8 +153,8 @@ export function MapView(props: Props) {
   const layers = layersShown(state);
   const flashPaths = useMemo(() => {
     if (!flash || set === 'road' || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
-    return new Set(set === 'reg' ? (ix.regionByKey[flash]?.codes ?? []) : [flash]);
-  }, [flash, ix, set]);
+    return new Set(wholeGroups && ix.regionByKey[flash] ? ix.regionByKey[flash].codes : [flash]);
+  }, [flash, ix, set, wholeGroups]);
 
   // Region labels that would overlap at this zoom: the bigger region (on screen) keeps its
   // spot; the other moves within its own region if it can, else fades out until zooming in
@@ -172,13 +175,13 @@ export function MapView(props: Props) {
   useLayoutEffect(() => {
     // Measuring the drawn labels needs layout; the re-render happens before paint.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (geometry && set === 'reg') measureLabels();
+    if (geometry && isGroupSet(set)) measureLabels();
   }, [geometry, set]);
   useEffect(() => {
     document.fonts?.ready.then(() => measureLabels());
   }, []);
   const regionLabelPlacement = useMemo(() => {
-    if (!geometry || set !== 'reg') return { hidden: new Set<string>(), moved: {} };
+    if (!geometry || !isGroupSet(set)) return { hidden: new Set<string>(), moved: {} };
     const fontSize = 13.5;
     return placeLabels(
       ix.regions.map((r) => {
@@ -350,7 +353,7 @@ export function MapView(props: Props) {
           {groups.map((g, i) => (
             <g
               key={g.region ?? i}
-              className={set === 'reg' && hovered === g.region ? 'reg hov' : 'reg'}
+              className={wholeGroups && hovered === g.region ? 'reg hov' : 'reg'}
               data-r={g.region}
             >
               {g.departments.map((d) => (
@@ -359,7 +362,7 @@ export function MapView(props: Props) {
               {g.departments.map((d) => {
                 const s = geometry ? departmentStyle(state, d.code) : null;
                 const red = flashPaths.has(d.code);
-                const cls = ['dep', s?.out && 'out', s?.pulse && 'pulse', set !== 'reg' && set !== 'road' && hovered === d.code && 'hov'];
+                const cls = ['dep', s?.out && 'out', s?.pulse && 'pulse', !wholeGroups && set !== 'road' && hovered === d.code && 'hov'];
                 return (
                   <path
                     key={d.code}
@@ -368,7 +371,7 @@ export function MapView(props: Props) {
                     d={d.path}
                     style={
                       s
-                        ? { fill: red ? RED : s.fill, stroke: red ? (set === 'reg' ? RED : 'var(--dline)') : s.stroke }
+                        ? { fill: red ? RED : s.fill, stroke: red ? (wholeGroups ? RED : 'var(--dline)') : s.stroke }
                         : undefined
                     }
                   />

@@ -1,5 +1,5 @@
 /* Which labels and dots show, and how. */
-import { codesShown } from './items';
+import { codesShown, isGroupSet, oldOnNew } from './items';
 import { OUTCOME_COLORS, learnPattern } from './mapStyle';
 import type { MapState } from './mapState';
 import { revealed } from './round';
@@ -28,8 +28,12 @@ export function departmentLabel(s: MapState, code: string): string | null {
   return codesShown(ix) ? d.code + ' ' + d.name : d.name;
 }
 
+/**
+ * Region labels (the successors' on the `suc` set): in Learn, once revealed in Practice, and
+ * always for "Old on new map", where reading today's names is the skill (as on Google Maps).
+ */
 export const regionLabelShown = (s: MapState, key: string) =>
-  s.settings.set === 'reg' && (s.settings.mode === 'learn' || shown(s, key));
+  isGroupSet(s.settings.set) && (s.settings.mode === 'learn' || oldOnNew(s.settings) || shown(s, key));
 
 /** The river whose towns learn mode shows. */
 export function learnRiver(s: MapState): string | null {

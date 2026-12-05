@@ -1,5 +1,5 @@
 /* Colours of the map's departments and rivers, and which layers show. */
-import { isZoneSet, zoneOf } from './items';
+import { groupAnswers, isGroupSet, isZoneSet, zoneOf } from './items';
 import type { MapState } from './mapState';
 import { revealed } from './round';
 
@@ -52,13 +52,14 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
   const { set } = settings;
   const region = ix.departmentByCode[code].region;
   const roadLearn = set === 'road' && learn;
-  const inScope = set === 'reg' || roadLearn || settings.scope === 'all' || region === settings.scope;
+  const groups = groupAnswers(settings);
+  const inScope = isGroupSet(set) || roadLearn || settings.scope === 'all' || region === settings.scope;
   let fill: string;
   if (!inScope) fill = 'var(--off)';
   else if (learn && set !== 'city' && set !== 'road') fill = hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
   else fill = 'var(--land)';
   if (!learn && round && set !== 'city' && set !== 'riv' && set !== 'road') {
-    const u = set === 'reg' ? (region ?? code) : code;
+    const u = groups ? (region ?? code) : code;
     if (revealed(round, u)) fill = OUTCOME_COLORS[round.shown[u]];
     if (u === round.current && (settings.kind === 'name' || round.locked)) fill = 'var(--blue)';
   }
@@ -70,8 +71,11 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
     set !== 'city' &&
     set !== 'riv' &&
     set !== 'road' &&
-    (set === 'reg' ? region : code) === round.current;
-  return { fill, stroke: set === 'reg' ? fill : 'var(--dline)', out: !inScope, pulse };
+    (groups ? region : code) === round.current;
+  // Groups hide the borders inside them; Learn on successors keeps the old ones, thin, to show
+  // what each new unit is made of. Practice shows only the new borders, as Google Maps does.
+  const innerHidden = set === 'reg' || (set === 'suc' && !learn);
+  return { fill, stroke: innerHidden ? fill : 'var(--dline)', out: !inScope, pulse };
 }
 
 export interface RiverStyle {

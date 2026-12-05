@@ -8,12 +8,14 @@ import locator from './locator.json';
 import outline from './outline.json';
 import phone from './phone.json';
 import regions from './regions.json';
+import successors from './successors.json';
 import relief from './relief.json';
 
 /*
  * Vietnam, as its 63 provinces were before the 1 July 2025 merger: nearly all imagery, shop-sign
- * addresses, area codes and plate codes resolve to them (RESEARCH.md §0). Each province's card
- * names the province it belongs to since 2025 (`successor`). Province outlines: geoBoundaries
+ * addresses, area codes and plate codes resolve to them (RESEARCH.md §0). The 34 provinces since
+ * 2025 (`successors`, unions of whole old ones) are named on each card and are the `suc` set: the map
+ * players guess on, as Google Maps draws it (§4, docs/specs/successors.md). Province outlines: geoBoundaries
  * (public domain), built by `npm run build:outline -- vietnam`. Town coordinates: GeoNames
  * (CC BY 4.0). The eight traditional regions are an Area filter only (§4). Area codes: ten zones
  * by the digit after 02, the province's last digit as a local prefix (§5).
@@ -22,11 +24,12 @@ import relief from './relief.json';
 export const vietnam: Country = {
   id: 'vietnam',
   name: 'Vietnam',
-  sets: ['dep', 'city', 'tel'],
+  sets: ['dep', 'suc', 'city', 'tel'],
   departmentCodes: 'hidden',
   projectionRefLat: outline.refLat,
   outline: { viewBox: outline.viewBox, locations: outline.locations, affine: outline.affine },
   regions: regions as Region[],
+  successors: successors as Region[],
   departments: departments as Department[],
   cities: cities as City[],
   phone: phone as PhoneData,

@@ -1,5 +1,5 @@
 import { t } from '../../i18n';
-import { pool, setLabel } from '../../services/trainer/items';
+import { isGroupSet, pool, setLabel } from '../../services/trainer/items';
 import { TipsCard } from './common';
 import { LearnInfo } from './InfoCard';
 import { ProgressFor } from './ProgressFor';
@@ -10,7 +10,7 @@ export function LearnPrompt(p: PanelProps) {
   const { ix, settings } = p;
   const { set } = settings;
   const heading =
-    set !== 'reg' && settings.scope !== 'all'
+    !isGroupSet(set) && settings.scope !== 'all'
       ? t('learn.inScope', { set: setLabel(ix, set), area: ix.regionByKey[settings.scope].name })
       : setLabel(ix, set);
   const n = pool(ix, settings, p.placed).length;

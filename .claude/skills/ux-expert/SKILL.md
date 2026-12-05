@@ -68,6 +68,10 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
   - Area filter only: no `reg` button, but the filter and region hues stay.
   - A saved Area that no longer exists falls back to the whole country.
   - Check both shapes at 390 px: without the filter the control bar is one control shorter.
+- **Successors** (`docs/specs/successors.md`): the `suc` set looks like Google Maps after a reform.
+  Learn fills each new unit in one hue, with thick new borders, thin old ones and the new names.
+  Practice shows only the new borders. Names are hidden for find and name-it, and shown for "Old on
+  new map", where reading them is the skill.
 - **Roads** (`docs/specs/roads.md`): a study set. Class 1 shows shields from the full view and
   deeper classes fade in by zoom.
   - Find is pattern search: only the target and 3–5 decoys lose their shields.

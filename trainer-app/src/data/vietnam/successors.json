@@ -1,0 +1,337 @@
+[
+  {
+    "key": "vn-cao-bang",
+    "name": "Cao Bằng",
+    "capital": "Cao Bằng",
+    "hue": 0,
+    "codes": [
+      "04"
+    ]
+  },
+  {
+    "key": "vn-lai-chau",
+    "name": "Lai Châu",
+    "capital": "Lai Châu",
+    "hue": 30,
+    "codes": [
+      "01"
+    ]
+  },
+  {
+    "key": "vn-tuyen-quang",
+    "name": "Tuyên Quang",
+    "capital": "Tuyên Quang",
+    "hue": 75,
+    "codes": [
+      "03",
+      "07"
+    ]
+  },
+  {
+    "key": "vn-lao-cai",
+    "name": "Lào Cai",
+    "capital": "Yên Bái",
+    "hue": 150,
+    "codes": [
+      "02",
+      "06"
+    ]
+  },
+  {
+    "key": "vn-thai-nguyen",
+    "name": "Thái Nguyên",
+    "capital": "Thái Nguyên",
+    "hue": 180,
+    "codes": [
+      "53",
+      "69"
+    ]
+  },
+  {
+    "key": "vn-lang-son",
+    "name": "Lạng Sơn",
+    "capital": "Lạng Sơn",
+    "hue": 105,
+    "codes": [
+      "09"
+    ]
+  },
+  {
+    "key": "vn-dien-bien",
+    "name": "Điện Biên",
+    "capital": "Điện Biên Phủ",
+    "hue": 210,
+    "codes": [
+      "71"
+    ]
+  },
+  {
+    "key": "vn-son-la",
+    "name": "Sơn La",
+    "capital": "Sơn La",
+    "hue": 285,
+    "codes": [
+      "05"
+    ]
+  },
+  {
+    "key": "vn-bac-ninh",
+    "name": "Bắc Ninh",
+    "capital": "Bắc Giang",
+    "hue": 255,
+    "codes": [
+      "54",
+      "56"
+    ]
+  },
+  {
+    "key": "vn-phu-tho",
+    "name": "Phú Thọ",
+    "capital": "Việt Trì",
+    "hue": 0,
+    "codes": [
+      "14",
+      "68",
+      "70"
+    ]
+  },
+  {
+    "key": "vn-ha-noi",
+    "name": "Hà Nội",
+    "capital": "Hà Nội",
+    "hue": 75,
+    "codes": [
+      "HN"
+    ]
+  },
+  {
+    "key": "vn-quang-ninh",
+    "name": "Quảng Ninh",
+    "capital": "Hạ Long",
+    "hue": 330,
+    "codes": [
+      "13"
+    ]
+  },
+  {
+    "key": "vn-hai-phong",
+    "name": "Hải Phòng",
+    "capital": "Hải Phòng",
+    "hue": 45,
+    "codes": [
+      "61",
+      "HP"
+    ]
+  },
+  {
+    "key": "vn-hung-yen",
+    "name": "Hưng Yên",
+    "capital": "Hưng Yên",
+    "hue": 150,
+    "codes": [
+      "20",
+      "66"
+    ]
+  },
+  {
+    "key": "vn-ninh-binh",
+    "name": "Ninh Bình",
+    "capital": "Ninh Bình",
+    "hue": 225,
+    "codes": [
+      "18",
+      "63",
+      "67"
+    ]
+  },
+  {
+    "key": "vn-thanh-hoa",
+    "name": "Thanh Hóa",
+    "capital": "Thanh Hóa",
+    "hue": 105,
+    "codes": [
+      "21"
+    ]
+  },
+  {
+    "key": "vn-nghe-an",
+    "name": "Nghệ An",
+    "capital": "Vinh",
+    "hue": 180,
+    "codes": [
+      "22"
+    ]
+  },
+  {
+    "key": "vn-ha-tinh",
+    "name": "Hà Tĩnh",
+    "capital": "Hà Tĩnh",
+    "hue": 255,
+    "codes": [
+      "23"
+    ]
+  },
+  {
+    "key": "vn-quang-tri",
+    "name": "Quảng Trị",
+    "capital": "Đồng Hới",
+    "hue": 330,
+    "codes": [
+      "24",
+      "25"
+    ]
+  },
+  {
+    "key": "vn-hue",
+    "name": "Huế",
+    "capital": "Huế",
+    "hue": 45,
+    "codes": [
+      "26"
+    ]
+  },
+  {
+    "key": "vn-da-nang",
+    "name": "Đà Nẵng",
+    "capital": "Đà Nẵng",
+    "hue": 285,
+    "codes": [
+      "27",
+      "DN"
+    ]
+  },
+  {
+    "key": "vn-quang-ngai",
+    "name": "Quảng Ngãi",
+    "capital": "Quảng Ngãi",
+    "hue": 0,
+    "codes": [
+      "28",
+      "29"
+    ]
+  },
+  {
+    "key": "vn-gia-lai",
+    "name": "Gia Lai",
+    "capital": "Quy Nhơn",
+    "hue": 75,
+    "codes": [
+      "30",
+      "31"
+    ]
+  },
+  {
+    "key": "vn-dak-lak",
+    "name": "Đắk Lắk",
+    "capital": "Buôn Ma Thuột",
+    "hue": 150,
+    "codes": [
+      "32",
+      "33"
+    ]
+  },
+  {
+    "key": "vn-khanh-hoa",
+    "name": "Khánh Hòa",
+    "capital": "Nha Trang",
+    "hue": 225,
+    "codes": [
+      "34",
+      "36"
+    ]
+  },
+  {
+    "key": "vn-lam-dong",
+    "name": "Lâm Đồng",
+    "capital": "Đà Lạt",
+    "hue": 300,
+    "codes": [
+      "35",
+      "40",
+      "72"
+    ]
+  },
+  {
+    "key": "vn-dong-nai",
+    "name": "Đồng Nai",
+    "capital": "Biên Hòa",
+    "hue": 105,
+    "codes": [
+      "39",
+      "58"
+    ]
+  },
+  {
+    "key": "vn-tay-ninh",
+    "name": "Tây Ninh",
+    "capital": "Tân An",
+    "hue": 180,
+    "codes": [
+      "37",
+      "41"
+    ]
+  },
+  {
+    "key": "vn-tp-ho-chi-minh",
+    "name": "TP Hồ Chí Minh",
+    "capital": "TP Hồ Chí Minh",
+    "hue": 30,
+    "codes": [
+      "43",
+      "57",
+      "SG"
+    ]
+  },
+  {
+    "key": "vn-dong-thap",
+    "name": "Đồng Tháp",
+    "capital": "Mỹ Tho",
+    "hue": 255,
+    "codes": [
+      "45",
+      "46"
+    ]
+  },
+  {
+    "key": "vn-an-giang",
+    "name": "An Giang",
+    "capital": "Rạch Giá",
+    "hue": 330,
+    "codes": [
+      "44",
+      "47"
+    ]
+  },
+  {
+    "key": "vn-vinh-long",
+    "name": "Vĩnh Long",
+    "capital": "Vĩnh Long",
+    "hue": 0,
+    "codes": [
+      "49",
+      "50",
+      "51"
+    ]
+  },
+  {
+    "key": "vn-can-tho",
+    "name": "Cần Thơ",
+    "capital": "Cần Thơ",
+    "hue": 75,
+    "codes": [
+      "52",
+      "73",
+      "CT"
+    ]
+  },
+  {
+    "key": "vn-ca-mau",
+    "name": "Cà Mau",
+    "capital": "Cà Mau",
+    "hue": 150,
+    "codes": [
+      "55",
+      "59"
+    ]
+  }
+]

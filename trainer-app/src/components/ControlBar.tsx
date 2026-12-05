@@ -67,7 +67,7 @@ export function ControlBar({ ix, settings, onMode, onKind, onFilter }: Props) {
         options={KINDS.map((k) => ({
           value: k,
           label: kindLabel(set, k),
-          hidden: (k === 'town' && set !== 'riv' && set !== 'nom') || (k === 'dot' && set !== 'city'),
+          hidden: (k === 'town' && set !== 'riv' && set !== 'nom' && set !== 'suc') || (k === 'dot' && set !== 'city'),
         }))}
         value={kind}
         onChange={onKind}
