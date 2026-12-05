@@ -218,13 +218,16 @@ async function checkRoadPractice(page: Page, country: Country, kind: string, lab
   // A wrong road: a decoy's blank shield when there is one (a framed view leaves most roads off
   // screen), else the i-th other drawn road whose middle is on the map.
   const miss = async (target: Road | undefined, i: number): Promise<boolean> => {
-    const decoy = page.locator(`#rds .sh.blank:not([data-road="${target?.id}"])`).first();
-    const at = (await decoy.count()) ? await decoy.boundingBox() : null;
-    if (at) {
+    const box = await page.locator('#map').boundingBox();
+    // Shields are pinned to the roads, so a decoy may wear some off screen: take one on the map.
+    const decoys = await page.locator(`#rds .sh.blank:not([data-road="${target?.id}"])`).all();
+    for (const decoy of decoys) {
+      const at = await decoy.boundingBox();
+      if (!at || !box || at.x < box.x || at.y < box.y || at.x + at.width > box.x + box.width || at.y + at.height > box.y + box.height)
+        continue;
       await click(at.x + at.width / 2, at.y + at.height / 2);
       return true;
     }
-    const box = await page.locator('#map').boundingBox();
     const others: string[] = [];
     for (const id of await page.evaluate<string[]>(DRAWN_ROADS_SCRIPT)) {
       if (id === target?.id) continue;

@@ -12,6 +12,7 @@ import { roadViewState } from '../../services/trainer/roadView';
 import { newPracticeRound, type PracticeRound } from '../../services/trainer/round';
 import { LanguageProvider } from '../../state/LanguageContext';
 import { MapView } from '../map/MapView';
+import { RoadShields } from '../map/RoadLayer';
 
 const ix = indexCountry(germany, 'en');
 const groups = landGroups(germany);
@@ -140,6 +141,25 @@ describe('MapView: roads', () => {
     const sh = container.querySelector('.sh.blank[data-road="a7"]');
     expect(sh).not.toBeNull();
     expect(sh!.textContent).toBe('A ?');
+  });
+
+  it('keeps a shield\'s element when it is placed again, so a new spot moves it rather than rebuilding it', () => {
+    const settings = { ...DEFAULT_SETTINGS, set: 'road' as const };
+    const state = { ix, settings, round: null, selected: null, z: 1 };
+    const roadView = roadViewState(geometry.projection, full, full, size);
+    const shields = (marks: RoadShieldMark[]) => (
+      <svg>
+        <RoadShields marks={marks} state={state} geometry={geometry} roadView={roadView} flash={null} />
+      </svg>
+    );
+    const { container, rerender } = render(shields([mark('a7', [100, 100]), mark('a7', [300, 100])]));
+    const before = [...container.querySelectorAll('.sh')];
+    rerender(shields([mark('a7', [120, 140]), mark('a7', [320, 140])]));
+    const after = [...container.querySelectorAll('.sh')];
+    expect(after).toHaveLength(2);
+    expect(after[0]).toBe(before[0]);
+    expect(after[1]).toBe(before[1]);
+    expect(after[0].getAttribute('transform')).toContain('translate(120 140)');
   });
 
   it('hides the shields with the labels switched off', async () => {
