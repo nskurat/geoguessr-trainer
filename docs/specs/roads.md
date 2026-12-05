@@ -108,18 +108,24 @@ Thresholds are in **visible map width in km** (from the projection), so they mea
 on every country and screen; a class is drawn when the view is narrower than its threshold
 *and*, for classes 2 and 3, zoomed at least 1.3× past the full country view. **Class 1 is
 always drawn, with shields at the full view** (fewer, by the placement rule below), because
-pattern search needs the trunk network in sight:
+pattern search needs the trunk network in sight. **A class is drawn and labelled at the same
+threshold** (issue #40: a drawn-but-unlabelled band made every regional road look like a
+find decoy):
 
-| Class | Meaning (per country data) | Drawn when view width ≤ | Shields when ≤ |
-|---|---|---|---|
-| 1 | Trunk: A1–A9, French Paris radials, PE-1/3/5 | always | always (placement-limited) |
-| 2 | Regional: two-digit A, Peru transversals | 300 km | 200 km |
-| 3 | Minor (later): B roads, French N | 120 km | 80 km |
+| Class | Meaning (per country data) | Drawn and shielded when view width ≤ |
+|---|---|---|
+| 1 | Trunk: A1–A9, French Paris radials, PE-1/3/5 | always (placement-limited) |
+| 2 | Regional: two-digit A, Peru transversals | 220 km |
+| 3 | Minor (later): B roads, French N | 100 km |
 
-Reachability: today the map zooms in to at most the full width ÷ 14 (`zoomAround` in
-`services/trainer/view.ts`), which is ≈ 80 km for Peru and would leave class-3 shields out of reach. The
-Roads set raises that cap to the full width ÷ 28, and every threshold is clamped to at least
-1.5× the narrowest reachable view, so each class and its shields can always be reached.
+220 km is where the shield budget covers the class-2 roads on screen at 390 px (measured in
+the issue #40 test; re-check with the smoke shots when a country is added).
+
+Reachability: the Roads set zooms in to the full width ÷ `roadZoomCap`: deep enough to reach
+the deepest offered class's threshold ÷ 1.5, never shallower than the map's usual ÷ 14
+(Germany, classes 1–2: ÷ 14 ≈ 80 km). Every threshold is clamped to at least 1.5× the
+narrowest reachable view, so each class and its shields can always be reached. (Was a fixed
+÷ 28, which on Germany zoomed to one road on screen.)
 
 At the full view the card says "Zoom in for regional roads" next to the zoom buttons' hint;
 class 1 is visible from the start. A class fades in over
@@ -135,9 +141,15 @@ modelled on the real sign colours, which are themselves the recognition cue (§1
 rounded rectangle with the number (`A 7`, `PE-1N`) in Archivo bold 11 px (10 px on phones).
 The shield colour is a generic style named in data (`blue`, `red`, `yellow`, `green`,
 `white`), never a country in code. Placement: along the line, one shield per ≥ 220 px of
-on-screen length (≥ 160 px on phones), at most 12 on screen (8 on phones), placed by
-priority (selected road > class 1 > class 2) and dropped when they would overlap a tier-1
-city label or another shield. Towns on the selected road are drawn as river towns are.
+on-screen length (≥ 160 px on phones), at most 20 on screen (10 on phones), placed by
+priority (selected or asked road > class 1 > class 2). **Coverage first:** every road on
+screen gets one shield before any road gets a second, and a road's first shield tries spots
+along its whole visible length (middle first) before it gives up; a shield is dropped only
+when every spot would overlap a tier-1 city dot or name or another shield. Towns on the
+selected road are drawn as river towns are.
+
+Lines and borders: in the Roads set the department borders are drawn dashed, so a border
+never reads as a road; roads keep at least 3:1 against `--land` in both themes.
 
 ### Interaction
 
@@ -163,6 +175,9 @@ city label or another shield. Towns on the selected road are drawn as river town
   revisit after the pilot, not a pilot item.
 - The Area filter is hidden for Roads in Learn (roads cross areas); the `labels` setting
   `off` hides shields, `auto` follows the table above.
+- **Double tap or double click zooms in** (×0.5 at the point) on every map, and never
+  answers: the first tap acts at once (never delayed), a second tap within 300 ms and 24 px
+  of it is swallowed and zooms instead (issue #40: two quick taps used to spend two tries).
 
 ### Performance
 
@@ -247,17 +262,41 @@ exercise on a labelled network**: the trunk roads are visible with their numbers
 player locates the target from its neighbours and the rule. It is not a memory test of
 where a line runs on a blank map.
 
-### Find: "Find the A 7"
+### Find: "Find the A 7" — near, then which (owner decision 11, issue #40)
+
+The issue #40 test (`docs/ux/roads-practice-test.md`) found that 55 of Germany's 64 roads
+are class 2, not drawn at the start view: every question needed 3–5 blind zoom actions, the
+view reset after each, and the region read — the first thing a two-digit number tells a
+player — was never graded. So a class-2 find is two taps, each one a read a player makes
+on Street View: **where roughly** (the band), then **which road** (the neighbours).
 
 1. The prompt shows the target as a shield (`A 7`), no endpoints. The map starts at the
-   full country view (or the Area scope) with the network drawn as in Learn (§2): class 1
-   at once, deeper classes as the player zooms, **with shields on the other roads**.
-   **Unlabelled:** the target and 3–5 **decoys**, chosen like the name kind's distractors
-   (same class, nearby or parallel, same-band numbers), so the target can't be found by
-   elimination ("the only road without a shield"). Decoys and target are drawn exactly
-   alike. Practice hides the Road picker and clears the Learn selection; only the Road
-   class and Area filters remain, and the hover tooltip is off.
-2. The player pans and zooms. A tap counts only when it is **within the screen tolerance
+   full country view (or the Area scope) with the network drawn as in Learn (§2), **with
+   shields on the other roads**. Each question sets its own view; the player's zoom from
+   the previous question does not carry over.
+2. **Step 1, near** ("Tap roughly where it runs"), only while the target's class is not
+   drawn at the view. A tap is right when it is **within 60 km of the target's course**
+   (the ~50 km a player needs from a sign; country-agnostic, safe at borders and city
+   states). Right: "Close enough. Now tap the road." and the map frames step 2. Wrong:
+   "About 140 km off." plus the road's numbering rule, and it costs a try. After a second
+   miss the hint comes (item 6) and step 2 starts anyway, framed on the Länder the road
+   crosses. **Skipped** whenever the target's class is already drawn at the start view
+   (class 1 at the full view, class 2 inside a small Area). **Free zoom stays:** a player
+   who zooms in until the target is drawn and taps it answers both steps at once.
+3. **Step 2, which road.** The map frames ≈ 180 km (desktop) / 150 km (phone, map ≤ 600 px
+   wide) **centred on the step-1 tap**, shifted only as far as needed to keep the target's
+   nearest point inside the inner 70 % of the frame and clear of the zoom buttons
+   (`roadFrame`). Centring on the tap, not the target, keeps "the middle road" from being
+   the answer. Class-2 shields are on at that width.
+   **Candidates:** the target and 3–5 **decoys**, chosen like the name kind's distractors
+   (same class, nearby or parallel, same-band numbers), wear a **blank shield** ("A ?") in
+   the network colour instead of their number; every other road wears its number. A blank
+   shield is a 40 px answer target (a tap within 20 px of its centre answers for its
+   road), so a finger never has to hit a thin line between parallel roads; taps on the
+   lines still work as below. A bare road (one the shield budget left out) means nothing.
+   Practice hides the Road picker and clears the Learn selection; only the Road class and
+   Area filters remain, and the hover tooltip is off.
+4. A line tap counts only when it is **within the screen tolerance
    of a visible road**: 12 px for a mouse, 20 px for a coarse pointer (a 40 px band, the
    tap-target minimum). The road **nearest** to the tap point is the answer. Only where the
    target is within 3 px of that nearest distance (a shared, concurrent section or the very
@@ -268,30 +307,46 @@ where a line runs on a blank map.
    the two it is. The prompt always uses the primary `ref`, and a road that shares a stretch
    with the target is never one of its decoys. A missing shared section shows up as a gap
    in the build:roads report.
-3. **Neutral taps** cost no attempt: a tap with no road in tolerance ("Tap on a road"), or
-   a tap while the target's class is not yet drawn ("Zoom in — roads appear as you zoom").
-   A drag or pinch never answers.
-4. **Wrong road:** the tapped road flashes `--red` for 650 ms with its own shield and the
-   line "That's the A 5", so a miss still teaches. Three attempts, as today.
-5. **Hint after the second miss: the pattern, not the place.** The prompt states the rule
+   In step 1, a tap on no line is graded by its distance even after the player zoomed in
+   far enough to draw the target; a tap on a drawn road answers as below.
+   **Neutral taps** cost no attempt: a tap with no road in tolerance ("Tap on a road"), or,
+   in step 2 after the player zoomed out past the target's class, "Zoom in: roads appear as
+   you zoom". A nudge clears as soon as the state it describes ends. A drag, pinch or the
+   second tap of a double tap never answers.
+5. **Wrong road:** the tapped road flashes `--red` for 650 ms with its own shield and the
+   line "That's the A 5", so a miss still teaches. Three attempts **across both steps**.
+6. **Hint after the second miss: the pattern, not the place.** The prompt states the rule
    and the neighbours from data, e.g. "Odd numbers run north–south; the A 7 lies between the
-   A 5 and the A 9", and the two neighbour roads pulse once in `--hl`. Only for a road with
-   no usable rule (e.g. a Peru transversal) does the hint fall back to the regions it
-   crosses. Then up to two of its other numbers ("the A 7 — also the E 45, E 43"), never a
-   former one. No hint after the first miss (the wrong road's number is already information).
-6. **After the third miss:** the map zooms to the target, which blinks with its shields;
-   the player taps it (or presses Enter / "Next") to continue — the existing reveal rule.
-7. Outcome: 0 right first try, 1 second, 2 third, 3 revealed — the existing `Outcome`, so
+   A 5 and the A 9", and the two neighbour roads get a dashed `--blue` halo (never a
+   red-family colour, which reads as "wrong"; static under `prefers-reduced-motion`). Only
+   for a road with no usable rule (e.g. a Peru transversal) does the hint fall back to the
+   regions it crosses. Then up to two of its other numbers ("the A 7 — also the E 45,
+   E 43"), never a former one. No hint after the first miss (the wrong road's number, or the
+   distance and rule of a near miss, is already information). Once the hint shows the rule,
+   a far miss's line gives only the distance, so the rule is not printed twice.
+7. **After the third miss:** the map frames the target (step-2 width, centred on it) with
+   its neighbours' shields; the target and the decoys show their numbers again (the player
+   sees what they confused it with); only the target blinks in `--road-sel` (the hint halo
+   goes); the player taps it (or presses Enter / "Next") to continue — the existing reveal rule.
+8. Outcome: 0 right first try, 1 second, 2 third, 3 revealed — the existing `Outcome`, so
    scoring, round summary and Leitner boxes are unchanged. Auto-advance timings as today.
-8. **Speed is shown, not graded** in the pilot: the time to the right tap appears in the
+   A step change is not a new question: no re-scroll, the time runs on.
+9. **Feedback never moves the map.** On phones the prompt sits above the map; when its
+   feedback or hint grows, the page scrolls by the same amount so the map stays under the
+   finger (all practice sets). Rejected: a strip over the map (covers step-2 candidates) and
+   a reserved prompt height (wastes a third of the phone screen at the start).
+10. **Speed is shown, not graded** in the pilot: the time to the right tap appears in the
    feedback ("Found in 4 s") and the round summary gives the median, so the player can see
    the scan getting faster. Whether a slow first-try find should count as outcome 1 is left
    for after the pilot (a pure-service change in `scoring`, with rng/time injected).
 
 ### Name: "Which road is this?"
 
-The map zooms to the highlighted road (drawn in `--road-sel`, others faint and unlabelled)
-and offers four or five numbers. Distractors are **genuinely confusable**: same class and
+The map frames the highlighted road (drawn in `--road-sel`) at ≈ 200 km (170 km on phones),
+centred on it, with **the other roads' shields on** so the player reads it from its
+neighbours, as on Street View. Only the asked road and the roads of the other options are
+bare, else elimination would give the answer (issue #40: a bare squiggle with every
+neighbour unlabelled tested shape memory, not the pattern). It offers four or five numbers. Distractors are **genuinely confusable**: same class and
 nearby (shares a region or runs parallel within ~100 km), plus a same-band number (A 45 for
 A 44; PE-28A for PE-26), never random. Keys 1–5 pick, as today; the reveal shows the right
 shield on the road. This is also the accessible kind (below).
@@ -713,3 +768,8 @@ attempts and hint.
     - a tap on a shared stretch counts for the target;
     - the pilot shows E numbers only in the info card, with no secondary shields on the
       map (§2, §3, §4).
+11. **Find is "near, then which"** (owner, 2026-12-05, issue #40, direction A′ of
+    `docs/ux/roads-practice-test.md`): step 1 a tap within 60 km of the course, step 2 the
+    road among blank-shielded candidates in a frame centred on the tap; one threshold per
+    class for lines and shields; coverage-first shields; double tap zooms; feedback never
+    moves the map; name shows the neighbours' shields (§2, §3).
