@@ -42,6 +42,7 @@ const DIST = resolve('dist');
 const KINDS: Record<StudySet, string[]> = {
   reg: ['find', 'name'],
   dep: ['find', 'name'],
+  suc: ['find', 'name', 'town'],
   city: ['find', 'name', 'dot'],
   riv: ['find', 'name', 'town'],
   tel: ['find', 'name'],

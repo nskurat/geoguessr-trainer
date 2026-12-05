@@ -3,6 +3,7 @@
  *
  * Item ids, by study set:
  *   reg  region key ("BRE")        dep  department code ("29")
+ *   suc  successor key ("vn-dong-thap"); department codes for "old on new map" questions
  *   city "c<n>"                     riv  river "r<n>"; river towns "t<n>"
  *   nom  pattern "p<n>"; towns "n<n>"
  *   road road id ("a7")
@@ -29,6 +30,16 @@ export function kindLabel(set: StudySet, kind: QuestionKind): string {
   const specific = `kind.${set}.${kind}`;
   return t((specific in en ? specific : `kind.${kind}`) as MessageKey);
 }
+
+/** Regions and successors: the set's units are groups of departments (`successorView` for `suc`). */
+export const isGroupSet = (set: StudySet) => set === 'reg' || set === 'suc';
+
+/** "Old on new map": a department named, tapped on the map of the successors (kind `town` of `suc`). */
+export const oldOnNew = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) =>
+  s.set === 'suc' && s.mode === 'practice' && s.kind === 'town';
+
+/** Whether the answers and highlights are groups of departments, not departments. */
+export const groupAnswers = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) => isGroupSet(s.set) && !oldOnNew(s);
 
 /** Phone zones and place-name patterns: questions are about areas made of departments. */
 export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom';
@@ -145,7 +156,8 @@ export const placedDepartments = (ix: CountryIndex, placed: ReadonlySet<string>)
 /** Every item of the current set and filters. */
 export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<string>): string[] {
   const { set, mode, kind } = settings;
-  if (set === 'reg') return ix.regions.map((r) => r.key);
+  if (oldOnNew(settings)) return placedDepartments(ix, placed).map((d) => d.code);
+  if (isGroupSet(set)) return ix.regions.map((r) => r.key);
   if (set === 'tel') {
     if (mode === 'learn') return ix.phoneZones.map((z) => z.zone);
     return kind === 'name'
@@ -188,7 +200,7 @@ export function roadsOf(ix: CountryIndex, s: Pick<Settings, 'mode' | 'roadClass'
 
 /** The departments of the Area filter, or null for the whole country (and sets it does not apply to). */
 export const scopeCodes = (ix: CountryIndex, s: Settings): string[] | null =>
-  s.scope === 'all' || s.set === 'reg' || s.set === 'riv' || isZoneSet(s.set) || (s.set === 'road' && s.mode === 'learn')
+  s.scope === 'all' || isGroupSet(s.set) || s.set === 'riv' || isZoneSet(s.set) || (s.set === 'road' && s.mode === 'learn')
     ? null
     : ix.regionByKey[s.scope].codes;
 
@@ -197,7 +209,7 @@ export const scopeCodes = (ix: CountryIndex, s: Settings): string[] | null =>
  * Roads cross areas, so Learn shows the whole network and only Practice has the filter.
  */
 export const areaFilterShown = (ix: CountryIndex, set: StudySet, mode: Mode = 'practice') =>
-  ix.regions.length > 0 && !(set === 'reg' || set === 'riv' || isZoneSet(set) || (set === 'road' && mode === 'learn'));
+  ix.regions.length > 0 && !(isGroupSet(set) || set === 'riv' || isZoneSet(set) || (set === 'road' && mode === 'learn'));
 
 /** Whether the Road class filter applies: Practice on a Roads set with more than one class. */
 export const roadClassShown = (ix: CountryIndex, set: StudySet, mode: Mode) =>
@@ -217,8 +229,8 @@ export function unitFromHit(ix: CountryIndex, settings: Settings, hit: MapHit): 
   if (set === 'riv') return hit.river ?? null;
   const code = hit.department;
   if (!code) return null;
-  if (isZoneSet(set)) return code;
-  if (set === 'reg') return ix.departmentByCode[code].region ?? null;
+  if (isZoneSet(set) || oldOnNew(settings)) return code;
+  if (isGroupSet(set)) return ix.departmentByCode[code].region ?? null;
   if (set === 'dep') {
     if (settings.scope !== 'all' && ix.departmentByCode[code].region !== settings.scope) return null;
     return code;

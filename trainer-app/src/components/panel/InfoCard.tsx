@@ -88,9 +88,9 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
             {plateLabel + ' '}<b>{d.plate}</b>
           </p>
         )}
-        {successorLabel && d.successor && (
+        {successorLabel && ix.successorOf[d.code] && (
           <p>
-            {successorLabel + ' '}<b>{d.successor}</b>
+            {successorLabel + ' '}<b>{ix.successorByKey[ix.successorOf[d.code]].name}</b>
           </p>
         )}
         {cities.length > 0 && <HtmlP k="info.citiesHere" params={{ cities: cities.map((c) => c.name).join(', ') }} />}

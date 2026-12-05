@@ -36,8 +36,6 @@ export interface Department {
   lon: number;
   /** What its licence plates show (France: the code at the right; Peru: none verified). */
   plate?: string;
-  /** The unit it belongs to since a later reform (Vietnam: its province since 2025); shown on the info card, never quizzed. */
-  successor?: string;
 }
 
 export interface City {
@@ -339,8 +337,10 @@ export interface CountryCopy {
   seatLabel: string;
   /** Label before `Department.plate`, e.g. "Plates end in". */
   plateLabel?: string;
-  /** Label before `Department.successor`, e.g. "Since July 2025, part of". */
+  /** Label before a department's unit in `Country.successors` on its card, e.g. "Since July 2025, part of". */
   successorLabel?: string;
+  /** The units after the reform ("Province (since 2025)"); required exactly when the country has successors. */
+  successorTerm?: Term;
   /** Under a department code asked by number; defaults to "<Term> number" (`sub.codeNumber`). */
   codeLabel?: string;
   /** Label of the "whole country" option of the Area filter (the only scope without regions). */
@@ -379,6 +379,12 @@ export interface Country {
    * otherwise it is an Area filter only.
    */
   regions?: Region[];
+  /**
+   * The units after a later reform, each a whole set of departments (Vietnam: the 34 provinces
+   * since 2025, as Google Maps draws them). Named on department cards; a study set when `sets`
+   * includes `suc` (docs/specs/successors.md).
+   */
+  successors?: Region[];
   departments: Department[];
   cities: City[];
   phone: PhoneData;

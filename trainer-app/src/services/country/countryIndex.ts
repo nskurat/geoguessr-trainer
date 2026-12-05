@@ -43,6 +43,11 @@ export interface CountryIndex {
   /** Empty when the country has no top-level grouping. */
   regions: Region[];
   regionByKey: Record<string, Region>;
+  /** The units after a reform (`Country.successors`); empty without. */
+  successors: Region[];
+  successorByKey: Record<string, Region>;
+  /** Department code → key of its successor. */
+  successorOf: Record<string, string>;
   departments: IndexedDepartment[];
   departmentByCode: Record<string, IndexedDepartment>;
   cities: IndexedCity[];
@@ -117,6 +122,9 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
+  const successors = country.successors ?? [];
+  const successorOf: Record<string, string> = {};
+  for (const r of successors) for (const code of r.codes) successorOf[code] = r.key;
 
   const departments = country.departments.map((d): IndexedDepartment => {
     if (!regions.length) return { ...d };
@@ -163,6 +171,9 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     copy: country.copy[lang],
     regions,
     regionByKey: byKey(regions, (r) => r.key),
+    successors,
+    successorByKey: byKey(successors, (r) => r.key),
+    successorOf,
     departments,
     departmentByCode,
     cities,
@@ -187,4 +198,32 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     roadTowns,
     roadTownById,
   };
+}
+
+const views = new WeakMap<CountryIndex, CountryIndex>();
+
+/**
+ * The index with the successors as its regions, for the `suc` set: the departments and cities
+ * are grouped by their unit after the reform, and the region term is the successor term, so the
+ * `reg` code paths (map groups, borders, labels, card, questions) serve it unchanged. The Area
+ * filter and the settings keep the real index. Memoized per index.
+ */
+export function successorView(ix: CountryIndex): CountryIndex {
+  const cached = views.get(ix);
+  if (cached) return cached;
+  const departments = ix.departments.map((d) => ({ ...d, region: ix.successorOf[d.code] }));
+  const departmentByCode = byKey(departments, (d) => d.code);
+  const cities = ix.cities.map((c) => ({ ...c, region: ix.successorOf[c.code] }));
+  const view: CountryIndex = {
+    ...ix,
+    copy: { ...ix.copy, regionTerm: ix.copy.successorTerm, successorLabel: undefined },
+    regions: ix.successors,
+    regionByKey: ix.successorByKey,
+    departments,
+    departmentByCode,
+    cities,
+    cityById: byKey(cities, (c) => c.id),
+  };
+  views.set(ix, view);
+  return view;
 }

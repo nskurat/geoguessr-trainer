@@ -266,35 +266,61 @@ describe('validateCountry on missing translations', () => {
     expect(errorsOf((c) => (c.locator!.viewBox = '640 480')).some((e) => e.startsWith('locator[0].viewBox'))).toBe(true);
   });
 
-  it('accepts a successor with its label in every language', () => {
-    const c = clone();
-    c.departments[0].successor = 'Lâm Đồng';
-    for (const lang of ['en', 'be', 'ru'] as const) c.copy[lang].successorLabel = 'Since 2025, part of';
-    const { errors, warnings } = validateCountry(c);
+  /** France with one successor unit made of all its departments, labelled in every language. */
+  const withSuccessors = (c = clone()) => {
+    c.successors = [{ key: 's-all', name: 'Lâm Đồng', capital: 'Đà Lạt', hue: 0, codes: c.departments.map((d) => d.code) }];
+    for (const lang of ['en', 'be', 'ru'] as const) {
+      c.copy[lang].successorLabel = 'Since 2025, part of';
+      c.copy[lang].successorTerm = { one: 'Province (since 2025)', many: 'Provinces (since 2025)' };
+    }
+    return c;
+  };
+
+  it('accepts successors with their label and term in every language', () => {
+    const { errors, warnings } = validateCountry(withSuccessors());
     expect(errors).toEqual([]);
     expect(warnings.filter((w) => w.includes('successor'))).toEqual([]);
   });
 
-  it('warns about a successor label when no department has a successor', () => {
+  it('flags a successor label or term without successors, or missing in one language', () => {
     const c = clone();
-    for (const lang of ['en', 'be', 'ru'] as const) c.copy[lang].successorLabel = 'Since 2025, part of';
-    expect(validateCountry(c).warnings).toContain('copy.en.successorLabel is set but no department has a successor');
-  });
-
-  it('flags a successor label present in one language only', () => {
-    const c = clone();
-    c.departments[0].successor = 'Lâm Đồng';
     c.copy.en.successorLabel = 'Since 2025, part of';
-    c.copy.ru.successorLabel = 'С 2025 в составе';
-    expect(validateCountry(c).errors).toContain(
-      'copy.be.successorLabel must be set exactly when copy.en.successorLabel is',
-    );
+    expect(validateCountry(c).errors).toContain('copy.en.successorLabel is set but the country has no successors');
+    const d = withSuccessors();
+    delete d.copy.be.successorTerm;
+    expect(validateCountry(d).errors).toContain('copy.be.successorTerm is required when the country has successors');
   });
 
-  it('flags departments with a successor but no source label', () => {
+  it('flags successors that do not partition the departments', () => {
+    const c = withSuccessors();
+    const [first, ...rest] = c.departments.map((d) => d.code);
+    c.successors = [
+      { key: 's-a', name: 'A', capital: 'A', hue: 0, codes: rest },
+      { key: 's-b', name: 'B', capital: 'B', hue: 90, codes: [rest[0], 'XX'] },
+    ];
+    const { errors } = validateCountry(c);
+    expect(errors).toContain(`department ${first} (${c.departments[0].name}) is in no successor`);
+    expect(errors).toContain('successor s-b lists unknown department XX');
+    expect(errors.some((e) => e.includes('is in several successors: s-a, s-b'))).toBe(true);
+  });
+
+  it('flags a successor key that is a department code or a region key', () => {
+    const c = withSuccessors();
+    c.successors![0].key = c.departments[0].code;
+    expect(validateCountry(c).errors).toContain(`successor key ${c.departments[0].code} is also a department code`);
+    const d = withSuccessors();
+    d.successors![0].key = d.regions![0].key;
+    expect(validateCountry(d).errors).toContain(`successor key ${d.regions![0].key} is also a region key`);
+  });
+
+  it('flags the successors set offered without successors', () => {
     const c = clone();
-    c.departments[0].successor = 'Lâm Đồng';
-    expect(validateCountry(c).errors).toContain('departments have a successor but copy.en.successorLabel is missing');
+    c.sets = [...c.sets, 'suc'];
+    for (const lang of ['en', 'be', 'ru'] as const) {
+      c.copy[lang].setLabels.suc = 'Since 2025';
+      c.copy[lang].tips.suc = 'Tip.';
+    }
+    expect(validateCountry(c).errors).toContain('set suc is offered but has no data');
   });
 
   it('flags a relief layer baked at another latitude, or one that does not cover the map', () => {

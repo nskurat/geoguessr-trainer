@@ -5,7 +5,7 @@ import { pickChoices, pickPatternChoices } from '../practice/distractors';
 import { refMatchesRoad } from '../country/roads';
 import { pickRoadChoices } from '../roads/decoys';
 import type { Settings } from '../practice/settings';
-import { isDistanceQuestion, isZoneSet, regionOf } from './items';
+import { isDistanceQuestion, isGroupSet, isZoneSet, regionOf } from './items';
 import type { PracticeRound } from './round';
 
 /** The right answer to the question on screen: the item, or its zone ("z<zone>") when naming a zone. */
@@ -52,7 +52,7 @@ export function choicesFor(
   const allItems =
     set === 'riv'
       ? ix.rivers.map((r) => r.id)
-      : set === 'reg'
+      : isGroupSet(set)
         ? ix.regions.map((r) => r.key)
         : set === 'dep'
           ? ix.departments.filter((d) => placed.has(d.code)).map((d) => d.code)

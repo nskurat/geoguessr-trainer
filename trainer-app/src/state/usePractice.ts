@@ -19,6 +19,7 @@ import {
   isZoneSet,
   missed,
   nameOf,
+  oldOnNew,
   patternsIn,
   pool,
   progressKeyOf,
@@ -209,7 +210,7 @@ export function usePractice({ ix, settings, geometry, progress, record, rng = Ma
       return;
     }
 
-    if (!((kind === 'find' && set !== 'city') || kind === 'dot')) return;
+    if (!((kind === 'find' && set !== 'city') || kind === 'dot' || oldOnNew(settings))) return;
     if (!unit) return;
     if (r0.locked) {
       if (unit === current) {

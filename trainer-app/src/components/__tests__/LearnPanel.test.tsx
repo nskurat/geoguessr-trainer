@@ -66,7 +66,7 @@ describe('LearnPrompt', () => {
   it('shows the successor line only when the copy has a label', () => {
     const withSuccessor = (label?: string) => {
       const c = structuredClone(france);
-      c.departments.find((d) => d.code === '29')!.successor = 'Lâm Đồng';
+      c.successors = [{ key: 's-all', name: 'Lâm Đồng', capital: 'Đà Lạt', hue: 0, codes: c.departments.map((d) => d.code) }];
       if (label) c.copy.en.successorLabel = label;
       return indexCountry(c, 'en');
     };

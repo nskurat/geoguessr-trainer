@@ -2,7 +2,7 @@
  * Where everything goes on the map, from the outline and the departments' measured bounding
  * boxes (the one input that needs the DOM: `getBBox()` of each drawn department).
  */
-import type { Country, Point, RoadClass } from '../../types/geo';
+import type { Country, Point, Region, RoadClass } from '../../types/geo';
 import { smoothPath } from '../../utils/svgPath';
 import type { CountryIndex } from '../country/countryIndex';
 import { fitProjection, projectionFromAffine, type Projection } from '../geo/projection';
@@ -49,11 +49,14 @@ export interface LandGroup {
   departments: { code: string; path: string }[];
 }
 
-/** Department outlines grouped by region, in drawing order; departments without an outline are left out. */
-export function landGroups(country: Country): LandGroup[] {
+/**
+ * Department outlines grouped by region (or by `grouping`, e.g. the successors), in drawing
+ * order; departments without an outline are left out.
+ */
+export function landGroups(country: Country, grouping: Region[] | undefined = country.regions): LandGroup[] {
   const byId: Record<string, { path: string }> = {};
   country.outline.locations.forEach((l) => (byId[String(l.id).toUpperCase()] = l));
-  const regions = country.regions ?? [];
+  const regions = grouping ?? [];
   const groups: { region?: string; codes: string[] }[] = regions.length
     ? regions.map((r) => ({ region: r.key, codes: r.codes }))
     : [{ codes: country.departments.map((d) => d.code) }];

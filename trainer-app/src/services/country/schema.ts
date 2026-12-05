@@ -32,7 +32,6 @@ export const DepartmentSchema = z.object({
   lat,
   lon,
   plate: nonEmpty.optional(),
-  successor: nonEmpty.optional(),
 });
 
 export const CitySchema = z.object({
@@ -59,7 +58,7 @@ export const PhoneDataSchema = z.object({
   localPrefixJoin: z.string().optional(),
 });
 
-const StudySetSchema = z.enum(['reg', 'dep', 'city', 'riv', 'tel', 'nom', 'road']);
+const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'road']);
 const PluralFormsSchema = z
   .object({ zero: nonEmpty, one: nonEmpty, two: nonEmpty, few: nonEmpty, many: nonEmpty })
   .partial()
@@ -89,6 +88,7 @@ export const CountryCopySchema = z.object({
   seatLabel: nonEmpty,
   plateLabel: nonEmpty.optional(),
   successorLabel: nonEmpty.optional(),
+  successorTerm: TermSchema.optional(),
   codeLabel: nonEmpty.optional(),
   allAreas: nonEmpty,
   tips: z.partialRecord(StudySetSchema, nonEmpty),
@@ -324,6 +324,8 @@ export function validateCountry(country: Country): ValidationResult {
   check('country', CountryMetaSchema, [country]);
   const regions = country.regions ?? [];
   check('regions', RegionSchema, regions);
+  const successors = country.successors ?? [];
+  check('successors', RegionSchema, successors);
   check('departments', DepartmentSchema, country.departments);
   check('cities', CitySchema, country.cities);
   check('phone', PhoneDataSchema, [country.phone]);
@@ -344,6 +346,10 @@ export function validateCountry(country: Country): ValidationResult {
   unique(
     'region key',
     regions.map((r) => r.key),
+  );
+  unique(
+    'successor key',
+    successors.map((r) => r.key),
   );
   unique(
     'department code',
@@ -374,23 +380,34 @@ export function validateCountry(country: Country): ValidationResult {
     country.rivers.towns.map((t) => t.id),
   );
 
-  // Regions and departments: regions are optional, but when present they partition the departments.
+  // Regions and successors are optional, but when present each partitions the departments.
   const departmentCodes = new Set(country.departments.map((d) => d.code));
-  const regionsOf: Record<string, string[]> = {};
-  for (const r of regions) {
-    for (const code of r.codes) {
-      if (!departmentCodes.has(code)) errors.push(`region ${r.key} lists unknown department ${code}`);
-      (regionsOf[code] ??= []).push(r.key);
+  const partition = (what: string, groups: { key: string; codes: string[] }[]) => {
+    const groupsOf: Record<string, string[]> = {};
+    for (const r of groups) {
+      for (const code of r.codes) {
+        if (!departmentCodes.has(code)) errors.push(`${what} ${r.key} lists unknown department ${code}`);
+        (groupsOf[code] ??= []).push(r.key);
+      }
     }
-  }
-  if (regions.length)
-    for (const d of country.departments) {
-      const keys = regionsOf[d.code] ?? [];
-      if (keys.length === 0) errors.push(`department ${d.code} (${d.name}) is in no region`);
-      else if (keys.length > 1)
-        errors.push(`department ${d.code} (${d.name}) is in several regions: ${keys.join(', ')}`);
-    }
+    if (groups.length)
+      for (const d of country.departments) {
+        const keys = groupsOf[d.code] ?? [];
+        if (keys.length === 0) errors.push(`department ${d.code} (${d.name}) is in no ${what}`);
+        else if (keys.length > 1)
+          errors.push(`department ${d.code} (${d.name}) is in several ${what}s: ${keys.join(', ')}`);
+      }
+  };
+  partition('region', regions);
+  partition('successor', successors);
   if (country.regions && !regions.length) errors.push('regions is empty: omit it when the country has no regions');
+  if (country.successors && !successors.length)
+    errors.push('successors is empty: omit it when the country has no successors');
+  // Item ids share one namespace (`nameOf` looks up regions first).
+  for (const r of successors) {
+    if (departmentCodes.has(r.key)) errors.push(`successor key ${r.key} is also a department code`);
+    if (regions.some((g) => g.key === r.key)) errors.push(`successor key ${r.key} is also a region key`);
+  }
   for (const lang of LANGS) {
     const term = country.copy[lang].regionTerm;
     if (regions.length && !term) errors.push(`copy.${lang}.regionTerm is required when the country has regions`);
@@ -452,6 +469,7 @@ export function validateCountry(country: Country): ValidationResult {
   const setData: Record<string, number> = {
     reg: regions.length,
     dep: country.departments.length,
+    suc: successors.length,
     city: country.cities.length,
     riv: country.rivers.rivers.length,
     tel: country.phone.zones.length,
@@ -474,13 +492,13 @@ export function validateCountry(country: Country): ValidationResult {
       warnings.push(`copy.${lang}.plateLabel is set but no department has a plate`);
     if (!!country.copy[lang].plateLabel !== !!country.copy[SOURCE_LANG].plateLabel)
       errors.push(`copy.${lang}.plateLabel must be set exactly when copy.${SOURCE_LANG}.plateLabel is`);
-    if (country.copy[lang].successorLabel && !country.departments.some((d) => d.successor))
-      warnings.push(`copy.${lang}.successorLabel is set but no department has a successor`);
-    if (!!country.copy[lang].successorLabel !== !!country.copy[SOURCE_LANG].successorLabel)
-      errors.push(`copy.${lang}.successorLabel must be set exactly when copy.${SOURCE_LANG}.successorLabel is`);
+    for (const key of ['successorLabel', 'successorTerm'] as const) {
+      if (successors.length && !country.copy[lang][key])
+        errors.push(`copy.${lang}.${key} is required when the country has successors`);
+      if (!successors.length && country.copy[lang][key])
+        errors.push(`copy.${lang}.${key} is set but the country has no successors`);
+    }
   }
-  if (country.departments.some((d) => d.successor) && !country.copy[SOURCE_LANG].successorLabel)
-    errors.push('departments have a successor but copy.en.successorLabel is missing');
 
   // The outline against the data (compared upper-cased: outline ids may differ in case).
   const outlineIds = new Set(country.outline.locations.map((l) => l.id.toUpperCase()));
@@ -547,6 +565,7 @@ function roadErrors(
   const otherIds = new Set<string>([
     ...country.departments.map((d) => d.code),
     ...(country.regions ?? []).map((r) => r.key),
+    ...(country.successors ?? []).map((r) => r.key),
     ...country.cities.map((c) => c.id),
     ...country.rivers.rivers.map((r) => r.id),
     ...country.rivers.towns.map((t) => t.id),
