@@ -176,6 +176,11 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Settled decisions
 
+- Practice round picking (owner, 2026-12-05): items missed last time come back first, up to
+  half the round, then due reviews, then new items, then the rest; more misses only before
+  items not yet due (`pickRound` in `services/practice/spacedRepetition.ts`). Reappearing
+  right answers are fine. When the pool fits in one round (a small Area), every item is
+  asked in random order; leaving solid, not-due items out of such rounds is still open.
 - A country offers only the study sets worth drilling for it (`Country.sets`, decided with
   the `geoguessr-pro` skill). Peru skips name endings: Quechua endings cover the whole sierra
   and don't split it.

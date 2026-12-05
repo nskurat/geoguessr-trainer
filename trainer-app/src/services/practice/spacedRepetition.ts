@@ -52,18 +52,26 @@ export function progressStats(keys: string[], records: ProgressRecords, now: num
   return stats;
 }
 
+/** At most this share of a round (rounded up) goes to items missed last time, so a round still brings new ones. */
+export const MISSED_SHARE = 0.5;
+
 /**
- * Higher means ask sooner: overdue items first (lower boxes first), then new
- * items, then items not yet due (the closer to due, the sooner). A little
- * randomness keeps rounds from repeating in the same order.
+ * Higher means ask sooner: items missed last time (box 0) first, then overdue items (lower
+ * boxes first), then new items, then items not yet due (the closer to due, the sooner). A
+ * little randomness keeps rounds from repeating in the same order.
  */
 export function roundPriority(record: BoxRecord | undefined, now: number, rng: Rng): number {
   if (!record) return 1 + rng();
-  const overdue = (now - record.seenAt) / Math.max(REVIEW_INTERVALS_MS[record.box], 10 * MINUTE);
+  if (record.box === 0) return 3 + rng() * 0.1;
+  const overdue = (now - record.seenAt) / REVIEW_INTERVALS_MS[record.box];
   return overdue >= 1 ? 2 + (MAX_BOX - record.box) / MAX_BOX + rng() * 0.1 : overdue * 0.5 + rng() * 0.1;
 }
 
-/** The `size` highest-priority items, or all of them if there are no more than that. */
+/**
+ * The `size` highest-priority items, or all of them if there are no more than that. Missed
+ * items take at most `MISSED_SHARE` of the round; more of them come in only when nothing
+ * else is due or new.
+ */
 export function pickRound<T>(
   items: T[],
   size: number | 'all',
@@ -74,9 +82,18 @@ export function pickRound<T>(
 ): T[] {
   const n = size === 'all' ? items.length : size;
   if (items.length <= n) return items;
-  return items
-    .map((item) => ({ item, score: roundPriority(records[keyOf(item)], now, rng) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, n)
-    .map((x) => x.item);
+  const ranked = items
+    .map((item) => {
+      const record = records[keyOf(item)];
+      return { item, missed: record?.box === 0, score: roundPriority(record, now, rng) };
+    })
+    .sort((a, b) => b.score - a.score);
+  const missed = ranked.filter((x) => x.missed);
+  const rest = ranked.filter((x) => !x.missed);
+  const cap = Math.ceil(n * MISSED_SHARE);
+  // Ranked missed first; "not yet due" items rank below any extra missed ones.
+  const extraMissedAt = rest.findIndex((x) => x.score < 1);
+  const after = extraMissedAt < 0 ? rest.length : extraMissedAt;
+  const order = [...missed.slice(0, cap), ...rest.slice(0, after), ...missed.slice(cap), ...rest.slice(after)];
+  return order.slice(0, n).map((x) => x.item);
 }

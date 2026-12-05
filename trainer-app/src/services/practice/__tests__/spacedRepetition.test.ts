@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_BOX,
+  MISSED_SHARE,
   REVIEW_INTERVALS_MS,
   SOLID_BOX,
   isDue,
@@ -111,6 +112,59 @@ describe('pickRound', () => {
       'x|mid': { box: 4, seenAt: NOW - DAY }, // 1 of 3 days in
     };
     expect(pickRound(['far', 'near', 'mid'], 1, keyOf, records, NOW, noRandom)).toEqual(['near']);
+  });
+
+  it('asks a just-missed item before new ones and before items answered right', () => {
+    const records: ProgressRecords = {
+      'x|missed': { box: 0, seenAt: NOW - MIN },
+      'x|right': { box: 1, seenAt: NOW - MIN },
+    };
+    expect(pickRound(['right', 'fresh', 'missed'], 1, keyOf, records, NOW, noRandom)).toEqual(['missed']);
+    expect(pickRound(['right', 'fresh', 'missed'], 2, keyOf, records, NOW, noRandom)).toEqual(['missed', 'fresh']);
+  });
+
+  it('puts a missed item ahead of a long-overdue one', () => {
+    const records: ProgressRecords = {
+      'x|missed': { box: 0, seenAt: NOW },
+      'x|overdue': { box: 1, seenAt: NOW - 10 * DAY },
+    };
+    expect(pickRound(['overdue', 'missed', 'fresh'], 1, keyOf, records, NOW, noRandom)).toEqual(['missed']);
+  });
+
+  it('gives missed items at most half the round while new or due items remain', () => {
+    const records: ProgressRecords = {};
+    const missed = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+    for (const m of missed) records[keyOf(m)] = { box: 0, seenAt: NOW - MIN };
+    const fresh = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+    const round = pickRound([...fresh, ...missed], 4, keyOf, records, NOW, noRandom);
+    expect(round.filter((u) => u.startsWith('m')).length).toBe(Math.ceil(4 * MISSED_SHARE));
+    expect(round.filter((u) => u.startsWith('f')).length).toBe(2);
+  });
+
+  it('fills with more missed items before items that are not yet due', () => {
+    const records: ProgressRecords = {
+      'x|m1': { box: 0, seenAt: NOW - MIN },
+      'x|m2': { box: 0, seenAt: NOW - MIN },
+      'x|m3': { box: 0, seenAt: NOW - MIN },
+      'x|right': { box: 2, seenAt: NOW - MIN },
+    };
+    const round = pickRound(['right', 'm1', 'm2', 'm3', 'fresh'], 4, keyOf, records, NOW, noRandom);
+    expect(round.slice().sort()).toEqual(['fresh', 'm1', 'm2', 'm3']);
+  });
+
+  it('brings last round\'s misses back in the next round of a large pool', () => {
+    const items = Array.from({ length: 90 }, (_, i) => 'c' + i);
+    const records: ProgressRecords = {};
+    let t = NOW;
+    const first = pickRound(items, 20, keyOf, records, t, noRandom);
+    first.forEach((u, i) => {
+      records[keyOf(u)] = recordAnswer(records[keyOf(u)], i % 4 === 0, t);
+      t += 5_000;
+    });
+    const misses = first.filter((_, i) => i % 4 === 0);
+    const next = pickRound(items, 20, keyOf, records, t + MIN, noRandom);
+    expect(misses.every((u) => next.includes(u))).toBe(true);
+    expect(next.filter((u) => !records[keyOf(u)]).length).toBe(20 - misses.length);
   });
 
   it('does not mutate the input', () => {
