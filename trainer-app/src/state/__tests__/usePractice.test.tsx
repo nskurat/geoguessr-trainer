@@ -14,6 +14,7 @@ const road = (id: string) => ({ kind: 'road' as const, id });
 function setup(kind: 'find' | 'name') {
   let clock = 10_000;
   const record = vi.fn();
+  const retried = vi.fn();
   const view = renderHook(() =>
     usePractice({
       ix: de,
@@ -21,11 +22,12 @@ function setup(kind: 'find' | 'name') {
       geometry: null,
       progress: {},
       record,
+      retried,
       rng: () => 0.3,
       now: () => clock,
     }),
   );
-  return { ...view, record, tick: (ms: number) => (clock += ms) };
+  return { ...view, record, retried, tick: (ms: number) => (clock += ms) };
 }
 
 describe('usePractice: Roads', () => {
@@ -82,6 +84,17 @@ describe('usePractice: Roads', () => {
     expect(record).toHaveBeenCalledWith('road|a7', true);
     // A missed road comes back later in the round, as the other sets' misses do.
     expect(result.current.round).toMatchObject({ current: 'a7', tries: 0, locked: false, repeats: { a7: 1 } });
+  });
+
+  it('reports a right answer on a retry, and only that', () => {
+    const { result, record, retried } = setup('find');
+    act(() => result.current.start(['a7']));
+    for (const id of ['a3', 'a9', 'a1']) act(() => result.current.tapRoad(road(id)));
+    act(() => result.current.next());
+    expect(retried).not.toHaveBeenCalled();
+    act(() => result.current.tapRoad(road('a7')));
+    expect(retried).toHaveBeenCalledWith('road|a7');
+    expect(record).toHaveBeenCalledTimes(1);
   });
 
   it('clears the previous wrong-road flash when advancing from a revealed question', () => {

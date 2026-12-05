@@ -68,7 +68,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
     [country],
   );
   const { settings, update } = useSettings(storage, valid);
-  const { progress, record, resetSet, stats } = useProgress(storage);
+  const { progress, record, retried, resetSet, stats } = useProgress(storage);
 
   const groups = useMemo(() => landGroups(country), [country]);
   const [boxes, setBoxes] = useState<Record<string, Box> | null>(null);
@@ -83,7 +83,7 @@ export function Trainer({ ix, storage, prefs }: Props) {
     [geometry, settings.set, full],
   );
   const mapView = useMapView(full, zoomCap);
-  const practice = usePractice({ ix, settings, geometry, progress, record });
+  const practice = usePractice({ ix, settings, geometry, progress, record, retried });
   const { round } = practice;
 
   const [picked, setPicked] = useState<string | null>(null);

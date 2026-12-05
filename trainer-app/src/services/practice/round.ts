@@ -17,8 +17,9 @@ export interface RoundState {
   score: number;
 }
 
-export function createRound(items: string[], rng: Rng): RoundState {
-  return { items, queue: shuffle(items.slice(), rng), first: {}, shown: {}, repeats: {}, score: 0 };
+/** A round asking `items` in random order, or in the given order when `ordered`. */
+export function createRound(items: string[], rng: Rng, ordered = false): RoundState {
+  return { items, queue: ordered ? items.slice() : shuffle(items.slice(), rng), first: {}, shown: {}, repeats: {}, score: 0 };
 }
 
 /**
