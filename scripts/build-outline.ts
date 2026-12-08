@@ -85,6 +85,11 @@ interface CountryConfig {
   unitSource?: UnitSource;
   /** Drop polygons lying wholly east of this longitude (remote island groups with no coverage). */
   dropEastOf?: number;
+  /**
+   * Leave these units (ids after idOverrides) off the map entirely: a whole province far offshore
+   * that would shrink the mainland to a strip (Ecuador's Galápagos). `expectedUnits` counts the rest.
+   */
+  excludeUnits?: string[];
   /** Prefix stripped from `iso_3166_2` to make an id. */
   isoPrefix: string;
   /** Overrides keyed by Natural Earth admin-1 `name`. */
@@ -383,6 +388,54 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Makassar', lat: -5.147, lon: 119.432, id: 'SN' },
     ],
   },
+  ecuador: {
+    adm0: 'ECU',
+    isoPrefix: 'EC-',
+    // Natural Earth is not used: it swaps Napo and Tungurahua (Ambato falls in "Napo", Tena in
+    // "Tungurahua") and its estuary leaves Guayaquil in the water (RESEARCH.md §6). geoBoundaries
+    // gbOpen ECU ADM1 (CC0; with Santa Elena and Santo Domingo, created 2007, and later border settlements)
+    // tags Cotopaxi "EC-H" like Chimborazo and stars three codes: ids by name.
+    unitSource: {
+      url: 'https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ECU/ADM1/geoBoundaries-ECU-ADM1.geojson',
+      file: 'geoboundaries-ECU-ADM1.geojson',
+      credit: 'geoBoundaries gbOpen ECU ADM1 (CC0)',
+      isoProp: 'shapeISO',
+      nameProp: 'shapeName',
+    },
+    idOverrides: { Cotopaxi: 'X', 'Santa Elena': 'SE', 'Santo Domingo de los Tsáchilas': 'SD', Orellana: 'D' },
+    nameOverrides: { Manabi: 'Manabí', Sucumbios: 'Sucumbíos' },
+    // Galápagos lies ~1,000 km offshore: drawn, it would shrink the mainland to 40% of the map
+    // (data/ecuador/RESEARCH.md §4). Left off; its facts are a tip.
+    excludeUnits: ['W'],
+    expectedUnits: 23,
+    // No river set (RESEARCH.md §3).
+    rivers: [],
+    checks: [
+      { name: 'Quito', lat: -0.23, lon: -78.525, id: 'P' },
+      { name: 'Guayaquil', lat: -2.196, lon: -79.886, id: 'G' },
+      { name: 'Cuenca', lat: -2.895, lon: -78.996, id: 'A' },
+      { name: 'Santo Domingo', lat: -0.254, lon: -79.176, id: 'SD' },
+      { name: 'Santa Elena', lat: -2.227, lon: -80.858, id: 'SE' },
+      { name: 'Azogues', lat: -2.74, lon: -78.846, id: 'F' },
+      { name: 'Babahoyo', lat: -1.805, lon: -79.525, id: 'R' },
+      { name: 'Latacunga', lat: -0.934, lon: -78.615, id: 'X' },
+      { name: 'Ambato', lat: -1.249, lon: -78.617, id: 'T' },
+      { name: 'Riobamba', lat: -1.665, lon: -78.659, id: 'H' },
+      { name: 'Guaranda', lat: -1.591, lon: -78.999, id: 'B' },
+      { name: 'Ibarra', lat: 0.349, lon: -78.125, id: 'I' },
+      { name: 'Tena', lat: -0.996, lon: -77.813, id: 'N' },
+      { name: 'Puerto Francisco de Orellana', lat: -0.45, lon: -76.997, id: 'D' },
+      { name: 'Nueva Loja', lat: 0.086, lon: -76.895, id: 'U' },
+      { name: 'Puyo', lat: -1.492, lon: -78.003, id: 'Y' },
+      { name: 'Macas', lat: -2.307, lon: -78.12, id: 'S' },
+      { name: 'Zamora', lat: -4.064, lon: -78.951, id: 'Z' },
+      { name: 'Machala', lat: -3.259, lon: -79.959, id: 'O' },
+      { name: 'Portoviejo', lat: -1.058, lon: -80.451, id: 'M' },
+      { name: 'Esmeraldas', lat: 0.959, lon: -79.654, id: 'E' },
+      { name: 'Tulcán', lat: 0.812, lon: -77.717, id: 'C' },
+      { name: 'Loja', lat: -3.993, lon: -79.204, id: 'L' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -664,7 +717,8 @@ async function main() {
         (pl) => cfg.dropEastOf === undefined || pl[0].some(([lon]) => lon <= cfg.dropEastOf!),
       );
       return { id, name, polys };
-    });
+    })
+    .filter((u) => !cfg.excludeUnits?.includes(u.id));
   // A source may publish an island group apart under its unit's code: one unit per id.
   const byId = new Map<string, { id: string; name: string; polys: Position[][][] }>();
   for (const u of raw) {

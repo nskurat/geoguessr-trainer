@@ -108,6 +108,16 @@ out of scope you notice as a short entry: what, where, why.
   (MST 2784/BKHCN-CVT): re-check yearly. **Pre-2017 area codes** per province (tip only today).
   **Đồng Văn** and **Đồng Đăng** are not in GeoNames as towns, so missing from the cities. The
   geoBoundaries outline is coarse at a few border towns (Hưng Yên, Uông Bí: city dot assigned by hand).
+- Ecuador (see `data/ecuador/RESEARCH.md` §8): **roads** — the E-network (odd N–S trunks E15/E25/E35/E45
+  numbered west → east, even E–W transversals E10–E50 north → south, on green km markers) is the next
+  `road` candidate, owner-approved as a follow-up PR (2026-12-08); needs the OSM extract. **Plate-letter
+  quiz** (letter → province; with Vietnam's and France's codes). **Galápagos** is left off the map (trekker
+  coverage only, ~1,000 km offshore): an inset frame for remote units would bring it back. **Unverified tips**:
+  "Prefectura / Gobierno Provincial de X" road-works signs; Santo Domingo counted Costa (check INEC).
+  **Visual meta**: bananas (south-west), the dry Guayaquil–Manta coast, red dirt in the southern Sierra,
+  Chimborazo pines, Amazon white-barked trees and oil palms, Loja oval-holed poles, Guayas black-and-yellow
+  guardrails, the north-east brown pipe. Muisne and Bahía de Caráquez sit just off the simplified coast
+  (dots by GeoNames, province by hand).
 - Outlines generated before the `build-outline.ts` conformal fix (Peru's `outline.json`) are
   about 1% squashed horizontally (x was scaled by cos(refLat) twice). Regenerate with
   `npm run build:outline -- peru` when convenient and re-check its label nudges.
