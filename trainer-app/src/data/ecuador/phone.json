@@ -1,0 +1,12 @@
+{
+  "zones": [
+    {"zone": "02", "name": "Quito", "description": "Pichincha and Santo Domingo de los Tsáchilas (Quito, Santo Domingo, Cayambe)", "hue": 210},
+    {"zone": "03", "name": "Central Andes", "description": "Cotopaxi, Tungurahua, Chimborazo, Bolívar and Pastaza (Latacunga, Ambato, Riobamba, Guaranda, Puyo)", "hue": 280},
+    {"zone": "04", "name": "Guayaquil", "description": "Guayas and Santa Elena (Guayaquil, Milagro, Salinas)", "hue": 40},
+    {"zone": "05", "name": "Manabí and Los Ríos", "description": "Manabí and Los Ríos (Portoviejo, Manta, Quevedo, Babahoyo); also Galápagos", "hue": 10},
+    {"zone": "06", "name": "North", "description": "Carchi, Imbabura, Esmeraldas, Sucumbíos, Napo and Orellana (Tulcán, Ibarra, Esmeraldas, Nueva Loja, Tena, Coca)", "hue": 150},
+    {"zone": "07", "name": "South", "description": "Azuay, Cañar, El Oro, Loja, Morona Santiago and Zamora Chinchipe (Cuenca, Machala, Loja, Macas)", "hue": 330}
+  ],
+  "zoneByDepartement": {"P": "02", "SD": "02", "X": "03", "T": "03", "H": "03", "B": "03", "Y": "03", "G": "04", "SE": "04", "M": "05", "R": "05", "C": "06", "I": "06", "E": "06", "U": "06", "N": "06", "D": "06", "A": "07", "F": "07", "O": "07", "L": "07", "S": "07", "Z": "07"},
+  "borderDepartements": []
+}

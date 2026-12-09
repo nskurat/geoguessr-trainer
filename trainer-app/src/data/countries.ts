@@ -50,6 +50,12 @@ export const COUNTRIES: { id: string; name: Record<Lang, string>; flag: string; 
     flag: new URL('./indonesia/flag.svg', import.meta.url).href,
     load: () => import('./indonesia').then((m) => m.indonesia),
   },
+  {
+    id: 'ecuador',
+    name: { en: 'Ecuador', be: 'Эквадор', ru: 'Эквадор' },
+    flag: new URL('./ecuador/flag.svg', import.meta.url).href,
+    load: () => import('./ecuador').then((m) => m.ecuador),
+  },
 ];
 
 export const DEFAULT_COUNTRY = 'france';

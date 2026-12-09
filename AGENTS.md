@@ -6,7 +6,7 @@ in one place; this file points to the skills and docs that own the details.
 ## What this is
 
 A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, Guatemala,
-Thailand, Vietnam and Indonesia: regions, departments, units after a reform (Vietnam's 34 provinces,
+Thailand, Vietnam, Indonesia and Ecuador: regions, departments, units after a reform (Vietnam's 34 provinces,
 `docs/specs/successors.md`), cities, rivers, landline zones and place-name endings
 (each country offers only the sets worth drilling; a road-number set was tried and dropped,
 `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
