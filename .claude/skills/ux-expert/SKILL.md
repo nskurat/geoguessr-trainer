@@ -44,10 +44,10 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
 
 ## Settled (keep unless a spec changes it)
 
-- **Header:** country and language pickers top-right (the first row on phones).
-  - The flag is a decorative 20 × 15 px SVG with a `--line` border before the country select,
-    never an emoji (`docs/specs/flags.md`).
-  - The locator map is informative, not clickable.
+- **Header:** country and language pickers top-right (the first row on phones), text only.
+  - The country's identity is the plate left of the title: the locator map (informative, not
+    clickable) with the flag pinned to its corner (a decorative SVG with a `--line` border,
+    never an emoji), and the guide link (Plonkit, new tab) under the title (`docs/specs/flags.md`).
 - **Phones (≤ 880 px):**
   - Practice scrolls the prompt into view when a question starts; Learn shows the map first,
     the card below.

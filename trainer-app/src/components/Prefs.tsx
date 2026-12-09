@@ -5,15 +5,14 @@ import { LANGS, type Lang } from '../types/i18n';
 
 /**
  * The country picker. A fresh page per country keeps the trainer's state simple; the URL
- * stays shareable and keeps `?lang`, so the language carries over.
+ * stays shareable and keeps `?lang`, so the language carries over. The flag is on the plate
+ * beside the title (`CountryPlate`), not here.
  */
 export function CountryPicker({ current, countries = COUNTRIES }: { current: string; countries?: typeof COUNTRIES }) {
   const { lang } = useLanguage();
-  const flag = countries.find((c) => c.id === current)?.flag;
   return (
     <label className="l" id="countryL" style={countries.length > 1 ? undefined : { display: 'none' }}>
       <span>{t('bar.country')}</span>
-      {flag && <img className="country-flag" src={flag} alt="" aria-hidden="true" />}
       <select
         id="country"
         value={current}

@@ -7,7 +7,8 @@
  *     (prompt, visible map labels): deterministic, so two builds can be compared; the saved
  *     settings name an area that does not exist (normalised to the whole country), and the
  *     Area filter must show exactly for the departments and cities of a country with regions;
- *     the locator map beside the country picker is labelled and, on a phone, clear of the flag;
+ *     the country's plate beside the title (locator map, labelled, with the flag on its corner)
+ *     and its guide link (new tab);
  *     the map's Relief button (countries with a relief layer) draws a decodable image and its
  *     credit, and a second press removes it;
  *   - plays a short Practice round of every question kind of every set, answering at random
@@ -111,7 +112,7 @@ const SNAPSHOT_SCRIPT = `(() => {
 /** Seeds Math.random in the page so practice rounds are repeatable. */
 const SEED_SCRIPT = `(() => { let s = 42; Math.random = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296); })()`;
 
-/** The locator map: labelled with the country and its area, and clear of the flag. */
+/** The plate: a labelled locator map left of the title with the flag on its corner; the guide link under the title. */
 async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[number], label: string, errors: string[]): Promise<void> {
   const locator = page.locator('#locator');
   const text = (await locator.getAttribute('aria-label').catch(() => null)) ?? '';
@@ -119,13 +120,25 @@ async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[n
   if ((await locator.getAttribute('role')) !== 'img' || !text.includes(countryName) || !text.includes(area ?? '\0'))
     errors.push(`${label}: the locator map is not labelled "${countryName} … ${area}" (got "${text}")`);
   const box = await locator.boundingBox();
-  const flag = await page.locator('#countryL .country-flag').boundingBox();
+  const flag = await page.locator('.plate .country-flag').boundingBox();
+  const title = await page.locator('#title').boundingBox();
   const wide = (page.viewportSize()?.width ?? 0) > 600;
-  const [w, h] = wide ? [64, 48] : [44, 36];
+  const [w, h] = wide ? [76, 57] : [56, 44];
   if (!box || Math.abs(box.width - w) > 1 || Math.abs(box.height - h) > 1)
     errors.push(`${label}: the locator map should be ${w} × ${h} px, is ${box ? `${box.width} × ${box.height}` : 'missing'}`);
-  if (box && flag && box.x < flag.x + flag.width && flag.x < box.x + box.width && box.y < flag.y + flag.height && flag.y < box.y + box.height)
-    errors.push(`${label}: the locator map overlaps the flag`);
+  if (box && title && box.x + box.width > title.x) errors.push(`${label}: the locator map should sit left of the title`);
+  if (!box || !flag || flag.x + flag.width < box.x + box.width || flag.y + flag.height < box.y + box.height)
+    errors.push(`${label}: the flag should be pinned to the locator map's lower right corner`);
+  if (await page.locator('#countryL .country-flag').count()) errors.push(`${label}: the flag should not repeat in the country picker`);
+  const guide = COUNTRIES.find((c) => c.id === country.id)?.guide;
+  const link = page.locator('#guide');
+  if (guide) {
+    if ((await link.getAttribute('href')) !== guide.url || (await link.getAttribute('target')) !== '_blank')
+      errors.push(`${label}: the guide link should open ${guide.url} in a new tab`);
+    const lb = await link.boundingBox();
+    if (!lb || (title && lb.y < title.y + title.height - 1)) errors.push(`${label}: the guide link should sit under the title`);
+    else if (lb.height < 32) errors.push(`${label}: the guide link is ${lb.height} px tall, under 32`);
+  } else if (await link.count()) errors.push(`${label}: a guide link without a guide`);
   await page.emulateMedia({ media: 'print' });
   if (await locator.isVisible()) errors.push(`${label}: the locator map should not print`);
   await page.emulateMedia({ media: 'screen' });
@@ -193,7 +206,7 @@ async function main(): Promise<void> {
             await page.goto(url);
             await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
             await page.waitForTimeout(300);
-            const flagImage = page.locator('#countryL .country-flag');
+            const flagImage = page.locator('.plate .country-flag');
             const flagOk = await flagImage.evaluate(async (element, expected: string) => {
               const img = element as HTMLImageElement;
               const response = await fetch(img.src);
@@ -201,7 +214,7 @@ async function main(): Promise<void> {
               const source = new DOMParser().parseFromString(expected, 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');
               return img.complete && img.naturalWidth > 0 && response.ok && actual === source &&
                 img.alt === '' && img.getAttribute('aria-hidden') === 'true';
-            }, readFileSync(new URL(entry.flag), 'utf8')).catch(() => false);
+            }, readFileSync(new URL(entry.flag), 'utf8'), { timeout: 5000 }).catch(() => false);
             if (!flagOk) errors.push(`${country.id}/${lang}/${set}/${view}: missing or incorrect flag`);
             const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
             const width = page.viewportSize()?.width ?? 0;

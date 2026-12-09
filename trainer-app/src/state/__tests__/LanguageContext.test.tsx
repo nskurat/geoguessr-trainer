@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CountryPicker, LanguagePicker } from '../../components/Prefs';
-import { COUNTRIES } from '../../data/countries';
 import { setLanguage, t } from '../../i18n';
 import { LANG_KEY, type PreferenceStorage } from '../../services/storage/preferences';
 import { LanguageProvider, useLanguage } from '../LanguageContext';
@@ -62,9 +61,7 @@ describe('LanguageProvider', () => {
     const select = (await screen.findByRole('combobox')) as HTMLSelectElement;
     expect(select.value).toBe('peru');
     expect(select.selectedOptions[0].textContent).toBe('Перу');
-    const flag = document.querySelector<HTMLImageElement>('.country-flag');
-    expect(flag?.getAttribute('src')).toBe(COUNTRIES.find((c) => c.id === 'peru')?.flag);
-    expect(flag?.getAttribute('alt')).toBe('');
-    expect(flag?.getAttribute('aria-hidden')).toBe('true');
+    // The flag is on the plate beside the title, not in the picker.
+    expect(document.querySelector('.country-flag')).toBeNull();
   });
 });

@@ -165,4 +165,6 @@ export const ru: Messages = {
   'info.riverLengthTotal': 'Длина <b>{km} км</b> (общая, не только в пределах страны), впадает в <b>{into}</b>',
   'info.riverTowns': 'Города на ней от истока до устья:',
   'locator.label': '{country} на карте: {area}',
+  'guide.link': 'Гайд {name}',
+  'guide.newTab': '(открывается в новой вкладке)',
 };

@@ -87,7 +87,7 @@ Rules for every file:
 - Every source passes `docs/licensing.md` and is listed with its licence in RESEARCH.md.
 
 `index.ts` exports the `Country` (pattern: `data/vietnam/index.ts`; `departmentCodes: 'shown'`
-only if players know the codes). Register it in `data/countries.ts` (with the static flag URL)
+only if players know the codes). Register it in `data/countries.ts` (with the static flag URL and `guide: plonkit('<page>')`, its Plonkit page checked to load)
 and `scripts/validate-content.ts`.
 
 - **Flag:** the 4:3 SVG from [flag-icons](https://github.com/lipis/flag-icons) (MIT, notice in
