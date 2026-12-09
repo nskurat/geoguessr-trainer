@@ -89,5 +89,3 @@ export const COUNTRIES: CountryEntry[] = [
     load: () => import('./ecuador').then((m) => m.ecuador),
   },
 ];
-
-export const DEFAULT_COUNTRY = 'france';

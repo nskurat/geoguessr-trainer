@@ -270,3 +270,15 @@ export interface Country {
   /** Interface text per language (`data/<country>/copy.<lang>.ts`); every language is required. */
   copy: Record<Lang, CountryCopy>;
 }
+
+/**
+ * The home page's world map (`data/world.json`, built by `npm run build:world`): the
+ * sphere's outline (the sea), all other land as one path, and each trainer country's path
+ * with its pin point, in the viewBox's units.
+ */
+export interface WorldMapData {
+  viewBox: string;
+  sphere: string;
+  land: string;
+  countries: Record<string, { d: string; x: number; y: number }>;
+}

@@ -15,6 +15,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import type { Position } from 'geojson';
+import { ISO_A3 } from './lib/countryIso';
 import { douglasPeucker, loadNE, polygonsOf, ROOT } from './lib/naturalEarth';
 
 /** Frame width in units; height is 3/4 of it. */
@@ -40,17 +41,17 @@ const CENTRAL_AMERICA: Frame = { area: 'Central America', lon: [-98, -78], lat: 
 const SOUTHEAST_ASIA: Frame = { area: 'Southeast Asia', lon: [88, 124], lat: 12 };
 const MARITIME_SOUTHEAST_ASIA: Frame = { area: 'Southeast Asia', lon: [90, 146], lat: -2 };
 
-/** Country id → Natural Earth ISO_A3 and frame. */
-const FRAMES: Record<string, { iso: string; frame: Frame }> = {
-  france: { iso: 'FRA', frame: EUROPE },
-  germany: { iso: 'DEU', frame: EUROPE },
-  poland: { iso: 'POL', frame: EUROPE },
-  peru: { iso: 'PER', frame: SOUTH_AMERICA },
-  ecuador: { iso: 'ECU', frame: SOUTH_AMERICA },
-  guatemala: { iso: 'GTM', frame: CENTRAL_AMERICA },
-  thailand: { iso: 'THA', frame: SOUTHEAST_ASIA },
-  vietnam: { iso: 'VNM', frame: SOUTHEAST_ASIA },
-  indonesia: { iso: 'IDN', frame: MARITIME_SOUTHEAST_ASIA },
+/** Country id → frame (the ISO code is in `lib/countryIso.ts`). */
+const FRAMES: Record<string, Frame> = {
+  france: EUROPE,
+  germany: EUROPE,
+  poland: EUROPE,
+  peru: SOUTH_AMERICA,
+  ecuador: SOUTH_AMERICA,
+  guatemala: CENTRAL_AMERICA,
+  thailand: SOUTHEAST_ASIA,
+  vietnam: SOUTHEAST_ASIA,
+  indonesia: MARITIME_SOUTHEAST_ASIA,
 };
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
@@ -115,7 +116,8 @@ const ids = process.argv.slice(2);
 for (const id of ids) if (!FRAMES[id]) throw new Error(`unknown country ${id}; known: ${Object.keys(FRAMES).join(', ')}`);
 const world = await loadNE('110m', 'admin_0_countries');
 for (const id of ids.length ? ids : Object.keys(FRAMES)) {
-  const { iso, frame } = FRAMES[id];
+  const frame = FRAMES[id];
+  const iso = ISO_A3[id];
   const project = projector(frame);
   const isoOf = (props: Record<string, unknown> | null) =>
     String(props?.ISO_A3 === '-99' ? props?.ADM0_A3 : props?.ISO_A3);

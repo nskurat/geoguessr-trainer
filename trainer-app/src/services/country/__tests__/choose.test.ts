@@ -1,18 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { chooseCountry } from '../choose';
+import { chooseCountry, countryHref, homeHref } from '../choose';
 
 const known = ['france', 'peru'];
 
 describe('chooseCountry', () => {
-  it('prefers the URL, then the saved choice, then the fallback', () => {
-    expect(chooseCountry({ url: 'peru', saved: 'france' }, known, 'france')).toBe('peru');
-    expect(chooseCountry({ url: null, saved: 'peru' }, known, 'france')).toBe('peru');
-    expect(chooseCountry({}, known, 'france')).toBe('france');
+  it('returns a known id', () => {
+    expect(chooseCountry('peru', known)).toBe('peru');
   });
 
-  it('skips unknown ids', () => {
-    expect(chooseCountry({ url: 'atlantis', saved: 'peru' }, known, 'france')).toBe('peru');
-    expect(chooseCountry({ url: 'atlantis', saved: 'mu' }, known, 'france')).toBe('france');
-    expect(chooseCountry({ url: '', saved: '' }, known, 'france')).toBe('france');
+  it('returns null for nothing or an unknown id', () => {
+    expect(chooseCountry(null, known)).toBeNull();
+    expect(chooseCountry(undefined, known)).toBeNull();
+    expect(chooseCountry('', known)).toBeNull();
+    expect(chooseCountry('atlantis', known)).toBeNull();
+  });
+});
+
+describe('countryHref', () => {
+  it('sets the country and keeps the rest of the query', () => {
+    expect(countryHref('', 'peru')).toBe('?country=peru');
+    expect(countryHref('?lang=en', 'peru')).toBe('?lang=en&country=peru');
+    expect(countryHref('?country=france&lang=ru', 'peru')).toBe('?country=peru&lang=ru');
+  });
+});
+
+describe('homeHref', () => {
+  it('drops the country and keeps the rest of the query', () => {
+    expect(homeHref('?country=peru&lang=en')).toBe('?lang=en');
+    expect(homeHref('?country=peru')).toBe('.');
+    expect(homeHref('')).toBe('.');
   });
 });
