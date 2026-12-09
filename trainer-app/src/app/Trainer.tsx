@@ -300,6 +300,9 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       setPicked(u);
       if (ix.departmentByCode[u] && settings.set === 'dep' && geometry)
         mapView.show(fitDepartments(geometry.boxes, [u], full));
+      // A visual cue: frame where it is seen, so a local cue's ring is in view.
+      const cue = ix.cueById[u];
+      if (cue && geometry) mapView.show(fitDepartments(geometry.boxes, [...cue.core, ...cue.also], full));
     },
     onPractise: () => changed({ mode: 'practice' }, false),
     onResetProgress: () => {

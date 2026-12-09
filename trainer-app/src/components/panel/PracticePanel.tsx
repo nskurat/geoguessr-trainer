@@ -145,6 +145,7 @@ export function PracticePrompt(p: PanelProps) {
                   size="card"
                   onClick={() => p.onChoose(u)}
                   label={`${i + 1}: ${cue.alt}`}
+                  answers
                 />
                 <b className="tile-n" aria-hidden="true">
                   {i + 1}

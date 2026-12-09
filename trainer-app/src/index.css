@@ -674,6 +674,9 @@ h1 .country {
 .fb.mid {
   color: var(--or);
 }
+.fb.hint {
+  color: var(--blue);
+}
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1006,6 +1009,14 @@ button.cue-photo {
   text-align: center;
   color: var(--mute);
 }
+.cue-photo .ph-msg > span {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.cue-photo .ph-msg small {
+  display: block;
+}
 .cue-photo .ph-retry {
   font: 600 12px Archivo, "Golos Text", sans-serif;
   color: var(--blue);
@@ -1238,6 +1249,9 @@ button.cue-photo {
 #anc .ring {
   fill: none;
   stroke: var(--hl);
+}
+#anc .ring.focus {
+  stroke: var(--blue);
 }
 #anc .ring-halo {
   fill: none;

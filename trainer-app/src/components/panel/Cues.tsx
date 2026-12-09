@@ -48,13 +48,15 @@ interface PhotoProps {
   onClick?: () => void;
   /** Accessible name of the button when it has one (defaults to "Enlarge the photo"). */
   label?: string;
+  /** The click answers (a tile): a failed photo stays clickable, its description standing in. */
+  answers?: boolean;
 }
 
 /**
  * One photo in a fixed frame (no layout shift): the alt text while it loads, "didn't load"
  * with Retry when it fails. Loaded from Commons without a referrer.
  */
-export function CuePhoto({ photo, alt, size, className, onClick, label }: PhotoProps) {
+export function CuePhoto({ photo, alt, size, className, onClick, label, answers }: PhotoProps) {
   const [state, setState] = useState<'loading' | 'ok' | 'failed'>('loading');
   const [attempt, setAttempt] = useState(0);
   const key = photo.file + size;
@@ -85,10 +87,20 @@ export function CuePhoto({ photo, alt, size, className, onClick, label }: PhotoP
   const cls = ['cue-photo', className, 'is-' + state].filter(Boolean).join(' ');
   // A thumbnail is too small for a message: it stays an empty frame.
   if (state === 'failed' && size === 'thumb') return <span className={cls} aria-hidden="true"></span>;
+  if (state === 'failed' && answers)
+    return (
+      <button type="button" className={cls} onClick={onClick} aria-label={label}>
+        <span className="ph-msg">
+          <span>{alt}</span>
+          <small>{t('photo.failed')}</small>
+        </span>
+      </button>
+    );
   if (state === 'failed')
     return (
       <div className={cls}>
         <span className="ph-msg">
+          <span>{alt}</span>
           {t('photo.failed')}{' '}
           <button
             type="button"
@@ -125,9 +137,11 @@ export function PhotoDialog({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open && typeof d.showModal === 'function') d.showModal();
+    close.current?.focus();
   }, []);
   return (
     <dialog
@@ -141,7 +155,7 @@ export function PhotoDialog({
       <CuePhoto photo={photo} alt={alt} size="full" className="full" />
       <div className="row">
         <PhotoCredit photo={photo} linkFile={linkFile} />
-        <button type="button" className="btn" autoFocus onClick={() => ref.current?.close()}>
+        <button type="button" className="btn" ref={close} onClick={() => ref.current?.close()}>
           {t('photo.close')}
         </button>
       </div>

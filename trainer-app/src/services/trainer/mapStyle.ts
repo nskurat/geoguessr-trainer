@@ -44,7 +44,8 @@ function cueFill(s: MapState, code: string, learn: boolean): string {
   const { ix, settings, round, selected } = s;
   if (learn) {
     const c = learnCue(s);
-    if (!c) return code === selected ? mix('var(--hl)', 60) : 'var(--land)';
+    // A province is selected: tint it, in a colour that does not mean "typical".
+    if (!c) return code === selected ? mix('var(--blue)', 45) : 'var(--land)';
     // An anchored cue is lighter, so the eye goes to the ring rather than the border.
     if (c.core.includes(code)) return mix('var(--hl)', c.anchor ? 35 : 60);
     return c.also.includes(code) ? ALSO_HATCH : 'var(--land)';

@@ -102,7 +102,8 @@ interface Cue {
   "Typical in" and "Also seen in" as province chips, "Learn only" for an M cue. A click on the
   photo opens it at 960 px in a dialog (Esc closes). A second photo shows as a smaller second frame.
 - **Image states:** the frame is reserved (no layout shift); while loading it shows the alt text;
-  on failure "Photo didn't load" with Retry. `referrerpolicy="no-referrer"`, lazy, async.
+  on failure the alt text (neutral, never naming the place) stands in, with "Photo didn't load" and
+  Retry; a failed tile stays pickable by its description. Failed tip thumbnails are hidden. `referrerpolicy="no-referrer"`, lazy, async.
 
 ## 6. Practice (ux-expert + geoguessr-pro)
 
@@ -111,7 +112,7 @@ Items are the H cues (`vis|<id>`). Practice needs at least 4.
 | Kind | Prompt | Answer |
 |---|---|---|
 | `find` "Photo → map" | "Where is this typical?", the category, the photo (or, without one, the cue's "look" text), never the name | Any core province: right. An **also province is neutral**: no try spent, "Seen in X too, but more typical elsewhere"; once per province per question. Other: wrong, with that province's cues named. Three misses reveal. After the answer: the name, core and also lit, the full credit. Right first time moves on by itself |
-| `name` "Map → photo" | One core province in blue, "Which would you see here?", 4 photo tiles without captions (keys 1–4) | Distractors are cues that are neither core nor also there, same category first. Captions appear after the answer |
+| `name` "Map → photo" | One core province in blue, ringed (it may be a few pixels wide), "Which would you see here?", 4 photo tiles without captions (keys 1–4) | Distractors are cues that are neither core nor also there, same category first. Captions appear after the answer |
 
 - Neutral, not half credit: Leitner outcomes are tries; "seen too" is not wrong and not mastery.
 - During a question the credit shows author and licence; the file title and link (titles often
@@ -132,7 +133,7 @@ branches in `InfoCard` and `PracticePanel`. No new storage key or colour token.
 ## 8. Not in this version (backlog)
 
 - Photo → island group as a keyboard and screen-reader alternative to `find`.
-- Skip for a photo that fails during a question (now: the look text stands in).
+- Skip for a photo that fails during a question (now: its neutral description stands in).
 - Phone map height from the outline's aspect ratio (Indonesia wastes ~230 px of sea).
 - Second countries: Thailand, Vietnam, Peru (with the zone pilot), Ecuador.
 - A recheck of every linked file once a year (files can be deleted or relicensed on Commons).

@@ -5,7 +5,8 @@ import type { MapPoint } from './geometry';
 
 export interface Feedback {
   text: string;
-  tone: 'ok' | 'mid' | 'no';
+  /** `hint`: neither right nor wrong (a visual cue seen there too). */
+  tone: 'ok' | 'mid' | 'no' | 'hint';
 }
 
 /** A practice round with the question on screen. */

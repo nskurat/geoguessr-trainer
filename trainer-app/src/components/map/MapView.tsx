@@ -545,6 +545,16 @@ export function MapView(props: Props) {
           {geometry && anchor && (
             <AnchorMark at={geometry.projection.project(anchor.lat, anchor.lon)} name={anchor.name} z={z} />
           )}
+          {/* "Map → photo": a ring around the asked province, which may be a few pixels wide. */}
+          {geometry && set === 'vis' && settings.kind === 'name' && round?.focus && geometry.boxes[round.focus] && (
+            <circle
+              className="ring focus"
+              cx={geometry.boxes[round.focus].cx}
+              cy={geometry.boxes[round.focus].cy}
+              r={Math.max(14 / z, Math.hypot(geometry.boxes[round.focus].w, geometry.boxes[round.focus].h) / 2 + 6 / z)}
+              strokeWidth={2.5 / z}
+            />
+          )}
         </g>
         <g id="fx">
           {geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}
@@ -677,7 +687,17 @@ function RichTip({ tip }: { tip: Tip }) {
         tip.cues!.map((c) => (
           <span key={c.id} className={c.selected ? 'tip-cue sel' : 'tip-cue'}>
             {c.thumb ? (
-              <img src={c.thumb} alt="" width={72} height={54} decoding="async" referrerPolicy="no-referrer" />
+              <img
+                src={c.thumb}
+                alt=""
+                width={72}
+                height={54}
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.style.visibility = 'hidden';
+                }}
+              />
             ) : (
               <i className="tip-noimg"></i>
             )}

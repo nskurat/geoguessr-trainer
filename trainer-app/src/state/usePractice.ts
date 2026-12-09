@@ -156,11 +156,10 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
         setRound(zoneDone(r0, r0.tries as Outcome));
         return;
       }
-      // A cue seen "too" here: not wrong, not the answer. Once per department; no try spent.
-      if (set === 'vis' && ix.cueById[current].also.includes(unit) && !r0.wrong.includes(unit)) {
+      // A cue seen "too" here: not wrong, not the answer; no try spent.
+      if (set === 'vis' && ix.cueById[current].also.includes(unit)) {
         const r = cloneRound(r0);
-        r.wrong.push(unit);
-        r.feedback = { text: t('fb.visAlso', { name: ix.departmentByCode[unit].name }), tone: 'mid' };
+        r.feedback = { text: t('fb.visAlso', { name: ix.departmentByCode[unit].name }), tone: 'hint' };
         setRound(r);
         return;
       }
