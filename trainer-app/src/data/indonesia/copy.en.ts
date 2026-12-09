@@ -4,7 +4,7 @@ import type { CountryCopy } from '../../types/geo';
 export const copyEn: CountryCopy = {
   countryName: 'Indonesia',
   area: 'Southeast Asia',
-  subtitle: 'Provinces, cities and area codes: learn them, then drill until they stick.',
+  subtitle: 'Provinces, cities, area codes and visual cues: learn them, then drill until they stick.',
   setLabels: {
     dep: 'Provinces',
     city: 'Cities',
