@@ -1,7 +1,9 @@
 # Visual meta: teaching what the map looks like
 
 **Status:** approved by the owner on 2026-11-28 (see "Owner decisions" at the end); not an
-implementation or approved data.
+implementation or approved data. **2026-12-09:** cues tied to provinces, with linked Commons photos
+instead of bundled drawings, are now specified and built in [visual-cues.md](visual-cues.md) (Indonesia
+first); this spec's landscape-zone pilot (Peru) and its zone geometry still stand.
 GeoGuessr-pro owns signal selection and evidence; UX-expert owns presentation and
 interaction. The trainer assumes the country is already known. Existing sets teach
 names attached to administrative areas, points or lines; none can represent an
