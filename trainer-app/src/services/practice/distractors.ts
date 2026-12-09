@@ -50,3 +50,21 @@ export function pickPatternChoices(
   ).slice(0, 3);
   return shuffle([answer, ...others], rng);
 }
+
+/**
+ * Four photo options for "which would you see here?" (visual cues): the answer plus three cues
+ * seen neither typically nor "too" in the department `focus`, so only one fits; cues of the
+ * answer's category first (roof against roof is the real skill).
+ */
+export function pickCueChoices(
+  answer: string,
+  focus: string,
+  cues: { id: string; category: string; core: string[]; also: string[] }[],
+  rng: Rng,
+): string[] {
+  const category = cues.find((c) => c.id === answer)?.category;
+  const fits = cues.filter((c) => c.id !== answer && !c.core.includes(focus) && !c.also.includes(focus));
+  const same = shuffle(fits.filter((c) => c.category === category).map((c) => c.id), rng);
+  const other = shuffle(fits.filter((c) => c.category !== category).map((c) => c.id), rng);
+  return shuffle([answer, ...[...same, ...other].slice(0, 3)], rng);
+}

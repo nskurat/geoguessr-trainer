@@ -56,7 +56,7 @@ export const PhoneDataSchema = z.object({
   localPrefixJoin: z.string().optional(),
 });
 
-const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom']);
+const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'vis']);
 const PluralFormsSchema = z
   .object({ zero: nonEmpty, one: nonEmpty, two: nonEmpty, few: nonEmpty, many: nonEmpty })
   .partial()
@@ -69,6 +69,9 @@ const DataTextSchema = z.object({
     .record(z.string(), z.object({ label: nonEmpty.optional(), where: z.string(), origin: z.string() }))
     .optional(),
   rivers: z.record(z.string(), z.object({ flowsInto: nonEmpty })).optional(),
+  cues: z
+    .record(z.string(), z.object({ name: nonEmpty, look: nonEmpty, alt: nonEmpty, anchor: nonEmpty.optional() }))
+    .optional(),
 });
 
 /** A country's interface text in one language. */
@@ -151,6 +154,37 @@ export const RiverDataSchema = z.object({
   towns: z.array(RiverTownSchema),
 });
 
+/** Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §4). */
+const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY( 1\.0| 2\.0| 2\.5| 3\.0| 4\.0)?|CC BY-SA( 1\.0| 2\.0| 2\.5| 3\.0| 4\.0)?)$/;
+
+export const CuePhotoSchema = z
+  .object({
+    file: z
+      .string()
+      .min(1)
+      .refine((f) => !/^File:|^https?:|\//.test(f), 'file is a Commons file title, without "File:" or a URL'),
+    author: nonEmpty,
+    licence: z.string().regex(PHOTO_LICENCE, 'licence must be CC0, Public domain, Attribution, CC BY or CC BY-SA'),
+    licenceUrl: z.url().optional(),
+  })
+  .strict()
+  .refine((p) => !p.licence.startsWith('CC BY') || !!p.licenceUrl, 'a CC BY licence needs licenceUrl');
+
+export const CueSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    category: z.enum(['landscape', 'plants', 'houses', 'roofs']),
+    name: nonEmpty,
+    look: nonEmpty,
+    alt: nonEmpty,
+    core: z.array(nonEmpty).min(1),
+    also: z.array(nonEmpty),
+    anchor: z.object({ name: nonEmpty, lat, lon }).strict().optional(),
+    confidence: z.enum(['H', 'M']),
+    photos: z.array(CuePhotoSchema).max(2),
+  })
+  .strict();
+
 /** `data/<country>/locator.json`: the picker's locator map (`npm run build:locator`). */
 export const LocatorSchema = z
   .object({
@@ -225,6 +259,7 @@ function dataTextErrors(country: Country): string[] {
     ['phoneZones', 'phone zone', country.phone.zones.map((z) => z.zone)],
     ['namePatterns', 'name pattern', country.namePatterns.map((p) => p.id)],
     ['rivers', 'river', country.rivers.rivers.map((r) => r.id)],
+    ['cues', 'cue', (country.cues ?? []).map((c) => c.id)],
   ] as const;
   for (const lang of LANGS) {
     const text = country.copy[lang].data ?? {};
@@ -268,6 +303,8 @@ export function validateCountry(country: Country): ValidationResult {
   check('riverTowns', RiverTownSchema, country.rivers.towns);
   if (country.locator) check('locator', LocatorSchema, [country.locator]);
   if (country.relief) check('relief', ReliefSchema, [country.relief]);
+  const cues = country.cues ?? [];
+  check('cues', CueSchema, cues);
   // Everything below indexes into the data, so stop here if its shape is wrong.
   if (errors.length) return { errors, warnings };
 
@@ -312,6 +349,10 @@ export function validateCountry(country: Country): ValidationResult {
   unique(
     'river town id',
     country.rivers.towns.map((t) => t.id),
+  );
+  unique(
+    'cue id',
+    cues.map((c) => c.id),
   );
 
   // Regions and successors are optional, but when present each partitions the departments.
@@ -385,6 +426,15 @@ export function validateCountry(country: Country): ValidationResult {
     if (p.towns.length === 0) warnings.push(`pattern ${p.label} has no towns`);
   }
 
+  // Visual cues: known departments, core and also disjoint.
+  for (const c of cues) {
+    for (const code of [...c.core, ...c.also])
+      if (!departmentCodes.has(code)) errors.push(`cue ${c.id} has unknown department ${code}`);
+    for (const code of c.also) if (c.core.includes(code)) errors.push(`cue ${c.id} lists ${code} in both core and also`);
+  }
+  if (country.sets.includes('vis') && cues.filter((c) => c.confidence === 'H').length < 4)
+    warnings.push('set vis has fewer than 4 H cues: Practice will have little to ask');
+
   // Rivers.
   const riverTownIds = new Set(country.rivers.towns.map((t) => t.id));
   const usedTowns = new Set<string>();
@@ -408,6 +458,7 @@ export function validateCountry(country: Country): ValidationResult {
     riv: country.rivers.rivers.length,
     tel: country.phone.zones.length,
     nom: country.namePatterns.length,
+    vis: cues.length,
   };
   for (const set of country.sets) {
     for (const lang of LANGS) {
