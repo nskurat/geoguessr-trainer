@@ -17,6 +17,7 @@
     "validate:data": "tsx scripts/validate-content.ts",
     "build:outline": "tsx scripts/build-outline.ts",
     "build:locator": "tsx scripts/build-locator.ts",
+    "build:world": "tsx scripts/build-world.ts",
     "smoke": "tsx scripts/smoke.ts",
     "build:relief": "tsx scripts/build-relief.ts",
     "render:outline": "tsx scripts/render-outline.ts"

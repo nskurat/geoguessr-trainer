@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { CountryPicker, LanguagePicker } from '../components/Prefs';
+import { CountryPicker, HomeLink, LanguagePicker } from '../components/Prefs';
 import { Header } from '../components/Header';
 import { t } from '../i18n';
 import { indexCountry } from '../services/country/countryIndex';
@@ -21,6 +21,7 @@ export function App({ countryId }: { countryId: string }) {
 
   const prefs = (
     <>
+      <HomeLink />
       <CountryPicker current={countryId} />
       <LanguagePicker />
     </>

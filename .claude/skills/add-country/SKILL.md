@@ -96,7 +96,8 @@ and `scripts/validate-content.ts`.
   - Keep the SVG small.
   - Record the source, version, changes and date in RESEARCH.md.
   - Display rules: `docs/specs/flags.md`.
-- **Locator:** add the country to `FRAMES` in `scripts/build-locator.ts`, then `npm run build:locator -- <id>`.
+- **Locator and home map:** add its ISO code to `scripts/lib/countryIso.ts` and its frame to `FRAMES` in
+  `scripts/build-locator.ts`, then `npm run build:locator -- <id>` and `npm run build:world`.
 - **Relief:** `npm run build:relief -- <id>` loads the country from the registry.
   - Order: write `index.ts` without `relief`, register it, build, then import `relief.json` /
     `relief.webp` as the other countries do.

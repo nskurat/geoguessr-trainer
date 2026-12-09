@@ -158,11 +158,20 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - The smoke test does not exercise touch: the small-unit touch targets and cluster zoom
   (`services/trainer/hitArea.ts`) are covered by unit tests and a manual probe only. A
   touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them.
+- Home page: Thailand's name label overlaps Vietnam's pin when pointed at; the map has no
+  zoom, so Europe's and Southeast Asia's countries sit close (the cards below are the
+  fallback).
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
 
 ## Settled decisions
 
+- Home page (owner, 2026-12-09): without `?country=` the site opens a world map (Natural
+  Earth 110m, Equal Earth, `data/world.json` from `npm run build:world`) with muted land and
+  the trainer's countries lit and linked, plus the same countries as flag cards A–Z below;
+  the country opened last is marked «Continue» instead of opening by itself. The trainer's
+  header leads with an «All countries» link back to it (only the globe on phones). A new
+  country adds its code to `scripts/lib/countryIso.ts` and reruns `build:world`.
 - Header identity (owner, 2026-12-08): the country's plate (locator map with the flag on its
   corner) sits left of the title, with a link to the country's Plonkit guide under it; the
   pickers top right are text only ([flags spec](specs/flags.md)). A new country adds a `guide`

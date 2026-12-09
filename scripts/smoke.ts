@@ -3,6 +3,9 @@
  *
  * For every country (default: all in trainer-app/src/data/countries.ts) and interface
  * language, it serves dist/ at its real sub-path and, with Playwright Chromium:
+ *   - opens the home page (no `?country=`) in every language: the world map links every
+ *     country, the list below links every country, a click on the map opens its trainer and
+ *     the trainer header's home link comes back;
  *   - opens Learn mode for each offered study set and records a text snapshot of the page
  *     (prompt, visible map labels): deterministic, so two builds can be compared; the saved
  *     settings name an area that does not exist (normalised to the whole country), and the
@@ -167,6 +170,35 @@ async function checkRelief(page: Page, label: string, shot: string | null, error
   if (await image.count()) errors.push(`${label}: relief still drawn after the second press`);
 }
 
+/** The home page: the world map and the list each link every country; the map opens a trainer. */
+async function checkHome(browser: Browser, siteUrl: string, errors: string[], shotsDir: string | null): Promise<void> {
+  for (const lang of LANGS) {
+    const label = `home/${lang}`;
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(`${label}: ${e.message}`));
+    await page.goto(`${siteUrl}?lang=${lang}`);
+    await page.waitForSelector('#world');
+    for (const c of COUNTRIES) {
+      const name = await page.locator(`#wm-${c.id}`).getAttribute('aria-label');
+      if (name !== c.name[lang]) errors.push(`${label}: map link for ${c.id} is named ${name}`);
+      if (!(await page.locator(`#homeList a[href*="country=${c.id}"]`).count())) errors.push(`${label}: no list card for ${c.id}`);
+    }
+    if (shotsDir) await page.screenshot({ path: join(shotsDir, `home-${lang}.png`) });
+    if (lang === LANGS[0]) {
+      const target = COUNTRIES[0];
+      await page.locator(`#wm-${target.id} .wm-hit`).click();
+      await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
+      if (!page.url().includes(`country=${target.id}`)) errors.push(`${label}: the map click did not open ${target.id}`);
+      await page.locator('#homeLink').click();
+      await page.waitForSelector('#world');
+      if (page.url().includes('country=') || !page.url().includes(`lang=${lang}`))
+        errors.push(`${label}: the header's home link should open the home page in the same language, got ${page.url()}`);
+    }
+    await context.close();
+  }
+}
+
 async function main(): Promise<void> {
   const countries = COUNTRIES.filter((c) => !wanted.length || wanted.includes(c.id));
   if (!countries.length) throw new Error(`Unknown country: ${wanted.join(', ')}`);
@@ -176,6 +208,9 @@ async function main(): Promise<void> {
   const snapshot: Record<string, unknown> = {};
 
   try {
+    const homeShots = flag('--shots') ? join('.cache', 'smoke') : null;
+    if (homeShots) mkdirSync(homeShots, { recursive: true });
+    await checkHome(browser, site.url, errors, homeShots);
     for (const entry of countries) {
       const country = await entry.load();
       const shotsDir = join('.cache', 'smoke', country.id);
