@@ -1,7 +1,25 @@
 import { COUNTRIES } from '../data/countries';
 import { LANGUAGES, t } from '../i18n';
+import { homeHref } from '../services/country/choose';
 import { useLanguage } from '../state/LanguageContext';
 import { LANGS, type Lang } from '../types/i18n';
+
+/**
+ * The way back to the home page's world map, first among the preferences. On phones only the
+ * globe shows; the words stay its accessible name. The language carries over in the URL.
+ */
+export function HomeLink() {
+  useLanguage(); // Re-renders on a language switch, which also puts `?lang` in the URL.
+  return (
+    <a className="home-link" id="homeLink" href={homeHref(location.search)}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="8" r="6.5" />
+        <path d="M1.5 8h13M8 1.5c-2.2 2.4-2.2 10.6 0 13M8 1.5c2.2 2.4 2.2 10.6 0 13" />
+      </svg>
+      <span>{t('home.link')}</span>
+    </a>
+  );
+}
 
 /**
  * The country picker. A fresh page per country keeps the trainer's state simple; the URL

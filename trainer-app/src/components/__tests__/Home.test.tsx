@@ -1,0 +1,72 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { Home } from '../../app/Home';
+import { COUNTRIES } from '../../data/countries';
+import world from '../../data/world.json';
+import type { PreferenceStorage } from '../../services/storage/preferences';
+import { LanguageProvider } from '../../state/LanguageContext';
+import type { WorldMapData } from '../../types/geo';
+
+const prefs: PreferenceStorage = { read: () => null, write: () => {} };
+const data = world as WorldMapData;
+
+function renderHome(props: Partial<Parameters<typeof Home>[0]> = {}) {
+  return render(
+    <LanguageProvider initial="en" preferences={prefs}>
+      <Home last={null} load={() => Promise.resolve(data)} {...props} />
+    </LanguageProvider>,
+  );
+}
+
+describe('world.json', () => {
+  it('has a shape and a pin inside the frame for every registry country', () => {
+    const [, , w, h] = data.viewBox.split(' ').map(Number);
+    for (const c of COUNTRIES) {
+      const entry = data.countries[c.id];
+      expect(entry?.d, c.id).toMatch(/^M/);
+      expect(entry.x).toBeGreaterThan(0);
+      expect(entry.x).toBeLessThan(w);
+      expect(entry.y).toBeGreaterThan(0);
+      expect(entry.y).toBeLessThan(h);
+    }
+  });
+});
+
+describe('Home', () => {
+  it('links every country from the map and from the list, A–Z', async () => {
+    const { container } = renderHome();
+    await screen.findByRole('group', { name: 'World map: the countries you can study are lit' });
+    expect(document.title).toBe('GeoGuessr map trainer');
+    for (const c of COUNTRIES) expect(container.querySelector(`#wm-${c.id}`)?.getAttribute('href')).toBe(`?country=${c.id}`);
+    const cards = [...container.querySelectorAll('#homeList a')];
+    const names = cards.map((a) => a.textContent);
+    expect(names).toEqual(COUNTRIES.map((c) => c.name.en).sort((a, b) => a.localeCompare(b, 'en')));
+    expect(cards.map((a) => a.getAttribute('href'))).toContain('?country=peru');
+  });
+
+  it('lights a country in both places and names it on the map when pointed at', async () => {
+    const { container } = renderHome();
+    await screen.findByRole('group', { name: /World map/ });
+    fireEvent.pointerEnter(container.querySelector('#wm-peru')!);
+    expect(container.querySelector('#wm-peru')?.classList.contains('on')).toBe(true);
+    expect(container.querySelector('.home-card.on')?.textContent).toBe('Peru');
+    expect(container.querySelector('.wm-name')?.textContent).toBe('Peru');
+    fireEvent.pointerLeave(container.querySelector('#wm-peru')!);
+    expect(container.querySelector('.wm-name')).toBeNull();
+    fireEvent.focus(screen.getByText('France').closest('a')!);
+    expect(container.querySelector('#wm-france')?.classList.contains('on')).toBe(true);
+  });
+
+  it('marks the country opened last', async () => {
+    renderHome({ last: 'germany' });
+    expect((await screen.findByText('Continue')).closest('a')?.getAttribute('href')).toBe('?country=germany');
+  });
+
+  it('keeps the list when the map fails to load', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { container } = renderHome({ load: () => Promise.reject(new Error('offline')) });
+    await screen.findByText('The world map could not load. The countries are listed below.');
+    expect(container.querySelectorAll('#homeList a')).toHaveLength(COUNTRIES.length);
+    error.mockRestore();
+  });
+});

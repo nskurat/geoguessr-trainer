@@ -17,6 +17,18 @@ export const en = {
   'app.h1': '<span class="country">{country}</span> <span>map trainer</span>',
   'app.loadingMap': 'Loading the map…',
   'app.startFailed': 'The trainer could not start. Reload the page to try again.',
+
+  // Home page
+  'home.title': 'GeoGuessr map trainer',
+  'home.h1': 'GeoGuessr <span>map trainer</span>',
+  'home.sub': 'Pick a country to learn its map: regions, cities, rivers, area codes and more.',
+  'home.mapLabel': 'World map: the countries you can study are lit',
+  'home.mapFailed': 'The world map could not load. The countries are listed below.',
+  'home.countries': 'Countries',
+  'home.continue': 'Continue',
+  'home.credit': 'World map: Natural Earth (public domain).',
+  'home.link': 'All countries',
+
   'map.label': 'Map of {country}',
   'map.zoomIn': 'Zoom in',
   'map.zoomOut': 'Zoom out',

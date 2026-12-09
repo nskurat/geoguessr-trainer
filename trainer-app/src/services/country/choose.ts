@@ -1,15 +1,26 @@
-/** Where the country can come from, in priority order. */
-export interface CountrySources {
-  /** `?country=` from the URL. */
-  url?: string | null;
-  /** The country picked last time. */
-  saved?: string | null;
+/**
+ * The country named by `id` if the registry knows it, else null. With the URL's `?country=`
+ * this picks the trainer to open (null: the home page); with the saved choice, the country
+ * the home page offers to continue.
+ */
+export function chooseCountry(id: string | null | undefined, known: readonly string[]): string | null {
+  return id && known.includes(id) ? id : null;
 }
 
-/** The country to open: the URL's if known, else the last one picked if known, else `fallback`. */
-export function chooseCountry(sources: CountrySources, known: readonly string[], fallback: string): string {
-  const ok = (id: string | null | undefined): id is string => !!id && known.includes(id);
-  if (ok(sources.url)) return sources.url;
-  if (ok(sources.saved)) return sources.saved;
-  return fallback;
+/** The link from `search` back to the home page: the query without `country`, so the language stays. */
+export function homeHref(search: string): string {
+  const params = new URLSearchParams(search);
+  params.delete('country');
+  const rest = params.toString();
+  return rest ? `?${rest}` : '.';
+}
+
+/**
+ * The link from `search` (the current query, `?lang=be` or empty) to `country`'s trainer:
+ * the query with `country` set, so the language and anything else carry over.
+ */
+export function countryHref(search: string, country: string): string {
+  const params = new URLSearchParams(search);
+  params.set('country', country);
+  return `?${params}`;
 }

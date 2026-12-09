@@ -12,11 +12,11 @@ Thailand, Vietnam, Indonesia and Ecuador: regions, departments, units after a re
 `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
 rounds, Leitner spaced repetition in localStorage). Interface in Belarusian (default), English
 and Russian (`?lang=en|ru`). No backend; the code is country-agnostic and each country is a data
-folder. GitHub Pages at `https://nskurat.github.io/geoguessr-trainer/`, deployed by
+folder. Without `?country=` the site opens a home page: a world map with the countries lit. GitHub Pages at `https://nskurat.github.io/geoguessr-trainer/`, deployed by
 `.github/workflows/deploy.yml` on push to `main`.
 
 Stack: Vite 8, React 19, TypeScript strict, Vitest 4 (node for logic, jsdom + Testing Library for
-components), ESLint 10, zod. No router: `?country=` / `?lang=`. Node >= 22.22.
+components), ESLint 10, zod. No router: `?country=` (none: home page) / `?lang=`. Node >= 22.22.
 
 ## Commands
 
@@ -31,6 +31,7 @@ From the repo root (no nested `package.json`).
 | `npm run validate:data` | Zod + referential checks for every country; non-zero on errors |
 | `npm run build:outline -- <id>` | Outline + river courses (Natural Earth, or a pinned `unitSource`) |
 | `npm run build:locator [-- <id>]` / `build:relief -- <id>` | Picker locator map / Learn relief layer (Natural Earth) |
+| `npm run build:world` | Home page world map, `data/world.json` (Natural Earth; codes in `scripts/lib/countryIso.ts`) |
 | `npm run render:outline -- <id>` | PNG of outline, rivers and city dots (`.cache/render/<id>.png`) |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff |
 | `npm run test:coverage` | Coverage report |
@@ -42,16 +43,17 @@ vite.config.js        Vite + Vitest projects (root trainer-app, base /geoguessr-
 scripts/              validate-content, build-outline, build-locator, build-relief,
                       render-outline, smoke (relies on the map's DOM ids); lib/naturalEarth.ts; cache in .cache/
 trainer-app/src/
-  main.tsx            Picks country and language (URL, last used, default), mounts <App>
+  main.tsx            Picks country (URL, else home) and language, mounts <App> or <Home>
   index.css           All styles; colour tokens with light/dark themes
-  app/                App (loads and indexes the country), Trainer (composes hooks and components)
-  components/         Header, Prefs, LocatorMap, ControlBar, Segmented; map/ (MapView: layers,
+  app/                App (loads and indexes the country), Trainer (composes hooks and components),
+                      Home (world map and country cards)
+  components/         Header, Prefs, LocatorMap, ControlBar, Segmented; home/ (WorldMap); map/ (MapView: layers,
                       pan/zoom, tooltip); panel/ (Learn, InfoCard, Practice, stats)
   state/              LanguageContext, useCountry, useSettings, useProgress, useMapView, usePractice,
                       useAnchoredMap, useSettled
   types/              geo.ts (Country and its parts), trainer.ts (StudySet, Mode, …), i18n.ts (LANGS)
   i18n/               en.ts (defines the keys), be.ts, ru.ts, index.ts (t/th), README.md (terms)
-  data/countries.ts   Registry (lazy loads, flags); data/<country>/: JSON, index.ts (the Country),
+  data/countries.ts   Registry (lazy loads, flags); data/world.json (home map); data/<country>/: JSON, index.ts (the Country),
                       copy.<lang>.ts, flag.svg, outline.json, locator.json, relief.*, RESEARCH.md
   services/country/   countryIndex (lookups, localized data), schema (zod, validateCountry), choose
   services/i18n/      format (interpolation, plurals), negotiate (URL → saved → default)
