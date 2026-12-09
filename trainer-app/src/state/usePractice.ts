@@ -2,8 +2,6 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { t } from '../i18n';
 import type { CountryIndex } from '../services/country/countryIndex';
 import { haversineKm } from '../services/geo/projection';
-import { pickRoadDecoys } from '../services/roads/decoys';
-import type { RoadTap } from '../services/roads/tap';
 import { recordOutcome } from '../services/practice/round';
 import {
   CITY_DISTANCE_BANDS,
@@ -28,8 +26,7 @@ import {
   zoneOfQuestion,
   type NameStyle,
 } from '../services/trainer/items';
-import { choicesFor, isRightChoice, rightChoice } from '../services/trainer/practice';
-import { roadFindStep } from '../services/trainer/roadPractice';
+import { choicesFor, rightChoice } from '../services/trainer/practice';
 import { cloneRound, newPracticeRound, type PracticeRound } from '../services/trainer/round';
 import type { Outcome } from '../types/trainer';
 import type { Rng } from '../utils/random';
@@ -89,19 +86,10 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     r.waiting = false;
     r.wrong = [];
     r.feedback = null;
-    r.hint = null;
-    r.pulse = [];
-    r.nudge = null;
-    r.findStep = 'near';
-    r.frameAt = null;
-    r.decoys = [];
-    r.shownAt = now();
     r.seq++;
     r.askBy =
       s.set === 'dep' && codesShown(ix) ? (s.ask === 'mix' ? (rng() < 0.5 ? 'num' : 'name') : s.ask) : 'name';
     if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng);
-    // Roads, find: the target's lookalikes lose their shields too, so it cannot be found by elimination.
-    else if (s.set === 'road') r.decoys = pickRoadDecoys(ix.roadById[r.current], ix.roads, 3 + Math.floor(rng() * 3), rng);
     return r;
   };
 
@@ -115,15 +103,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
   };
 
   const next = () => {
-    if (!round) return;
-    // A road revealed after three misses and continued with Next counts as missed.
-    if (settings.set === 'road' && round.locked && round.current) {
-      const r = cloneRound(round);
-      finishItem(r, 3);
-      setRound(advance(r));
-      return;
-    }
-    setRound(advance(round));
+    if (round) setRound(advance(round));
   };
 
   const clear = useCallback(() => setRound(null), []);
@@ -245,39 +225,6 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     setRound(r);
   };
 
-  /** A tap on the map in a Roads find question (`resolveRoadTap`'s answer). */
-  const tapRoad = (tap: RoadTap) => {
-    if (!round || !round.current || settings.set !== 'road' || settings.kind !== 'find') return;
-    const step = roadFindStep(ix, round, tap, now(), (r, o) => finishItem(r, o), { bandAt: bandCentre(round.current) });
-    if (step.round === round) return;
-    if (step.flash) flashUnit(step.flash, step.round);
-    setRound(step.next ? advance(step.round) : step.round);
-  };
-
-  /** The centre of the departments a road crosses: where step 2 is framed after two near misses. */
-  const bandCentre = (id: string): MapPoint | undefined => {
-    const codes = ix.roadById[id]?.codes ?? [];
-    const boxes = codes.map((c) => geometry?.boxes[c]).filter((b) => b !== undefined);
-    if (!boxes.length) return undefined;
-    const x0 = Math.min(...boxes.map((b) => b.x));
-    const y0 = Math.min(...boxes.map((b) => b.y));
-    const x1 = Math.max(...boxes.map((b) => b.x + b.w));
-    const y1 = Math.max(...boxes.map((b) => b.y + b.h));
-    return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
-  };
-
-  /** Roads, find: the target is already drawn at the question's start view, so the road itself is asked (no near step). */
-  const skipNear = () => {
-    if (!round || !round.current || round.findStep !== 'near') return;
-    setRound({ ...round, findStep: 'road' });
-  };
-
-  /** Roads, find: the "zoom in" nudge no longer applies (the target is drawn). */
-  const clearNudge = () => {
-    if (!round || round.nudge !== 'zoom') return;
-    setRound({ ...round, nudge: null });
-  };
-
   /** An answer option of a name-it question. */
   const choose = (u: string) => {
     const r0 = round;
@@ -285,7 +232,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     const how: NameStyle = settings.set === 'dep' || settings.set === 'tel' ? 'full' : '';
     const right = rightChoice(ix, settings, r0.current);
     const r = cloneRound(r0);
-    if (isRightChoice(ix, settings, r0.current, u)) {
+    if (u === right) {
       const o = r.tries as Outcome;
       finishItem(r, o);
       r.waiting = true;
@@ -330,5 +277,5 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
   // A wrong tap's red is dropped when the round moves on, so it never marks the next question's answer.
   const flashed = flash && flash.id === round?.id && flash.seq === round.seq ? flash.unit : null;
 
-  return { round, flash: flashed, start, next, clear, click, tapRoad, skipNear, clearNudge, choose };
+  return { round, flash: flashed, start, next, clear, click, choose };
 }

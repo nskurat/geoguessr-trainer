@@ -9,9 +9,6 @@ import type {
   Region,
   River,
   RiverTown,
-  Road,
-  RoadNetwork,
-  RoadTown,
 } from '../../types/geo';
 import { SOURCE_LANG, type Lang } from '../../types/i18n';
 
@@ -66,13 +63,6 @@ export interface CountryIndex {
   riverById: Record<string, River>;
   riverTowns: IndexedRiverTown[];
   riverTownById: Record<string, IndexedRiverTown>;
-  /** Empty when the country has no numbered roads. */
-  roadNetworks: RoadNetwork[];
-  roadNetworkById: Record<string, RoadNetwork>;
-  roads: Road[];
-  roadById: Record<string, Road>;
-  roadTowns: RoadTown[];
-  roadTownById: Record<string, RoadTown>;
 }
 
 const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
@@ -85,7 +75,7 @@ const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
 export function localizeData(
   country: Country,
   lang: Lang,
-): { zones: PhoneZone[]; namePatterns: NamePattern[]; rivers: River[]; networks: RoadNetwork[]; roads: Road[] } {
+): { zones: PhoneZone[]; namePatterns: NamePattern[]; rivers: River[] } {
   const text = country.copy[lang].data ?? {};
   return {
     zones: country.phone.zones.map((z) => {
@@ -100,16 +90,6 @@ export function localizeData(
       const tr = text.rivers?.[r.id];
       return tr ? { ...r, flowsInto: tr.flowsInto } : r;
     }),
-    networks: (country.roads?.networks ?? []).map((n) => {
-      const tr = text.roadNetworks?.[n.id];
-      return tr
-        ? { ...n, label: tr.label, sign: tr.sign, rules: n.rules.map((r) => ({ ...r, text: tr.rules[r.id] ?? r.text })) }
-        : n;
-    }),
-    roads: (country.roads?.roads ?? []).map((r) => {
-      const tr = text.roads?.[r.id];
-      return tr ? { ...r, name: tr.name } : r;
-    }),
   };
 }
 
@@ -118,7 +98,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers, networks, roads } = localizeData(country, lang);
+  const { zones, namePatterns, rivers } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -159,12 +139,6 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     for (const t of r.towns)
       if (!riverTownById[t]) throw new Error(`${country.id}: river ${r.name} has unknown town ${t}`);
 
-  const roadTowns = country.roads?.towns ?? [];
-  const roadTownById = byKey(roadTowns, (t) => t.id);
-  for (const r of roads)
-    for (const t of r.towns)
-      if (!roadTownById[t]) throw new Error(`${country.id}: road ${r.ref} has unknown town ${t}`);
-
   return {
     country,
     lang,
@@ -191,12 +165,6 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     riverById: byKey(rivers, (r) => r.id),
     riverTowns,
     riverTownById,
-    roadNetworks: networks,
-    roadNetworkById: byKey(networks, (n) => n.id),
-    roads,
-    roadById: byKey(roads, (r) => r.id),
-    roadTowns,
-    roadTownById,
   };
 }
 

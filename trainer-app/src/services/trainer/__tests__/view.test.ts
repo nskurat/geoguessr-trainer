@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toBox } from '../geometry';
-import { fitDepartments, fitRiver, fitRoad, nearestWithin, screenScale, zoomAround } from '../view';
+import { fitDepartments, fitRiver, nearestWithin, screenScale, zoomAround } from '../view';
 
 const full = { x: 0, y: 0, w: 600, h: 500 };
 
@@ -23,10 +23,6 @@ describe('view', () => {
     expect(fitDepartments(boxes, null, full)).toEqual(full);
     expect(fitDepartments(boxes, ['a'], full)).toEqual({ x: 86, y: 86, w: 78, h: 78 });
     expect(fitRiver({ x: 0, y: 0, width: 100, height: 0 })).toEqual({ x: -27, y: -12, w: 154, h: 24 });
-  });
-
-  it('fits a road\'s box like a river\'s, in the same margin', () => {
-    expect(fitRoad({ x: 10, y: 20, w: 100, h: 0 })).toEqual(fitRiver({ x: 10, y: 20, width: 100, height: 0 }));
   });
 
   it('zooms deeper when asked for a higher cap', () => {

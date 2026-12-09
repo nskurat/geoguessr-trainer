@@ -7,7 +7,6 @@ import type { StudySet } from '../types/trainer';
 export interface ValidValues {
   regionKeys: string[];
   riverIds: string[];
-  roadIds?: string[];
   sets?: readonly StudySet[];
   /** Whether the country has a relief layer. */
   relief?: boolean;

@@ -7,8 +7,9 @@ in one place; this file points to the skills and docs that own the details.
 
 A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, Guatemala,
 Thailand, Vietnam and Indonesia: regions, departments, units after a reform (Vietnam's 34 provinces,
-`docs/specs/successors.md`), cities, rivers, landline zones, place-name endings and numbered roads
-(each country offers only the sets worth drilling; roads: Germany so far, `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
+`docs/specs/successors.md`), cities, rivers, landline zones and place-name endings
+(each country offers only the sets worth drilling; a road-number set was tried and dropped,
+`docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
 rounds, Leitner spaced repetition in localStorage). Interface in Belarusian (default), English
 and Russian (`?lang=en|ru`). No backend; the code is country-agnostic and each country is a data
 folder. GitHub Pages at `https://nskurat.github.io/geoguessr-trainer/`, deployed by
@@ -29,7 +30,6 @@ From the repo root (no nested `package.json`).
 | `npm run typecheck` / `lint` | Must stay clean |
 | `npm run validate:data` | Zod + referential checks for every country; non-zero on errors |
 | `npm run build:outline -- <id>` | Outline + river courses (Natural Earth, or a pinned `unitSource`) |
-| `npm run build:roads -- <id> [--refresh] [--input f]` | OSM road courses → `roads.osm.json`, with cross-check and report |
 | `npm run build:locator [-- <id>]` / `build:relief -- <id>` | Picker locator map / Learn relief layer (Natural Earth) |
 | `npm run render:outline -- <id>` | PNG of outline, rivers and city dots (`.cache/render/<id>.png`) |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff |
@@ -39,28 +39,26 @@ From the repo root (no nested `package.json`).
 
 ```
 vite.config.js        Vite + Vitest projects (root trainer-app, base /geoguessr-trainer/)
-scripts/              validate-content, build-outline, build-roads, build-locator, build-relief,
+scripts/              validate-content, build-outline, build-locator, build-relief,
                       render-outline, smoke (relies on the map's DOM ids); lib/naturalEarth.ts; cache in .cache/
 trainer-app/src/
   main.tsx            Picks country and language (URL, last used, default), mounts <App>
   index.css           All styles; colour tokens with light/dark themes
   app/                App (loads and indexes the country), Trainer (composes hooks and components)
   components/         Header, Prefs, LocatorMap, ControlBar, Segmented; map/ (MapView: layers,
-                      pan/zoom, tooltip; RoadLayer); panel/ (Learn, InfoCard, RoadCard, Practice, stats)
+                      pan/zoom, tooltip); panel/ (Learn, InfoCard, Practice, stats)
   state/              LanguageContext, useCountry, useSettings, useProgress, useMapView, usePractice,
-                      useRoadShields / useSettled
+                      useAnchoredMap, useSettled
   types/              geo.ts (Country and its parts), trainer.ts (StudySet, Mode, …), i18n.ts (LANGS)
   i18n/               en.ts (defines the keys), be.ts, ru.ts, index.ts (t/th), README.md (terms)
   data/countries.ts   Registry (lazy loads, flags); data/<country>/: JSON, index.ts (the Country),
-                      copy.<lang>.ts, flag.svg, outline.json, locator.json, relief.*, RESEARCH.md;
-                      roads.json (ours) + roads.osm.json (OSM, ODbL, never merged)
-  services/country/   countryIndex (lookups, localized data), schema (zod, validateCountry), roads, choose
+                      copy.<lang>.ts, flag.svg, outline.json, locator.json, relief.*, RESEARCH.md
+  services/country/   countryIndex (lookups, localized data), schema (zod, validateCountry), choose
   services/i18n/      format (interpolation, plurals), negotiate (URL → saved → default)
   services/geo/       projection (lat/lon → SVG affine; haversine), relief
   services/practice/  spacedRepetition, round, distractors, scoring, settings
   services/trainer/   items, geometry, view, mapStyle / mapLabels, practice, round, labelCollision,
-                      hitArea, road* (styling, shields, card text, find taps)
-  services/roads/     visibility, nearest, tap, shields, decoys, hint, numbers (altRefs)
+                      hitArea
   services/storage/   trainerStorage (per-country adapter, memory fallback), preferences
   utils/              random (injectable rng), html, svgPath
 ```
@@ -92,7 +90,7 @@ trainer-app/src/
 - Data JSON is hand-curated study data, approximate; change it deliberately, keep `validate:data` clean.
 - Only MIT-compatible content is bundled (policy and approved exceptions: `docs/licensing.md`).
   Attribution is a licence requirement: never remove a credit line from a country's
-  `copy.<lang>.ts` footer (France's svg-maps outline, GeoNames, OSM roads, …).
+  `copy.<lang>.ts` footer (France's svg-maps outline, GeoNames, …).
 - Progress and settings stay in the user's localStorage per country (`geotrainer_<country>_*`):
   no backend, telemetry or key transmission.
 

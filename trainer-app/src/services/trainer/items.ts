@@ -6,14 +6,13 @@
  *   suc  successor key ("vn-dong-thap"); department codes for "old on new map" questions
  *   city "c<n>"                     riv  river "r<n>"; river towns "t<n>"
  *   nom  pattern "p<n>"; towns "n<n>"
- *   road road id ("a7")
  *   tel  "Z<zone>_<copy>" for find-the-zone questions (each zone asked 3 times),
  *        "z<zone>" for zone answer choices, department codes otherwise.
  */
 import { t } from '../../i18n';
 import { en, type MessageKey } from '../../i18n/en';
-import type { NamePattern, Road } from '../../types/geo';
-import type { Mode, QuestionKind, StudySet } from '../../types/trainer';
+import type { NamePattern } from '../../types/geo';
+import type { QuestionKind, StudySet } from '../../types/trainer';
 import type { CountryIndex } from '../country/countryIndex';
 import { isMiss } from '../practice/scoring';
 import type { Settings } from '../practice/settings';
@@ -91,8 +90,6 @@ export function nameOf(ix: CountryIndex, u: string, how: NameStyle = ''): string
   if (ix.riverTownById[u]) return ix.riverTownById[u].name;
   if (ix.patternById[u]) return ix.patternById[u].label;
   if (ix.nameTownById[u]) return ix.nameTownById[u].name;
-  const road = ix.roadById[u];
-  if (road) return how === 'full' && road.name ? road.ref + ' · ' + road.name : road.ref;
   const questionZone = zoneOfQuestion(ix, u);
   if (questionZone) return t('name.zone', { zone: questionZone, name: ix.phoneZoneById[questionZone].name });
   const choiceZone = zoneOfChoice(ix, u);
@@ -125,14 +122,8 @@ export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
     const ps = patternsIn(ix, u);
     return d.name + (ps.length ? ': ' + ps.map((p) => shortPattern(p.label)).join(' / ') : '');
   }
-  const road = ix.roadById[u];
-  if (set === 'road' && road) return nameOf(ix, u, 'full') + ' · ' + roadEnds(ix, road);
   return nameOf(ix, u, 'full');
 }
-
-/** "Flensburg – Füssen": a road's two ends. */
-export const roadEnds = (ix: CountryIndex, road: Road) =>
-  ix.roadTownById[road.from].name + ' – ' + ix.roadTownById[road.to].name;
 
 /** Few zones are each asked three times per round; many zones once. */
 export const zoneQuestionCopies = (ix: CountryIndex) => (ix.phoneZones.length <= 8 ? [0, 1, 2] : [0]);
@@ -179,41 +170,19 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
     return settings.river === 'all' ? ix.riverTowns.map((t) => t.id) : ix.riverById[settings.river].towns.slice();
   }
   const inScope = (x: { region?: string }) => settings.scope === 'all' || x.region === settings.scope;
-  if (set === 'road') return roadsOf(ix, settings).map((r) => r.id);
   if (set === 'dep') return ix.departments.filter((d) => inScope(d) && placed.has(d.code)).map((d) => d.code);
   return ix.cities.filter(inScope).map((c) => c.id);
 }
 
-/**
- * The roads of the Road class filter, and in Practice of the Area filter (those crossing it:
- * a road is in the Learn pool whole, as it crosses areas).
- */
-export function roadsOf(ix: CountryIndex, s: Pick<Settings, 'mode' | 'roadClass' | 'scope'>): Road[] {
-  const area = s.mode === 'practice' && s.scope !== 'all' ? ix.regionByKey[s.scope]?.codes : undefined;
-  return ix.roads.filter(
-    (r) =>
-      r.course.some((part) => part.length) &&
-      (s.mode === 'learn' || s.roadClass === 'all' || String(r.class) === s.roadClass) &&
-      (!area || r.codes.some((c) => area.includes(c))),
-  );
-}
-
 /** The departments of the Area filter, or null for the whole country (and sets it does not apply to). */
 export const scopeCodes = (ix: CountryIndex, s: Settings): string[] | null =>
-  s.scope === 'all' || isGroupSet(s.set) || s.set === 'riv' || isZoneSet(s.set) || (s.set === 'road' && s.mode === 'learn')
+  s.scope === 'all' || isGroupSet(s.set) || s.set === 'riv' || isZoneSet(s.set)
     ? null
     : ix.regionByKey[s.scope].codes;
 
-/**
- * Whether the Area filter applies: the country has regions and the set is filtered by area.
- * Roads cross areas, so Learn shows the whole network and only Practice has the filter.
- */
-export const areaFilterShown = (ix: CountryIndex, set: StudySet, mode: Mode = 'practice') =>
-  ix.regions.length > 0 && !(isGroupSet(set) || set === 'riv' || isZoneSet(set) || (set === 'road' && mode === 'learn'));
-
-/** Whether the Road class filter applies: Practice on a Roads set with more than one class. */
-export const roadClassShown = (ix: CountryIndex, set: StudySet, mode: Mode) =>
-  set === 'road' && mode === 'practice' && new Set(ix.roads.map((r) => r.class)).size > 1;
+/** Whether the Area filter applies: the country has regions and the set is filtered by area. */
+export const areaFilterShown = (ix: CountryIndex, set: StudySet) =>
+  ix.regions.length > 0 && !(isGroupSet(set) || set === 'riv' || isZoneSet(set));
 
 /** What is under the pointer: the nearest visible city dot (city set), else the river or department element. */
 export interface MapHit {

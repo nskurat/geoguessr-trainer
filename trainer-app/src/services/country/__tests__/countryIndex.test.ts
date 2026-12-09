@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { france } from '../../../data/france';
-import { germany } from '../../../data/germany';
 import type { Country } from '../../../types/geo';
 import { indexCountry } from '../countryIndex';
 
@@ -239,30 +238,3 @@ describe('indexCountry(france)', () => {
   });
 });
 
-describe('indexCountry roads', () => {
-  it('has no roads for a country without them', () => {
-    const index = indexCountry(france);
-    expect(index.roads).toEqual([]);
-    expect(index.roadNetworks).toEqual([]);
-    expect(index.roadTowns).toEqual([]);
-  });
-
-  it('indexes Germany’s roads with their courses, towns and networks', () => {
-    const index = indexCountry(germany);
-    expect(index.roads).toHaveLength(64);
-    const a7 = index.roadById.a7;
-    expect(a7.ref).toBe('A 7');
-    expect(a7.course.length).toBeGreaterThan(0);
-    expect(index.roadTownById[a7.from].name).toBe('Flensburg');
-    expect(index.roadNetworkById[a7.network].shield).toBe('blue');
-  });
-
-  it('translates network and rule text, keeping refs', () => {
-    const be = indexCountry(germany, 'be');
-    const en = indexCountry(germany, 'en');
-    expect(be.roadNetworks[0].label).not.toBe(en.roadNetworks[0].label);
-    expect(be.roadNetworks[0].rules.map((r) => r.id)).toEqual(en.roadNetworks[0].rules.map((r) => r.id));
-    expect(be.roadNetworks[0].rules[0].text).not.toBe(en.roadNetworks[0].rules[0].text);
-    expect(be.roadById.a7.ref).toBe('A 7');
-  });
-});

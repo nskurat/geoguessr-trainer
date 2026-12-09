@@ -10,7 +10,7 @@ export function screenScale(size: { width: number; height: number }, view: ViewB
   return z > 0 && Number.isFinite(z) ? z : 1;
 }
 
-/** How far the map zooms in, as a fraction of the full width: 1/14 (the Roads set goes deeper). */
+/** How far the map zooms in, as a fraction of the full width: 1/14. */
 export const MAX_ZOOM = 14;
 
 /** The view zoomed by `factor` (<1 zooms in) around map point `pt`, between 1/`maxZoom` and 1.2 of the full width. */
@@ -46,9 +46,6 @@ export function fitRiver(b: { x: number; y: number; width: number; height: numbe
   const ph = b.height * 0.15 + 12;
   return { x: b.x - pw, y: b.y - ph, w: b.width + 2 * pw, h: b.height + 2 * ph };
 }
-
-/** A view of a road's bounding box (map units) with a margin. */
-export const fitRoad = (b: ViewBox): ViewBox => fitRiver({ x: b.x, y: b.y, width: b.w, height: b.h });
 
 /** The nearest of `points` (screen px) to `target` within `maxDistance` px, or null. */
 export function nearestWithin<T>(

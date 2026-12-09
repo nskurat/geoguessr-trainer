@@ -63,9 +63,9 @@ borders. Reject a photo-only flashcard deck: it loses the spatial relationship.
   name, defining visual cues, exceptions, example illustration and attribution.
   At overlaps offer a list of matching zones rather than silently selecting one.
   Unmapped areas say “not mapped”, never “no vegetation”.
-- **Points/lines:** later, add markers and a legend alongside the base map. Roads,
-  road numbers and km markers belong to [roads.md](roads.md); reuse its `nearestRoad`
-  hit-testing for any line layer here. Select a point or line to see the fact, visibility or route limits and
+- **Points/lines:** later, add markers and a legend alongside the base map. Road
+  numbers were tried as a study set and dropped ([roads.md](roads.md)); km markers are
+  tip material at most. Select a point or line to see the fact, visibility or route limits and
   date. Coverage is an explicitly dated, separately toggled contextual layer, not a
   claim that the rest is permanently inaccessible.
 - **Per-unit facts:** select a department, then see a “visual clues” card with

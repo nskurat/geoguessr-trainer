@@ -3,9 +3,8 @@ import { useLayoutEffect, useRef, type RefObject } from 'react';
 const narrow = () => typeof matchMedia === 'function' && matchMedia('(max-width: 880px)').matches;
 
 /**
- * Keeps the map where it is on the page when the text above it changes (docs/specs/roads.md §3:
- * feedback never moves the map). On narrow screens the prompt sits above the map, so a feedback
- * line or a hint would push the map down between two taps; the page scrolls by the same amount
+ * Keeps the map where it is on the page when the text above it changes (feedback never moves
+ * the map). On narrow screens the prompt sits above the map, so a feedback line would push the map down between two taps; the page scrolls by the same amount
  * instead. `key` changes whenever that text may have changed.
  */
 export function useAnchoredMap(boxRef: RefObject<HTMLElement | null>, key: readonly unknown[]): void {
