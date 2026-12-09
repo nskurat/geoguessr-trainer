@@ -15,7 +15,7 @@ switching retain their existing behaviour.
 On desktop the flag sits in the preferences at the right of the title; on a 390 px
 phone it sits in the first row before the country select, opposite the language
 select. Keep this row compact for the planned informative country locator
-(`roads.md` §5). Do not repeat the flag in the title: the country name there
+(built: `components/LocatorMap.tsx`). Do not repeat the flag in the title: the country name there
 already identifies it, and another image adds clutter on phones. A custom listbox
 would show a flag for every option, but would add keyboard, screen-reader and
 mobile interaction complexity and consume space for the locator.

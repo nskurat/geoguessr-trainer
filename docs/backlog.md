@@ -21,36 +21,8 @@ out of scope you notice as a short entry: what, where, why.
 - Phones (iPhone SE / 13): on first load the map's zoom stack, now with the Relief button last,
   can sit at the bottom edge of the viewport, and 1–2 labels (France "Corse", south Peru) sit under
   the stack. Consider a two-column stack or moving it to the top right on small screens.
-- Road numbers as a study set (zoom-dependent road layer, search-and-click practice) and a
-  country locator map: [roads spec](specs/roads.md) (approved 2026-11-28: pattern-based search on
-  a labelled network; pilot Germany's Autobahns; unblocked: the React port is done).
-  Part 1 done (issues #24, #29): Germany's `roads.json` (64 Autobahns, rules, neighbours, towns),
-  `build:roads`, `build:locator` and `locator.json` for all four countries, the engine
-  (types, validation, `services/roads/`, settings, i18n keys), and `roads.osm.json` (OSM
-  courses, `data/germany/RESEARCH.md` §7; OSM suggests no altRefs, so E-routes and the A 8 / A 81
-  shared stretch at Leonberg stay unrecorded until a second source lists them).
-  Part 2 done (issue #33): the locator map in the header (all countries), Germany's Learn road
-  layer (`RoadLayer`, `RoadShield`, `RoadPicker`, `RoadCard`) and road Practice (find and name,
-  `roadClass`, keyboard crosshair, live region); `road` is in Germany's `sets`. Open:
-  - Other countries' roads (Guatemala, Peru, France) once their data exists; each adds `road`
-    to its `sets` with a label and tip, nothing else in the UI.
-  - Road town labels (`#rt`) can overlap the tier-1 city labels under them and each other
-    (e.g. "Neumünster" over "Rostock", "Kempten (Allgäu)" / "Füssen"), as river towns do;
-    `labelCollision` could place them.
-  - The Belarusian road wording of part 2 (rows marked "not looked up" in `i18n/README.md`)
-    was written with only the Hunspell dictionary; a native check is due.
-  - Find's stored hint and feedback keep the language they were written in after a live
-    language switch, as every `feedback` does; the live region does not repeat identical text.
-  - Every zoom frame rescales the dots and labels of hidden layers too (≈ 4,000 attribute
-    writes per wheel zoom on Germany's road map, against ≈ 500 for what is shown): `MapView`
-    could keep hidden items' sizes fixed until they are shown. Not roads-specific; left alone.
-  - Issue #40 (find as "near, then which", `docs/ux/roads-practice-test.md` §7) left: a tap
-    outside the Area scope is graded like any other (could be neutral); the phone zoom buttons
-    cover ≈ 15 % of the map's width; the phone full view fits 8 of 9 trunk shields (A 8 boxed
-    in by city labels); the class-2 crowding measure and road-line contrast were not re-measured.
-- Peru department route prefixes (AR-, CU-…) as a possible drill, once the full list is
-  verified (roads spec, owner decision 6). Km-marker question kinds: a follow-up spec after the
-  Germany roads pilot (decision 9).
+- Peru department route prefixes (AR-, CU-…): tip material at most, once the full list is
+  verified (the road set was dropped, see Settled decisions).
 - Peru signals the engine can't express yet (see `data/peru/RESEARCH.md` §8): landscape
   zones (costa / sierra / selva and sub-zones), highway numbers and km markers, coverage
   gaps (Iquitos is an isolated island of coverage), pole stickers, the Moquegua bollard,
@@ -72,9 +44,7 @@ out of scope you notice as a short entry: what, where, why.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The
   GeoGuessr signals and the river lengths in its RESEARCH.md / rivers.json were written
   while the web was blocked and should be re-checked against plonkit and Wikipedia.
-- Guatemala (see `data/guatemala/RESEARCH.md`): **roads** — CA-1 / CA-2 / CA-9 / CA-13 and
-  kilometre markers from the capital are candidates for the `road` set after the Germany pilot
-  (roads spec, owner decision 9); do not build them before that. **Signals the engine can't
+- Guatemala (see `data/guatemala/RESEARCH.md`): **Signals the engine can't
   express yet** (feed the visual-meta spec): landscape zones (Pacific lowlands, highlands, dry
   east, Verapaces, Petén), volcano silhouettes, chicken buses, tuk-tuks, poles, road markings,
   Maya dress by municipality. **Street View coverage** of Petén and the Franja Transversal del
@@ -85,9 +55,7 @@ out of scope you notice as a short entry: what, where, why.
   and -tenango: a prefix/infix pattern kind would let `nom` be enabled. **Rivers**: the Samalá,
   Suchiate (Pacific slope) and Cahabón are not in Natural Earth 1:10m and not drawn (the Cuilco and
   Sarstún are, but were left out: no length source, sparse course); the Chixoy and Usumacinta river-town lists are short and the Paz's Zapotitlán is low confidence.
-- Thailand (see `data/thailand/RESEARCH.md`): **roads** — the first-digit rule (1 north, 2 north-east,
-  3 centre/east/upper south, 4 south) and the trunks 1–4 from Bangkok make Thailand the best `road`
-  candidate after Germany; needs the OSM extract. **Name patterns** — Mae- (north), Nong- (Isan),
+- Thailand (see `data/thailand/RESEARCH.md`): **Name patterns** — Mae- (north), Nong- (Isan),
   Bang-/Khlong- (central plain) are prefixes; with Guatemala's Xe-/Chi- and El/La/Los this is the second
   country that needs a prefix pattern kind for `nom`. **Sign code field** — the rural-road prefix
   (ชม. for Chiang Mai) is stored in `plate` with the Thai name; a dedicated `signCode` field and label
@@ -104,7 +72,7 @@ out of scope you notice as a short entry: what, where, why.
   old one under the pointer. **Name patterns** are prefixes: the third country (after Guatemala and
   Thailand) that needs a prefix pattern kind. **Visual meta**: poles by region, Red River vs Mekong houses,
   roof spires (north only), crops (tea, coffee, pepper, rubber, dragonfruit), Khasi pines, wind farms.
-  **Roads**: QL numbers on waystones, QL1 along the coast. **Area codes** may converge after the merger
+  **Area codes** may converge after the merger
   (MST 2784/BKHCN-CVT): re-check yearly. **Pre-2017 area codes** per province (tip only today).
   **Đồng Văn** and **Đồng Đăng** are not in GeoNames as towns, so missing from the cities. The
   geoBoundaries outline is coarse at a few border towns (Hưng Yên, Uông Bí: city dot assigned by hand).
@@ -174,12 +142,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   has no stroke width, so its outline scales with zoom (ported as is from the artifact).
 - The smoke test does not exercise touch: the small-unit touch targets and cluster zoom
   (`services/trainer/hitArea.ts`) are covered by unit tests and a manual probe only. A
-  touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them; the same
-  holds for the road tap tolerance of a coarse pointer (20 px, `services/roads/tap.ts`).
+  touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them.
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
-- `docs/specs/roads.md` wireframes still show the "[Macro-regions]" set button, which no
-  country offers now except France's régions.
 
 ## Settled decisions
 
@@ -190,6 +155,11 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   not yet due. A picked round asks rested misses and overdue reviews first, the rest after,
   each part shuffled; a pool that fits one round is asked in full, in that order
   (`pickRound` in `services/practice/spacedRepetition.ts`). Reappearing right answers are fine.
+- No road-number study set (owner, 2026-12-08, with the `geoguessr-pro` view): Germany's
+  Autobahn pilot was built and removed. A road number is read only at junctions, other meta
+  plus scanning pins the big roads anyway, and the drill cost more map time than it saved.
+  A learnable numbering rule goes into a tip instead (Germany's city tip has the Autobahn
+  rule; Thailand's and Vietnam's city tips name their trunks). Record: `docs/specs/roads.md`.
 - A country offers only the study sets worth drilling for it (`Country.sets`, decided with
   the `geoguessr-pro` skill). Peru skips name endings: Quechua endings cover the whole sierra
   and don't split it.

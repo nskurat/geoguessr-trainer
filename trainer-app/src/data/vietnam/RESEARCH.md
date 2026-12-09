@@ -80,7 +80,7 @@ the 8 traditional regions as the grouping.
 | 5 | **Landscape**: Red River Delta flat fields and tall boxy houses with Greco-Roman details; Mekong Delta canals, linear villages, one-storey houses; Central Highlands red soil, coffee/pepper; tea in the north and around Bảo Lộc; Khasi pines in Lạng Sơn/Quảng Ninh; dragonfruit around Phan Thiết; dry sandy coast NE of Phan Thiết; Đồng Văn karst | Region | Tips; Relief button; visual-meta later | M (Plonk It) |
 | 6 | Poles (full-length holey poles north; triangle/off-centre tops south; A-top centre), roof spires north only, stilt houses north-west | Region | Backlog (visual meta) | M (Plonk It) |
 | 7 | **Regional name prefixes** (Plonk It mentions them) | Region | Backlog: prefix pattern kind (third country after Guatemala, Thailand) | L |
-| 8 | Road numbers on waystones (QL1 along the coast, distances to towns) | Corridor | City tip now; `road` candidate later | M |
+| 8 | Road numbers on waystones (QL1 along the coast, distances to towns) | Corridor | City tip (the road set was dropped, `docs/specs/roads.md`) | M |
 | 9 | Wind-turbine clusters (SE of Đà Lạt, N of Buôn Ma Thuột, S of Pleiku…), Cyrillic signs at Mũi Né | Spot | Backlog / tip | M |
 
 ## 3. Study-set decisions
@@ -93,7 +93,7 @@ the 8 traditional regions as the grouping.
 | `tel` | **Enabled**: 10 zones = the third digit (§5) | Passes the granularity rule (each zone is whole provinces), small legend, and a learnable north → south pattern; the exact code is shown per province, never quizzed (France's local-prefix pattern) |
 | `riv` | **Skipped** | Rivers test fails: town names don't carry river names; the deltas are recognised by landscape, not by the river; the Red River / Mekong facts are tips |
 | `nom` | **Skipped** | Patterns are prefixes (engine drills endings); backlog |
-| `road` | **Not now** | QL numbers are on waystones but the numbering has no simple rule beyond QL1 = the coast; candidate after Thailand |
+| `road` | **Not now** | QL numbers are on waystones but the numbering has no simple rule beyond QL1 = the coast; the road set was dropped on 2026-12-08 (`docs/specs/roads.md`) |
 
 ## 4. Grouping and the 34 provinces since 2025
 

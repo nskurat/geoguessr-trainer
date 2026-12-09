@@ -2,7 +2,6 @@ import { t, termFor } from '../../i18n';
 import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
-import { RoadCard, RoadCardEmpty } from './RoadCard';
 import type { PanelProps } from './types';
 
 /** "Region <b>Bretagne</b>" in a card; nothing when the country has no regions. */
@@ -24,10 +23,6 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
       {children}
     </div>
   );
-  if (settings.set === 'road') {
-    const road = selected ? ix.roadById[selected] : undefined;
-    return card(road ? <RoadCard ix={ix} road={road} onSelect={onSelect} /> : <RoadCardEmpty ix={ix} />);
-  }
   if (!selected) return card(<p>{t('info.nothing')}</p>);
   const u = selected;
   const d = ix.departmentByCode[u];

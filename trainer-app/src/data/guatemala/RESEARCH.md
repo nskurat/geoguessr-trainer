@@ -69,7 +69,7 @@ signal helps. The ranking is by how much a signal narrows the position.
 | `tel` | **Skipped** | Closed 8-digit plan, no area codes: libphonenumber's metadata (Apache 2.0) has a single national pattern, landline `[267][2-9]\d{6}`, mobile `[3-5]\d{7}`; it has no geocoding file for +502. The first digit only separates the capital area (2, 6) from the rest of the country (7) and from mobiles. It fails the "unit granularity" rule (no zone is finer than, or even close to, a department). The 77xx/78xx/79xx exchange blocks may loosely follow regions, which is **unverified** (backlog) |
 | `plate` | **Skipped** (no `plate` field, no `plateLabel`) | Wikipedia, "Vehicle registration plates of Guatemala": the number is a vehicle-class prefix plus 3 digits and 3 letters; no department code. A recent plate redesign changes the look, not the information |
 | `nom` | **Skipped** | §5: only -tenango is a clean, recognisable ending; the rest is aldea-level or spread nationwide |
-| `road` | **Not offered yet** | The engine's road set is for the Germany pilot (`docs/specs/roads.md`); see §8 |
+| `road` | **None** | The road-number set was dropped for every country on 2026-12-08 (`docs/specs/roads.md`); §8 keeps the CA routes as tip material |
 
 ## 4. Grouping: six landscape groups, Area filter only (a judgment call)
 
@@ -191,10 +191,10 @@ and the Polochic, Pasión, Paz and the lower Dulce in the North America suppleme
 - Several towns share a name across departments (San Pedro Sacatepéquez in San Marcos and in
   Guatemala; two Playa Grandes): only the one a player is likely to meet is in the list.
 
-## 8. Roads (not built here)
+## 8. Roads (tip material only)
 
-The CA network is the natural fit for the `road` set once the Germany pilot is evaluated
-(`docs/specs/roads.md`; owner decision 9: km markers need a follow-up spec). Candidates:
+The road-number set was dropped on 2026-12-08 (`docs/specs/roads.md`); these facts can feed
+tips. The main routes:
 **CA-1** (Pan-American: the capital – Chimaltenango – Cuatro Caminos –
 Huehuetenango – La Mesilla, and CA-1 Oriente towards Jutiapa and El Salvador), **CA-2** (Pacific
 coast: Tecún Umán – Retalhuleu – Mazatenango – Escuintla – and east), **CA-9** (Atlantic:

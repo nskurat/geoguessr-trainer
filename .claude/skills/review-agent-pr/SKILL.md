@@ -35,13 +35,6 @@ plain words.
    `departmentLabelOffsets`, e.g. Brandenburg/Berlin); Belarusian numeral forms (5 зямель, not
    земляў: check the grammar dictionary); copy that mentions a set the country does not offer.
 
-8. **Road PRs:** check them against `add-country` §3b and `geoguessr-pro`'s roads review
-   items, and also that:
-   - the class 1–2 course file fits its size budget (≤ 15 KB gzip for Germany);
-   - the `build:roads` report is in the PR description.
-
-   Hand-drawn geometry is a blocker.
-
 ## Feedback and finishing
 
 - **Small fixes: do them yourself** on the agent's branch (commit message says what and why),

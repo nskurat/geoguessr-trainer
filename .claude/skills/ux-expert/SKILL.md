@@ -72,12 +72,6 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
   Learn fills each new unit in one hue, with thick new borders, thin old ones and the new names.
   Practice shows only the new borders. Names are hidden for find and name-it, and shown for "Old on
   new map", where reading them is the skill.
-- **Roads** (`docs/specs/roads.md`): a study set. Class 1 shows shields from the full view and
-  deeper classes fade in by zoom.
-  - Find is pattern search: only the target and 3–5 decoys lose their shields.
-  - Taps snap within 12 px (mouse) or 20 px (touch). A tap out of reach is neutral and costs no attempt.
-  - The second miss shows the pattern hint. Speed is shown, not graded.
-  - Other numbers appear in the card and the hint, never as extra shields.
 
 ## What to design for
 

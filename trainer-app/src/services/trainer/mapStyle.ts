@@ -51,14 +51,13 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
   const learn = settings.mode === 'learn';
   const { set } = settings;
   const region = ix.departmentByCode[code].region;
-  const roadLearn = set === 'road' && learn;
   const groups = groupAnswers(settings);
-  const inScope = isGroupSet(set) || roadLearn || settings.scope === 'all' || region === settings.scope;
+  const inScope = isGroupSet(set) || settings.scope === 'all' || region === settings.scope;
   let fill: string;
   if (!inScope) fill = 'var(--off)';
-  else if (learn && set !== 'city' && set !== 'road') fill = hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
+  else if (learn && set !== 'city') fill = hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
   else fill = 'var(--land)';
-  if (!learn && round && set !== 'city' && set !== 'riv' && set !== 'road') {
+  if (!learn && round && set !== 'city' && set !== 'riv') {
     const u = groups ? (region ?? code) : code;
     if (revealed(round, u)) fill = OUTCOME_COLORS[round.shown[u]];
     if (u === round.current && (settings.kind === 'name' || round.locked)) fill = 'var(--blue)';
@@ -70,7 +69,6 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
     !!round?.locked &&
     set !== 'city' &&
     set !== 'riv' &&
-    set !== 'road' &&
     (groups ? region : code) === round.current;
   // Groups hide the borders inside them; Learn on successors keeps the old ones, thin, to show
   // what each new unit is made of. Practice shows only the new borders, as Google Maps does.
@@ -111,6 +109,5 @@ export function layersShown(s: MapState) {
     zones: set === 'tel' && learn,
     prefixes: set === 'tel' && learn,
     nameTowns: set === 'nom',
-    roads: set === 'road',
   };
 }

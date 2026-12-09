@@ -15,8 +15,7 @@ what to drill, what to skip, why.
 1. Read `AGENTS.md`, `docs/backlog.md` (settled decisions) and the country's folder if it exists.
 2. Know what the engine expresses: `types/geo.ts`, `types/trainer.ts`. Sets: `reg` (optional
    top-level groups), `dep`, `suc` (the units after a reform, with "Old on new map":
-   `docs/specs/successors.md`), `city`, `riv`, `tel`, `nom` (endings), `road`
-   (`docs/specs/roads.md`). Kinds: find on map, name it, place towns by distance, pick the dot.
+   `docs/specs/successors.md`), `city`, `riv`, `tel`, `nom` (endings). Kinds: find on map, name it, place towns by distance, pick the dot.
    A country offers only the sets in its `sets`.
 3. Research: Plonk It (a JavaScript app: read it in a browser with `get_page_text`, never its
    API), GeoHints, Geomastr docs, Wikipedia for codes, plates and phone systems. Read Wikipedia
@@ -57,12 +56,10 @@ what to drill, what to skip, why.
   or groups with real Street View signals (Germany's Ost); never to chunk a list (Poland's NUTS-1
   were removed). Say whether it is a `reg` study set (knowing the groups helps), an Area filter
   only (shared clues, names ours: Germany, Peru, Guatemala, Thailand, Vietnam) or both (France).
-- **Roads are a pattern.** A network is worth drilling when its numbering follows a learnable
-  rule (Germany: odd N–S, even E–W, first digit a band), the numbers are on signs in coverage,
-  and the routes are covered. Classes: 1 trunk (shields from the full view), 2 regional (as you
-  zoom), 3 minor (Learn only). Every road needs `rules`, `between` neighbours and `crosses`;
-  decoys come from the same class and band. Drill the primary `ref`; other numbers go in
-  `altRefs` (spec §4): never distractors, right when named, OSM's suggestions verified first.
+- **Road numbers go in a tip, not a set.** A numbered road shows only at junctions, and
+  other meta plus scanning pins the big roads anyway. A road-number set was built for
+  Germany and dropped (`docs/specs/roads.md`, 2026-12-08). A learnable numbering rule
+  (Germany's odd and even Autobahns, Thailand's first digit) is worth one tip line.
 - **Coverage-weighted.** Down-weight areas with no or trekker-only coverage.
 - **Myths are worse than gaps.** Flag commonly repeated claims that are wrong or outdated.
 - **Tips:** short, imperative, the distinguishing cue first.
@@ -96,8 +93,6 @@ Calibration:
      - credits are present and the sources pass `docs/licensing.md`;
      - coverage weighting is applied;
      - ten random items are spot-checked on a map and against a second source;
-     - roads: rules true for the roads that cite them, exceptions marked, `between` real, towns
-       in order, OSM extract and credit recorded, `altRefs` sourced with their stretches.
 
 Write only the deliverable asked for, 2–4 pages, ending with a ~10-line summary.
 
