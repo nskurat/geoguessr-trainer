@@ -289,7 +289,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
 
   return (
     <>
-      <Header prefs={prefs} ix={base} set={settings.set} onSet={(set) => changed({ set }, true)} />
+      <Header country={base.country.id} prefs={prefs} ix={base} set={settings.set} onSet={(set) => changed({ set }, true)} />
       <ControlBar
         ix={base}
         settings={settings}

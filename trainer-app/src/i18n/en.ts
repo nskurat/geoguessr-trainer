@@ -161,6 +161,8 @@ export const en = {
   'info.riverLengthTotal': '<b>{km} km</b> long (in total, not just in {country}), flows into <b>{into}</b>',
   'info.riverTowns': 'Towns on it, source to mouth:',
   'locator.label': '{country} on the map of {area}',
+  'guide.link': '{name} guide',
+  'guide.newTab': '(opens in a new tab)',
 } as const satisfies Record<string, Message>;
 
 export type MessageKey = keyof typeof en;

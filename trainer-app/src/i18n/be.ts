@@ -168,4 +168,6 @@ export const be: Messages = {
   'info.riverLengthTotal': 'Даўжыня <b>{km} км</b> (агульная, не толькі ў межах краіны), упадае ў <b>{into}</b>',
   'info.riverTowns': 'Гарады на ёй ад вытоку да вусця:',
   'locator.label': '{country} на карце: {area}',
+  'guide.link': 'Даведнік {name}',
+  'guide.newTab': '(адкрываецца ў новай укладцы)',
 };

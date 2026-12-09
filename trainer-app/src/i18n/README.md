@@ -117,6 +117,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | road number (A 7, PE-1N) | nominative and undeclined, as on the sign («паміж A 5 і A 9») | refs are never translated or inflected, like place names |
 | odd, even (numbers) | няцотны, цотны | Hunspell be-official |
 | locator map | «{country} на карце: {area}» (area from the country's copy, nominative) | own wording, avoids declining the continent's name |
+| guide link; opens in a new tab | «Даведнік {name}» (ru «Гайд {name}», en «{name} guide»); «адкрываецца ў новай укладцы» (ru «открывается в новой вкладке») | own wording; {name} is the site's brand (Plonkit), never declined or translated; укладка is the usual Belarusian word for a browser tab, not looked up |
 | relief (map button); relief shading (footer credit) | «Рэльеф»; «Зацяненне рэльефу» (ru «Рельеф»; «Отмывка рельефа», the Russian cartographic term) | owner's choice (2026-12-02) over «Ценяванне рэльефу»; рэльеф is the usual geographic term; «зацяненне» (shading) not checked against Hunspell be-official |
 | part of (since a reform) | у складзе (З ліпеня 2025 у складзе) | own wording, not looked up: «у складзе» is the usual phrase for membership (у складзе Беларусі) |
 | stilt house | дом на палях | own wording, not looked up: палі (stakes, piles) as in «дом на палях» |

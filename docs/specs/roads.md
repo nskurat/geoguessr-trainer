@@ -17,7 +17,7 @@ one tip line: Germany's city tip carries the Autobahn rule (odd numbers north–
 numbers east–west, the first digit is a region).
 
 **What stayed.** The country locator map (`scripts/build-locator.ts`, `locator.json`, shown
-beside the country picker); double-tap zoom on every map; and feedback that never moves the
+on the country's plate beside the title since 2026-12-08, [flags spec](flags.md)); double-tap zoom on every map; and feedback that never moves the
 map on phones (`state/useAnchoredMap.ts`). The OpenStreetMap policy in `docs/licensing.md`
 still stands, but nothing bundled uses OpenStreetMap now.
 

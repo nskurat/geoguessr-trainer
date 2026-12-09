@@ -74,6 +74,14 @@ header {
 }
 .titlebox {
   grid-area: title;
+  /* The country's plate on the left, spanning the title, subtitle and guide link. */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+.titlebox > :not(.plate) {
+  grid-column: 2;
 }
 .prefs {
   grid-area: prefs;
@@ -160,14 +168,31 @@ label.l {
   align-items: center;
   gap: 6px;
 }
-/* The locator map (an image): left of the "Country" label on desktop, between the two
-   pickers in the phone row (the 600 px query). */
+/* The country's plate: the locator map (an image) with the flag pinned to its lower right
+   corner, ringed in the page colour so it reads as a badge. Without a locator the flag stands alone. */
+.plate {
+  grid-row: 1 / span 3;
+  align-self: start;
+  position: relative;
+  margin-top: 2px;
+}
+.plate .country-flag {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 24px;
+  height: 18px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.plate .country-flag:only-child {
+  position: static;
+  display: block;
+}
 .locator {
-  order: -1;
   display: block;
   flex: none;
-  width: 64px;
-  height: 48px;
+  width: 76px;
+  height: 57px;
   background: var(--sea);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -188,8 +213,41 @@ label.l {
   border: 1px solid var(--line);
   flex: none;
 }
+/* The link to the country's outside guide (Plonkit), under the subtitle: a quiet pill in the
+   accent colour, so it reads as a way out rather than a study control. */
+.guide {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--blue);
+  font:
+    600 14px Archivo,
+    "Golos Text",
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.guide:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.guide svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
 button:focus-visible,
-select:focus-visible {
+select:focus-visible,
+.guide:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
@@ -650,9 +708,19 @@ kbd {
     justify-content: space-between;
   }
   .locator {
-    order: 0;
-    width: 44px;
-    height: 36px;
+    width: 56px;
+    height: 44px;
+  }
+  .plate .country-flag {
+    width: 20px;
+    height: 15px;
+  }
+  .titlebox {
+    column-gap: 12px;
+  }
+  .guide {
+    margin-top: 4px;
+    font-size: 13px;
   }
   .prefs .l > span {
     position: absolute;
@@ -715,7 +783,8 @@ kbd {
   }
 }
 @media print {
-  .locator {
+  .locator,
+  .guide {
     display: none;
   }
 }

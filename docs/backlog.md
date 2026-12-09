@@ -148,6 +148,10 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Settled decisions
 
+- Header identity (owner, 2026-12-08): the country's plate (locator map with the flag on its
+  corner) sits left of the title, with a link to the country's Plonkit guide under it; the
+  pickers top right are text only ([flags spec](specs/flags.md)). A new country adds a `guide`
+  to its registry entry.
 - Practice round picking (owner, 2026-12-05): a miss never answered right in its round is
   asked first in the next one; a miss answered right on a retry rests 10 minutes
   (`RELEARN_MS`), ranking after overdue reviews and before new items, then comes first.
