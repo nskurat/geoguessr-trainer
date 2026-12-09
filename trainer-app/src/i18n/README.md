@@ -118,6 +118,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | odd, even (numbers) | няцотны, цотны | Hunspell be-official |
 | locator map | «{country} на карце: {area}» (area from the country's copy, nominative) | own wording, avoids declining the continent's name |
 | guide link; opens in a new tab | «Даведнік {name}» (ru «Гайд {name}», en «{name} guide»); «адкрываецца ў новай укладцы» (ru «открывается в новой вкладке») | own wording; {name} is the site's brand (Plonkit), never declined or translated; укладка is the usual Belarusian word for a browser tab, not looked up |
+| plate letter (Ecuador card); oil palm; km marker; trekker (coverage on foot) | «Нумары пачынаюцца з» (ru «Номера начинаются с»); алейная пальма (ru масличная пальма); кіламетровы слупок (ru километровый столбик); пешыя панарамы (ru пешие панорамы) | own wording, not looked up: нумар for a licence plate as in Vietnam's «Коды на нумарах»; алейны as in алейныя культуры |
 | relief (map button); relief shading (footer credit) | «Рэльеф»; «Зацяненне рэльефу» (ru «Рельеф»; «Отмывка рельефа», the Russian cartographic term) | owner's choice (2026-12-02) over «Ценяванне рэльефу»; рэльеф is the usual geographic term; «зацяненне» (shading) not checked against Hunspell be-official |
 | part of (since a reform) | у складзе (З ліпеня 2025 у складзе) | own wording, not looked up: «у складзе» is the usual phrase for membership (у складзе Беларусі) |
 | stilt house | дом на палях | own wording, not looked up: палі (stakes, piles) as in «дом на палях» |

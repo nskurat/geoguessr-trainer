@@ -1,0 +1,5 @@
+[
+  {"key": "costa", "name": "Costa", "capital": "Guayaquil", "hue": 40, "codes": ["E", "M", "SD", "R", "G", "SE", "O"]},
+  {"key": "sierra", "name": "Sierra", "capital": "Quito", "hue": 270, "codes": ["C", "I", "P", "X", "T", "B", "H", "F", "A", "L"]},
+  {"key": "amazonia", "name": "Amazonía", "capital": "Puyo", "hue": 135, "codes": ["U", "N", "D", "Y", "S", "Z"]}
+]

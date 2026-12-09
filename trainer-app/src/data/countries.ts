@@ -81,6 +81,13 @@ export const COUNTRIES: CountryEntry[] = [
     guide: plonkit('indonesia'),
     load: () => import('./indonesia').then((m) => m.indonesia),
   },
+  {
+    id: 'ecuador',
+    name: { en: 'Ecuador', be: 'Эквадор', ru: 'Эквадор' },
+    flag: new URL('./ecuador/flag.svg', import.meta.url).href,
+    guide: plonkit('ecuador'),
+    load: () => import('./ecuador').then((m) => m.ecuador),
+  },
 ];
 
 export const DEFAULT_COUNTRY = 'france';

@@ -46,6 +46,7 @@ const FRAMES: Record<string, { iso: string; frame: Frame }> = {
   germany: { iso: 'DEU', frame: EUROPE },
   poland: { iso: 'POL', frame: EUROPE },
   peru: { iso: 'PER', frame: SOUTH_AMERICA },
+  ecuador: { iso: 'ECU', frame: SOUTH_AMERICA },
   guatemala: { iso: 'GTM', frame: CENTRAL_AMERICA },
   thailand: { iso: 'THA', frame: SOUTHEAST_ASIA },
   vietnam: { iso: 'VNM', frame: SOUTHEAST_ASIA },
