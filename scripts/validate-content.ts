@@ -8,8 +8,7 @@
  * Prints errors and warnings per country and exits with code 1 on any error
  * (warnings alone do not fail). To validate another country, add it to COUNTRIES.
  * Every country must have copy in every interface language (types/i18n.ts LANGS).
- * Road files (`roads.json`, `roads.osm.json`, `roadCourses.json`) and the picker's
- * `locator.json` and `relief.json` / `relief.webp` are read from each country's folder when present
+ * The picker's `locator.json` and `relief.json` / `relief.webp` are read from each country's folder when present
  * (both must be exported too).
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -25,7 +24,7 @@ import { peru } from '../trainer-app/src/data/peru/index';
 import { vietnam } from '../trainer-app/src/data/vietnam/index';
 import { indonesia } from '../trainer-app/src/data/indonesia/index';
 import { ecuador } from '../trainer-app/src/data/ecuador/index';
-import { validateCountry, validateRoadFiles } from '../trainer-app/src/services/country/schema';
+import { validateCountry } from '../trainer-app/src/services/country/schema';
 import type { Country } from '../trainer-app/src/types/geo';
 import { LANGS } from '../trainer-app/src/types/i18n';
 import { validateFlags } from './validate-flags';
@@ -52,15 +51,6 @@ for (const country of COUNTRIES) {
   for (const lang of LANGS)
     if (entry && country.copy[lang] && entry.name[lang] !== country.copy[lang].countryName)
       errors.push(`data/countries.ts name.${lang} "${entry.name[lang]}" differs from copy.${lang}.countryName`);
-  const roads = readData(country.id, 'roads.json');
-  const osm = readData(country.id, 'roads.osm.json');
-  const own = readData(country.id, 'roadCourses.json');
-  if (roads !== undefined) {
-    const result = validateRoadFiles(country, { roads, osm, own });
-    errors.push(...result.errors);
-    warnings.push(...result.warnings);
-  } else if (osm !== undefined || own !== undefined) errors.push('road courses without roads.json');
-  if (country.sets.includes('road') && roads === undefined) errors.push('offers road but has no roads.json');
   const locator = readData(country.id, 'locator.json');
   if (locator === undefined) warnings.push('no locator.json (npm run build:locator)');
   else if (!country.locator) errors.push('locator.json is not exported by the country (data/<id>/index.ts)');

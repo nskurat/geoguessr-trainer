@@ -23,7 +23,7 @@ review; then §7.
 ## 1. Brief and study sets — gate
 
 Write `data/<id>/RESEARCH.md` first: coverage, regional signals ranked for Street View, and a
-table of the sets (`reg`, `dep`, `suc`, `city`, `riv`, `tel`, `nom`, `road`) with enable/skip and
+table of the sets (`reg`, `dep`, `suc`, `city`, `riv`, `tel`, `nom`) with enable/skip and
 why, applying `geoguessr-pro`'s principles. Record there: the rivers test's answer, whether codes
 follow the map's units, the grouping decision (none / Area filter only / `reg` set / both), and
 the guess map: whether Google Maps draws the same units as the panoramas show (a reform means
@@ -101,22 +101,6 @@ and `scripts/validate-content.ts`.
   - Order: write `index.ts` without `relief`, register it, build, then import `relief.json` /
     `relief.webp` as the other countries do.
   - One shading curve for all countries: never tune it per country.
-
-### 3b. Roads (optional set `road`, spec `docs/specs/roads.md`)
-
-Only if `geoguessr-pro` finds the numbering worth drilling. Then:
-1. Research each kept route in RESEARCH.md: termini, length, towns in order, its numbering rule,
-   its `between` neighbours and crossings, sign notes; two sources each.
-2. Write `roads.json` (ours only: networks with rule texts in our words, roads, towns). Add the
-   country to `scripts/build-roads.ts` and run `npm run build:roads -- <id>`. Its report
-   (`.cache/osm/report-<id>.md`) gives gaps, ref mismatches and sizes.
-3. OSM geometry goes only in `roads.osm.json`. Record the extract in RESEARCH.md (source, date,
-   query, tags, tolerance, sizes). Put the OSM credit in every `copy.<lang>.ts` (`validate:data`
-   fails without it) and list the `*.osm.json` files in the repo `README.md` (see `docs/licensing.md`).
-4. Other numbers go in `altRefs`. Use the kinds and stretches in spec §4 and `types/geo.ts`
-   `RoadAltRef`. The report's "suggested altRefs" are suggestions: verify each and add it by hand.
-5. Translate the network texts in `copy.<lang>.data.roadNetworks`. Add `road` to `sets` only when
-   every road has a course. If OSM is unreachable, stop: never hand-draw geometry.
 
 ## 4. Copy in every language of `LANGS`
 

@@ -11,7 +11,7 @@ MIT (notice in `../FLAGS-LICENSE.md`). 0.3 KB, no edits. Checked 2026-12-02.
 Sources reached while compiling: Natural Earth (GitHub mirror), GeoNames `TH.zip`,
 en/th Wikipedia (raw wikitext), libphonenumber geocoding `66.txt`, Plonk It's Thailand guide
 (read in a browser; used for facts only, nothing copied: `docs/licensing.md`), skarnik.by and
-be.wikipedia for the Belarusian terms. Overpass was not tried (no road set yet).
+be.wikipedia for the Belarusian terms. Overpass was not tried (no road data).
 
 ## 1. Coverage overview
 
@@ -46,7 +46,7 @@ be.wikipedia for the Belarusian terms. Overpass was not tried (no road set yet).
 | `tel` | **Enabled**: 21 zones (§5) | Plonk It lists area codes as a regional clue; each zone is a group of whole provinces, so it passes the unit-granularity rule (only four districts follow a neighbour's code) |
 | `riv` | **Skipped** | Rivers must help place a panorama. Thai town names do not carry river names (no "-sur-Seine"); bridge signs name rivers mostly in Thai; the Chao Phraya, Ping and Nan cross plains that look alike for hundreds of km, so knowing the river does not narrow the position. The one useful river fact, the Mekong as the Laos border, is a single tip. Natural Earth is also weak here: it labels the Nan "Yom" and has no Yom, Wang, Pa Sak or peninsula rivers (notes in `scripts/build-outline.ts`) |
 | `nom` | **Skipped** | The real patterns are **prefixes** (Mae- north, Nong- Isan, Bang-/Khlong- central plain, Ban- everywhere), and the engine drills endings. -buri / -thani endings are spread nationwide. Backlog: prefix pattern kind (also wanted by Guatemala) |
-| `road` | **Not built yet**: the strongest candidate after Germany (§8) | The first-digit rule is exactly the kind of learnable pattern the road set teaches |
+| `road` | **None** | The road-number set was dropped for every country on 2026-12-08 (`docs/specs/roads.md`); the first-digit rule is tip material (§8) |
 
 ## 4. Grouping: the six official regions, Area filter only
 
@@ -104,13 +104,13 @@ Lamphu (042 per Wikipedia). **H**
   Hin, Si Racha, Ko Samui, Pai, Takua Pa), junctions (Pak Chong, Lom Sak, Thung Song, Chum Phae,
   Hat Yai). Mae Sariang was wanted but is not in GeoNames as a town.
 
-## 8. Roads (not built here)
+## 8. Roads (tip material only)
 
-Candidate `road` set: one-digit trunks 1–4 from Bangkok (verified routes: 1 via Nakhon Sawan,
+The road-number set was dropped on 2026-12-08 (`docs/specs/roads.md`). The facts for tips: one-digit trunks 1–4 from Bangkok (verified routes: 1 via Nakhon Sawan,
 Kamphaeng Phet, Tak, Lampang, Phayao, Chiang Rai to Mae Sai; 2 Saraburi – Nakhon Ratchasima –
 Khon Kaen – Udon Thani – Nong Khai; 3 Bangkok – Chon Buri – Rayong – Trat; 4 Bangkok – Ratchaburi –
 Hua Hin – Chumphon – Ranong – Krabi – Trang – Hat Yai – Sadao), two-digit regional roads (11, 12,
-21–24, 32–36, 41–44) and the first-digit rule. Needs the OSM extract (`build:roads`).
+21–24, 32–36, 41–44) and the first-digit rule.
 
 ## 9. Checks (2026-12-02)
 

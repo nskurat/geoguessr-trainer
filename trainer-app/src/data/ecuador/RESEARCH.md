@@ -163,7 +163,6 @@ hand. Durán's coordinates are GeoNames' "Eloy Alfaro", the city's formal name; 
 
 - **Plate-letter quiz** (letter → province; Vietnam and France would use the same kind).
 - **Inset frame** for a remote unit (Galápagos).
-- **Roads**: the E-network as a `road` set (§3).
 - **Visual meta**: bananas (south-west), dry coast Guayaquil–Manta, red dirt south Sierra,
   Chimborazo pines, Amazon white-barked trees and oil palms, Loja oval-holed poles, Guayas
   black-and-yellow guardrails, north-east brown pipe.
@@ -181,7 +180,7 @@ Peru). Relief: `npm run build:relief -- ecuador`.
 
 1. **Galápagos off the map** (§4): agreed.
 2. **Sets** `dep`, `city`, `tel`; regions as an Area filter only; no `riv`, `nom` (§3): agreed.
-3. **Roads** (E-network): a follow-up PR.
+3. **Roads** (E-network): a follow-up PR (superseded 2026-12-09: the `road` set was dropped project-wide; the rule stays in the city tip).
 4. **Flag**: with the coat of arms (§9).
 
 ## Summary
@@ -192,5 +191,5 @@ with the twelve traps where it is not the initial. Area codes form six clean zon
 (02–07), verified in three sources; en Wikipedia's 08 for the south is outdated. The natural
 regions Costa / Sierra / Amazonía carry the landscape signals and become the Area filter. Rivers
 and endings fail the tests. Natural Earth swaps Napo and Tungurahua, so the outline is
-geoBoundaries (CC0), passing all 23 capital checks. The E-road network has a textbook numbering rule
-and is the best follow-up (`road`). Sets: `dep`, `city`, `tel`.
+geoBoundaries (CC0), passing all 23 capital checks. The E-road numbering rule goes into the city tip
+(the `road` set was dropped project-wide). Sets: `dep`, `city`, `tel`.

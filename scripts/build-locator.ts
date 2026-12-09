@@ -1,5 +1,5 @@
 /*
- * Builds the country picker's locator map (docs/specs/roads.md §5): the country filled on
+ * Builds the country picker's locator map: the country filled on
  * its continent, neighbours as outlines, from Natural Earth 1:110m admin-0 (public domain).
  *
  *   npm run build:locator              all countries in FRAMES

@@ -219,7 +219,7 @@ separate primary-source row-by-row verification is claimed.
 
 - **Landscape bands** costa / sierra / selva and sub-zones (Piura flat desert, Ica–Tacna
   desert, altiplano, Chinchaycocha, Tarapoto hills) — a "terrain zone" layer that cuts across regions.
-- **Highway numbers** (1N/1S, 3N/3S, 5N/5S, 22, 26, 28B, 30C…) with km markers — a "which road?" set.
+- **Highway numbers** (1N/1S, 3N/3S, 5N/5S, 22, 26, 28B, 30C…) with km markers — tip material only (the road set was dropped, `docs/specs/roads.md`).
 - **Coverage map** — Amazon gaps, Iquitos as an island, trekker/train lines — to down-weight uncovered areas.
 - **Pole-sticker city codes** (north coast, Tacna) and yellow vertical pole numbers.
 - **Moquegua bollard**, Lima inverted-J lamp posts, Puerto Maldonado yellow-vest mototaxis, open-front mototaxis in the north.

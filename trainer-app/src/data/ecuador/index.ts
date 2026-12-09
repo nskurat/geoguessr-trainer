@@ -16,7 +16,7 @@ import relief from './relief.json';
  * on its plates and taxis (§2). Province outlines: geoBoundaries (CC0), built by
  * `npm run build:outline -- ecuador`. Town coordinates: GeoNames (CC BY 4.0). Costa / Sierra /
  * Amazonía are an Area filter only (§3). Area codes: six zones of whole provinces (§5).
- * No rivers, name patterns or roads yet (§3). `npm run validate:data` checks this data.
+ * No rivers, name patterns or roads (§3). `npm run validate:data` checks this data.
  */
 export const ecuador: Country = {
   id: 'ecuador',

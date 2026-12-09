@@ -113,22 +113,11 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | plates start with | нумарныя знакі пачынаюцца з | own wording; нумарны знак is the Belarusian term for a licence plate (spelling only, web blocked) |
 | Baltic Sea, Black Sea | Балтыйскае мора, Чорнае мора | Hunspell be-official (spelling only; article titles not re-checked, web blocked) |
 | German regions (Altbayern, Ostfriesland, Pfalz, Harz…) | kept in German, like place names | no checkable Belarusian forms (not in the dictionary, web blocked) |
-| road; Roads set | дарога, мн. дарогі, Р. мн. дарог | Hunspell be-official: дарога, дарогі, дарог |
 | Autobahn (network label) | аўтабан | Hunspell be-official: аўтабан; be.wikipedia article «Аўтабан» (checked 2026-11-28) |
 | road number (A 7, PE-1N) | nominative and undeclined, as on the sign («паміж A 5 і A 9») | refs are never translated or inflected, like place names |
-| road class: trunk, regional, minor | магістральныя, рэгіянальныя, мясцовыя (дарогі) | Hunspell be-official (all three forms) |
-| numbering (of roads) | нумарацыя | Hunspell be-official |
 | odd, even (numbers) | няцотны, цотны | Hunspell be-official |
-| ring road | кальцо | Hunspell be-official |
-| shield (road number sign) | шчыт | Hunspell be-official |
-| blank shield (find candidate); roughly; off (by N km); close enough | пусты шчыт (Р. мн. «адзін з пустых шчытоў»); прыблізна; «Міма, прыблізна {km} км»; «Блізка» (ru пустой щит; примерно; «Мимо, примерно {km} км»; «Близко») | own wording from Hunspell be-official forms (пусты, шчыт, прыблізна, міма, блізка); not looked up as phrases |
-| to cross (a road), to run (through, between) | перасякае; праходзіць (паміж, праз, побач з) | Hunspell be-official |
-| other numbers of a road (E 45 on the A 7); formerly | іншыя нумары; «{ref} — таксама {refs}»; раней | Hunspell be-official; refs undeclined as above, so the dash construction avoids a case |
-| median (time) | медыянны | Hunspell be-official; be.wikipedia article «Медыяна (статыстыка)» |
 | locator map | «{country} на карце: {area}» (area from the country's copy, nominative) | own wording, avoids declining the continent's name |
 | plate letter (Ecuador card); oil palm; km marker; trekker (coverage on foot) | «Нумары пачынаюцца з» (ru «Номера начинаются с»); алейная пальма (ru масличная пальма); кіламетровы слупок (ru километровый столбик); пешыя панарамы (ru пешие панорамы) | own wording, not looked up: нумар for a licence plate as in Vietnam's «Коды на нумарах»; алейны as in алейныя культуры |
-| crosshair (keyboard answer point on the map); screen reader | прыцэл; чытальнік экрана | own wording, not looked up (web blocked): прыцэл is the sight of a gun and the usual Belarusian word for a crosshair; spelling to be checked against Hunspell be-official |
-| Search and click; Which road?; Find the A 7; That is the A 5 | «Пошук на карце»; «Якая дарога?» (kind label) and «Што гэта за дарога?» (question); «Знайдзіце {ref}»; «Гэта {ref}» | own wording from the entries above, in the structure of «Якая зона?» and «Знайдзіце…»; not looked up (web blocked) |
 | relief (map button); relief shading (footer credit) | «Рэльеф»; «Зацяненне рэльефу» (ru «Рельеф»; «Отмывка рельефа», the Russian cartographic term) | owner's choice (2026-12-02) over «Ценяванне рэльефу»; рэльеф is the usual geographic term; «зацяненне» (shading) not checked against Hunspell be-official |
 | part of (since a reform) | у складзе (З ліпеня 2025 у складзе) | own wording, not looked up: «у складзе» is the usual phrase for membership (у складзе Беларусі) |
 | stilt house | дом на палях | own wording, not looked up: палі (stakes, piles) as in «дом на палях» |
