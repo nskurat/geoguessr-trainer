@@ -16,6 +16,8 @@ import {
 import { needsNextButton, rightChoice } from '../../services/trainer/practice';
 import type { Feedback } from '../../services/trainer/round';
 import { Joiner, TipsCard } from './common';
+import { CuePhoto, CuePhotos } from './Cues';
+import type { MessageKey } from '../../i18n/en';
 import { ProgressFor } from './ProgressFor';
 import type { PanelProps } from './types';
 
@@ -30,11 +32,31 @@ export function PracticePrompt(p: PanelProps) {
   let heading = kind === 'find' || kind === 'dot' ? t('q.find') : kind === 'town' ? t('q.placeTown') : t('q.name');
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
+  if (set === 'vis') heading = kind === 'find' ? t('q.visFind') : t('q.visName');
   if (oldOnNew(settings)) heading = t('q.find');
 
   let target: ReactNode;
   let sub: string;
-  if (oldOnNew(settings)) {
+  /** Visual cues: the photo (or the cue's description) under the question. */
+  let picture: ReactNode = null;
+  if (set === 'vis') {
+    const cue = ix.cueById[cur];
+    if (kind === 'find') {
+      // The name would give the answer away: the category until it is answered.
+      target = r.waiting ? cue.name : t(`cat.${cue.category}` as MessageKey);
+      sub = t('sub.visFind', { term: depTerm(ix) });
+      picture = cue.photos.length ? (
+        <div className="prompt-photo">
+          <CuePhotos key={cue.id} cue={{ ...cue, photos: cue.photos.slice(0, 1) }} linkFile={r.waiting} />
+        </div>
+      ) : (
+        <p className="look">{cue.look}</p>
+      );
+    } else {
+      target = r.waiting && r.focus ? ix.departmentByCode[r.focus].name : t('target.blueTerm', { term: depTerm(ix) });
+      sub = p.touchOnly ? t('sub.visNameTouch') : t('sub.visName');
+    }
+  } else if (oldOnNew(settings)) {
     target = nameOf(ix, cur);
     sub = t('sub.oldOnNew', { term: ix.copy.departmentTerm.one });
   } else if ((kind === 'find' || kind === 'dot') && !isZoneSet(set)) {
@@ -105,11 +127,36 @@ export function PracticePrompt(p: PanelProps) {
   return (
     <>
       <p className="k">{heading}</p>
+      {picture}
       <p className="target">
         {target}
         {sub && <small>{sub}</small>}
       </p>
-      {kind === 'name' && r.choices && (
+      {set === 'vis' && kind === 'name' && r.choices && (
+        <div className="choices tiles">
+          {r.choices.map((u, i) => {
+            const cue = ix.cueById[u];
+            const cls = r.waiting && u === right ? 'ok' : r.wrong.includes(u) ? 'no' : '';
+            return (
+              <div key={u} className={'tile ' + cls} data-u={u}>
+                <CuePhoto
+                  photo={cue.photos[0]}
+                  alt={cue.alt}
+                  size="card"
+                  onClick={() => p.onChoose(u)}
+                  label={`${i + 1}: ${cue.alt}`}
+                  answers
+                />
+                <b className="tile-n" aria-hidden="true">
+                  {i + 1}
+                </b>
+                {r.waiting && <span className="tile-cap">{cue.name}</span>}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {kind === 'name' && set !== 'vis' && r.choices && (
         <div className="choices">
           {r.choices.map((u, i) => (
             <button

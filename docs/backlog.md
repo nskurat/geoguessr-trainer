@@ -11,6 +11,12 @@ out of scope you notice as a short entry: what, where, why.
   green-vs-dry colour layer, which needs a spike first (tree cover, NDVI or aridity sources, licence check,
   myth checks, Landscape button menu; owner decision D2). Then a sourced "Landscape:" card line, and a
   terrain → place question kind.
+- Visual cues (`vis` set, [spec](specs/visual-cues.md)): built for Indonesia (15 cues, 17 linked Commons photos).
+  Owner to review: linked CC BY-SA photos, the neutral "also" tap, third-party image requests (spec §9).
+  Next: Thailand, Vietnam, Ecuador, Peru (with the zone pilot); photo → island group as a keyboard and
+  screen-reader alternative; Skip for a photo that fails mid-question; a yearly recheck of every linked
+  file; a road-level photo for Bangka and a free photo of Gorontalo's corn hills; a second source for the
+  Java tile-roof "also" list and the Mamasa tongkonan.
 - Relief layer: built (map Relief button, Learn only, all five countries; owner approved
   2026-12-02; [spike](spikes/landscape/README.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-

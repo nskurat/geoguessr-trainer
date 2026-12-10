@@ -1,6 +1,7 @@
 import type {
   City,
   Country,
+  Cue,
   CountryCopy,
   Department,
   NamePattern,
@@ -63,6 +64,9 @@ export interface CountryIndex {
   riverById: Record<string, River>;
   riverTowns: IndexedRiverTown[];
   riverTownById: Record<string, IndexedRiverTown>;
+  /** Visual cues, localized; empty without. */
+  cues: Cue[];
+  cueById: Record<string, Cue>;
 }
 
 const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
@@ -75,7 +79,7 @@ const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
 export function localizeData(
   country: Country,
   lang: Lang,
-): { zones: PhoneZone[]; namePatterns: NamePattern[]; rivers: River[] } {
+): { zones: PhoneZone[]; namePatterns: NamePattern[]; rivers: River[]; cues: Cue[] } {
   const text = country.copy[lang].data ?? {};
   return {
     zones: country.phone.zones.map((z) => {
@@ -90,6 +94,12 @@ export function localizeData(
       const tr = text.rivers?.[r.id];
       return tr ? { ...r, flowsInto: tr.flowsInto } : r;
     }),
+    cues: (country.cues ?? []).map((c) => {
+      const tr = text.cues?.[c.id];
+      if (!tr) return c;
+      const anchor = c.anchor && tr.anchor ? { ...c.anchor, name: tr.anchor } : c.anchor;
+      return { ...c, name: tr.name, look: tr.look, alt: tr.alt, ...(anchor ? { anchor } : {}) };
+    }),
   };
 }
 
@@ -98,7 +108,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers } = localizeData(country, lang);
+  const { zones, namePatterns, rivers, cues } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -165,6 +175,8 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     riverById: byKey(rivers, (r) => r.id),
     riverTowns,
     riverTownById,
+    cues,
+    cueById: byKey(cues, (c) => c.id),
   };
 }
 

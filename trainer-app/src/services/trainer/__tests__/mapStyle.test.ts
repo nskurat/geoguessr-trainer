@@ -30,7 +30,7 @@ describe('department colours', () => {
   it('colours phone zones by hue in learn mode', () => {
     const zone = fr.zoneOfDepartment['29'];
     expect(departmentStyle(stateOf(fr, { settings: { set: 'tel' } }), '29').fill).toBe(hueFill(fr.phoneZoneById[zone].hue));
-    expect(layersShown(stateOf(fr, { settings: { set: 'tel' } }))).toEqual({ rivers: false, zones: true, prefixes: true, nameTowns: false });
+    expect(layersShown(stateOf(fr, { settings: { set: 'tel' } }))).toEqual({ rivers: false, zones: true, prefixes: true, nameTowns: false, anchors: false });
   });
 });
 

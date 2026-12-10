@@ -208,3 +208,212 @@ and Timor interior, Lombok). Capitals Banjarbaru, Sofifi and Tanjung Selor confi
 - Open (backlog): on a phone the map box is portrait, so the 3:1 country fills only ~150 px of a 490 px box
   and an Area scope such as Jawa leaves sea above and below; the zoom stack covers Papua's south coast.
 - Not checked: a real phone; Practice in every language × width × theme beyond smoke's coverage.
+
+## 13. Visual cues (`cues.json`, geoguessr-pro, 2026-12-09)
+
+Spec: `docs/specs/visual-cues.md`. Photos are linked from Wikimedia Commons, never bundled; each file
+was checked through the Commons API (author, licence, licence URL) on 2026-12-09. Recheck the files
+once a year: a Commons file can be deleted or relicensed.
+
+Scope: landscape, greenery and forest, plants and crops, house styles, roofs. Car meta, poles,
+bollards, plates, signs and country-wide things are left out. Cue text is in our own words.
+Plonk It (https://www.plonkit.net/indonesia, read 2026-12-09) is cited for player relevance only;
+none of its images or wording is used. The data is `cues.json`; names, alt texts and the be/ru translations were written afterwards (docs/specs/visual-cues.md).
+
+### 13.1 Coverage weighting (what this list assumes)
+
+- **No Street View on Papua and nearby islands** (Plonk It, H). So the brief's "Papua highlands"
+  cue is dropped: it never shows up in a round.
+- Coverage is sparse in Kalimantan, Aceh, Central Sulawesi and North Maluku, so cues from there
+  rank lower. It is dense on Java, Bali, South and North Sulawesi, and along Sumatra's trunk roads.
+- Maluku and North Maluku have no cue that is visible, regional and frequent enough to drill.
+  It is honest to leave them without cues; the UI must not suggest otherwise.
+
+### 13.2 Cue list (15)
+
+`practice`: `province` = gradable at province level (H only); `group` = H, but it splits the
+country by island group, not by province: grade it on the 7 Area groups; `—` = Learn only.
+
+| # | id | cat. | Core | Also | Anchor | Conf. | Practice | Pictures |
+|---|---|---|---|---|---|---|---|---|
+| 1 | java-tile-roofs | roof | BT JK JB JT YO JI | LA SS JA BA NB KS | — | H | group (Jawa) | 2 |
+| 2 | minangkabau-gonjong | house | SB | RI JA BE | — | H | province | 2 |
+| 3 | batak-toba-roof | house | SU | — | Lake Toba / Samosir 2.62, 98.80 | H | province | 1 |
+| 4 | toraja-tongkonan | house | SN | SR | Rantepao −2.97, 119.90 | H | province | 1 |
+| 5 | bugis-stilt-house | house | SN | SR SG | — | H | province | 2 |
+| 6 | bali-compounds | house | BA | NB | — | H | province | 1 |
+| 7 | sumba-peaked-roofs | roof | NT | — | Sumba (Waikabubak) −9.64, 119.41 | H | province | 1 |
+| 8 | kalimantan-wooden-houses | house | KS KT | KB KI KU RI | — | M | — | 1 |
+| 9 | oil-palm | plant | RI JA SU SS KB KT KI | AC SB BE LA BB KS KU SR | — | H | group (Sumatera, Kalimantan) | 1 |
+| 10 | sawah-java | crop | JB JT YO JI | BT SN SS LA BA NB | — | M | — | 1 |
+| 11 | teak-forest | forest | JT JI | YO JB SG | — | M | — | 1 |
+| 12 | nusa-dry | landscape | NB NT | JI | — | H | group (Bali & Nusa Tenggara) | 1 |
+| 13 | lontar-palms | plant | NT | NB JI SN | — | M | — | 1 |
+| 14 | gorontalo-corn-hills | crop | GO | SA ST | — | H | province | 0 |
+| 15 | bangka-white-soil | landscape | BB | — | — | H | province | 1 |
+
+#### Cue texts (our own words) and sources
+
+1. **java-tile-roofs**: orange-brown clay tile roofs (genteng) on almost every house, often hipped
+   limasan or joglo shapes. North of Java, plain corrugated metal takes over. Tiles thin out across
+   southern Sumatra, Bali, Lombok and South Kalimantan, where they look flatter.
+   Sources: Plonk It; [Javanese traditional house](https://en.wikipedia.org/wiki/Javanese_traditional_house).
+   The *metal roofs elsewhere* side is folded into this cue: on its own it is a country-wide default,
+   not a cue.
+2. **minangkabau-gonjong**: roof ridges sweep up into sharp horn-like spires, on old rumah gadang
+   and also on offices, banks, schools and gates (the modern use is what you mostly see from the road).
+   Batak roofs are saddle-shaped too, but rise less steeply and have no spires.
+   Sources: Plonk It; [Rumah gadang](https://en.wikipedia.org/wiki/Rumah_gadang).
+3. **batak-toba-roof**: stilt houses under a huge saddle roof whose front gable juts out over the
+   entrance, today usually in corrugated metal; concentrated around Lake Toba and Samosir.
+   Sources: Plonk It; [Batak architecture](https://en.wikipedia.org/wiki/Batak_architecture).
+4. **toraja-tongkonan**: raised houses with a boat-shaped roof curving up high at both ends, in rows
+   beside ordinary houses in green mountain valleys. Very local (Rantepao–Makale); a related style
+   around Mamasa (SR). Sources: Plonk It; [Tongkonan](https://en.wikipedia.org/wiki/Tongkonan).
+5. **bugis-stilt-house**: wooden houses on tall stilts with a steep gable; look for horizontal slats
+   stacked in the gable triangle and crossed ridge horns. Lowland South Sulawesi; rare elsewhere
+   (Plonk It: a few in East Kalimantan and Lombok, Bugis migrants).
+   Sources: Plonk It; [Bugis](https://en.wikipedia.org/wiki/Bugis).
+6. **bali-compounds**: brick-and-carved-stone compound walls, split gates and roofed gateways, family
+   shrines with tiered black thatch, crown-like roof pinnacles. All over Bali; some in western Lombok.
+   Sources: Plonk It; [Balinese architecture](https://en.wikipedia.org/wiki/Balinese_architecture).
+7. **sumba-peaked-roofs**: thatched houses with a very tall, narrow central peak, like a hat. Only on
+   Sumba (mostly the west). Sources: Plonk It; [Sumba](https://en.wikipedia.org/wiki/Sumba).
+8. **kalimantan-wooden-houses** (M): plank-walled houses on low stilts, steep roofs of ironwood
+   shingles (sirap) or metal with crossed horns on the gables, often along rivers and canals.
+   Horned gables are also seen in Riau and South Sulawesi, and coverage is thin, hence M.
+   Sources: Plonk It (shingle roofs; horned gables in KS, KT, RI, SN); [Banjar people](https://en.wikipedia.org/wiki/Banjar_people).
+9. **oil-palm**: rows of oil palms with thick, rough trunks covered in old leaf bases and long
+   arching fronds, often for kilometres. Mostly Sumatra and Kalimantan; rare on Java and Sulawesi.
+   Sources: Plonk It; [Palm oil production in Indonesia](https://en.wikipedia.org/wiki/Palm_oil_production_in_Indonesia).
+10. **sawah-java** (M): flat, continuous wet rice fields reaching to volcanoes, with villages as tree
+    islands. Rice grows almost everywhere, so this only *tilts* towards Java (then SN, BA, NB).
+    Sources: Plonk It; [Rice production in Indonesia](https://en.wikipedia.org/wiki/Rice_production_in_Indonesia).
+11. **teak-forest** (M): even-aged stands of straight, pale-barked trees with huge leaves, bare and
+    grey in the dry season: state (Perhutani) teak in the northern lowlands of Central and East Java;
+    also on Muna. Not in Plonk It; my addition, so M until a second player source confirms it.
+    Sources: [Perhutani](https://en.wikipedia.org/wiki/Perhutani); [Teak](https://en.wikipedia.org/wiki/Teak).
+12. **nusa-dry**: low, shrubby, often brown vegetation on bare hills, grassland and savanna instead of
+    tall green forest. Strongest from Sumbawa east (Sumba, Timor); eastern Java can look dry too.
+    Sumba's savanna is folded in here (Plonk It: "occasionally" in north Sumba).
+    Sources: Plonk It; [Lesser Sunda Islands](https://en.wikipedia.org/wiki/Lesser_Sunda_Islands).
+13. **lontar-palms** (M): tall palms with straight bare trunks and a round crown of stiff fan
+    leaves, scattered over fields and savanna; Timor, Rote, Sabu and Sumba; also Madura and Jeneponto.
+    Coconuts have feather leaves. Not in Plonk It (my addition).
+    Sources: [Borassus flabellifer](https://en.wikipedia.org/wiki/Borassus_flabellifer); [Rote Island](https://en.wikipedia.org/wiki/Rote_Island).
+14. **gorontalo-corn-hills**: very round green hills cleared almost to the top and planted with corn
+    (sometimes sugarcane), with clumps of palms. Plonk It calls it extremely common in Gorontalo.
+    Sources: Plonk It; [BPS Gorontalo, maize output](https://gorontalo.bps.go.id/en/pressrelease/2016/07/01/342/produksi-jagung-tahun-2015-sebanyak-643-513-ton-pipilan-kering.html)
+    (the province's "corn agropolitan" identity).
+15. **bangka-white-soil**: bright white sand over red soil, spilling onto road edges, plus white pits
+    and turquoise ponds from tin mining. Plain red laterite is common everywhere; the white layer is the cue.
+    Sources: Plonk It; [Bangka Island](https://en.wikipedia.org/wiki/Bangka_Island) (tin mining).
+
+#### Checked and dropped
+
+| Candidate | Why dropped |
+|---|---|
+| Papua highlands | No coverage (Plonk It). |
+| Kalimantan peat / blackwater | Seen only at rivers; no player source; overlaps cue 8. |
+| Rice terraces (as their own cue) | Terraces in Bali, Java, Toraja, Flores: they split nothing; folded into cue 10. |
+| Sulawesi two-level metal roof | Plonk It says "mainly Sulawesi, but elsewhere too"; no free picture; M with little payoff. |
+| Eastern South Kalimantan karst | One road, look-alikes in SN (Maros) and SB; no free picture. Better as a tip. |
+| Nias palm-leaf roofs, Lombok lumbung roofs | Rare in coverage. |
+| Swiftlet houses (walet) | A building type, not in scope, and spread over several islands. |
+| Lake Toba scenery | Folded into cue 3 (the anchor). |
+
+### 13.3 Pictures (17 files for 14 cues, all checked with the Commons API on 2026-12-09)
+
+All are ground-level and roughly what a player sees from a road. Licence mix: CC0 2, PD 2
+(Indonesian government works, `PD Indonesian Government`), attribution-only 1, CC BY 6, CC BY-SA 6.
+Full metadata (author, licence, licence URL, thumb, size, page) is in the JSON.
+
+| Cue | File (Commons title) | Licence | Where | Note |
+|---|---|---|---|---|
+| 1 | Rumah Limasan Mijosastran (3).jpg | PD | Yogyakarta | tile roofs on an ordinary house |
+| 1 | Rumah Tradisional Jawa di Salatiga (12).jpg | CC BY-SA 4.0 | Central Java village | |
+| 2 | A rumah gadang, Minangkabau traditional house, in Sumpu, West Sumatra in 2017.jpg | CC BY 4.0 | Tanah Datar | |
+| 2 | Kantor Wali Nagari Tigo Balai.jpg | CC BY-SA 4.0 | Agam | the modern office use: the key teaching picture |
+| 3 | Batak-village 09N9400-01.jpg | CC BY 3.0 | Samosir | metal-clad Batak roofs, as seen in coverage |
+| 4 | Tongkonan (huizen) en moderne woonhuizen in een dorp in Tana Toraja, KITLV 160852.tiff | CC BY 4.0 | Tana Toraja | TIFF; Commons serves a JPEG thumb |
+| 5 | Rumah tradisional Bugis-Makassar Bulukumba.JPG | CC BY 3.0 | Bulukumba | gable slats and horns |
+| 5 | Bugis houses Sulawesi.jpg | CC BY-SA 2.0 | Makassar–Watampone road | a road view |
+| 6 | Traditional village, Bali.jpg | CC BY 2.0 | Bali | walls and gates; no pinnacle close-up |
+| 7 | Houses bondokodi sumba.JPG | CC BY-SA 3.0 (+GFDL) | West Sumba | a village, not the famous Ratenggaro |
+| 8 | Kantor Desa Benawa Tengah, Hulu Sungai Tengah.JPG | Attribution | Barabai, KS | steep roof with crossed gable horns |
+| 9 | Jalan Lintas NESS, Muaro Jambi, JA (10).jpg | CC0 | Jambi | a road through oil palm |
+| 10 | Jalan Desa Kepurun.jpg | CC0 | Kepurun (Klaten / DIY border) | a road through sawah |
+| 11 | Hutan Bojonegoro.jpg | PD | Bojonegoro | a road through dry-season teak |
+| 12 | WestSumbawalLandscape.JPG | CC BY-SA 3.0 | West Sumbawa | panorama-like strip (3648×1366) |
+| 13 | Landscape South Central Timor.jpg | CC BY-SA 4.0 | TTS, Timor | lontar over fields |
+| 15 | Kaolin Lake 1.jpg | CC BY-SA 4.0 | Bangka | a mining pond, not a road; shows the white soil |
+
+No picture: **14 gorontalo-corn-hills**. I searched Commons (Gorontalo, Boalemo, Pohuwato,
+Paguyaman, corn) and found only offices, beaches and food. Text only for now.
+
+Rejected on purpose: "Jalan Nganjuk Bojonegoro di Rejoso.jpg" (tagged PD as a government work,
+but it looks like a Street View frame: possible Google imagery); "Tembuku 200507-1.jpg" (no author
+recorded, so it cannot be credited); Ratenggaro and Penglipuran (famous showpiece villages: they
+teach the extreme, not the norm); Tropenmuseum/KITLV pre-war photos (the wrong era for coverage).
+
+**Licence decision needed (owner):** 6 of the 17 files are CC BY-SA. The brief allows linked,
+unmodified BY-SA files, but `docs/licensing.md` ("Wikimedia Commons") still says BY-SA needs owner
+approval. Without BY-SA: cues 7, 12, 13 and 15 lose their only picture (no non-SA alternative
+found), and cues 2 and 5 keep one each. The "Attribution" file (cue 8) uses Commons'
+`{{Attribution}}` template (credit only): allowed, but it has no `LicenseUrl`, so the template
+page is recorded instead. The two PD files have an empty licence URL.
+
+**Engine notes from the API check:**
+- Asking for `iiurlwidth=640` now gives `thumbwidth: 640`, but the URL points to a **960px** bucket
+  on `thumb.wikimedia.org`, with `utm_*` query parameters. The JSON keeps that URL minus the `utm_*`
+  part. Build the URL from the API or `Special:FilePath/<file>?width=640` rather than hand-assembling
+  `/thumb/x/xy/<file>/640px-…`, and size the image box in CSS.
+- `Artist` is HTML: strip tags; one file's author field says "Ezagren (bicara / talk)", stored as "Ezagren".
+
+### 13.4 Practice proposal (player's view)
+
+*Reconciled in the spec (§6): every drilled cue is graded on its `core` provinces (the island-wide
+cues list every province of their spread, so no separate group grading), an `also` province is a
+neutral tap, and the text-only cue (Gorontalo) is asked with its description instead of a photo.*
+
+What a player needs: "I see X in a panorama → where do I click?" So the core drill goes from the
+clue to the map. Recognising a named cue is secondary.
+
+1. **Picture → tap the area** (main kind). Show a cue picture (never its name or caption until it
+   is answered). Correct = any `core` province; `also` = "close: also seen here", counted as
+   correct without a Leitner promotion. For `group` cues the target is the island group (the
+   existing Area grouping): tap any province in Sumatera or Kalimantan for oil palm. After the
+   answer, show the cue text, all core and also provinces lit, and the credit.
+2. **Cue name/text → tap the area.** The same grading, without the picture. This covers cue 14
+   (no picture) and doubles as a text drill.
+3. **Province or group highlighted → which cue?** Pick from 4. Distractors must be **impossible**
+   there, not merely less typical: never offer a cue whose core or also lists contain the
+   highlighted unit. Example: for SN, only one of tongkonan or Bugis can be the answer, and the
+   other may not be a distractor. Only `province` cues are used, plus `group` cues when a group is
+   highlighted.
+4. Leave out "pick the dot". Anchors are learning aids, not exact points.
+
+**Excluded from grading (Learn only):**
+- **M cues 8, 10, 11, 13** (owner rule). Also: sawah and teak only tilt the odds; Kalimantan wooden
+  houses sit in thin coverage and are confused with Riau and South Sulawesi; lontar is in
+  NT, NB, JI and SN at once.
+- **`group` cues 1, 9, 12 at province level**: tile roofs mean "Java", not "Central Java"; grading
+  them by province would teach a false precision. Grade them only on island groups, or keep them
+  Learn-only if the engine cannot grade on groups.
+- **Two-cue provinces**: SN has two H cues (tongkonan, Bugis). That is fine for kinds 1 and 2, but
+  in kind 3 the other cue must not appear as a distractor (see above).
+
+Practice pool, then: 8 province cues (2–7, 14, 15) and 3 group cues (1, 9, 12). That gives
+about 10 questions per round without repeats, which fits a short round.
+
+### 13.5 Open doubts
+
+- Cue 1's `also` list (tiles in LA, SS, JA, BA, NB, KS) comes only from Plonk It; a second source
+  would help before it goes on the map.
+- Cue 4's `also: SR` (Mamasa tongkonan) is from my own knowledge (L); check it or drop it.
+- Cue 11 (teak) and cue 13 (lontar) are not in Plonk It. They are visible and real, but their
+  value in rounds is unproven (M).
+- Bangka's picture is a mining pond, not a roadside: replace it if a road-level CC picture turns up.
+- Cue 6: a second picture showing roof pinnacles or a candi bentar gate from the road would help
+  (BY-SA candidates exist in Category:Streets in Bali).
+- The BY-SA approval (above) decides 4 of the 14 illustrated cues.

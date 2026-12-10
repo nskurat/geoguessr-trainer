@@ -2,6 +2,7 @@ import { t, termFor } from '../../i18n';
 import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
+import { CueCard, CueList, CuesHere } from './Cues';
 import type { PanelProps } from './types';
 
 /** "Region <b>Bretagne</b>" in a card; nothing when the country has no regions. */
@@ -57,6 +58,10 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         )}
       </>,
     );
+  }
+  if (settings.set === 'vis') {
+    if (d) return <CuesHere ix={ix} code={d.code} onSelect={onSelect} />;
+    if (ix.cueById[u]) return <CueCard ix={ix} cue={ix.cueById[u]} onSelect={onSelect} />;
   }
   if (settings.set === 'nom' && d) {
     const ps = patternsIn(ix, d.code);
@@ -190,5 +195,12 @@ export function LearnInfo(p: PanelProps) {
       </>
     );
   }
+  if (settings.set === 'vis')
+    return (
+      <div className="cue-learn">
+        <CueList ix={ix} selected={selected} onSelect={p.onSelect} />
+        <InfoCard {...p} />
+      </div>
+    );
   return <InfoCard {...p} />;
 }

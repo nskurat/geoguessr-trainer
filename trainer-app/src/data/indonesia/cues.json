@@ -1,0 +1,395 @@
+[
+  {
+    "id": "nusa-dry",
+    "category": "landscape",
+    "name": "Dry scrub and savanna",
+    "look": "Low, shrubby vegetation on bare hills, grass and open savanna instead of tall green forest; brown for much of the year. Strongest from Sumbawa eastwards; eastern Java can look dry too.",
+    "alt": "Brown, shrubby hills with sparse trees",
+    "core": [
+      "NB",
+      "NT"
+    ],
+    "also": [
+      "JI"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "WestSumbawalLandscape.JPG",
+        "author": "Torbenbrinker",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "bangka-white-soil",
+    "category": "landscape",
+    "name": "White sand over red soil",
+    "look": "Bright white sand lying over red earth and spilling onto the road edges, with white pits and turquoise ponds left by tin mining. Red soil alone is common everywhere: the white layer is the cue.",
+    "alt": "White sandy ground around a turquoise pond",
+    "core": [
+      "BB"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Kaolin Lake 1.jpg",
+        "author": "Juxlos",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "teak-forest",
+    "category": "landscape",
+    "name": "Teak forest",
+    "look": "Even rows of straight, pale-barked trees with very large leaves, bare and grey in the dry season: state teak plantations in the northern lowlands of Central and East Java.",
+    "alt": "A road through a leafless dry-season forest of straight trees",
+    "core": [
+      "JT",
+      "JI"
+    ],
+    "also": [
+      "YO",
+      "JB",
+      "SG"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Hutan Bojonegoro.jpg",
+        "author": "Government of Bojonegoro, Indonesia",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "oil-palm",
+    "category": "plants",
+    "name": "Oil palm plantations",
+    "look": "Rows of palms with thick, rough trunks still covered in old leaf bases and long arching fronds, often for kilometres. Mostly Sumatra and Kalimantan; rare on Java and Sulawesi.",
+    "alt": "A road lined with rows of oil palms",
+    "core": [
+      "RI",
+      "JA",
+      "SU",
+      "SS",
+      "KB",
+      "KT",
+      "KI"
+    ],
+    "also": [
+      "AC",
+      "SB",
+      "BE",
+      "LA",
+      "BB",
+      "KS",
+      "KU",
+      "SR"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Jalan Lintas NESS, Muaro Jambi, JA (10).jpg",
+        "author": "Firzafp",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "id": "gorontalo-corn-hills",
+    "category": "plants",
+    "name": "Corn on round hills",
+    "look": "Very round green hills cleared almost to the top and planted with corn, sometimes sugarcane, with clumps of palms left standing.",
+    "alt": "Round hills cleared and planted with corn",
+    "core": [
+      "GO"
+    ],
+    "also": [
+      "SA",
+      "ST"
+    ],
+    "confidence": "H",
+    "photos": []
+  },
+  {
+    "id": "sawah-java",
+    "category": "plants",
+    "name": "Wet rice fields (sawah)",
+    "look": "Flat, continuous flooded or green rice fields running up to volcanoes, with villages as islands of trees. Rice grows almost everywhere, so this only tilts the odds towards Java.",
+    "alt": "A village road through flat green rice fields",
+    "core": [
+      "JB",
+      "JT",
+      "YO",
+      "JI"
+    ],
+    "also": [
+      "BT",
+      "SN",
+      "SS",
+      "LA",
+      "BA",
+      "NB"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Jalan Desa Kepurun.jpg",
+        "author": "Waleed.butt0025",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "id": "lontar-palms",
+    "category": "plants",
+    "name": "Lontar palms",
+    "look": "Tall palms with straight bare trunks and a round crown of stiff fan-shaped leaves, scattered over fields and savanna. Coconut palms have feather-like leaves instead.",
+    "alt": "Fan palms scattered over dry fields",
+    "core": [
+      "NT"
+    ],
+    "also": [
+      "NB",
+      "JI",
+      "SN"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Landscape South Central Timor.jpg",
+        "author": "ErwinFCG",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "minangkabau-gonjong",
+    "category": "houses",
+    "name": "Horned gonjong roofs",
+    "look": "Roof ridges that sweep up into sharp, horn-like spires, on old wooden houses and also on offices, banks, schools and gates: the modern buildings are what you mostly see from the road. Batak roofs rise less steeply and have no spires.",
+    "alt": "A building whose roof ridges sweep up into sharp spires",
+    "core": [
+      "SB"
+    ],
+    "also": [
+      "RI",
+      "JA",
+      "BE"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "A rumah gadang, Minangkabau traditional house, in Sumpu, West Sumatra in 2017.jpg",
+        "author": "Raunaround",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "file": "Kantor Wali Nagari Tigo Balai.jpg",
+        "author": "Ahsanuz Zikri",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "batak-toba-roof",
+    "category": "houses",
+    "name": "Batak saddle roofs",
+    "look": "Houses on stilts under a huge saddle-shaped roof whose front gable juts out over the entrance, today usually clad in corrugated metal. Concentrated around Lake Toba and Samosir.",
+    "alt": "Stilt houses under large saddle roofs with jutting gables",
+    "core": [
+      "SU"
+    ],
+    "also": [],
+    "anchor": {
+      "name": "Lake Toba",
+      "lat": 2.62,
+      "lon": 98.8
+    },
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Batak-village 09N9400-01.jpg",
+        "author": "Nomo Michael Hoefner",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "toraja-tongkonan",
+    "category": "houses",
+    "name": "Toraja tongkonan",
+    "look": "Raised houses with a boat-shaped roof that curves up high at both ends, standing in rows beside ordinary houses in green mountain valleys. Very local: around Rantepao and Makale.",
+    "alt": "Raised houses with boat-shaped roofs curving up at both ends",
+    "core": [
+      "SN"
+    ],
+    "also": [
+      "SR"
+    ],
+    "anchor": {
+      "name": "Rantepao",
+      "lat": -2.97,
+      "lon": 119.9
+    },
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Tongkonan (huizen) en moderne woonhuizen in een dorp in Tana Toraja, KITLV 160852.tiff",
+        "author": "Fridus Steijlen",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "bugis-stilt-house",
+    "category": "houses",
+    "name": "Bugis stilt houses",
+    "look": "Wooden houses on tall stilts with a steep gable: look for horizontal slats stacked in the gable triangle and crossed horns on the ridge. Lowland South Sulawesi; rare elsewhere.",
+    "alt": "Wooden houses on tall stilts with slatted gables",
+    "core": [
+      "SN"
+    ],
+    "also": [
+      "SR",
+      "SG"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Rumah tradisional Bugis-Makassar Bulukumba.JPG",
+        "author": "Midori",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Bugis houses Sulawesi.jpg",
+        "author": "Benjuni",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "bali-compounds",
+    "category": "houses",
+    "name": "Balinese walls and gates",
+    "look": "Brick and carved-stone walls around family compounds, split gates and roofed gateways, shrines with tiered black thatch and crown-like roof pinnacles. All over Bali, some in western Lombok.",
+    "alt": "Brick compound walls and carved gateways along a village lane",
+    "core": [
+      "BA"
+    ],
+    "also": [
+      "NB"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Traditional village, Bali.jpg",
+        "author": "Bart Speelman from Pemuteran, Bali, Indonesia",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "kalimantan-wooden-houses",
+    "category": "houses",
+    "name": "Wooden houses with horned gables",
+    "look": "Plank-walled houses on low stilts with steep roofs of wooden shingles or metal and crossed horns on the gables, often along rivers and canals. Coverage is thin and the style also appears in Riau and South Sulawesi.",
+    "alt": "A plank building on low stilts with a steep roof and crossed gable horns",
+    "core": [
+      "KS",
+      "KT"
+    ],
+    "also": [
+      "KB",
+      "KI",
+      "KU",
+      "RI"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Kantor Desa Benawa Tengah, Hulu Sungai Tengah.JPG",
+        "author": "Ezagren",
+        "licence": "Attribution",
+        "licenceUrl": "https://commons.wikimedia.org/wiki/Template:Attribution"
+      }
+    ]
+  },
+  {
+    "id": "java-tile-roofs",
+    "category": "roofs",
+    "name": "Clay tile roofs",
+    "look": "Orange-brown clay tiles on almost every house, often on hipped roofs. Off Java plain corrugated metal takes over; tiles thin out across southern Sumatra, Bali, Lombok and South Kalimantan, where they look flatter.",
+    "alt": "Village houses with orange clay tile roofs",
+    "core": [
+      "BT",
+      "JK",
+      "JB",
+      "JT",
+      "YO",
+      "JI"
+    ],
+    "also": [
+      "LA",
+      "SS",
+      "JA",
+      "BA",
+      "NB",
+      "KS"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Rumah Limasan Mijosastran (3).jpg",
+        "author": "Dinas Kebudayaan (Kundha Kabudayan) Daerah Istimewa Yogyakarta",
+        "licence": "Public domain"
+      },
+      {
+        "file": "Rumah Tradisional Jawa di Salatiga (12).jpg",
+        "author": "Fandy Aprianto Rohman",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "sumba-peaked-roofs",
+    "category": "roofs",
+    "name": "Sumba peaked roofs",
+    "look": "Thatched or metal-clad houses with a very tall, narrow central peak, like a hat. Only on Sumba, mostly in the west.",
+    "alt": "Houses with tall, narrow central roof peaks",
+    "core": [
+      "NT"
+    ],
+    "also": [],
+    "anchor": {
+      "name": "Waikabubak",
+      "lat": -9.64,
+      "lon": 119.41
+    },
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Houses bondokodi sumba.JPG",
+        "author": "Wybe",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

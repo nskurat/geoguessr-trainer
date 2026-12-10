@@ -13,6 +13,7 @@ import { pickRound, type ProgressRecords } from '../services/practice/spacedRepe
 import type { Geometry, MapPoint } from '../services/trainer/geometry';
 import {
   codesShown,
+  cuesIn,
   isDistanceQuestion,
   isZoneSet,
   missed,
@@ -26,7 +27,7 @@ import {
   zoneOfQuestion,
   type NameStyle,
 } from '../services/trainer/items';
-import { choicesFor, rightChoice } from '../services/trainer/practice';
+import { choicesFor, cueFocus, rightChoice } from '../services/trainer/practice';
 import { cloneRound, newPracticeRound, type PracticeRound } from '../services/trainer/round';
 import type { Outcome } from '../types/trainer';
 import type { Rng } from '../utils/random';
@@ -89,7 +90,8 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     r.seq++;
     r.askBy =
       s.set === 'dep' && codesShown(ix) ? (s.ask === 'mix' ? (rng() < 0.5 ? 'num' : 'name') : s.ask) : 'name';
-    if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng);
+    r.focus = s.set === 'vis' && s.kind === 'name' ? cueFocus(ix, r.current, rng) : null;
+    if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng, r.focus ?? undefined);
     return r;
   };
 
@@ -124,7 +126,9 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     const where =
       settings.set === 'tel'
         ? t('fb.zoneWhere', { zone: zone!, description: ix.phoneZoneById[zone!].description })
-        : t('fb.areaWhere', { where: ix.patternById[ix.nameTownById[current]?.pattern ?? current].where });
+        : settings.set === 'vis'
+          ? t('fb.cueWas', { name: ix.cueById[current].name })
+          : t('fb.areaWhere', { where: ix.patternById[ix.nameTownById[current]?.pattern ?? current].where });
     const verdict = o === 0 ? t('fb.correct') : o < 3 ? t('fb.tryN', { n: o + 1 }) + '.' : t('fb.missed');
     r.feedback = { text: verdict + ' ' + where, tone: o === 0 ? 'ok' : o < 3 ? 'mid' : 'no' };
     r.pending = o === 0 ? { action: 'next', ms: 1400 } : null;
@@ -152,6 +156,13 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
         setRound(zoneDone(r0, r0.tries as Outcome));
         return;
       }
+      // A cue seen "too" here: not wrong, not the answer; no try spent.
+      if (set === 'vis' && ix.cueById[current].also.includes(unit)) {
+        const r = cloneRound(r0);
+        r.feedback = { text: t('fb.visAlso', { name: ix.departmentByCode[unit].name }), tone: 'hint' };
+        setRound(r);
+        return;
+      }
       const r = cloneRound(r0);
       r.tries++;
       flashUnit(unit, r);
@@ -163,11 +174,16 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       }
       const d = ix.departmentByCode[unit];
       const ps = patternsIn(ix, unit);
+      const cs = set === 'vis' ? cuesIn(ix, unit).filter((c) => c.role === 'core') : [];
       r.feedback = {
         text:
           set === 'tel'
             ? t('fb.telWrong', { name: d.name, zone: ix.zoneOfDepartment[unit] })
-            : ps.length
+            : set === 'vis'
+              ? cs.length
+                ? t('fb.visWrong', { name: d.name, cues: cs.map((c) => c.cue.name).join(' / ') })
+                : t('fb.visWrongNone', { name: d.name })
+              : ps.length
               ? t('fb.nomWrong', { name: d.name, patterns: ps.map((p) => shortPattern(p.label)).join(' / ') })
               : t('fb.nomWrongNone', { name: d.name }),
         tone: 'no',

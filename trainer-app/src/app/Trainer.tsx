@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ControlBar, type FilterKey } from '../components/ControlBar';
 import { Header } from '../components/Header';
-import { MapView, type ScreenPoint, type Tip } from '../components/map/MapView';
+import { MapView, type ScreenPoint, type Tip, type TipCue } from '../components/map/MapView';
 import { LearnMore, LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
@@ -11,7 +11,8 @@ import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box } from '../services/trainer/geometry';
 import { resolveTouch } from '../services/trainer/hitArea';
-import { progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cuesIn, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { photoUrl } from '../services/trainer/photos';
 import { cityStyle } from '../services/trainer/mapLabels';
 import { learnSelection, type MapState } from '../services/trainer/mapState';
 import { needsNextButton } from '../services/trainer/practice';
@@ -193,10 +194,36 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
 
   const tipAt = (u: string, p: ScreenPoint, hideAfter?: number) => {
     const r = boxRef.current!.getBoundingClientRect();
+    const top = p.clientY - r.top;
+    // Visual cues, pointing with a mouse: the province's cues with thumbnails (a finger would cover them).
+    if (settings.set === 'vis' && hideAfter === undefined && ix.departmentByCode[u]) {
+      const all = cuesIn(ix, u).map(
+        ({ cue, role }): TipCue => ({
+          id: cue.id,
+          name: cue.name,
+          typical: role === 'core',
+          thumb: cue.photos[0] && photoUrl(cue.photos[0].file, 'thumb'),
+          alt: cue.alt,
+          selected: cue.id === selected,
+        }),
+      );
+      const cues = [...all.filter((c) => c.selected), ...all.filter((c) => !c.selected)].slice(0, 3);
+      const height = 34 + 62 * Math.max(cues.length, 1) + (all.length > 3 ? 20 : 0);
+      setTip({
+        text: ix.departmentByCode[u].name,
+        cues,
+        more: all.length - cues.length,
+        below: top < height + 24,
+        left: Math.min(Math.max(p.clientX - r.left, 125), r.width - 125),
+        top,
+        lang,
+      });
+      return;
+    }
     setTip({
       text: tipText(ix, settings.set, u),
       left: Math.min(Math.max(p.clientX - r.left, 90), r.width - 90),
-      top: p.clientY - r.top,
+      top,
       lang,
       hideAfter,
     });
@@ -273,6 +300,9 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       setPicked(u);
       if (ix.departmentByCode[u] && settings.set === 'dep' && geometry)
         mapView.show(fitDepartments(geometry.boxes, [u], full));
+      // A visual cue: frame where it is seen, so a local cue's ring is in view.
+      const cue = ix.cueById[u];
+      if (cue && geometry) mapView.show(fitDepartments(geometry.boxes, [...cue.core, ...cue.also], full));
     },
     onPractise: () => changed({ mode: 'practice' }, false),
     onResetProgress: () => {
@@ -337,6 +367,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
       {country.relief && <p className="hint credits">{t('credits.relief')}</p>}
+      {country.sets.includes('vis') && <p className="hint credits">{t('credits.photos')}</p>}
     </>
   );
 }
