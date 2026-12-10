@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, 
 import { ControlBar, type FilterKey } from '../components/ControlBar';
 import { Header } from '../components/Header';
 import { MapView, type ScreenPoint, type Tip, type TipCue } from '../components/map/MapView';
-import { LearnMore, LearnPrompt } from '../components/panel/LearnPanel';
+import { LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
 import { t } from '../i18n';
@@ -13,6 +13,7 @@ import { buildGeometry, landGroups, parseViewBox, type Box } from '../services/t
 import { resolveTouch } from '../services/trainer/hitArea';
 import { cuesIn, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { photoUrl } from '../services/trainer/photos';
+import { placeTip } from '../services/trainer/tipPlacement';
 import { cityStyle } from '../services/trainer/mapLabels';
 import { learnSelection, type MapState } from '../services/trainer/mapState';
 import { needsNextButton } from '../services/trainer/practice';
@@ -203,19 +204,24 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
           name: cue.name,
           typical: role === 'core',
           thumb: cue.photos[0] && photoUrl(cue.photos[0].file, 'thumb'),
+          photo: cue.photos[0] && photoUrl(cue.photos[0].file, 'mid'),
           alt: cue.alt,
           selected: cue.id === selected,
         }),
       );
       const cues = [...all.filter((c) => c.selected), ...all.filter((c) => !c.selected)].slice(0, 3);
-      const height = 34 + 62 * Math.max(cues.length, 1) + (all.length > 3 ? 20 : 0);
+      // The first cue with a large photo, the rest as rows (sizes as in index.css, .tip.rich).
+      const height = cues.length
+        ? 40 + (cues[0].photo ? 196 : 0) + 40 + 52 * (cues.length - 1) + (all.length > 3 ? 22 : 0)
+        : 60;
+      const at = placeTip(p.clientX - r.left, top, { w: 300, h: height }, r.width, r.height);
       setTip({
         text: ix.departmentByCode[u].name,
         cues,
         more: all.length - cues.length,
-        below: top < height + 24,
-        left: Math.min(Math.max(p.clientX - r.left, 125), r.width - 125),
-        top,
+        placed: true,
+        left: at.left,
+        top: at.top,
         lang,
       });
       return;
@@ -363,7 +369,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
             <PracticePrompt {...panel} />
           ) : null}
         </div>
-        <div id="more">{geometry && (learn ? <LearnMore {...panel} /> : round && <PracticeMore {...panel} />)}</div>
+        <div id="more">{geometry && !learn && round && <PracticeMore {...panel} />}</div>
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
       {country.relief && <p className="hint credits">{t('credits.relief')}</p>}

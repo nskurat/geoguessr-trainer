@@ -20,6 +20,8 @@ export interface TipCue {
   typical: boolean;
   /** Thumbnail URL; absent when the cue has no photo. */
   thumb?: string;
+  /** Larger photo URL, shown for the first cue. */
+  photo?: string;
   alt: string;
   /** The cue selected in the panel, listed first. */
   selected: boolean;
@@ -33,8 +35,8 @@ export interface Tip {
   cues?: TipCue[];
   /** Cues not listed in a rich tip. */
   more?: number;
-  /** Shown below the pointer (no room above it). */
-  below?: boolean;
+  /** `left`/`top` are the tip's top-left corner (`placeTip`), not the pointer. */
+  placed?: boolean;
 }
 
 /** Where the pointer is, in screen pixels. */
@@ -564,7 +566,7 @@ export function MapView(props: Props) {
         {props.failed ? t('app.startFailed') : t('app.loadingMap')}
       </div>
       <div
-        className={['tip', tip?.cues && 'rich', tip?.below && 'below'].filter(Boolean).join(' ')}
+        className={['tip', tip?.cues && 'rich', tip?.placed && 'placed'].filter(Boolean).join(' ')}
         id="tip"
         aria-hidden={tip?.cues ? true : undefined}
         style={tip ? { display: 'block', left: tip.left + 'px', top: tip.top + 'px' } : { display: 'none' }}
@@ -684,14 +686,26 @@ function RichTip({ tip }: { tip: Tip }) {
       {tip.cues!.length === 0 ? (
         <span className="tip-none">{t('info.noCues')}</span>
       ) : (
-        tip.cues!.map((c) => (
-          <span key={c.id} className={c.selected ? 'tip-cue sel' : 'tip-cue'}>
-            {c.thumb ? (
+        tip.cues!.map((c, i) => (
+          <span key={c.id} className={['tip-cue', c.selected && 'sel', i === 0 && c.photo && 'hero'].filter(Boolean).join(' ')}>
+            {i === 0 && c.photo ? (
+              <img
+                src={c.photo}
+                alt=""
+                width={280}
+                height={186}
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.style.visibility = 'hidden';
+                }}
+              />
+            ) : c.thumb ? (
               <img
                 src={c.thumb}
                 alt=""
-                width={72}
-                height={54}
+                width={56}
+                height={42}
                 decoding="async"
                 referrerPolicy="no-referrer"
                 onError={(e) => {

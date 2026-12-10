@@ -271,11 +271,11 @@ export function CuesHere({ ix, code, onSelect }: { ix: PanelProps['ix']; code: s
     <div className="card info" style={CARD_STYLE}>
       <h3>{ix.departmentByCode[code].name}</h3>
       <p>{rows.length ? t('info.cuesHere') : t('info.noCues')}</p>
-      <div className="cue-rows">
+      <div className="cue-gallery">
         {rows.map(({ cue, role }) => (
-          <button key={cue.id} data-u={cue.id} className="cue-row" onClick={() => onSelect(cue.id)}>
+          <button key={cue.id} data-u={cue.id} className="cue-tile" onClick={() => onSelect(cue.id)}>
             {cue.photos[0] ? (
-              <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="thumb" className="thumb" />
+              <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="mid" className="thumb" />
             ) : (
               <span className="cue-photo thumb none" aria-hidden="true"></span>
             )}
