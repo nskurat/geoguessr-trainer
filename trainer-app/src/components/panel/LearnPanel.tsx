@@ -1,13 +1,13 @@
 import { t } from '../../i18n';
 import { isGroupSet, pool, setLabel } from '../../services/trainer/items';
 import { TipsCard } from './common';
-import { LearnInfo } from './InfoCard';
+import { LearnList } from './InfoCard';
 import { ProgressFor } from './ProgressFor';
 import type { PanelProps } from './types';
 
 /**
- * The learn-mode prompt card, in reading order: what is being studied, the selection's details, the
- * list to pick from, the country's tips, then Practice and progress (docs/specs/learn-layout.md).
+ * The learn-mode side column: what is being studied, the list to pick from, the country's tips,
+ * Practice and progress. The picked item's details go below the map (`LearnDetail`).
  */
 export function LearnPrompt(p: PanelProps) {
   const { ix, settings } = p;
@@ -24,7 +24,7 @@ export function LearnPrompt(p: PanelProps) {
         {heading}
         <small>{t('learn.count', { count: n })}</small>
       </p>
-      <LearnInfo {...p} />
+      <LearnList {...p} />
       <TipsCard ix={ix} set={set} />
       <div className="row">
         <button className="btn pri" id="go" onClick={p.onPractise}>
@@ -35,3 +35,4 @@ export function LearnPrompt(p: PanelProps) {
     </>
   );
 }
+

@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, 
 import { ControlBar, type FilterKey } from '../components/ControlBar';
 import { Header } from '../components/Header';
 import { MapView, type ScreenPoint, type Tip, type TipCue } from '../components/map/MapView';
+import { LearnDetail } from '../components/panel/InfoCard';
 import { LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
@@ -49,6 +50,21 @@ function keepQuizInView(): void {
   window.scrollTo({ top: window.scrollY + prompt.top - 8, behavior: reduce ? 'auto' : 'smooth' });
 }
 
+/**
+ * Learn: after a pick, bring the details below the map into view without losing the map: scroll so
+ * the map's top meets the screen's top (the whole map stays visible, the details' upper part shows
+ * under it), and only when the details' top is not already well in view (docs/specs/learn-layout.md).
+ */
+function revealDetail(): void {
+  const detail = document.querySelector('#detail');
+  const map = document.querySelector('#box');
+  if (!detail || !map) return;
+  const top = detail.getBoundingClientRect().top;
+  if (top >= 0 && top <= window.innerHeight - 200) return;
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: window.scrollY + map.getBoundingClientRect().top - 8, behavior: reduce ? 'auto' : 'smooth' });
+}
+
 /** Learn and practice for one country: the header's study sets, the control bar, the map and the panel. */
 export function Trainer({ ix: base, storage, prefs }: Props) {
   const { lang } = useLanguage();
@@ -81,6 +97,11 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   const { round } = practice;
 
   const [picked, setPicked] = useState<string | null>(null);
+  // A pick (from the panel or a tap on the map) asks for the details to be shown; done after the render.
+  const [revealAsked, setRevealAsked] = useState(0);
+  useEffect(() => {
+    if (revealAsked) revealDetail();
+  }, [revealAsked]);
   const selected = learnSelection(ix, settings, picked);
   const [hovered, setHovered] = useState<string | null>(null);
   /** The tooltip, in the language it was written in; `hideAfter` ms for taps. */
@@ -263,7 +284,10 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     const u = target.unit;
     if (settings.mode === 'learn') {
       setPicked(u && !ix.cityById[u] && settings.set === 'city' ? null : u || null);
-      if (u) tipAt(u, p, 2500);
+      if (u) {
+        tipAt(u, p, 2500);
+        setRevealAsked((n) => n + 1);
+      }
       return;
     }
     practice.click(u, toSvg(p));
@@ -304,6 +328,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     touchOnly: touchOnly(),
     onSelect: (u) => {
       setPicked(u);
+      if (settings.mode === 'learn') setRevealAsked((n) => n + 1);
       if (ix.departmentByCode[u] && settings.set === 'dep' && geometry)
         mapView.show(fitDepartments(geometry.boxes, [u], full));
       // A visual cue: frame where it is seen, so a local cue's ring is in view.
@@ -369,7 +394,8 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
             <PracticePrompt {...panel} />
           ) : null}
         </div>
-        <div id="more">{geometry && !learn && round && <PracticeMore {...panel} />}</div>
+        {!learn && <div id="more">{geometry && round && <PracticeMore {...panel} />}</div>}
+        {learn && <div id="detail">{geometry && <LearnDetail {...panel} />}</div>}
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
       {country.relief && <p className="hint credits">{t('credits.relief')}</p>}

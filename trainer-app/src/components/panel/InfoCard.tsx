@@ -152,55 +152,48 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
   return card(null);
 }
 
-/** Learn-mode info: the info card first (what was picked), then the list to pick from (zone legend, pattern or cue chips). */
-export function LearnInfo(p: PanelProps) {
+/** Learn mode, the side column: the list to pick from (zone legend, pattern or cue chips); nothing for map-only sets. */
+export function LearnList(p: PanelProps) {
   const { ix, settings, selected } = p;
-  if (settings.set === 'tel') {
+  if (settings.set === 'tel')
     return (
-      <>
-        {selected && ix.departmentByCode[selected] && <InfoCard {...p} />}
-        <div className="card info" style={CARD_STYLE}>
-          <div className="zleg">
-            {ix.phoneZones.map((z) => (
-              <div key={z.zone}>
-                <i style={{ background: hueFill(z.hue) }}></i>
-                <span>
-                  <b>{z.zone}</b>
-                  {` ${z.name}: ${z.description}`}
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className="hint">{ix.copy.phoneHint}</p>
-        </div>
-      </>
-    );
-  }
-  if (settings.set === 'nom') {
-    return (
-      <>
-        <InfoCard {...p} />
-        <div className="chips" style={{ marginTop: 12 }}>
-          {ix.namePatterns.map((pt) => (
-            <button
-              key={pt.id}
-              data-u={pt.id}
-              style={pt.id === selected ? { background: 'var(--ink)', color: 'var(--bg)' } : undefined}
-              onClick={() => p.onSelect(pt.id)}
-            >
-              {pt.label}
-            </button>
+      <div className="card info" style={CARD_STYLE}>
+        <div className="zleg">
+          {ix.phoneZones.map((z) => (
+            <div key={z.zone}>
+              <i style={{ background: hueFill(z.hue) }}></i>
+              <span>
+                <b>{z.zone}</b>
+                {` ${z.name}: ${z.description}`}
+              </span>
+            </div>
           ))}
         </div>
-      </>
-    );
-  }
-  if (settings.set === 'vis')
-    return (
-      <div className="cue-learn">
-        <InfoCard {...p} />
-        <CueList ix={ix} selected={selected} onSelect={p.onSelect} />
+        <p className="hint">{ix.copy.phoneHint}</p>
       </div>
     );
+  if (settings.set === 'nom')
+    return (
+      <div className="chips" style={{ marginTop: 12 }}>
+        {ix.namePatterns.map((pt) => (
+          <button
+            key={pt.id}
+            data-u={pt.id}
+            style={pt.id === selected ? { background: 'var(--ink)', color: 'var(--bg)' } : undefined}
+            onClick={() => p.onSelect(pt.id)}
+          >
+            {pt.label}
+          </button>
+        ))}
+      </div>
+    );
+  if (settings.set === 'vis') return <CueList ix={ix} selected={selected} onSelect={p.onSelect} />;
+  return null;
+}
+
+/** Learn mode, below the map: the details of what was picked, with room for photos (docs/specs/learn-layout.md). */
+export function LearnDetail(p: PanelProps) {
+  // Nothing picked yet: no empty strip; the set's heading already says to hover or tap the map.
+  if (!p.selected || (p.settings.set === 'tel' && !p.ix.departmentByCode[p.selected])) return null;
   return <InfoCard {...p} />;
 }

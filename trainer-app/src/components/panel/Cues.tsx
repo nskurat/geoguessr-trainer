@@ -252,25 +252,29 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
   );
   return (
     <div className="card info cue-card" style={CARD_STYLE}>
-      <p className="k">{categoryLabel(cue.category)}</p>
-      <h3>{cue.name}</h3>
-      <CuePhotos cue={cue} linkFile />
-      <p className="look">
-        <b>{t('info.lookFor')}</b>
-        <br />
-        {cue.look}
-      </p>
-      {cue.anchor && <p>{t('info.cueAnchor', { place: cue.anchor.name })}</p>}
-      <p className="cue-sub">{t('info.typicalIn')}</p>
-      {chips(cue.core)}
-      {cue.also.length > 0 && (
-        <>
-          <p className="cue-sub">{t('info.alsoIn')}</p>
-          {chips(cue.also)}
-        </>
-      )}
-      {cue.confidence !== 'H' && <p className="hint">{t('info.learnOnly')}</p>}
-      <CueLegend anchor={!!cue.anchor} />
+      <div className="cue-media">
+        <CuePhotos cue={cue} linkFile />
+      </div>
+      <div className="cue-text">
+        <p className="k">{categoryLabel(cue.category)}</p>
+        <h3>{cue.name}</h3>
+        <p className="look">
+          <b>{t('info.lookFor')}</b>
+          <br />
+          {cue.look}
+        </p>
+        {cue.anchor && <p>{t('info.cueAnchor', { place: cue.anchor.name })}</p>}
+        <p className="cue-sub">{t('info.typicalIn')}</p>
+        {chips(cue.core)}
+        {cue.also.length > 0 && (
+          <>
+            <p className="cue-sub">{t('info.alsoIn')}</p>
+            {chips(cue.also)}
+          </>
+        )}
+        {cue.confidence !== 'H' && <p className="hint">{t('info.learnOnly')}</p>}
+        <CueLegend anchor={!!cue.anchor} />
+      </div>
     </div>
   );
 }

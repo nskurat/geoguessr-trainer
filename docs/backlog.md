@@ -142,6 +142,10 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Known issues and ideas
 
+- Smoke flake (2026-12-10): in a full run, "peru/be/phone: the guide link should sit under the title"
+  fails now and then and passes when Peru runs alone; the check likely measures the title before its
+  web font has loaded. Wait for `document.fonts.ready` in `scripts/smoke.ts` before the header check.
+
 - Bundle size after the React port: the main script is ≈ 90 KB gzip (main before: ≈ 18 KB),
   ≈ 220 KB raw of it React DOM; country data still loads lazily. Owner's call: switch to
   Preact with `preact/compat` (≈ 60 KB smaller, same code) or keep React.
