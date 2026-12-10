@@ -146,3 +146,21 @@ branches in `InfoCard` and `PracticePanel`. No new storage key or colour token.
 2. **"Also" is a neutral tap**, not half credit (no new progress outcome).
 3. **Third-party requests:** photos load from Wikimedia servers only when shown, without a referrer.
    The app had no third-party requests before.
+
+## 10. Other countries (geoguessr-pro triage, 2026-12-10)
+
+A first pass from the player's view, from knowledge rather than research: every line is M until a
+country brief checks it (the skill's "visual cues test"). A country gets `vis` only when that brief
+passes the test.
+
+| Country | Verdict | Why (cues that split the country) |
+|---|---|---|
+| Peru | **Build next** | Coast desert vs sierra vs selva; within the sierra, Arequipa's white sillar, altiplano ichu grass and adobe (Puno), tiled roofs of Cusco and Cajamarca; stilt houses on Amazon rivers (Loreto, Ucayali). Other signals are weak (no plates, `tel` coarse). Joins the zone pilot of visual-meta.md. |
+| Vietnam | **Build** | Red basalt soil with coffee and pepper (Central Highlands); terraced rice and stilt houses (northwest); coconut palms and canals (Mekong delta); tube houses are national and stay a tip. Units are small, so cues group many provinces. |
+| Thailand | **Build** | Rubber and oil palm (south, east), flat dry paddies with sugarcane and cassava (Isan), teak hills and Lanna roofs (north), mosques of the deep south. Area codes are rarely on signs, so the landscape carries the region. |
+| Ecuador | **Small set** | Three bands (coast, sierra, oriente) with bamboo stilt houses and banana or cacao on the coast, páramo, and rainforest; few cues beyond the bands, and `tel` already splits them. ~6 cues. |
+| France | **Maybe, roofs only** | Real roof regions (Roman tiles south, slate west and north, Alsace half-timber, Basque and Normandy houses, northern brick), but plates, `tel`, endings and rivers already pin departments. Only if a brief shows players miss the region without them. |
+| Guatemala | **Tip** | Highlands vs Petén vs Pacific sugarcane is three areas, coverage is thin, and the Area filter already teaches it. |
+| Germany | **Tip** | North brick, central half-timber, Alpine south: a north–south gradient, not Länder; endings and rivers are sharper. |
+| Poland | **Skip** | Uniform landscape and building; Podhale highlander houses are one tip. |
+

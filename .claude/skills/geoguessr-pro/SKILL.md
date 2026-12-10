@@ -15,7 +15,8 @@ what to drill, what to skip, why.
 1. Read `AGENTS.md`, `docs/backlog.md` (settled decisions) and the country's folder if it exists.
 2. Know what the engine expresses: `types/geo.ts`, `types/trainer.ts`. Sets: `reg` (optional
    top-level groups), `dep`, `suc` (the units after a reform, with "Old on new map":
-   `docs/specs/successors.md`), `city`, `riv`, `tel`, `nom` (endings). Kinds: find on map, name it, place towns by distance, pick the dot.
+   `docs/specs/successors.md`), `city`, `riv`, `tel`, `nom` (endings), `vis` (visual cues with
+   linked photos: `docs/specs/visual-cues.md`). Kinds: find on map, name it, place towns by distance, pick the dot.
    A country offers only the sets in its `sets`.
 3. Research: Plonk It (a JavaScript app: read it in a browser with `get_page_text`, never its
    API), GeoHints, Geomastr docs, Wikipedia for codes, plates and phone systems. Read Wikipedia
@@ -52,7 +53,18 @@ what to drill, what to skip, why.
   it ("-sur-Seine", "am Main"), a distinctive valley carries the road (Peru), or it pins a
   border. Look-alike plains with unreadable signs fail it: one fact goes in a tip (Thailand's
   Mekong = the Laos border).
-- **A top-level grouping is optional.** Only an official level players meet (France's régions)
+- **Visual cues test.** `vis` (landscape, crops, house styles, roofs tied to provinces) is
+  costly: research, photo licences, translations, a yearly link check. Recommend it only when
+  all hold, else one tip line:
+  1. at least **4 cues** you would rate H, each **visible from the road** in most of its area's
+     coverage (not a rare landmark);
+  2. they **split the country into 3+ areas** that match groups of units, not one gradient
+     (north–south) and not the whole country (national house types, utility poles, car meta);
+  3. they **add something**: the sets already offered do not pin the same areas (plates, `tel`,
+     endings, the Area filter); landscape matters most where those are weak;
+  4. **free photos exist** on Wikimedia Commons for most cues (check licences before promising).
+  Write the verdict as Build / Small set / Tip / Skip with the cues that decide it, as in
+  `docs/specs/visual-cues.md` §10. Only an official level players meet (France's régions)
   or groups with real Street View signals (Germany's Ost); never to chunk a list (Poland's NUTS-1
   were removed). Say whether it is a `reg` study set (knowing the groups helps), an Area filter
   only (shared clues, names ours: Germany, Peru, Guatemala, Thailand, Vietnam) or both (France).
@@ -72,6 +84,8 @@ Calibration:
 - Thailand: `tel` (codes group whole provinces); no rivers; no endings (its patterns are prefixes).
 - Vietnam: the 63 pre-2025 provinces, the 34 since 2025 as `suc`, a 10-zone `tel`, plate codes
   on the card.
+- Indonesia: `vis` (15 cues: roofs, houses, crops, landscape across islands with weak other
+  signals). Poland: no `vis` (uniform; one tip).
 
 ## Deliverables
 
@@ -80,7 +94,7 @@ Calibration:
    line: which units and names Google Maps draws today (recent reforms, label script, exonyms)
    and where they differ from what the panoramas show.
 2. **Study-set recommendation:** signal, visibility, set, enable/skip, why; the grouping
-   decision; signals the engine cannot express yet as short backlog entries (what, where, why).
+   decision; the visual cues verdict (the test above); signals the engine cannot express yet as short backlog entries (what, where, why).
 3. **Data spec and review:**
    - **Spec:** counts and tiers per file, which towns carry the clue, where `extra` towns
      belong, distractors that are genuinely confusable, and coordinate needs (a few km; river
