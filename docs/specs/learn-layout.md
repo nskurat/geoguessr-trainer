@@ -46,7 +46,7 @@ Rejected:
 - **Desktop 1280 to 1600, light and dark:** a cue card's photo is above the fold. The hover tip
   flips near every edge.
 - **Phone ≤ 880 px:** the map comes first, then the card in the same order. The gallery has one tile
-  per row. Hover borders are off on touch (`hover: hover`).
+  per row; tiles load Commons' 500 px file (`srcset`; 330 px on a standard-density desktop). Hover borders are off on touch (`hover: hover`).
 - **A failed photo:** the alt text stands in, as before; a failed hero in the tip is hidden.
 
 ## Hand-off

@@ -63,6 +63,13 @@ describe('visual cues in the panel', () => {
     expect(container.querySelector('img')!.getAttribute('src')).toMatch(/&retry=1$/);
   });
 
+  it('offers the 500 px file to phones and high-density screens in the gallery', () => {
+    const { container } = render(<CuePhoto photo={photo} alt="Raised houses" size="mid" />);
+    const img = container.querySelector('img')!;
+    expect(img.getAttribute('srcset')).toMatch(/\?width=330 330w, .+\?width=500 500w$/);
+    expect(img.getAttribute('sizes')).toBe('(max-width: 880px) 92vw, 200px');
+  });
+
   it('lists the cues by category in Learn and shows the selected cue’s card', () => {
     const { container } = render(<LearnPrompt {...props({}, { selected: 'toraja-tongkonan' })} />);
     expect([...container.querySelectorAll('.cue-list .k')].map((k) => k.textContent)).toEqual([
