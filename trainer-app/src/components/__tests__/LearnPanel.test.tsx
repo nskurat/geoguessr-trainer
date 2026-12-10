@@ -4,6 +4,7 @@ import { france } from '../../data/france';
 import { setLanguage } from '../../i18n';
 import { indexCountry } from '../../services/country/countryIndex';
 import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/settings';
+import { LearnDetail } from '../panel/InfoCard';
 import { LearnPrompt } from '../panel/LearnPanel';
 import type { PanelProps } from '../panel/types';
 
@@ -41,24 +42,25 @@ describe('LearnPrompt', () => {
 
   it('shows a region with its departments as chips', () => {
     const p = props({ set: 'reg' }, 'BRE');
-    render(<LearnPrompt {...p} />);
+    render(<LearnDetail {...p} />);
     expect(screen.getByRole('heading').textContent).toBe('Bretagne');
     fireEvent.click(screen.getByRole('button', { name: '29 Finistère' }));
     expect(p.onSelect).toHaveBeenCalledWith('29');
   });
 
   it('shows a department with its seat, region and cities', () => {
-    const { container } = render(<LearnPrompt {...props({ set: 'dep' }, '29')} />);
+    const { container } = render(<LearnDetail {...props({ set: 'dep' }, '29')} />);
     const card = container.querySelector('.info')!.textContent!;
     expect(card).toContain('29 · Finistère');
     expect(card).toContain('Quimper');
     expect(card).toContain('Bretagne');
   });
 
-  it('lists the phone zones and starts practice', () => {
-    const p = props({ set: 'tel' });
+  it('lists the phone zones and starts practice, the department card going below the map', () => {
+    const p = props({ set: 'tel' }, '29');
     const { container } = render(<LearnPrompt {...p} />);
     expect(container.querySelectorAll('.zleg > div')).toHaveLength(ix.phoneZones.length);
+    expect(container.querySelector('h3')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Start practising' }));
     expect(p.onPractise).toHaveBeenCalled();
   });
@@ -71,7 +73,7 @@ describe('LearnPrompt', () => {
       return indexCountry(c, 'en');
     };
     const card = (x: typeof ix) =>
-      render(<LearnPrompt {...{ ...props({ set: 'dep' }, '29'), ix: x }} />).container.querySelector('.info')!
+      render(<LearnDetail {...{ ...props({ set: 'dep' }, '29'), ix: x }} />).container.querySelector('.info')!
         .textContent!;
     expect(card(withSuccessor('Since July 2025, part of'))).toContain('Since July 2025, part of Lâm Đồng');
     cleanup();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { placeTip, TIP_GAP } from '../tipPlacement';
+import { EDGE, placeTip, TIP_GAP } from '../tipPlacement';
 
 const size = { w: 300, h: 200 };
 
@@ -9,8 +9,8 @@ describe('placeTip', () => {
   });
 
   it('goes below near the top edge and stays inside the sides', () => {
-    expect(placeTip(20, 50, size, 1000, 600)).toEqual({ left: 4, top: 50 + TIP_GAP });
-    expect(placeTip(990, 50, size, 1000, 600).left).toBe(1000 - 300 - 4);
+    expect(placeTip(20, 50, size, 1000, 600)).toEqual({ left: EDGE, top: 50 + TIP_GAP });
+    expect(placeTip(990, 50, size, 1000, 600).left).toBe(1000 - 300 - EDGE);
   });
 
   it('goes beside the pointer when neither above nor below fits', () => {

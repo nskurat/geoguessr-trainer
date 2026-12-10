@@ -6,6 +6,7 @@ import { indexCountry } from '../../services/country/countryIndex';
 import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/settings';
 import { newPracticeRound } from '../../services/trainer/round';
 import { CuePhoto, PhotoCredit } from '../panel/Cues';
+import { LearnDetail } from '../panel/InfoCard';
 import { LearnPrompt } from '../panel/LearnPanel';
 import { PracticePrompt } from '../panel/PracticePanel';
 import type { PanelProps } from '../panel/types';
@@ -70,7 +71,7 @@ describe('visual cues in the panel', () => {
     expect(img.getAttribute('sizes')).toBe('(max-width: 880px) 92vw, 200px');
   });
 
-  it('lists the cues by category in Learn and shows the selected cue’s card', () => {
+  it('lists the cues by category in Learn and shows the selected cue’s card below the map', () => {
     const { container } = render(<LearnPrompt {...props({}, { selected: 'toraja-tongkonan' })} />);
     expect([...container.querySelectorAll('.cue-list .k')].map((k) => k.textContent)).toEqual([
       'Landscape and forest',
@@ -78,8 +79,11 @@ describe('visual cues in the panel', () => {
       'House styles',
       'Roofs',
     ]);
-    expect(container.querySelector('.cue-card h3')!.textContent).toBe('Toraja tongkonan');
     expect(container.querySelector('[aria-pressed="true"]')!.textContent).toBe('Toraja tongkonan');
+    expect(container.querySelector('.cue-card')).toBeNull();
+    const detail = render(<LearnDetail {...props({}, { selected: 'toraja-tongkonan' })} />).container;
+    expect(detail.querySelector('.cue-card h3')!.textContent).toBe('Toraja tongkonan');
+    expect(detail.querySelector('.cue-card .cue-media img')).not.toBeNull();
   });
 
   it('hides the cue’s name and the file link until a “Photo → map” question is answered', () => {

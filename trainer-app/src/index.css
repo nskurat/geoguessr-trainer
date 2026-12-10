@@ -299,7 +299,7 @@ label.l {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
   gap: 10px;
 }
 .home-card {
@@ -404,8 +404,7 @@ select:focus-visible,
 }
 .app {
   display: grid;
-  /* The side column grows with the screen, so cards, photos and legends are not squeezed. */
-  grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 480px);
+  grid-template-columns: minmax(0, 1fr) 340px;
   grid-template-rows: auto 1fr;
   grid-template-areas: "map prompt" "map more";
   gap: 14px;
@@ -635,6 +634,29 @@ h1 .country {
 #prompt {
   grid-area: prompt;
 }
+/* Learn: the picked item's details right under the map, at its width; the side column spans both
+   rows (the flexible second row keeps a tall column from pushing the details down). */
+.app.learning {
+  grid-template-areas: "map prompt" "detail prompt";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+/* A little shorter than in Practice, so the details' heading shows above the fold. */
+.app.learning .mapbox {
+  height: clamp(360px, calc(100vh - 330px), 700px);
+}
+#detail {
+  grid-area: detail;
+  min-width: 0;
+}
+#detail > .card.info {
+  margin-top: 0 !important;
+}
+/* Text cards span the map's width: keep lines readable. */
+#detail .info > p,
+#detail .cue-text > p {
+  max-width: 62ch;
+}
 #more {
   grid-area: more;
   display: flex;
@@ -841,9 +863,12 @@ kbd {
     grid-template-rows: auto;
     grid-template-areas: "prompt" "map" "more";
   }
-  /* Learning is about the map: show it first, the info card below. */
+  /* Learning is about the map: show it first, then what was picked, then the list and tips. */
   .app.learning {
-    grid-template-areas: "map" "prompt" "more";
+    grid-template-areas: "map" "detail" "prompt";
+  }
+  .app.learning .mapbox {
+    height: 64vh;
   }
   .mapbox {
     height: 64vh;
@@ -1043,6 +1068,21 @@ button.cue-photo {
 .credit a {
   color: inherit;
 }
+/* Below the map there is room for the photo beside the text. */
+#detail .cue-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  #detail .cue-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cue-text > .k:first-child {
+  margin-top: 0;
+}
 .cue-card .look {
   margin-top: 10px;
   color: var(--ink);
@@ -1109,7 +1149,7 @@ button.cue-photo {
 }
 .cue-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
   gap: 8px;
   margin-top: 8px;
 }
