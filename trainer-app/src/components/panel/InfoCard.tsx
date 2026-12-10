@@ -152,7 +152,7 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
   return card(null);
 }
 
-/** Learn-mode info: the zone legend (phone zones), pattern chips (place names), and the info card. */
+/** Learn-mode info: the info card first (what was picked), then the list to pick from (zone legend, pattern or cue chips). */
 export function LearnInfo(p: PanelProps) {
   const { ix, settings, selected } = p;
   if (settings.set === 'tel') {
@@ -179,6 +179,7 @@ export function LearnInfo(p: PanelProps) {
   if (settings.set === 'nom') {
     return (
       <>
+        <InfoCard {...p} />
         <div className="chips" style={{ marginTop: 12 }}>
           {ix.namePatterns.map((pt) => (
             <button
@@ -191,15 +192,14 @@ export function LearnInfo(p: PanelProps) {
             </button>
           ))}
         </div>
-        <InfoCard {...p} />
       </>
     );
   }
   if (settings.set === 'vis')
     return (
       <div className="cue-learn">
-        <CueList ix={ix} selected={selected} onSelect={p.onSelect} />
         <InfoCard {...p} />
+        <CueList ix={ix} selected={selected} onSelect={p.onSelect} />
       </div>
     );
   return <InfoCard {...p} />;

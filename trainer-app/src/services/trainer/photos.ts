@@ -5,7 +5,8 @@
  */
 
 /** Thumbnail widths: the hover tip, the card and prompt, the enlarged view. */
-export const PHOTO_WIDTHS = { thumb: 120, card: 500, full: 960 } as const;
+/** Commons serves these widths from its thumbnail cache; others may be refused. */
+export const PHOTO_WIDTHS = { thumb: 120, mid: 330, card: 500, full: 960 } as const;
 export type PhotoSize = keyof typeof PHOTO_WIDTHS;
 
 const COMMONS = 'https://commons.wikimedia.org/wiki/';

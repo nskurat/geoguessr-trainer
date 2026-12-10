@@ -6,7 +6,7 @@ describe('photo links', () => {
     expect(photoUrl('Kaolin Lake 1.jpg', 'card')).toBe(
       'https://commons.wikimedia.org/wiki/Special:FilePath/Kaolin_Lake_1.jpg?width=500',
     );
-    expect(Object.values(PHOTO_WIDTHS)).toEqual([120, 500, 960]);
+    expect(Object.values(PHOTO_WIDTHS)).toEqual([120, 330, 500, 960]);
   });
 
   it('encodes characters that would break the URL', () => {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n';
 import type { MessageKey } from '../../i18n/en';
 import { cuesIn } from '../../services/trainer/items';
-import { photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
+import { PHOTO_WIDTHS, photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
 import { CUE_CATEGORIES, type Cue, type CuePhoto as Photo } from '../../types/geo';
 import { CARD_STYLE } from './common';
 import type { PanelProps } from './types';
@@ -66,13 +66,24 @@ export function CuePhoto({ photo, alt, size, className, onClick, label, answers 
     setState('loading');
     setAttempt(0);
   }
-  const src = photoUrl(photo.file, size) + (attempt ? `&retry=${attempt}` : '');
+  const retry = attempt ? `&retry=${attempt}` : '';
+  const src = photoUrl(photo.file, size) + retry;
+  // A gallery tile is ~180 px on desktop but the full width on a phone: high-density and narrow
+  // screens take the 500 px file, so the photo stays sharp (docs/specs/learn-layout.md).
+  const responsive =
+    size === 'mid'
+      ? {
+          srcSet: `${src} ${PHOTO_WIDTHS.mid}w, ${photoUrl(photo.file, 'card')}${retry} ${PHOTO_WIDTHS.card}w`,
+          sizes: '(max-width: 880px) 92vw, 200px',
+        }
+      : {};
   const frame = (
     <>
       {state !== 'failed' && (
         <img
           key={src}
           src={src}
+          {...responsive}
           alt={alt}
           loading="lazy"
           decoding="async"
@@ -271,11 +282,11 @@ export function CuesHere({ ix, code, onSelect }: { ix: PanelProps['ix']; code: s
     <div className="card info" style={CARD_STYLE}>
       <h3>{ix.departmentByCode[code].name}</h3>
       <p>{rows.length ? t('info.cuesHere') : t('info.noCues')}</p>
-      <div className="cue-rows">
+      <div className="cue-gallery">
         {rows.map(({ cue, role }) => (
-          <button key={cue.id} data-u={cue.id} className="cue-row" onClick={() => onSelect(cue.id)}>
+          <button key={cue.id} data-u={cue.id} className="cue-tile" onClick={() => onSelect(cue.id)}>
             {cue.photos[0] ? (
-              <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="thumb" className="thumb" />
+              <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="mid" className="thumb" />
             ) : (
               <span className="cue-photo thumb none" aria-hidden="true"></span>
             )}
