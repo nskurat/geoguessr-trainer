@@ -51,7 +51,7 @@ were offered and declined).
 |---|---|---|
 | `dep` | **Enabled**: 8 states and territories, labelled "States and territories", term "State" | The unit every regional clue in §2 resolves to. Codes **shown** (NSW, VIC, QLD…: the abbreviations players read on plates and signs), asked as "Abbreviation" |
 | `reg` | **Skipped**, no Area filter | Eight units need no grouping |
-| `city` | **Enabled**: 89 places, all 8 capitals, 17 tier 1 | Coverage is mostly highways between towns, so knowing towns in road order is the main within-state skill |
+| `city` | **Enabled**: 97 places, all 8 capitals, 17 tier 1 | Coverage is mostly highways between towns, so knowing towns in road order is the main within-state skill |
 | `tel` | **Enabled**: 4 zones, with the first subscriber digit as `localPrefixes` | Zones are groups of whole states (02 NSW+ACT, 03 VIC+TAS, 07 QLD, 08 SA+NT+WA), and the next digit separates WA from SA/NT inside 08, so it teaches more than the state map |
 | `riv` | **Enabled**: 9 rivers of the south-east | Rivers test: bridge signs name the river (M), the Murray pins the NSW–Victoria border, and the inland NSW rivers carry the roads between their towns. Northern and western rivers are dry most of the year and have few towns on them: left out |
 | `nom` | **Skipped** | No ending splits states except south-west WA's "-up" (Manjimup, Nannup, Kojonup): one pattern is a tip line, not a set (L, to verify before it goes in a tip) |
@@ -89,13 +89,14 @@ TAS 6; QLD 3, 4, 5 (3 Brisbane); SA 8; NT 89; WA 6, 9. The newer ranges opened s
 
 ## 6. Cities (cities.json)
 
-89 entries from GeoNames (coordinates; population to rank), all 8 capitals. Tier 1 (17): Sydney,
+97 entries from GeoNames (coordinates; population to rank), all 8 capitals. Tier 1 (17): Sydney,
 Melbourne, Brisbane, Perth, Adelaide, Canberra, Hobart, Darwin, Townsville, Cairns, Alice Springs,
 Mount Isa, Broken Hill, Kalgoorlie, Broome, Rockhampton, Dubbo: the capitals plus one or two
 anchors per large empty area. Tier 2: the regional centres and highway towns (New South Wales 21,
-Victoria 12, Queensland 12, South Australia 8, Western Australia 13, Northern Territory 2, Tasmania
+Victoria 12, Queensland 15, South Australia 10, Western Australia 16, Northern Territory 2, Tasmania
 4), including the phone-code border towns (Tweed Heads, Wodonga, Deniliquin) and Tom Price (a Plonk
-It spotlight). Gold Coast and Newcastle are tier 2 to keep the Brisbane and Sydney clusters
+It spotlight). Added after review (2026-12-11): Halls Creek, Fitzroy Crossing and Meekatharra (Great
+Northern Highway), Cloncurry (Barkly Highway), Charters Towers, Maryborough (Bruce Highway), Port Pirie, Kingscote (Kangaroo Island). Gold Coast and Newcastle are tier 2 to keep the Brisbane and Sydney clusters
 readable. Queanbeyan is left out: 1 km from the ACT border, it would sit on Canberra's dot.
 
 Point-in-polygon on the outline: all fall in their state except seven coastal towns just off the
@@ -112,7 +113,8 @@ for the Macquarie 960, Hunter 300, Clarence 394 and Derwent 239 km (M). All rive
 Fixes: NE's "Lachlan" line runs on down the lower Murrumbidgee to the Murray, so the Lachlan is cut at
 Oxley and the Murrumbidgee's last stretch past Balranald is drawn by hand from those points; NE's
 Derwent stops at New Norfolk, and the estuary past Hobart is drawn by hand (to ~1 km). The Burdekin
-and Brisbane rivers were tried and dropped: two towns each. Towns (source → mouth): Murray — Albury,
+and Brisbane rivers were tried and dropped: two towns each and no border or road valley to carry. The
+Derwent also has two towns but stays: it is Tasmania's only river here and Hobart anchors it. Towns (source → mouth): Murray — Albury,
 Corowa, Echuca, Swan Hill, Mildura, Wentworth, Renmark, Loxton, Murray Bridge; Darling — Bourke,
 Wilcannia, Menindee, Wentworth; Murrumbidgee — Gundagai, Wagga Wagga, Narrandera, Hay, Balranald;
 Lachlan — Cowra, Forbes, Condobolin, Hillston; Macquarie — Bathurst, Wellington, Dubbo, Narromine,
@@ -121,8 +123,8 @@ Maitland, Newcastle; Clarence — Grafton, Maclean, Yamba; Derwent — New Norfo
 
 ## 8. Visual cues test (follow-up)
 
-Verdict: **Build**, as a follow-up PR (owner, 2026-12-11). At least four H-grade cues visible from
-the road split the country into 3+ areas that match states: WA striped and brown-based bollards and
+Verdict: **Build**, as a follow-up PR (owner, 2026-12-11). At least four cues visible from the road
+(M today, one source: Plonk It; a second source is needed before they are drilled as H) split the country into 3+ areas that match states: WA striped and brown-based bollards and
 yellow sign posts, QLD black-and-yellow bollards and fluorescent sign borders, SA Stobie poles, NT
 holed metal poles; plus landscape that splits within states (tropical north Queensland and sugar
 cane, the Darwin red soil, the Nullarbor, Tasmania). The roadside cues need a new category (the
@@ -144,6 +146,6 @@ Its strongest clues are state roadside furniture (bollards, poles, sign posts), 
 `dep` tip now and a visual-cue set later. Area codes group whole states (02 / 03 / 07 / 08), with the
 next digit splitting 08 into Western Australia and South Australia–Northern Territory; four border
 towns break the rule and are named. Nine south-eastern rivers pass the rivers test through bridge
-signs and the Murray border. 89 cities, coverage-weighted toward highway towns. Sets: `dep`, `city`,
+signs and the Murray border. 97 cities, coverage-weighted toward highway towns. Sets: `dep`, `city`,
 `riv`, `tel`. Sources: Natural Earth (outline, rivers), GeoNames (towns), Wikipedia and Geoscience
 Australia (codes, lengths), Plonk It (meta, facts only).

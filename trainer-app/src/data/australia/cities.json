@@ -87,5 +87,13 @@
   {"id": "c85", "name": "Launceston", "code": "TAS", "lat": -41.439, "lon": 147.135, "tier": 2},
   {"id": "c86", "name": "Devonport", "code": "TAS", "lat": -41.177, "lon": 146.352, "tier": 2},
   {"id": "c87", "name": "Burnie", "code": "TAS", "lat": -41.056, "lon": 145.904, "tier": 2},
-  {"id": "c88", "name": "Queenstown", "code": "TAS", "lat": -42.081, "lon": 145.556, "tier": 2}
+  {"id": "c88", "name": "Queenstown", "code": "TAS", "lat": -42.081, "lon": 145.556, "tier": 2},
+  {"id": "c89", "name": "Halls Creek", "code": "WA", "lat": -18.225, "lon": 127.666, "tier": 2},
+  {"id": "c90", "name": "Fitzroy Crossing", "code": "WA", "lat": -18.197, "lon": 125.567, "tier": 2},
+  {"id": "c91", "name": "Meekatharra", "code": "WA", "lat": -26.595, "lon": 118.494, "tier": 2},
+  {"id": "c92", "name": "Cloncurry", "code": "QLD", "lat": -20.707, "lon": 140.513, "tier": 2},
+  {"id": "c93", "name": "Charters Towers", "code": "QLD", "lat": -20.077, "lon": 146.264, "tier": 2},
+  {"id": "c94", "name": "Port Pirie", "code": "SA", "lat": -33.192, "lon": 138.017, "tier": 2},
+  {"id": "c95", "name": "Kingscote", "code": "SA", "lat": -35.656, "lon": 137.639, "tier": 2},
+  {"id": "c96", "name": "Maryborough", "code": "QLD", "lat": -25.541, "lon": 152.705, "tier": 2}
 ]
