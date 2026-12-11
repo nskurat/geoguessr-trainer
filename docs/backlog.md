@@ -109,6 +109,20 @@ out of scope you notice as a short entry: what, where, why.
   **Guess map** (the two-maps check of 2026-12-05): Google Maps draws Papua split into six provinces
   (2022). A split needs finer units than `suc` (unions of whole provinces) and Papua has almost no
   coverage, so skip unless that changes.
+- Australia (see `data/australia/RESEARCH.md`): **visual cues** (`vis`), agreed with the owner on 2026-12-11
+  as the next PR after the country lands: state roadside furniture (WA striped and brown-based bollards and
+  yellow sign posts, QLD black-and-yellow bollards and fluorescent sign borders, SA Stobie poles, NT holed metal
+  poles, state bus stops) needs a new cue category beside landscape / plants / houses / roofs; landscape cues
+  (tropical north Queensland and sugar cane, Darwin red soil, the Nullarbor, mallee, the Wheatbelt, Tasmania).
+  **Finer units**: ABS SA4 regions were offered and declined (2026-12-11); revisit if players want
+  within-state drilling, since the `tel` first digits would then map onto units. **-up** endings of
+  south-west WA (Manjimup, Nannup) for a tip once verified. **Plates** by state: tip material, unverified.
+  **Christmas and Cocos islands** count as Australia in GeoGuessr but are not drawn (an inset frame, as for
+  Galápagos). The tiny ACT and Goondiwindi's border dot: check on a phone.
+  **Map layout**: the `tel` first-digit labels sit on each unit's box centre, so Queensland's (3 4 5) and New South
+  Wales's (4 6 8 9) hide under their zone's label (the card still shows them); a nudge or a placement that avoids the
+  zone label would fix it for every country. All nine rivers are in the south-east, so on a 390 px phone the
+  "All rivers" labels overlap and run under the zoom stack (the River filter zooms in and is fine).
 - Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
   whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
   zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum

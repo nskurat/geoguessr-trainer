@@ -1,0 +1,73 @@
+{
+  "zones": [
+    {
+      "zone": "02",
+      "name": "Central East",
+      "description": "New South Wales and the ACT (Sydney, Canberra, Newcastle, Wollongong); also Wodonga across the Murray in Victoria",
+      "hue": 210
+    },
+    {
+      "zone": "03",
+      "name": "South East",
+      "description": "Victoria and Tasmania (Melbourne, Geelong, Hobart, Launceston); also the New South Wales towns on the Murray around Deniliquin, Moama and Buronga",
+      "hue": 150
+    },
+    {
+      "zone": "07",
+      "name": "North East",
+      "description": "Queensland (Brisbane, Gold Coast, Townsville, Cairns); also Tweed Heads just over the border in New South Wales",
+      "hue": 330
+    },
+    {
+      "zone": "08",
+      "name": "Central and West",
+      "description": "South Australia, the Northern Territory and Western Australia (Adelaide, Darwin, Perth); also Broken Hill in far-west New South Wales",
+      "hue": 35
+    }
+  ],
+  "zoneByDepartement": {
+    "NSW": "02",
+    "ACT": "02",
+    "VIC": "03",
+    "TAS": "03",
+    "QLD": "07",
+    "SA": "08",
+    "NT": "08",
+    "WA": "08"
+  },
+  "borderDepartements": [],
+  "localPrefixes": {
+    "NSW": [
+      "4",
+      "6",
+      "8",
+      "9"
+    ],
+    "ACT": [
+      "6"
+    ],
+    "VIC": [
+      "5",
+      "8",
+      "9"
+    ],
+    "TAS": [
+      "6"
+    ],
+    "QLD": [
+      "3",
+      "4",
+      "5"
+    ],
+    "SA": [
+      "8"
+    ],
+    "NT": [
+      "89"
+    ],
+    "WA": [
+      "6",
+      "9"
+    ]
+  }
+}

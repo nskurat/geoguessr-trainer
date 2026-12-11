@@ -118,6 +118,13 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | odd, even (numbers) | няцотны, цотны | Hunspell be-official |
 | locator map | «{country} на карце: {area}» (area from the country's copy, nominative) | own wording, avoids declining the continent's name |
 | guide link; opens in a new tab | «Даведнік {name}» (ru «Гайд {name}», en «{name} guide»); «адкрываецца ў новай укладцы» (ru «открывается в новой вкладке») | own wording; {name} is the site's brand (Plonkit), never declined or translated; укладка is the usual Belarusian word for a browser tab, not looked up |
+| Australia; Oceania (locator area) | Аўстралія (ж.: «Уся Аўстралія»); Акіянія; ru Австралия, Океания | not looked up (standard forms) |
+| state (Australia) | штат, мн. штаты, Р. мн. штатаў (м.); ru штат | skarnik.by «штат» → штат, -та, м. р. (checked 2026-12-11) |
+| territory (ACT, NT), in the set label | тэрыторыя («Штаты і тэрыторыі») | skarnik: территория → тэрыторыя; the Area filter label is the same word, but Australia has no Area filter |
+| abbreviation (code label) | абрэвіятура; ru аббревиатура | not looked up |
+| bollard (roadside post); sign post | слупок; слуп дарожнага знака | not looked up; own wording |
+| Tasman Sea, Southern Ocean, Pacific | Тасманава мора, Паўднёвы акіян, Ціхі акіян; ru Тасманово море, Южный океан | not looked up (Ціхі акіян as above) |
+| Australian state, river and highway names (New South Wales, Murray, Stuart Highway) | kept in English, undeclined, like place names | as for other countries |
 | plate letter (Ecuador card); oil palm; km marker; trekker (coverage on foot) | «Нумары пачынаюцца з» (ru «Номера начинаются с»); алейная пальма (ru масличная пальма); кіламетровы слупок (ru километровый столбик); пешыя панарамы (ru пешие панорамы) | own wording, not looked up: нумар for a licence plate as in Vietnam's «Коды на нумарах»; алейны as in алейныя культуры |
 | relief (map button); relief shading (footer credit) | «Рэльеф»; «Зацяненне рэльефу» (ru «Рельеф»; «Отмывка рельефа», the Russian cartographic term) | owner's choice (2026-12-02) over «Ценяванне рэльефу»; рэльеф is the usual geographic term; «зацяненне» (shading) not checked against Hunspell be-official |
 | landscape zone; costa / sierra / selva | «ландшафтная зона» (ru «ландшафтная зона»); zone names from Peru's copy: «Коста», «Сьера», «Сельва» (ru «Коста», «Сьерра», «Сельва») | Spanish terms transliterated, glossed in each zone's cues (2026-12-11) |
