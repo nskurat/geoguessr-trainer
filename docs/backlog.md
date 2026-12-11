@@ -17,7 +17,7 @@ out of scope you notice as a short entry: what, where, why.
   Peru (with the zone pilot), Vietnam, Thailand, then a small Ecuador set; France roofs only if
   shown needed; Guatemala, Germany, Poland get tips. Also: photo → island group as a keyboard and
   screen-reader alternative; Skip for a photo that fails mid-question; a yearly recheck of every linked
-  file; a road-level photo for Bangka and a free photo of Gorontalo's corn hills; a second source for the
+  file; a road-level photo of Bangka's white sand (the second photo shows only a pale bank) and a free photo of Gorontalo's round corn hills themselves (now: corn in Sigi, hills in Gorontalo); a second source for the
   Java tile-roof "also" list and the Mamasa tongkonan.
 - Relief layer: built (map Relief button, Learn only, all five countries; owner approved
   2026-12-02; [spike](spikes/landscape/README.md)). Mobile QA 2026-12-02 (Playwright WebKit and

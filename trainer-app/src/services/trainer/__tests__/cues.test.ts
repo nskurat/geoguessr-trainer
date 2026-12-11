@@ -26,7 +26,8 @@ describe('visual cues: items', () => {
     expect(find).toContain('gorontalo-corn-hills');
     expect(find).not.toContain('teak-forest');
     const name = pool(id, settingsOf({ set: 'vis', mode: 'practice', kind: 'name' }), placed);
-    expect(name).not.toContain('gorontalo-corn-hills');
+    expect(name).toContain('gorontalo-corn-hills');
+    expect(id.cues.every((c) => c.photos.length > 0)).toBe(true);
     expect(name.length).toBeGreaterThanOrEqual(4);
   });
 

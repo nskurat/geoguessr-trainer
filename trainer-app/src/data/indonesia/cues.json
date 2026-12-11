@@ -39,6 +39,12 @@
         "author": "Juxlos",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "印尼邦加島寶興村的路上Jalan Desa Air Duren Pohin in Bangka Island 2011.jpg",
+        "author": "Cun Cun",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -106,7 +112,7 @@
     "category": "plants",
     "name": "Corn on round hills",
     "look": "Very round green hills cleared almost to the top and planted with corn, sometimes sugarcane, with clumps of palms left standing.",
-    "alt": "Round hills cleared and planted with corn",
+    "alt": "Corn fields cleared below green hills",
     "core": [
       "GO"
     ],
@@ -115,7 +121,20 @@
       "ST"
     ],
     "confidence": "H",
-    "photos": []
+    "photos": [
+      {
+        "file": "Jagun, sigi.jpg",
+        "author": "Johntaufan",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Sulawesi trsr DSCN0963 v1.JPG",
+        "author": "T. R. Shankar Raman",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
   },
   {
     "id": "sawah-java",
@@ -301,6 +320,12 @@
         "author": "Bart Speelman from Pemuteran, Bali, Indonesia",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "Desa Penglipuran 01.jpg",
+        "author": "Festus Nathanael Simanullang",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },

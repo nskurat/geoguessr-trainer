@@ -381,6 +381,12 @@ describe('validateCountry: visual cues', () => {
     expect(errors).toContain(`cue ${cue.id} has no be text in copy.be.data.cues`);
   });
 
+  it('requires at least one photo per cue', async () => {
+    const c = await withCues();
+    c.cues![2].photos = [];
+    expect(validateCountry(c).errors.some((e) => e.startsWith('cues[2].photos'))).toBe(true);
+  });
+
   it('rejects photo licences outside the policy and CC licences without a link', async () => {
     const c = await withCues();
     c.cues![0].photos = [
