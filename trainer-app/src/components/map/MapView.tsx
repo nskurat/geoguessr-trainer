@@ -6,11 +6,20 @@ import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
 import { groupAnswers, isGroupSet } from '../../services/trainer/items';
 import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
+import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
-import { OUTCOME_COLORS, anchorShown, departmentStyle, layersShown, riverStyle } from '../../services/trainer/mapStyle';
+import {
+  OUTCOME_COLORS,
+  anchorShown,
+  departmentStyle,
+  landExampleShown,
+  landZoneStyle,
+  layersShown,
+  riverStyle,
+} from '../../services/trainer/mapStyle';
 import { useLanguage } from '../../state/LanguageContext';
-import type { Relief } from '../../types/geo';
+import type { LandZone, Relief } from '../../types/geo';
 
 /** A visual cue in the rich tooltip (mouse only, visual cues set). */
 export interface TipCue {
@@ -163,7 +172,7 @@ export function MapView(props: Props) {
   /** The anchor of the cue shown: in Learn the selected cue, in Practice the answered one. */
   const anchor = anchorShown(state);
   const flashPaths = useMemo(() => {
-    if (!flash || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
+    if (!flash || flash.startsWith('g:') || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
     return new Set(wholeGroups && ix.regionByKey[flash] ? ix.regionByKey[flash].codes : [flash]);
   }, [flash, ix, wholeGroups]);
 
@@ -392,6 +401,15 @@ export function MapView(props: Props) {
         {props.relief?.on && geometry && ix.country.relief && (
           <ReliefLayer relief={ix.country.relief} affine={geometry.projection.affine} outline={ix.country.outline.locations} />
         )}
+        {ix.landZones.length > 0 && (
+          <LandLayer
+            state={state}
+            geometry={geometry}
+            flash={flash}
+            outline={ix.country.outline.locations}
+            show={set === 'land'}
+          />
+        )}
         <g id="riv" style={hidden(layers.rivers)}>
           {rivers.map((r) => {
             const color = flash === r.id ? RED : r.style.color;
@@ -481,6 +499,14 @@ export function MapView(props: Props) {
               );
             })}
         </g>
+        <g id="lx" className="lab cty" fontSize={12 / z} strokeWidth={3 / z} style={hidden(set === 'land')}>
+          {geometry &&
+            ix.landExamples.map((e) => (
+              <g key={e.id} data-x={e.id} className="big" style={hidden(landExampleShown(state, e.id).dot)}>
+                {dot('x:' + e.id, 'var(--blue)', true)}
+              </g>
+            ))}
+        </g>
         <g id="labD" className="lab" fontSize={10.5 / z} strokeWidth={3 / z}>
           {geometry?.departmentLabels.map((l) => {
             const text = departmentLabel(state, l.code);
@@ -535,6 +561,7 @@ export function MapView(props: Props) {
               {ix.nameTowns.map((town) =>
                 dotLabel(town.id, town.name, layers.nameTowns && nameTownShown(state, town.id)),
               )}
+              {ix.landExamples.map((e) => dotLabel('x:' + e.id, e.name, landExampleShown(state, e.id).text))}
               {ix.cities.map((c) => {
                 const s = cityStyle(state, c.id);
                 return dotLabel(c.id, c.name, s.dot && s.text, s.pulse ? 'pulse' : undefined);
@@ -602,6 +629,103 @@ export function MapView(props: Props) {
 }
 
 /**
+ * A clip path of the country's outline. One path per unit: outline paths may start with a
+ * relative move, so they cannot be joined. Callers make the id with `useId` (escaped: its
+ * characters are not safe inside url(#…)).
+ */
+function OutlineClip({ id, outline }: { id: string; outline: { id: string; path: string }[] }) {
+  return (
+    <clipPath id={id}>
+      {outline.map((l) => (
+        <path key={l.id} d={l.path} />
+      ))}
+    </clipPath>
+  );
+}
+
+/** The patterns of the zone overlay: a second, non-colour channel, drawn at screen size. */
+const ZONE_PATTERNS: Record<LandZone['pattern'], React.ReactNode> = {
+  dots: <circle cx="6" cy="6" r="1.3" />,
+  peaks: <path d="M3 9 6 4 9 9" fill="none" />,
+  hatch: <path d="M0 12 12 0" fill="none" />,
+};
+
+/**
+ * The landscape zones: semi-transparent hue fills with a pattern over them, clipped to the
+ * outline (polygons may run past the border), their names above. Hidden outside the `land`
+ * set, but rendered so the layer keeps its place; never hit-tested (the departments below
+ * answer taps, the service finds the zone).
+ */
+function LandLayer({
+  state,
+  geometry,
+  flash,
+  outline,
+  show,
+}: {
+  state: MapState;
+  geometry: Geometry | null;
+  flash: string | null;
+  outline: { id: string; path: string }[];
+  show: boolean;
+}) {
+  const { ix, z } = state;
+  const uid = useId().replace(/[^\w-]/g, '');
+  const clip = 'landClip' + uid;
+  const ds = useMemo(
+    () => (geometry ? ix.landZones.map((zone) => zonePath(zone, geometry.projection.project)) : []),
+    [geometry, ix.landZones],
+  );
+  // With a zone selected in Learn, the others fade so the selection reads on the map.
+  const anySelected = ix.landZones.some((zone) => landZoneStyle(state, zone.id, flash).selected);
+  return (
+    <g id="lnd" aria-hidden="true" style={hidden(show)}>
+      <defs>
+        <OutlineClip id={clip} outline={outline} />
+        {ix.landZones.map((zone) => (
+          <pattern
+            key={zone.id}
+            id={`lzp${uid}${zone.id}`}
+            width="12"
+            height="12"
+            patternUnits="userSpaceOnUse"
+            patternTransform={`scale(${1 / z})`}
+            fill="var(--ink)"
+            stroke="var(--ink)"
+            strokeWidth="1"
+          >
+            {ZONE_PATTERNS[zone.pattern]}
+          </pattern>
+        ))}
+      </defs>
+      <g clipPath={`url(#${clip})`}>
+        {ix.landZones.map((zone, i) => {
+          const st = landZoneStyle(state, zone.id, flash);
+          if (!geometry) return null;
+          return (
+            <g key={zone.id} style={hidden(st.show)} opacity={anySelected && !st.selected ? 0.4 : undefined}>
+              <path className={st.selected ? 'lz sel' : 'lz'} data-z={zone.id} d={ds[i]} fillRule="evenodd" style={{ fill: st.fill }} />
+              <path d={ds[i]} fillRule="evenodd" fill={`url(#lzp${uid}${zone.id})`} stroke="none" opacity={0.3} pointerEvents="none" />
+            </g>
+          );
+        })}
+      </g>
+      <g className="lab" fontSize={15 / z} strokeWidth={4 / z}>
+        {geometry &&
+          ix.landZones.map((zone) => {
+            const [x, y] = geometry.projection.project(zone.labelAt[0], zone.labelAt[1]);
+            return (
+              <text key={zone.id} className="lzl" data-z={zone.id} x={x} y={y} style={hidden(landZoneStyle(state, zone.id, flash).show)}>
+                {zone.name}
+              </text>
+            );
+          })}
+      </g>
+    </g>
+  );
+}
+
+/**
  * The relief image, placed with the country's affine (`services/geo/relief.ts`), clipped to the
  * outline and multiplied over the fills below it, so region and answer colours keep their meaning.
  * Rendered only while shown, so the image is fetched on the first use; memoized, as its props
@@ -621,12 +745,7 @@ const ReliefLayer = memo(function ReliefLayer({
   const [u0, v0, u1, v1] = relief.bounds;
   return (
     <g id="relief" aria-hidden="true">
-      {/* One path per unit: outline paths may start with a relative move, so they cannot be joined. */}
-      <clipPath id={clip}>
-        {outline.map((l) => (
-          <path key={l.id} d={l.path} />
-        ))}
-      </clipPath>
+      <OutlineClip id={clip} outline={outline} />
       <g clipPath={`url(#${clip})`}>
         <image
           href={relief.href}

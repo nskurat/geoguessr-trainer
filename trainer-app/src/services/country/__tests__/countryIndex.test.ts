@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { france } from '../../../data/france';
 import type { Country } from '../../../types/geo';
 import { indexCountry } from '../countryIndex';
+import { landIx } from '../../trainer/__tests__/fixtures';
 
 function fixture(): Country {
   return {
@@ -238,3 +239,16 @@ describe('indexCountry(france)', () => {
   });
 });
 
+describe('indexCountry landscape', () => {
+  it('indexes zones, examples and images, and is empty without landscape', () => {
+    expect(landIx.landZones.map((z) => z.id)).toEqual(['a', 'b', 'c']);
+    expect(landIx.landZoneById.b.name).toBe('Zone b');
+    expect(landIx.landExampleById.e2.zone).toBe('b');
+    expect(landIx.landImageById.ia.alt).toBe('alt a');
+    const plain = indexCountry(france, 'en');
+    expect(plain.landZones).toEqual([]);
+    expect(plain.landExamples).toEqual([]);
+    expect(plain.landZoneById).toEqual({});
+    expect(plain.landImageById).toEqual({});
+  });
+});

@@ -1,5 +1,6 @@
 /* Colours of the map's departments and rivers, and which layers show. */
-import { groupAnswers, isGroupSet, isZoneSet, zoneOf } from './items';
+import { groupAnswers, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
+import { exampleIdOf, zoneIdOf } from './landscape';
 import type { MapState } from './mapState';
 import { revealed } from './round';
 
@@ -92,6 +93,7 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
   const learn = settings.mode === 'learn';
   const { set } = settings;
   const region = ix.departmentByCode[code].region;
+  if (isLandSet(set)) return { fill: 'var(--land)', stroke: 'var(--dline)', out: false, pulse: false };
   const groups = groupAnswers(settings);
   const inScope = isGroupSet(set) || settings.scope === 'all' || region === settings.scope;
   let fill: string;
@@ -139,6 +141,50 @@ export function riverStyle(s: MapState, id: string): RiverStyle {
     color = 'var(--hl)';
   }
   return { color, highlighted: color === 'var(--hl)', pulse: !learn && !!round?.locked && id === round.current };
+}
+
+/** The zone a Practice answer was just given for: shown once answered, never before. */
+function landAnswerZone(s: MapState): string | null {
+  const { ix, round } = s;
+  if (!round) return null;
+  const u = round.current ? (round.waiting ? round.current : null) : round.last;
+  if (!u) return null;
+  const example = exampleIdOf(u);
+  return example ? (ix.landExampleById[example]?.zone ?? null) : (zoneIdOf(u) ?? null);
+}
+
+export interface LandZoneStyle {
+  show: boolean;
+  fill: string;
+  /** The selected zone in Learn. */
+  selected: boolean;
+}
+
+/**
+ * A landscape zone's overlay. Learn: every zone, in its hue. Practice: nothing before the
+ * answer (the overlay would give it away), then the answer zone in its outcome colour; a
+ * wrong tap flashes the tapped zone red.
+ */
+export function landZoneStyle(s: MapState, id: string, flash: string | null = null): LandZoneStyle {
+  const { ix, settings, selected } = s;
+  const zone = ix.landZoneById[id];
+  const isSelected = selected === 'g:' + id;
+  if (flash === 'g:' + id) return { show: true, fill: 'var(--red)', selected: false };
+  if (settings.mode === 'learn') return { show: true, fill: `hsl(${zone.hue} 55% 55% / .38)`, selected: isSelected };
+  if (landAnswerZone(s) !== id) return { show: false, fill: '', selected: false };
+  // The outcome colours of the round legend: first try, second, third, missed.
+  const fill = mix(OUTCOME_COLORS[s.round!.outcome], 55);
+  return { show: true, fill, selected: false };
+}
+
+/** An example place's dot (the asked one, in Practice `name`) and its name (once answered). */
+export function landExampleShown(s: MapState, id: string): { dot: boolean; text: boolean } {
+  const { settings, round } = s;
+  if (settings.set !== 'land' || settings.mode !== 'practice' || settings.kind !== 'name' || !round) {
+    return { dot: false, text: false };
+  }
+  const current = round.current === 'x:' + id;
+  return { dot: current, text: current && round.waiting };
 }
 
 /** Which optional layers show for the set and mode. */

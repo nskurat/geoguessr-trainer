@@ -127,6 +127,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | Australian state, river and highway names (New South Wales, Murray, Stuart Highway) | kept in English, undeclined, like place names | as for other countries |
 | plate letter (Ecuador card); oil palm; km marker; trekker (coverage on foot) | «Нумары пачынаюцца з» (ru «Номера начинаются с»); алейная пальма (ru масличная пальма); кіламетровы слупок (ru километровый столбик); пешыя панарамы (ru пешие панорамы) | own wording, not looked up: нумар for a licence plate as in Vietnam's «Коды на нумарах»; алейны as in алейныя культуры |
 | relief (map button); relief shading (footer credit) | «Рэльеф»; «Зацяненне рэльефу» (ru «Рельеф»; «Отмывка рельефа», the Russian cartographic term) | owner's choice (2026-12-02) over «Ценяванне рэльефу»; рэльеф is the usual geographic term; «зацяненне» (shading) not checked against Hunspell be-official |
+| landscape zone; costa / sierra / selva | «ландшафтная зона» (ru «ландшафтная зона»); zone names from Peru's copy: «Коста», «Сьера», «Сельва» (ru «Коста», «Сьерра», «Сельва») | Spanish terms transliterated, glossed in each zone's cues (2026-12-11) |
 | part of (since a reform) | у складзе (З ліпеня 2025 у складзе) | own wording, not looked up: «у складзе» is the usual phrase for membership (у складзе Беларусі) |
 | stilt house | дом на палях | own wording, not looked up: палі (stakes, piles) as in «дом на палях» |
 | regency (Indonesian kabupaten) | акруга (ru округ) | skarnik.by «округ» → акруга |

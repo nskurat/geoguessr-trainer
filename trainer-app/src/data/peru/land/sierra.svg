@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+<rect width="320" height="180" fill="#a9cbe8"/>
+<path d="M150 70 190 18 230 70Z" fill="#8c8f99"/><path d="M178 34 190 18 202 34 194 30 186 36Z" fill="#fff"/>
+<path d="M0 96 50 44 110 90 160 52 220 88 270 40 320 82V180H0Z" fill="#6f8a4e"/>
+<path d="M0 120 70 72 140 118 210 80 320 120V180H0Z" fill="#8aa35a"/>
+<g fill="none" stroke="#6b7f43" stroke-width="1"><path d="M30 110 90 84M20 124 100 92M120 108 190 92M150 120 230 100M230 112 300 104"/></g>
+<g fill="#b69a5b" opacity=".7"><path d="M40 112 80 96 96 104 56 120Z"/><path d="M180 104 220 96 228 106 188 114Z"/></g>
+<path d="M0 180C60 160 120 150 150 140S230 128 320 132V142C240 138 190 150 160 156S70 170 30 180Z" fill="#9a8f80"/>
+<g fill="#3f5a2f"><path d="M262 120h3v26h-3Z"/><ellipse cx="263.5" cy="116" rx="5" ry="14"/><path d="M280 124h3v24h-3Z"/><ellipse cx="281.5" cy="120" rx="5" ry="13"/><path d="M298 122h3v26h-3Z"/><ellipse cx="299.5" cy="118" rx="5" ry="14"/></g>
+<path d="M60 136h34v18H60Z" fill="#b5835a"/><path d="M56 137 77 124 98 137Z" fill="#9aa0a6"/><rect x="72" y="142" width="7" height="12" fill="#5c3b25"/>
+</svg>

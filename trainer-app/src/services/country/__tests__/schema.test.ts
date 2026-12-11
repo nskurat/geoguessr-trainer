@@ -3,7 +3,8 @@ import { france } from '../../../data/france';
 import { germany } from '../../../data/germany';
 import { peru } from '../../../data/peru';
 import { poland } from '../../../data/poland';
-import type { Country } from '../../../types/geo';
+import type { Country, LandExample, LandImage, LandZone } from '../../../types/geo';
+import { LANGS, SOURCE_LANG } from '../../../types/i18n';
 import { RiverSchema, validateCountry } from '../schema';
 
 const clone = (): Country => structuredClone(france);
@@ -356,6 +357,136 @@ describe('schemas', () => {
         ],
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('validateCountry landscape', () => {
+  const evidence = () => [
+    { url: 'https://example.org/a', checked: '2026-12-11' },
+    { url: 'https://example.org/b', checked: '2026-12-11' },
+  ];
+  const square = (lat0: number, lon0: number): [number, number][][][] => [
+    [
+      [
+        [lat0, lon0],
+        [lat0, lon0 + 10],
+        [lat0 + 10, lon0 + 10],
+        [lat0 + 10, lon0],
+        [lat0, lon0],
+      ],
+    ],
+  ];
+  const zone = (id: string, lon0: number): LandZone => ({
+    id,
+    name: id,
+    cues: 'cues',
+    exceptions: 'exceptions',
+    hue: 40,
+    pattern: 'dots',
+    polygons: square(0, lon0),
+    labelAt: [5, lon0 + 5],
+    image: id,
+    confidence: 'high',
+    evidence: evidence(),
+  });
+  const example = (id: string, zoneId: string, lon: number): LandExample => ({
+    id,
+    name: id,
+    lat: 5,
+    lon,
+    zone: zoneId,
+    why: 'why',
+    evidence: evidence(),
+  });
+  const image = (id: string): LandImage => ({
+    id,
+    href: `/${id}.svg`,
+    source: `x/${id}.svg`,
+    author: 'me',
+    licence: 'MIT',
+    changes: 'none',
+    alt: `alt ${id}`,
+  });
+
+  const valid = (): Country => {
+    const c = clone();
+    c.sets.push('land');
+    c.landscape = {
+      zones: [zone('aa', 0), zone('bb', 10), zone('cc', 20)],
+      examples: [example('ex-a', 'aa', 5), example('ex-b', 'bb', 15), example('ex-c', 'cc', 25)],
+      images: [image('aa'), image('bb'), image('cc')],
+    };
+    for (const lang of LANGS) {
+      const copy = c.copy[lang];
+      copy.setLabels.land = 'Landscape';
+      copy.tips.land = 'Tip';
+      if (lang === SOURCE_LANG) continue;
+      copy.data = {
+        ...copy.data,
+        landZones: Object.fromEntries(['aa', 'bb', 'cc'].map((id) => [id, { name: id, cues: 'c', exceptions: 'e' }])),
+        landExamples: Object.fromEntries(['ex-a', 'ex-b', 'ex-c'].map((id) => [id, { why: 'w' }])),
+        landImages: Object.fromEntries(['aa', 'bb', 'cc'].map((id) => [id, { alt: 'a' }])),
+      };
+    }
+    return c;
+  };
+  const errorsOf = (mutate: (c: Country) => void) => {
+    const c = valid();
+    mutate(c);
+    return validateCountry(c).errors;
+  };
+
+  it('accepts a valid landscape', () => {
+    expect(validateCountry(valid()).errors).toEqual([]);
+  });
+
+  it('flags an unclosed ring', () => {
+    const errors = errorsOf((c) => c.landscape!.zones[0].polygons[0][0].pop());
+    expect(errors.some((e) => e.includes('landscape.zones.0.polygons'))).toBe(true);
+  });
+
+  it('flags a duplicate zone id', () => {
+    expect(errorsOf((c) => (c.landscape!.zones[1].id = 'aa'))).toContain('duplicate landscape zone id "aa"');
+  });
+
+  it('flags an example outside its zone', () => {
+    expect(errorsOf((c) => (c.landscape!.examples[0].lon = 15))).toContain(
+      'landscape example ex-a is outside its zone aa',
+    );
+  });
+
+  it('flags an example inside two zones', () => {
+    const errors = errorsOf((c) => c.landscape!.zones.push({ ...zone('dd', 0), image: 'aa' }));
+    expect(errors.some((e) => e.includes('landscape example ex-a is in several zones'))).toBe(true);
+  });
+
+  it('flags a zone with a missing image', () => {
+    expect(errorsOf((c) => (c.landscape!.zones[0].image = 'nope'))).toContain('landscape zone aa has unknown image nope');
+  });
+
+  it('flags a zone with one evidence only', () => {
+    const errors = errorsOf((c) => c.landscape!.zones[0].evidence.pop());
+    expect(errors.some((e) => e.includes('landscape.zones.0.evidence'))).toBe(true);
+  });
+
+  it('flags land in sets without a landscape', () => {
+    expect(errorsOf((c) => delete c.landscape)).toContain('set land is offered but the country has no landscape');
+  });
+
+  it('flags a landscape without the land set', () => {
+    expect(errorsOf((c) => (c.sets = c.sets.filter((s) => s !== 'land')))).toContain(
+      'landscape is set but sets does not include land',
+    );
+  });
+
+  it('flags a missing be translation of a zone', () => {
+    expect(errorsOf((c) => delete c.copy.be.data!.landZones!.aa)).toContain(
+      'landscape zone aa has no be text in copy.be.data.landZones',
+    );
+  });
+
+  it('flags a missing land tip', () => {
+    expect(errorsOf((c) => delete c.copy.en.tips.land)).toContain('set land has no tip in copy.en.tips');
   });
 });
 

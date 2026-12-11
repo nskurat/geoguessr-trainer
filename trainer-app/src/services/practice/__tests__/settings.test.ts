@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS, fitKindToSet, normalizeSettings } from '../settings';
 
 const valid = { regionKeys: ['BRE', 'IDF'], riverIds: ['r0', 'r1'] };
+// Without a relief layer `landRelief` is off whatever the default says.
+const DEFAULTS = { ...DEFAULT_SETTINGS, landRelief: false };
 
 describe('normalizeSettings', () => {
   it('returns the defaults for garbage, null and non-objects', () => {
     for (const raw of [null, undefined, 'x', 42, true, [], {}]) {
-      expect(normalizeSettings(raw, valid)).toEqual(DEFAULT_SETTINGS);
+      expect(normalizeSettings(raw, valid)).toEqual(DEFAULTS);
     }
   });
 
@@ -26,6 +28,7 @@ describe('normalizeSettings', () => {
       size: 'all',
       phoneFilter: 'all',
       relief: false,
+      landRelief: false,
     };
     expect(normalizeSettings(raw, valid)).toEqual(raw);
   });
@@ -36,9 +39,17 @@ describe('normalizeSettings', () => {
     expect(normalizeSettings({ relief: 'yes' }, { ...valid, relief: true }).relief).toBe(false);
   });
 
+  it('defaults landRelief to on, keeps an explicit off, and needs the relief layer', () => {
+    const withRelief = { ...valid, relief: true };
+    expect(normalizeSettings({}, withRelief).landRelief).toBe(true);
+    expect(normalizeSettings({ landRelief: false }, withRelief).landRelief).toBe(false);
+    expect(normalizeSettings({ landRelief: true }, valid).landRelief).toBe(false);
+    expect(DEFAULT_SETTINGS.landRelief).toBe(true);
+  });
+
   it('keeps valid fields while replacing invalid ones', () => {
     const result = normalizeSettings({ set: 'dep', mode: 'bogus', size: '40' }, valid);
-    expect(result).toEqual({ ...DEFAULT_SETTINGS, set: 'dep', size: '40' });
+    expect(result).toEqual({ ...DEFAULTS, set: 'dep', size: '40' });
   });
 
   it('rejects unknown region keys and river ids', () => {
@@ -75,7 +86,7 @@ describe('normalizeSettings', () => {
       { set: 'zzz', mode: 1, kind: null, ask: 'x', labels: {}, size: 20, phoneFilter: 'none' },
       valid,
     );
-    expect(result).toEqual(DEFAULT_SETTINGS);
+    expect(result).toEqual(DEFAULTS);
   });
 });
 

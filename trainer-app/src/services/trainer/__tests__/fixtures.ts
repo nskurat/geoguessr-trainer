@@ -2,6 +2,7 @@ import { france } from '../../../data/france';
 import { germany } from '../../../data/germany';
 import { poland } from '../../../data/poland';
 import { vietnam } from '../../../data/vietnam';
+import type { Landscape, LatLon } from '../../../types/geo';
 import { indexCountry, type CountryIndex } from '../../country/countryIndex';
 import { MAX_REPEATS, recordOutcome } from '../../practice/round';
 import { DEFAULT_SETTINGS, type Settings } from '../../practice/settings';
@@ -14,6 +15,29 @@ export const fr = indexCountry(france, 'en');
 export const pl = indexCountry(poland, 'en');
 export const de = indexCountry(germany, 'en');
 export const vn = indexCountry(vietnam, 'en');
+
+const sq = (lon0: number): LatLon[] => [[0, lon0], [1, lon0], [1, lon0 + 1], [0, lon0 + 1], [0, lon0]];
+const ev = [
+  { url: 'https://example.org/a', checked: '2026-12-01' },
+  { url: 'https://example.org/b', checked: '2026-12-01' },
+];
+const zone = (id: string, lon0: number) => ({
+  id, name: 'Zone ' + id, cues: 'cues ' + id, exceptions: 'exc ' + id, hue: 10, pattern: 'dots' as const,
+  polygons: [[sq(lon0)]], labelAt: [0.5, lon0 + 0.5] as LatLon, image: 'i' + id, confidence: 'high' as const, evidence: ev,
+});
+const example = (id: string, z: string, lon: number) => ({
+  id, name: 'Place ' + id, lat: 0.5, lon, zone: z, why: 'why ' + id, evidence: ev,
+});
+/** Three square zones a / b / c side by side and four example places. */
+export const landscapeFixture: Landscape = {
+  zones: [zone('a', 0), zone('b', 1), zone('c', 2)],
+  examples: [example('e1', 'a', 0.5), example('e2', 'b', 1.5), example('e3', 'c', 2.5), example('e4', 'a', 0.4)],
+  images: ['a', 'b', 'c'].map((id) => ({
+    id: 'i' + id, href: '/' + id + '.svg', source: id + '.svg', author: 'me', licence: 'MIT' as const, changes: 'none', alt: 'alt ' + id,
+  })),
+};
+/** France with the landscape fixture, for the `land` set. */
+export const landIx = indexCountry({ ...france, sets: [...france.sets, 'land'], landscape: landscapeFixture }, 'en');
 
 /** Fake department boxes: a 10×10 square around each department's seat, in degrees ×10. */
 export function fakeBoxes(ix: CountryIndex): Record<string, Box> {

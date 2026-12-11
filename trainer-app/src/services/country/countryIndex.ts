@@ -4,6 +4,9 @@ import type {
   Cue,
   CountryCopy,
   Department,
+  LandExample,
+  LandImage,
+  LandZone,
   NamePattern,
   NameTown,
   PhoneZone,
@@ -67,6 +70,12 @@ export interface CountryIndex {
   /** Visual cues, localized; empty without. */
   cues: Cue[];
   cueById: Record<string, Cue>;
+  /** The `land` set's zones, example places and drawings; empty without `Country.landscape`. */
+  landZones: LandZone[];
+  landZoneById: Record<string, LandZone>;
+  landExamples: LandExample[];
+  landExampleById: Record<string, LandExample>;
+  landImageById: Record<string, LandImage>;
 }
 
 const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
@@ -79,7 +88,15 @@ const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
 export function localizeData(
   country: Country,
   lang: Lang,
-): { zones: PhoneZone[]; namePatterns: NamePattern[]; rivers: River[]; cues: Cue[] } {
+): {
+  zones: PhoneZone[];
+  namePatterns: NamePattern[];
+  rivers: River[];
+  cues: Cue[];
+  landZones: LandZone[];
+  landExamples: LandExample[];
+  landImages: LandImage[];
+} {
   const text = country.copy[lang].data ?? {};
   return {
     zones: country.phone.zones.map((z) => {
@@ -100,6 +117,18 @@ export function localizeData(
       const anchor = c.anchor && tr.anchor ? { ...c.anchor, name: tr.anchor } : c.anchor;
       return { ...c, name: tr.name, look: tr.look, alt: tr.alt, ...(anchor ? { anchor } : {}) };
     }),
+    landZones: (country.landscape?.zones ?? []).map((z) => {
+      const tr = text.landZones?.[z.id];
+      return tr ? { ...z, name: tr.name, cues: tr.cues, exceptions: tr.exceptions } : z;
+    }),
+    landExamples: (country.landscape?.examples ?? []).map((e) => {
+      const tr = text.landExamples?.[e.id];
+      return tr ? { ...e, why: tr.why } : e;
+    }),
+    landImages: (country.landscape?.images ?? []).map((i) => {
+      const tr = text.landImages?.[i.id];
+      return tr ? { ...i, alt: tr.alt } : i;
+    }),
   };
 }
 
@@ -108,7 +137,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers, cues } = localizeData(country, lang);
+  const { zones, namePatterns, rivers, cues, landZones, landExamples, landImages } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -177,6 +206,11 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     riverTownById,
     cues,
     cueById: byKey(cues, (c) => c.id),
+    landZones,
+    landZoneById: byKey(landZones, (z) => z.id),
+    landExamples,
+    landExampleById: byKey(landExamples, (e) => e.id),
+    landImageById: byKey(landImages, (i) => i.id),
   };
 }
 

@@ -5,6 +5,7 @@ import {
   depTerm,
   isDistanceQuestion,
   isGroupSet,
+  isLandSet,
   isZoneSet,
   missed,
   nameOf,
@@ -33,6 +34,7 @@ export function PracticePrompt(p: PanelProps) {
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
   if (set === 'vis') heading = kind === 'find' ? t('q.visFind') : t('q.visName');
+  if (set === 'land') heading = kind === 'find' ? t('q.landFind') : t('q.landName');
   if (oldOnNew(settings)) heading = t('q.find');
 
   let target: ReactNode;
@@ -59,6 +61,14 @@ export function PracticePrompt(p: PanelProps) {
   } else if (oldOnNew(settings)) {
     target = nameOf(ix, cur);
     sub = t('sub.oldOnNew', { term: ix.copy.departmentTerm.one });
+  } else if (isLandSet(set)) {
+    if (kind === 'find') {
+      target = nameOf(ix, cur);
+      sub = t('sub.landFind');
+    } else {
+      target = t('target.landDot');
+      sub = r.waiting ? '' : p.touchOnly ? t('sub.pickZoneTouch') : t('sub.pickZone', { count: r.choices?.length ?? 3 });
+    }
   } else if ((kind === 'find' || kind === 'dot') && !isZoneSet(set)) {
     target = set === 'dep' ? nameOf(ix, cur, r.askBy) : nameOf(ix, cur);
     sub =

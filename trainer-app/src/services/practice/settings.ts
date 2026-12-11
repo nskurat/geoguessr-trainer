@@ -27,6 +27,8 @@ export interface Settings {
   phoneFilter: PhoneFilter;
   /** The relief layer under the Learn map (the map's Relief button); false when the country has none. */
   relief: boolean;
+  /** The relief under the `land` set's Learn map; separate from `relief` so other sets are unchanged. */
+  landRelief: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -40,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   size: '20',
   phoneFilter: 'border',
   relief: false,
+  landRelief: true,
 };
 
 const oneOf = <T extends string>(allowed: readonly T[], value: unknown, fallback: T): T =>
@@ -67,6 +70,7 @@ export function normalizeSettings(
     size: oneOf(['10', '20', '40', 'all'] as const, r.size, d.size),
     phoneFilter: oneOf(['border', 'all'] as const, r.phoneFilter, d.phoneFilter),
     relief: valid.relief === true && r.relief === true,
+    landRelief: valid.relief === true && r.landRelief !== false,
   };
 }
 

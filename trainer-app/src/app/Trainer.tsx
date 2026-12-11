@@ -10,9 +10,10 @@ import { t } from '../i18n';
 import { successorView, type CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
-import { buildGeometry, landGroups, parseViewBox, type Box } from '../services/trainer/geometry';
+import { buildGeometry, landGroups, parseViewBox, type Box, type Geometry } from '../services/trainer/geometry';
 import { resolveTouch } from '../services/trainer/hitArea';
-import { cuesIn, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cuesIn, isLandSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { landTap, zoneItem, zonesAt } from '../services/trainer/landscape';
 import { photoUrl } from '../services/trainer/photos';
 import { placeTip } from '../services/trainer/tipPlacement';
 import { cityStyle } from '../services/trainer/mapLabels';
@@ -177,9 +178,10 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
    * for cities; otherwise the river or department under it, with bigger targets for tiny
    * departments on touch), or a zoom factor for a touch tap on a dense cluster of tiny ones.
    */
-  const targetAt = (p: ScreenPoint): { unit: string | null } | { zoom: number } => {
+  const targetAt = (p: ScreenPoint): { unit: string | null; neutral?: boolean } | { zoom: number } => {
     const svg = svgRef.current;
     if (!svg || !geometry) return { unit: null };
+    if (isLandSet(settings.set)) return landTarget(svg, geometry, p);
     if (settings.set === 'city') {
       const m = svg.getScreenCTM();
       if (!m) return { unit: null };
@@ -208,6 +210,32 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       department = touch.unit;
     }
     return { unit: unitFromHit(ix, settings, { river: el?.closest<SVGGElement>('.rv')?.dataset.rv, department }) };
+  };
+  /**
+   * A landscape zone: Learn → the zone under the pointer (inside the country); Practice `find`
+   * → the zone, or a neutral tap near a border, outside the country or on no zone.
+   */
+  const landTarget = (svg: SVGSVGElement, g: Geometry, p: ScreenPoint) => {
+    const m = svg.getScreenCTM();
+    if (!m) return { unit: null };
+    const inCountry = !!document.elementFromPoint(p.clientX, p.clientY)?.closest('.dep');
+    const s = new DOMPoint(p.clientX, p.clientY).matrixTransform(m.inverse());
+    if (settings.mode === 'learn') {
+      if (!inCountry) return { unit: null };
+      const [lat, lon] = g.projection.unproject(s.x, s.y);
+      const id = zonesAt(ix.landZones, lat, lon)[0];
+      return { unit: id ? zoneItem(id) : null };
+    }
+    if (settings.kind !== 'find') return { unit: null };
+    const id = landTap({
+      zones: ix.landZones,
+      project: g.projection.project,
+      unproject: g.projection.unproject,
+      p: [s.x, s.y],
+      z: mapView.z,
+      inCountry,
+    });
+    return id ? { unit: zoneItem(id) } : { unit: null, neutral: true };
   };
   const unitAt = (p: ScreenPoint) => {
     const target = targetAt(p);
@@ -290,7 +318,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       }
       return;
     }
-    practice.click(u, toSvg(p));
+    practice.click(u, toSvg(p), 'neutral' in target && target.neutral);
   };
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
@@ -347,6 +375,10 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     onNewRound: () => practice.start(),
   };
   const learn = settings.mode === 'learn';
+  const land = settings.set === 'land';
+  const reliefButton = land
+    ? { on: settings.landRelief, onToggle: () => update({ landRelief: !settings.landRelief }) }
+    : { on: settings.relief, onToggle: () => update({ relief: !settings.relief }) };
 
   return (
     <>
@@ -383,7 +415,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
             setTip(null);
           }}
           onReset={() => zoomView()}
-          relief={country.relief && learn ? { on: settings.relief, onToggle: () => update({ relief: !settings.relief }) } : undefined}
+          relief={country.relief && learn ? reliefButton : undefined}
         />
         <div id="prompt" className="card">
           {!geometry ? (

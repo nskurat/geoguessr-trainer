@@ -11,6 +11,7 @@ export const copyEn: CountryCopy = {
     city: 'Cities',
     tel: 'Area codes',
     riv: 'River valleys',
+    land: 'Landscape',
   },
   regionTerm: { one: 'Macro-region', many: 'Macro-regions' },
   departmentTerm: { one: 'Region', many: 'Regions' },
@@ -23,7 +24,10 @@ export const copyEn: CountryCopy = {
     city: 'Most coverage follows the Panamericana along the coast and a few Andean and Amazon roads, so learn the cities on them in order. Use the Area filter to learn a macro-region’s towns; smaller towns show their names when you zoom in.',
     tel: 'Drill Which zone? on single regions: the first digit groups the country (04 north-central, 05 south, 06 centre and Loreto, 07 north coast and Cajamarca, 08 Cusco side). Spot a landline like (054) on a shop sign, school or hotel and you know the region instantly.',
     riv: 'Peruvian town names rarely carry the river, but Andean and Amazon roads follow valleys: the Callejón de Huaylas is the Santa, the Sacred Valley is the Urubamba, the Carretera Central climbs the Rímac. Learn each valley’s towns from source to mouth, then use Place towns.',
+    land:
+      'Start in Learn with the relief on: the costa is the thin desert strip along the Pacific, the sierra the mountains, the selva everything green to the east. Then drill Which zone? on real towns. In GeoGuessr the zone is the first thing a Peruvian panorama tells you: desert sand, Andean fields, or forest and red soil.',
   },
   credits:
-    'Region outlines and most river courses: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain); Callao is shown together with Lima Metropolitana. Area codes, cities and river towns are compiled from Wikipedia and GeoGuessr guides (see RESEARCH.md in the repository). Coordinates and courses are approximate and compiled for study, not survey-grade.',
+    'Region outlines and most river courses: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain); Callao is shown together with Lima Metropolitana. Area codes, cities and river towns are compiled from Wikipedia and GeoGuessr guides (see RESEARCH.md in the repository). Coordinates and courses are approximate and compiled for study, not survey-grade.' +
+    ' Landscape zones: drawn for this trainer from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO1</a> elevation (public domain) and geography references, deliberately approximate; zone drawings are our own work (MIT).',
 };

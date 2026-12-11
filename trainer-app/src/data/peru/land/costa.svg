@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+<rect width="320" height="180" fill="#d9d8d2"/>
+<path d="M0 92 40 70 78 82 120 58 170 80 214 62 262 78 320 64V110H0Z" fill="#a8855e"/>
+<path d="M0 100 60 88 130 96 200 84 260 92 320 86V116H0Z" fill="#bf9b6c"/>
+<path d="M150 104C190 100 240 102 320 98V108C250 110 200 110 150 110Z" fill="#7d9b4a"/>
+<rect y="108" width="320" height="72" fill="#e2c48f"/>
+<g fill="#cfae78"><circle cx="40" cy="130" r="2"/><circle cx="90" cy="150" r="2.5"/><circle cx="250" cy="140" r="2"/><circle cx="280" cy="165" r="2.5"/><circle cx="60" cy="168" r="2"/><circle cx="210" cy="160" r="2"/></g>
+<path d="M150 108H170L232 180H88Z" fill="#5d5d5d"/>
+<path d="M160 112V120M160 128V140M160 150V168" stroke="#f2f2f2" stroke-width="2"/>
+<g fill="#7a8a4c"><ellipse cx="40" cy="118" rx="9" ry="4"/><ellipse cx="275" cy="122" rx="11" ry="5"/></g>
+<path d="M262 112V126M286 112V126" stroke="#555" stroke-width="1.5"/>
+<rect x="258" y="104" width="32" height="9" fill="#e8e2d6" stroke="#777" stroke-width=".8"/>
+</svg>

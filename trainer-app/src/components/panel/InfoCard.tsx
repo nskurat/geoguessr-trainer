@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { t, termFor } from '../../i18n';
 import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
+import { zoneIdOf } from '../../services/trainer/landscape';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
 import { CueCard, CueList, CuesHere } from './Cues';
@@ -152,6 +154,51 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
   return card(null);
 }
 
+/** A landscape zone's card: drawing (alt text when it fails to load), credit, cues, exceptions, sources. */
+function LandCard({ ix, zoneId }: { ix: PanelProps['ix']; zoneId: string }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const zone = ix.landZoneById[zoneId];
+  if (!zone) return null;
+  const image = ix.landImageById[zone.image];
+  return (
+    <div className="card info" style={CARD_STYLE}>
+      <h3>{zone.name}</h3>
+      {image &&
+        (failed === image.href ? (
+          <p className="hint">{`${t('land.imageFailed')} ${image.alt}`}</p>
+        ) : (
+          <>
+            <img
+              className="lzimg"
+              src={image.href}
+              alt={image.alt}
+              width={320}
+              height={180}
+              loading="lazy"
+              onError={() => setFailed(image.href)}
+            />
+            <p className="hint">{t('land.credit', { author: image.author, licence: image.licence })}</p>
+          </>
+        ))}
+      <p className="k">{t('land.cues')}</p>
+      <p>{zone.cues}</p>
+      <p className="k">{t('land.exceptions')}</p>
+      <p>{zone.exceptions}</p>
+      <p className="k">{t('land.sources')}</p>
+      <p>
+        {zone.evidence.map((e, i) => (
+          <span key={e.url}>
+            {i > 0 && ', '}
+            <a href={e.url} target="_blank" rel="noreferrer noopener">
+              {e.note ?? new URL(e.url).hostname}
+            </a>
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
 /** Learn mode, the side column: the list to pick from (zone legend, pattern or cue chips); nothing for map-only sets. */
 export function LearnList(p: PanelProps) {
   const { ix, settings, selected } = p;
@@ -188,6 +235,28 @@ export function LearnList(p: PanelProps) {
       </div>
     );
   if (settings.set === 'vis') return <CueList ix={ix} selected={selected} onSelect={p.onSelect} />;
+  if (settings.set === 'land') {
+    const picked = selected ? zoneIdOf(selected) : undefined;
+    return (
+      <>
+        <div className="chips" role="group" aria-label={t('land.legend')} style={{ marginTop: 12 }}>
+          {ix.landZones.map((z) => (
+            <button
+              key={z.id}
+              className="chip lzchip"
+              data-z={z.id}
+              aria-pressed={z.id === picked}
+              onClick={() => p.onSelect('g:' + z.id)}
+            >
+              <span className="sw" style={{ background: `hsl(${z.hue} 55% 55%)` }} />
+              {z.name}
+            </button>
+          ))}
+        </div>
+        <p className="hint">{picked ? t('land.approx') : `${t('land.pick')} ${t('land.approx')}`}</p>
+      </>
+    );
+  }
   return null;
 }
 
@@ -195,5 +264,9 @@ export function LearnList(p: PanelProps) {
 export function LearnDetail(p: PanelProps) {
   // Nothing picked yet: no empty strip; the set's heading already says to hover or tap the map.
   if (!p.selected || (p.settings.set === 'tel' && !p.ix.departmentByCode[p.selected])) return null;
+  if (p.settings.set === 'land') {
+    const zone = zoneIdOf(p.selected);
+    return zone && p.ix.landZoneById[zone] ? <LandCard key={zone} ix={p.ix} zoneId={zone} /> : null;
+  }
   return <InfoCard {...p} />;
 }

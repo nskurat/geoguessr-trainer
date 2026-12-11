@@ -10,7 +10,7 @@ describe('useSettings', () => {
   it('loads normalized settings with a kind the set offers, without saving', () => {
     const storage = new MemoryTrainerStorage({ set: 'dep', kind: 'town', scope: 'GONE' });
     const { result } = renderHook(() => useSettings(storage, valid));
-    expect(result.current.settings).toEqual({ ...DEFAULT_SETTINGS, set: 'dep', kind: 'find' });
+    expect(result.current.settings).toEqual({ ...DEFAULT_SETTINGS, landRelief: false, set: 'dep', kind: 'find' });
     expect(storage.saves).toBe(0);
   });
 

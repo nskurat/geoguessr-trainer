@@ -3,12 +3,18 @@ import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
 import { pickChoices, pickCueChoices, pickPatternChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
-import { isDistanceQuestion, isGroupSet, isZoneSet, regionOf } from './items';
+import { isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
+import { exampleIdOf } from './landscape';
 import type { PracticeRound } from './round';
 
 /** The right answer to the question on screen: the item, or its zone ("z<zone>") when naming a zone. */
-export const rightChoice = (ix: CountryIndex, s: Settings, current: string) =>
-  s.set === 'tel' && s.kind === 'name' ? 'z' + ix.zoneOfDepartment[current] : current;
+export function rightChoice(ix: CountryIndex, s: Settings, current: string): string {
+  if (isLandSet(s.set) && s.kind === 'name') {
+    const example = exampleIdOf(current);
+    return example ? 'g:' + ix.landExampleById[example].zone : current;
+  }
+  return s.set === 'tel' && s.kind === 'name' ? 'z' + ix.zoneOfDepartment[current] : current;
+}
 
 /** The answer options of a name-it question. */
 export function choicesFor(
@@ -22,6 +28,7 @@ export function choicesFor(
   focus?: string,
 ): string[] {
   const { set } = s;
+  if (isLandSet(set)) return ix.landZones.map((z) => 'g:' + z.id);
   if (set === 'tel') {
     const zones = ix.phoneZones.map((z) => 'z' + z.zone);
     if (zones.length <= 5) return zones;
@@ -59,4 +66,5 @@ export const cueFocus = (ix: CountryIndex, cue: string, rng: Rng) => {
 /** Answered and waiting for the user to press Next (rather than moving on by itself). */
 export const needsNextButton = (s: Settings, r: PracticeRound) =>
   r.waiting &&
-  (isDistanceQuestion(s) || (isZoneSet(s.set) && s.kind !== 'name') || (s.kind === 'name' && r.tries >= 2));
+  (isDistanceQuestion(s) || (isZoneSet(s.set) && s.kind !== 'name') ||
+    isLandSet(s.set) || (s.kind === 'name' && r.tries >= 2));
