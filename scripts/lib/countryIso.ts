@@ -9,4 +9,5 @@ export const ISO_A3: Record<string, string> = {
   thailand: 'THA',
   vietnam: 'VNM',
   indonesia: 'IDN',
+  australia: 'AUS',
 };

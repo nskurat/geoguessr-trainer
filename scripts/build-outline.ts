@@ -436,6 +436,52 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Loja', lat: -3.993, lon: -79.204, id: 'L' },
     ],
   },
+  australia: {
+    adm0: 'AUS',
+    isoPrefix: 'AU-',
+    // NE tags Lord Howe Island AU-NSW like the state: own id, then left off with Macquarie Island
+    // (no car coverage, 600 km / 1,500 km offshore; data/australia/RESEARCH.md §4).
+    idOverrides: { 'Lord Howe Island': 'LHI', 'Jervis Bay Territory': 'JBT', 'Macquarie Island': 'MQI' },
+    excludeUnits: ['LHI', 'MQI'],
+    // Jervis Bay Territory (70 km², enclosed by NSW, NSW phone and road network) is drawn as part
+    // of New South Wales (RESEARCH.md §4).
+    merge: { NSW: { from: ['NSW', 'JBT'], name: 'New South Wales' } },
+    expectedUnits: 9,
+    extraRiverLayers: ['rivers_australia'],
+    rivers: [
+      { key: 'Murray', ne: 'Murray', mouth: [-35.56, 138.88] },
+      { key: 'Darling', ne: 'Darling', mouth: [-34.11, 141.92] },
+      { key: 'Murrumbidgee', ne: 'Murrumbidgee', mouth: [-34.72, 143.2] },
+      // NE's "Lachlan" line runs on down the lower Murrumbidgee to the Murray: cut at Oxley, and the
+      // Murrumbidgee's last stretch is drawn in rivers.json.
+      { key: 'Lachlan', ne: 'Lachlan', mouth: [-34.36, 143.57], to: [-34.206, 144.12] },
+      { key: 'Macquarie', ne: 'Macquarie', mouth: [-30.1, 147.4] },
+      { key: 'Goulburn', ne: 'Goulburn', mouth: [-36.12, 144.77] },
+      { key: 'Hunter', ne: 'Hunter', mouth: [-32.92, 151.79] },
+      { key: 'Clarence', ne: 'Clarence', mouth: [-29.43, 153.37] },
+      // NE stops above Hobart: the estuary is drawn in rivers.json.
+      { key: 'Derwent', ne: 'Derwent', mouth: [-43.05, 147.35] },
+    ],
+    checks: [
+      { name: 'Sydney', lat: -33.868, lon: 151.207, id: 'NSW' },
+      { name: 'Canberra', lat: -35.282, lon: 149.129, id: 'ACT' },
+      { name: 'Yass', lat: -34.84, lon: 148.91, id: 'NSW' },
+      { name: 'Jervis Bay (Huskisson side)', lat: -35.04, lon: 150.67, id: 'NSW' },
+      { name: 'Melbourne', lat: -37.814, lon: 144.963, id: 'VIC' },
+      { name: 'Albury', lat: -36.081, lon: 146.916, id: 'NSW' },
+      { name: 'Wodonga', lat: -36.121, lon: 146.888, id: 'VIC' },
+      { name: 'Mildura', lat: -34.185, lon: 142.162, id: 'VIC' },
+      { name: 'Tweed Heads', lat: -28.18, lon: 153.54, id: 'NSW' },
+      { name: 'Gold Coast', lat: -28.0, lon: 153.43, id: 'QLD' },
+      { name: 'Brisbane', lat: -27.468, lon: 153.028, id: 'QLD' },
+      { name: 'Adelaide', lat: -34.929, lon: 138.601, id: 'SA' },
+      { name: 'Perth', lat: -31.952, lon: 115.861, id: 'WA' },
+      // NE's coast leaves Darwin's city centre (-12.462, 130.842) just offshore: a point inland.
+      { name: 'Darwin (Casuarina)', lat: -12.42, lon: 130.87, id: 'NT' },
+      { name: 'Hobart', lat: -42.88, lon: 147.325, id: 'TAS' },
+      { name: 'Broken Hill', lat: -31.956, lon: 141.466, id: 'NSW' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
