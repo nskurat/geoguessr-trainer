@@ -88,4 +88,11 @@ export const COUNTRIES: CountryEntry[] = [
     guide: plonkit('ecuador'),
     load: () => import('./ecuador').then((m) => m.ecuador),
   },
+  {
+    id: 'australia',
+    name: { en: 'Australia', be: 'Аўстралія', ru: 'Австралия' },
+    flag: new URL('./australia/flag.svg', import.meta.url).href,
+    guide: plonkit('australia'),
+    load: () => import('./australia').then((m) => m.australia),
+  },
 ];

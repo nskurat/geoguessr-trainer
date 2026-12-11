@@ -1,0 +1,10 @@
+[
+  {"code": "ACT", "name": "Australian Capital Territory", "prefecture": "Canberra", "lat": -35.283, "lon": 149.128},
+  {"code": "NSW", "name": "New South Wales", "prefecture": "Sydney", "lat": -33.868, "lon": 151.207},
+  {"code": "NT", "name": "Northern Territory", "prefecture": "Darwin", "lat": -12.461, "lon": 130.842},
+  {"code": "QLD", "name": "Queensland", "prefecture": "Brisbane", "lat": -27.468, "lon": 153.028},
+  {"code": "SA", "name": "South Australia", "prefecture": "Adelaide", "lat": -34.929, "lon": 138.599},
+  {"code": "TAS", "name": "Tasmania", "prefecture": "Hobart", "lat": -42.879, "lon": 147.329},
+  {"code": "VIC", "name": "Victoria", "prefecture": "Melbourne", "lat": -37.814, "lon": 144.963},
+  {"code": "WA", "name": "Western Australia", "prefecture": "Perth", "lat": -31.952, "lon": 115.861}
+]
