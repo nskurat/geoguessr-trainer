@@ -41,9 +41,10 @@ Three H cues split the country by island rather than by province (Java's tile ro
 dry Nusa Tenggara). Their `core` already lists every province of that spread, so grading on
 `core` asks for "Java", not "Central Java"; no separate group grading is needed.
 
-Photos: 19 Commons files, at least one for every cue (`validate:data` requires it), each checked
-through the Commons API (author, licence, licence URL, file page) on 2026-12-09, Gorontalo's two on
-2026-12-11. Licences: CC0 2, public domain 2, attribution-only 1, CC BY 6, CC BY-SA 8. Gorontalo's
+Photos: 21 Commons files, at least one for every cue (`validate:data` requires it), each checked
+through the Commons API (author, licence, licence URL, file page) on 2026-12-09, Gorontalo's two and
+the second photos of Bangka and Bali on 2026-12-11. Licences: CC0 2, public domain 2,
+attribution-only 1, CC BY 6, CC BY-SA 10. Gorontalo's
 round corn hills themselves have no free photo: its first photo is corn below hills in Sigi (Sulawesi
 Tengah, a "seen too" province), its second Gorontalo's hills cleared for shifting cultivation. Research, sources,
 rejected photos and open doubts: `data/indonesia/RESEARCH.md` §13.
