@@ -181,7 +181,7 @@ export const CueSchema = z
     also: z.array(nonEmpty),
     anchor: z.object({ name: nonEmpty, lat, lon }).strict().optional(),
     confidence: z.enum(['H', 'M']),
-    photos: z.array(CuePhotoSchema).max(2),
+    photos: z.array(CuePhotoSchema).min(1).max(2),
   })
   .strict();
 

@@ -370,6 +370,13 @@ page is recorded instead. The two PD files have an empty licence URL.
   `/thumb/x/xy/<file>/640px-…`, and size the image box in CSS.
 - `Artist` is HTML: strip tags; one file's author field says "Ezagren (bicara / talk)", stored as "Ezagren".
 
+*2026-12-11: every cue now needs a photo (`validate:data`). Gorontalo's round corn hills have no free
+photo on Commons (searched: Gorontalo, Boalemo, Pohuwato, maize fields in Indonesia). It now shows
+"Jagun, sigi.jpg" (Johntaufan, CC BY-SA 4.0: corn below hills in Sigi, Sulawesi Tengah, a "seen too"
+province) and "Sulawesi trsr DSCN0963 v1.JPG" (T. R. Shankar Raman, CC BY-SA 3.0: Gorontalo's hills
+cleared for shifting cultivation near Nantu, coconut palms below). Both checked through the Commons
+API. Replace the first with a photo of the hills themselves when one appears.*
+
 ### 13.4 Practice proposal (player's view)
 
 *Reconciled in the spec (§6): every drilled cue is graded on its `core` provinces (the island-wide

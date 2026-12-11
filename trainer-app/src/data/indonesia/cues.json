@@ -106,7 +106,7 @@
     "category": "plants",
     "name": "Corn on round hills",
     "look": "Very round green hills cleared almost to the top and planted with corn, sometimes sugarcane, with clumps of palms left standing.",
-    "alt": "Round hills cleared and planted with corn",
+    "alt": "Corn fields cleared below green hills",
     "core": [
       "GO"
     ],
@@ -115,7 +115,20 @@
       "ST"
     ],
     "confidence": "H",
-    "photos": []
+    "photos": [
+      {
+        "file": "Jagun, sigi.jpg",
+        "author": "Johntaufan",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Sulawesi trsr DSCN0963 v1.JPG",
+        "author": "T. R. Shankar Raman",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
   },
   {
     "id": "sawah-java",
