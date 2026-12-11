@@ -158,7 +158,65 @@ export interface DataText {
   namePatterns?: Record<string, { label?: string; where: string; origin: string }>;
   /** By river id. */
   rivers?: Record<string, { flowsInto: string }>;
+  /** By landscape zone id (`Landscape`). */
+  landZones?: Record<string, { name: string; cues: string; exceptions: string }>;
+  /** By landscape example id. */
+  landExamples?: Record<string, { why: string }>;
+  /** By landscape image id. */
+  landImages?: Record<string, { alt: string }>;
 }
+
+/** A source behind a landscape fact. `checked` is an ISO date. */
+export interface Evidence { url: string; checked: string; note?: string }
+
+/** One landscape zone (Peru: costa / sierra / selva). Borders are deliberately approximate. */
+export interface LandZone {
+  id: string;                    // /^[a-z][a-z0-9-]*$/
+  /** English text; translations in `DataText.landZones`. */
+  name: string;
+  cues: string;                  // one paragraph: what you see from the road
+  exceptions: string;            // one paragraph: where it looks otherwise
+  /** Hue (0-360) of the overlay. */
+  hue: number;
+  /** Second, non-colour channel of the overlay. */
+  pattern: 'dots' | 'peaks' | 'hatch';
+  /** polygons -> rings -> [lat, lon]; first ring outer, the rest holes; rings closed. */
+  polygons: LatLon[][][];
+  /** Where the zone's name is drawn. */
+  labelAt: LatLon;
+  image: string;                 // LandImage.id
+  confidence: 'high' | 'medium' | 'low';
+  evidence: Evidence[];          // >= 2
+}
+
+/** A curated place for "Which zone?": well inside one zone, away from its borders. */
+export interface LandExample {
+  id: string;                    // /^[a-z][a-z0-9-]*$/
+  /** Place name (never translated), shown after the answer. */
+  name: string;
+  lat: number;
+  lon: number;
+  zone: string;                  // LandZone.id
+  /** English; translations in `DataText.landExamples`. One sentence: why it is this zone. */
+  why: string;
+  evidence: Evidence[];          // >= 2
+}
+
+/** A drawing on a zone card. Only our own MIT drawings in the pilot (visual-meta decision 2). */
+export interface LandImage {
+  id: string;
+  /** Vite asset URL, set in the country's index.ts. */
+  href: string;
+  /** Repository path of the source file, e.g. "trainer-app/src/data/peru/land/costa.svg". */
+  source: string;
+  author: string;
+  licence: 'MIT';
+  changes: string;               // "none"
+  /** English alt text; translations in `DataText.landImages`. */
+  alt: string;
+}
+
+export interface Landscape { zones: LandZone[]; examples: LandExample[]; images: LandImage[] }
 
 /**
  * The picker's locator map (`locator.json`, `npm run build:locator`): the country in a fixed
@@ -267,6 +325,8 @@ export interface Country {
   locator?: Locator;
   /** The Learn map's relief layer; without it the Relief button is hidden. */
   relief?: Relief;
+  /** The `land` set's data; required exactly when `sets` includes `land`. */
+  landscape?: Landscape;
   /** Interface text per language (`data/<country>/copy.<lang>.ts`); every language is required. */
   copy: Record<Lang, CountryCopy>;
 }

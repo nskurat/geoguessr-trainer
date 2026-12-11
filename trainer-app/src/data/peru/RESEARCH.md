@@ -203,6 +203,9 @@ reference for a fact from the source actually used to compile it.
 | `cities.json` | Individual English/Spanish Wikipedia articles and Natural Earth populated places/admin-1 checks (§7) | Wikipedia CC BY-SA text not used; Natural Earth public domain | Facts: town names, locations and assignments; trainer selection and tiers, not a guide list | n | OK |
 | `phone.json` | Primary: Peru Ministry of Transport and Communications, [MTC national numbering area-code chart][mtc-codes] (archived copy linked by the secondary [Wikipedia table][peru-phone-wiki]); Lima province notes in §7 | Official facts; Wikipedia text CC BY-SA, not bundled | Complete factual code list in code order, with domestic `0`, trainer colours and a Lima split to fit study units | n | OK — accepted by owner under the complete-facts rule; primary citation added |
 | `rivers.json` | English/Spanish Wikipedia river and town pages, e.g. [Huallaga](https://es.wikipedia.org/wiki/R%C3%ADo_Huallaga), [Urubamba](https://es.wikipedia.org/wiki/R%C3%ADo_Urubamba) and [Rímac](https://es.wikipedia.org/wiki/R%C3%ADo_R%C3%ADmac); see §7 for waypoint details | Wikipedia CC BY-SA text not used; trainer hand courses (MIT) | Facts: lengths, outlets, town locations/river associations. Claude Opus 5.5 connected approximate headwater and mouth points and published town/landmark coordinates for Urubamba and Rímac; no map tracing documented. Huallaga's town drill omits towns in the article and adds Aucayacu from its own article | n | OK |
+| `landscape.json` (zones) | Trainer-drawn lines (§9) derived from [NOAA ETOPO1][etopo] 1′ elevation via [ERDDAP `etopo180`][etopo-erddap]; checked against [Geography of Peru][geo-peru] and [Plonk It Peru][plonk-peru] | ETOPO1 public domain (US Government); polygons trainer work (MIT) | Elevation thresholds and smoothing in a scratch script; only the simplified lines are bundled, never the grid | n — credited in every footer as good practice | OK — owner gate G2 |
+| `landscape.json` (examples) | English Wikipedia article of each town (altitude, setting) plus ETOPO1 at the point | Facts only; no Wikipedia text copied | 24 places chosen by the trainer; `why` lines written in our own words | n | OK — owner gate G2 |
+| `land/costa.svg`, `land/sierra.svg`, `land/selva.svg` | Drawn for this repository by Claude Opus 5.5 (schematic, no source image) | MIT (own work) | Original drawings; credit beside each image and in the footer | n | OK — owner gate G2 |
 | `copy.en.ts`, `copy.be.ts` | Trainer copy based on this brief and Belarusian port; Plonk It Peru and the telephone article used for factual comparisons | Trainer work (MIT); guide and Wikipedia expression not licensed for this use | Workflow tips and translations of trainer data; spot checks on mobile/landline wording and coastal-road guidance did not identify a close copy | n | OK |
 
 The Wikipedia telephone table was checked on the audit date; its footnote identifies
@@ -214,11 +217,15 @@ separate primary-source row-by-row verification is claimed.
 [plonk-peru]: https://www.plonkit.net/peru
 [mtc-codes]: https://web.archive.org/web/20110104160930/http://www.mtc.gob.pe/portal/avm2/codigos.pdf
 [peru-phone-wiki]: https://en.wikipedia.org/wiki/Telephone_numbers_in_Peru
+[etopo]: https://www.ncei.noaa.gov/products/etopo-global-relief-model
+[etopo-erddap]: https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.html
+[geo-peru]: https://en.wikipedia.org/wiki/Geography_of_Peru
 
 ## 8. Backlog: signals the engine cannot express
 
-- **Landscape bands** costa / sierra / selva and sub-zones (Piura flat desert, Ica–Tacna
-  desert, altiplano, Chinchaycocha, Tarapoto hills) — a "terrain zone" layer that cuts across regions.
+- **Landscape sub-zones** (Piura flat desert, Ica–Tacna desert, altiplano, Chinchaycocha,
+  Tarapoto hills): the three broad bands are now the `land` set (§9); sub-zones wait for the
+  pilot's evaluation.
 - **Highway numbers** (1N/1S, 3N/3S, 5N/5S, 22, 26, 28B, 30C…) with km markers — tip material only (the road set was dropped, `docs/specs/roads.md`).
 - **Coverage map** — Amazon gaps, Iquitos as an island, trekker/train lines — to down-weight uncovered areas.
 - **Pole-sticker city codes** (north coast, Tacna) and yellow vertical pole numbers.
@@ -227,3 +234,50 @@ separate primary-source row-by-row verification is claimed.
 - **Architecture**: Titicaca red brick + blue glass, northern overhanging roofs.
 - **Plate letter blocks** as their own drill (zone → several regions), if ever useful; needs the official 2025 annex to settle Ayacucho/Huancavelica.
 - **Mantaro river** course (needs a proper source for its lower loop) — valuable for the Jauja–Huancayo valley.
+
+## 9. Landscape zones: costa / sierra / selva (`land` set, 2026-12-11)
+
+Plan and decisions: `docs/specs/land-plan.md` (owner gate G1, P1–P12). Confidence **H** for
+the three broad bands (§2 #1); the borders are deliberately approximate.
+
+**Method.** NOAA ETOPO1 (1′, public domain), fetched as a 2′ subset (lat −19…1, lon −82…−66)
+from ERDDAP `etopo180` on 2026-12-11, kept outside the repository. On that grid:
+1. *High Andes* = elevation ≥ 2,000 m, then a morphological closing of radius 2 cells (≈ 7 km),
+   so narrow inter-Andean valleys stay sierra.
+2. *Costa* = land below 1,000 m connected to the Pacific without crossing the high Andes.
+3. *East lowlands* = land outside the high Andes connected to the eastern edge (Brazil, Bolivia).
+4. For every grid row: line A = the eastmost costa cell west of the high Andes; line B = the
+   westmost east-lowland cell. A median over ±6 rows (±0.2°) smooths both lines, then
+   Douglas–Peucker at 0.05° simplifies them (63 and 62 points).
+5. Polygons: costa = west of A, sierra = between A and B, selva = east of B, each closed by
+   a frame outside Peru (clipped to the outline on the map). The zones share their borders
+   exactly, so every point in Peru is in exactly one zone.
+
+Other settings tried (radius 2–4, high 1,800–2,300 m) against 44 reference towns: radius 2 /
+2,000 m was best (one miss, Oxapampa). Wider closings pulled the selva border east across
+Tingo María, La Merced and Quillabamba; the first row rule put Chiclayo in the sierra.
+
+**Known simplifications.** Bagua and Jaén (warm Marañón trench) fall in selva. Arequipa and
+Moquegua are dry but sierra (the costa stops near 1,000 m). Oxapampa, a forest town at
+1,800 m, falls in sierra. North of about −6° the selva border follows the Cordillera del Cóndor
+side, not a forest edge. All of these places are excluded from Practice.
+
+**Practice examples (24).** Each lies inside its zone and at least 25 km from a border for the
+narrow costa, at least 40 km for sierra and selva (distances on the simplified lines):
+- costa: Piura 74, Chiclayo 59, Trujillo 31, Chimbote 43, Lima 26, Pisco 37, Camaná 38, Ilo 32 km.
+- sierra: Cajamarca 57, Huaraz 49, Cerro de Pasco 100, Huancayo 89, Ayacucho 64, Andahuaylas 65,
+  Cusco 47, Puno 173 km.
+- selva: Iquitos 516, Yurimaguas 123, Tarapoto 77, Juanjuí 59, Pucallpa 180, Atalaya 124,
+  Puerto Maldonado 149, Aguaytía 63 km.
+
+Coordinates are rounded to 0.01° from the towns' Wikipedia articles; each example cites its
+article and ETOPO1, all checked on 2026-12-11. `validate:data` proves each one lies inside its
+zone only.
+
+**Excluded (ambiguous or too near a border):** Nazca (2 km), Tacna (11), Ica (15), Mollendo (15),
+Satipo (16), Chincha Alta (20), Tingo María (22), Quillabamba (25, eastern slope); Tumbes
+(green mangrove coast, unlike the rest of the costa); Huánuco (dry valley next to the forest);
+Oxapampa, Jaén, Bagua Grande, Chachapoyas, Moquegua, Arequipa (see the known simplifications).
+
+**Drawings.** `land/*.svg`, about 1.1–1.3 KB each, drawn for this repository (MIT): schematic
+scenes with no text, no source image and no real place depicted.

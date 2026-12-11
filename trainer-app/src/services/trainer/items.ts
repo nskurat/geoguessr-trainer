@@ -6,6 +6,8 @@
  *   suc  successor key ("vn-dong-thap"); department codes for "old on new map" questions
  *   city "c<n>"                     riv  river "r<n>"; river towns "t<n>"
  *   nom  pattern "p<n>"; towns "n<n>"
+ *   land zone "g:<zone>" (Learn, answer choices); find-the-zone question "g:<zone>#<n>" (n 0..2);
+ *        example place "x:<example>"
  *   tel  "Z<zone>_<copy>" for find-the-zone questions (each zone asked 3 times),
  *        "z<zone>" for zone answer choices, department codes otherwise.
  */
@@ -14,6 +16,7 @@ import { en, type MessageKey } from '../../i18n/en';
 import type { NamePattern } from '../../types/geo';
 import type { QuestionKind, StudySet } from '../../types/trainer';
 import type { CountryIndex } from '../country/countryIndex';
+import { exampleIdOf, zoneIdOf } from './landscape';
 import { isMiss } from '../practice/scoring';
 import type { Settings } from '../practice/settings';
 import type { Outcome } from '../../types/trainer';
@@ -42,6 +45,9 @@ export const groupAnswers = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) => isGr
 
 /** Phone zones and place-name patterns: questions are about areas made of departments. */
 export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom';
+
+/** The landscape-zone set: zones `g:<id>` and example places `x:<id>`. */
+export const isLandSet = (set: StudySet) => set === 'land';
 
 /** Questions scored by distance: place a city, place a river town. */
 export const isDistanceQuestion = (s: Pick<Settings, 'set' | 'kind'>) =>
@@ -78,6 +84,10 @@ export const patternsIn = (ix: CountryIndex, code: string): NamePattern[] =>
 
 /** The display name of any item id. */
 export function nameOf(ix: CountryIndex, u: string, how: NameStyle = ''): string {
+  const landZone = zoneIdOf(u);
+  if (landZone) return ix.landZoneById[landZone].name;
+  const landExample = exampleIdOf(u);
+  if (landExample) return ix.landExampleById[landExample].name;
   if (ix.regionByKey[u]) return ix.regionByKey[u].name;
   const d = ix.departmentByCode[u];
   if (d) {
@@ -113,6 +123,7 @@ export function zoneOf(ix: CountryIndex, u: string): string[] {
 /** Text of the learn-mode tooltip for an item. */
 export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
   const d = ix.departmentByCode[u];
+  if (isLandSet(set) && zoneIdOf(u)) return nameOf(ix, u);
   if (set === 'tel' && d) {
     const local = localPrefixes(ix, u);
     const join = ix.country.phone.localPrefixJoin ?? ' ';
@@ -128,8 +139,9 @@ export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
 /** Few zones are each asked three times per round; many zones once. */
 export const zoneQuestionCopies = (ix: CountryIndex) => (ix.phoneZones.length <= 8 ? [0, 1, 2] : [0]);
 
-/** Progress key; the three copies of a find-the-zone question share one record. */
+/** Progress key; the copies of a find-the-zone question share one record. */
 export function progressKeyOf(ix: CountryIndex, set: StudySet, u: string): string {
+  if (zoneIdOf(u)) return set + '|g:' + zoneIdOf(u);
   const zone = zoneOfQuestion(ix, u);
   return set + '|' + (zone ? 'Z' + zone : u);
 }
@@ -149,6 +161,12 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
   const { set, mode, kind } = settings;
   if (oldOnNew(settings)) return placedDepartments(ix, placed).map((d) => d.code);
   if (isGroupSet(set)) return ix.regions.map((r) => r.key);
+  if (isLandSet(set)) {
+    if (mode === 'learn') return ix.landZones.map((z) => 'g:' + z.id);
+    return kind === 'name'
+      ? ix.landExamples.map((e) => 'x:' + e.id)
+      : [0, 1, 2].flatMap((n) => ix.landZones.map((z) => 'g:' + z.id + '#' + n));
+  }
   if (set === 'tel') {
     if (mode === 'learn') return ix.phoneZones.map((z) => z.zone);
     return kind === 'name'
@@ -176,13 +194,13 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
 
 /** The departments of the Area filter, or null for the whole country (and sets it does not apply to). */
 export const scopeCodes = (ix: CountryIndex, s: Settings): string[] | null =>
-  s.scope === 'all' || isGroupSet(s.set) || s.set === 'riv' || isZoneSet(s.set)
+  s.scope === 'all' || isGroupSet(s.set) || s.set === 'riv' || isZoneSet(s.set) || isLandSet(s.set)
     ? null
     : ix.regionByKey[s.scope].codes;
 
 /** Whether the Area filter applies: the country has regions and the set is filtered by area. */
 export const areaFilterShown = (ix: CountryIndex, set: StudySet) =>
-  ix.regions.length > 0 && !(isGroupSet(set) || set === 'riv' || isZoneSet(set));
+  ix.regions.length > 0 && !(isGroupSet(set) || set === 'riv' || isZoneSet(set) || isLandSet(set));
 
 /** What is under the pointer: the nearest visible city dot (city set), else the river or department element. */
 export interface MapHit {

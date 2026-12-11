@@ -9,6 +9,8 @@ import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/setting
 import type { PreferenceStorage } from '../../services/storage/preferences';
 import { placeLabels } from '../../services/trainer/labelCollision';
 import { buildGeometry, landGroups, parseViewBox, type Box } from '../../services/trainer/geometry';
+import type { PracticeRound } from '../../services/trainer/round';
+import { fakeBoxes, landIx, roundOf } from '../../services/trainer/__tests__/fixtures';
 import { LanguageProvider } from '../../state/LanguageContext';
 import { MapView } from '../map/MapView';
 
@@ -206,5 +208,85 @@ describe('MapView', () => {
     const [a, b, c, d, e, f] = germany.outline.affine!.flat();
     expect(image.getAttribute('transform')).toBe(`matrix(${[a, d, -b, -e, c, f].join(' ')})`);
     expect(container.querySelector('#map')!.hasAttribute('data-relief')).toBe(true);
+  });
+
+  describe('landscape layer', () => {
+    async function renderLand(patch: Partial<Settings>, round: PracticeRound | null = null, flash: string | null = null) {
+      const geometry = buildGeometry(landIx, fakeBoxes(landIx));
+      const view = render(
+        <LanguageProvider initial="en" preferences={prefs}>
+          <MapView
+            state={{ ix: landIx, settings: { ...DEFAULT_SETTINGS, ...patch }, round, selected: null, z: 1 }}
+            groups={landGroups(france)}
+            geometry={geometry}
+            view={parseViewBox(france.outline.viewBox)}
+            hovered={null}
+            flash={flash}
+            tip={null}
+            svgRef={createRef()}
+            boxRef={createRef()}
+            onMeasure={() => {}}
+            onResize={() => {}}
+            onHover={() => {}}
+            onLeave={() => {}}
+            onTap={() => {}}
+            onZoom={() => {}}
+            onPan={() => {}}
+            onReset={() => {}}
+          />
+        </LanguageProvider>,
+      );
+      await screen.findByRole('button', { name: 'Zoom in' });
+      return view.container;
+    }
+    /** Zones are hidden through their wrapper group. */
+    const zonesShown = (c: HTMLElement) =>
+      [...c.querySelectorAll('#lnd .lz')].filter((e) => (e.parentElement as unknown as HTMLElement).style.display !== 'none');
+    const visibleZones = (c: HTMLElement) => zonesShown(c).length;
+    const layerShown = (c: HTMLElement) => (c.querySelector('#lnd') as HTMLElement).style.display !== 'none';
+
+    it('hides the layer outside the land set, after the relief and before the rivers', async () => {
+      const c = await renderLand({ set: 'dep' });
+      expect(layerShown(c)).toBe(false);
+      const lnd = c.querySelector('#lnd')!;
+      expect(lnd.compareDocumentPosition(c.querySelector('#riv')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(lnd.compareDocumentPosition(c.querySelector('#land')!) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    });
+
+    it('draws every zone in Learn, clipped, with a department fill that ignores regions', async () => {
+      const c = await renderLand({ set: 'land', mode: 'learn' });
+      expect(layerShown(c)).toBe(true);
+      expect(c.querySelectorAll('#lnd .lz')).toHaveLength(3);
+      expect(visibleZones(c)).toBe(3);
+      expect(c.querySelector('#lnd [clip-path]')).not.toBeNull();
+      expect(c.querySelectorAll('#lnd .lzl')).toHaveLength(3);
+      expect((c.querySelector('#land .dep') as HTMLElement).style.fill).toBe('var(--land)');
+    });
+
+    it('shows no zone in Practice before the answer, then only the answer zone', async () => {
+      const asked = roundOf(['g:a#0'], { current: 'g:a#0' });
+      expect(visibleZones(await renderLand({ set: 'land', mode: 'practice', kind: 'find' }, asked))).toBe(0);
+      const answered = roundOf(['g:a#0'], { current: null, last: 'g:a#0', outcome: 0 });
+      const c = await renderLand({ set: 'land', mode: 'practice', kind: 'find' }, answered);
+      expect(zonesShown(c).map((e) => e.getAttribute('data-z'))).toEqual(['a']);
+    });
+
+    it('draws the asked example as one dot in name, and its name once answered', async () => {
+      const asked = roundOf(['x:e1'], { current: 'x:e1' });
+      const c = await renderLand({ set: 'land', mode: 'practice', kind: 'name' }, asked);
+      expect(shown(c.querySelectorAll('#lx > g'))).toHaveLength(1);
+      expect(shown(c.querySelectorAll('#dotL text')).map((e) => e.textContent)).toEqual([]);
+      const done = await renderLand({ set: 'land', mode: 'practice', kind: 'name' }, { ...asked, waiting: true });
+      expect(shown(done.querySelectorAll('#dotL text')).map((e) => e.textContent)).toContain('Place e1');
+    });
+
+    it('flashes a tapped zone red and no department', async () => {
+      const asked = roundOf(['g:a#0'], { current: 'g:a#0' });
+      const c = await renderLand({ set: 'land', mode: 'practice', kind: 'find' }, asked, 'g:b');
+      const zones = zonesShown(c);
+      expect(zones.map((e) => e.getAttribute('data-z'))).toEqual(['b']);
+      expect((zones[0] as unknown as HTMLElement).style.fill).toBe('var(--red)');
+      expect([...c.querySelectorAll<HTMLElement>('#land .dep')].some((d) => d.style.fill === 'var(--red)')).toBe(false);
+    });
   });
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   areaFilterShown,
+  isLandSet,
   isDistanceQuestion,
   localCode,
   nameOf,
@@ -15,7 +16,7 @@ import {
   zoneOfQuestion,
   zoneQuestionCopies,
 } from '../items';
-import { fr, pl, settingsOf } from './fixtures';
+import { fr, landIx, pl, settingsOf } from './fixtures';
 
 const placedFr = new Set(fr.departments.map((d) => d.code));
 const placedPl = new Set(pl.departments.map((d) => d.code));
@@ -137,3 +138,34 @@ describe('unitFromHit', () => {
   });
 });
 
+
+describe('land set', () => {
+  const placed = new Set<string>();
+  it('pools 3 zones in Learn, 4 examples for name, 9 questions for find', () => {
+    expect(pool(landIx, settingsOf({ set: 'land', mode: 'learn' }), placed)).toEqual(['g:a', 'g:b', 'g:c']);
+    expect(pool(landIx, settingsOf({ set: 'land', mode: 'practice', kind: 'name' }), placed)).toEqual(['x:e1', 'x:e2', 'x:e3', 'x:e4']);
+    const find = pool(landIx, settingsOf({ set: 'land', mode: 'practice', kind: 'find' }), placed);
+    expect(find).toHaveLength(9);
+    expect(find).toContain('g:b#2');
+  });
+
+  it('shares one progress key between the copies of a zone', () => {
+    expect(progressKeyOf(landIx, 'land', 'g:a#2')).toBe('land|g:a');
+    expect(progressKeyOf(landIx, 'land', 'g:a')).toBe('land|g:a');
+    expect(progressKeyOf(landIx, 'land', 'x:e1')).toBe('land|x:e1');
+  });
+
+  it('names zones (with or without a copy number) and examples first', () => {
+    expect(nameOf(landIx, 'g:b')).toBe('Zone b');
+    expect(nameOf(landIx, 'g:b#1')).toBe('Zone b');
+    expect(nameOf(landIx, 'x:e3')).toBe('Place e3');
+    expect(tipText(landIx, 'land', 'g:c')).toBe('Zone c');
+    expect(isLandSet('land')).toBe(true);
+    expect(isLandSet('tel')).toBe(false);
+  });
+
+  it('hides the area filter', () => {
+    expect(areaFilterShown(landIx, 'land')).toBe(false);
+    expect(scopeCodes(landIx, settingsOf({ set: 'land', scope: 'BRE' }))).toBeNull();
+  });
+});

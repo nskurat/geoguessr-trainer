@@ -98,7 +98,7 @@ export interface Geometry {
   regionCentres: Record<string, MapPoint>;
   /** Department label anchors, with the country's nudges. */
   departmentLabels: { code: string; x: number; y: number }[];
-  /** Map position of every city, river town and name town, by id. */
+  /** Map position of every city, river town and name town (and landscape example, `x:<id>`), by id. */
   pos: Record<string, Point>;
   rivers: RiverShape[];
   zoneLabels: { zone: string; x: number; y: number }[];
@@ -123,6 +123,7 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       );
   const pos: Record<string, Point> = {};
   for (const p of [...ix.cities, ...ix.riverTowns, ...ix.nameTowns]) pos[p.id] = projection.project(p.lat, p.lon);
+  for (const e of ix.landExamples) pos['x:' + e.id] = projection.project(e.lat, e.lon);
 
   const rivers = ix.rivers.map((r): RiverShape => {
     const pts = r.course.map(([lat, lon]) => projection.project(lat, lon));

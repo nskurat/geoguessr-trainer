@@ -14,6 +14,7 @@ import type { Geometry, MapPoint } from '../services/trainer/geometry';
 import {
   codesShown,
   isDistanceQuestion,
+  isLandSet,
   isZoneSet,
   missed,
   nameOf,
@@ -26,6 +27,7 @@ import {
   zoneOfQuestion,
   type NameStyle,
 } from '../services/trainer/items';
+import { exampleIdOf, zoneIdOf } from '../services/trainer/landscape';
 import { choicesFor, rightChoice } from '../services/trainer/practice';
 import { cloneRound, newPracticeRound, type PracticeRound } from '../services/trainer/round';
 import type { Outcome } from '../types/trainer';
@@ -131,15 +133,73 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     return r;
   };
 
+  /** A find-the-zone answer (landscape set): right on try `o + 1`, or missed (3). */
+  const landDone = (r0: PracticeRound, o: Outcome): PracticeRound => {
+    const r = cloneRound(r0);
+    finishItem(r, o);
+    r.waiting = true;
+    r.outcome = o;
+    const verdict = o === 0 ? t('fb.correct') : o < 3 ? t('fb.tryN', { n: o + 1 }) + '.' : t('fb.missed');
+    // The zone is the question's target and now shows on the map: the verdict is enough.
+    r.feedback = { text: verdict, tone: o === 0 ? 'ok' : o < 3 ? 'mid' : 'no' };
+    r.pending = o === 0 ? { action: 'next', ms: 1400 } : null;
+    return r;
+  };
+
+  /** "Place: why it is this zone" for a landscape example, after the answer. */
+  const placeNote = (u: string): string => {
+    const e = ix.landExampleById[exampleIdOf(u) ?? ''];
+    return e ? ' ' + t('fb.landPlace', { place: e.name, why: e.why }) : '';
+  };
+  /** A verdict followed by a place note ends its sentence first ("Right, on try 2. Lima: …"). */
+  const withNote = (verdict: string, u: string): string => {
+    const note = placeNote(u);
+    return note && !/[.!?]$/.test(verdict) ? verdict + '.' + note : verdict + note;
+  };
+
   /**
    * A tap on the map in practice: `unit` is the item under it for the current set (or null),
-   * `pt` the map point (for distance questions).
+   * `pt` the map point (for distance questions). `neutral`: a landscape tap too near a border
+   * or outside every zone, which counts as nothing.
    */
-  const click = (unit: string | null, pt: MapPoint) => {
+  const click = (unit: string | null, pt: MapPoint, neutral = false) => {
     const r0 = round;
     if (!geometry || !r0 || !r0.current) return;
     const current = r0.current;
     const { set, kind } = settings;
+
+    if (isLandSet(set)) {
+      if (kind !== 'find') return;
+      if (r0.waiting) {
+        setRound(advance(r0));
+        return;
+      }
+      if (neutral || !unit) {
+        if (!neutral) return;
+        const r = cloneRound(r0);
+        r.feedback = { text: t('fb.landInside'), tone: 'mid' };
+        setRound(r);
+        return;
+      }
+      const tapped = zoneIdOf(unit);
+      if (!tapped) return;
+      if (tapped === zoneIdOf(current)) {
+        setRound(landDone(r0, r0.tries as Outcome));
+        return;
+      }
+      const r = cloneRound(r0);
+      r.tries++;
+      flashUnit('g:' + tapped, r);
+      if (r.tries >= 3) {
+        r.feedback = { text: t('fb.notThere'), tone: 'no' };
+        r.pending = { action: 'reveal', ms: 660 };
+        setRound(r);
+        return;
+      }
+      r.feedback = { text: t('fb.landWrong', { zone: nameOf(ix, 'g:' + tapped) }), tone: 'no' };
+      setRound(r);
+      return;
+    }
 
     if (isZoneSet(set)) {
       if (kind === 'name') return;
@@ -236,11 +296,13 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       const o = r.tries as Outcome;
       finishItem(r, o);
       r.waiting = true;
+      r.outcome = o;
       r.feedback = {
-        text: o === 0 ? t('fb.correct') : t('fb.rightOnTry', { n: o + 1 }),
+        text: withNote(o === 0 ? t('fb.correct') : t('fb.rightOnTry', { n: o + 1 }), r0.current),
         tone: o === 0 ? 'ok' : 'mid',
       };
-      r.pending = { action: 'next', ms: o === 0 ? 500 : 900 };
+      // A landscape place's note stays until Next (`needsNextButton`).
+      r.pending = isLandSet(settings.set) ? null : { action: 'next', ms: o === 0 ? 500 : 900 };
       setRound(r);
       return;
     }
@@ -249,7 +311,8 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     if (r.tries >= 2) {
       finishItem(r, 3);
       r.waiting = true;
-      r.feedback = { text: t('fb.itWas', { name: nameOf(ix, right, how) }), tone: 'no' };
+      r.outcome = 3;
+      r.feedback = { text: withNote(t('fb.itWas', { name: nameOf(ix, right, how) }), r0.current), tone: 'no' };
       setRound(r);
       return;
     }
@@ -259,7 +322,9 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
 
   const onPending = useEffectEvent((action: 'next' | 'reveal') => {
     if (!round) return;
-    setRound(action === 'next' ? advance(round) : zoneDone(round, 3));
+    setRound(
+      action === 'next' ? advance(round) : isLandSet(settings.set) ? landDone(round, 3) : zoneDone(round, 3),
+    );
   });
   const pending = round?.pending;
   useEffect(() => {

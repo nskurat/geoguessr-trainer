@@ -47,6 +47,7 @@ const KINDS: Record<StudySet, string[]> = {
   riv: ['find', 'name', 'town'],
   tel: ['find', 'name'],
   nom: ['find', 'name', 'town'],
+  land: ['find', 'name'],
 };
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',

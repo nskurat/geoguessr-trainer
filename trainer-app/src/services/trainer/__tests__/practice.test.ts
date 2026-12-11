@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { choicesFor, needsNextButton, rightChoice } from '../practice';
 import { newPracticeRound } from '../round';
-import { fr, settingsOf } from './fixtures';
+import { fr, landIx, settingsOf } from './fixtures';
 
 const placed = new Set(fr.departments.map((d) => d.code));
 const rng = () => 0.42;
@@ -27,5 +27,17 @@ describe('practice helpers', () => {
     expect(needsNextButton(settingsOf({ set: 'tel', kind: 'find' }), r)).toBe(true);
     expect(needsNextButton(settingsOf({ set: 'city', kind: 'find' }), { ...r, waiting: false })).toBe(false);
   });
-});
 
+  it('answers land examples with their zone and offers the three zones', () => {
+    const name = settingsOf({ set: 'land', kind: 'name' });
+    expect(rightChoice(landIx, name, 'x:e2')).toBe('g:b');
+    expect(choicesFor(landIx, name, 'x:e2', [], new Set(), rng)).toEqual(['g:a', 'g:b', 'g:c']);
+  });
+
+  it('needs Next once a find-the-zone question is answered', () => {
+    const r = { ...newPracticeRound(1, ['g:a#0'], rng), waiting: true };
+    expect(needsNextButton(settingsOf({ set: 'land', kind: 'find' }), r)).toBe(true);
+    // The place and why it is in its zone stay until Next.
+    expect(needsNextButton(settingsOf({ set: 'land', kind: 'name' }), r)).toBe(true);
+  });
+});

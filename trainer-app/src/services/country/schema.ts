@@ -56,7 +56,7 @@ export const PhoneDataSchema = z.object({
   localPrefixJoin: z.string().optional(),
 });
 
-const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom']);
+const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'land']);
 const PluralFormsSchema = z
   .object({ zero: nonEmpty, one: nonEmpty, two: nonEmpty, few: nonEmpty, many: nonEmpty })
   .partial()
@@ -69,6 +69,9 @@ const DataTextSchema = z.object({
     .record(z.string(), z.object({ label: nonEmpty.optional(), where: z.string(), origin: z.string() }))
     .optional(),
   rivers: z.record(z.string(), z.object({ flowsInto: nonEmpty })).optional(),
+  landZones: z.record(z.string(), z.object({ name: nonEmpty, cues: nonEmpty, exceptions: nonEmpty })).optional(),
+  landExamples: z.record(z.string(), z.object({ why: nonEmpty })).optional(),
+  landImages: z.record(z.string(), z.object({ alt: nonEmpty })).optional(),
 });
 
 /** A country's interface text in one language. */
@@ -198,6 +201,118 @@ function reliefErrors(country: Country): string[] {
   return boundsCover(relief.bounds, points) ? [] : ['relief.bounds do not cover the map (rebuild: npm run build:relief)'];
 }
 
+const landId = z.string().regex(/^[a-z][a-z0-9-]*$/);
+const EvidenceSchema = z.object({
+  url: z.string().regex(/^https:\/\/\S+$/, 'must be an https URL'),
+  checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be an ISO date'),
+  note: nonEmpty.optional(),
+});
+const RingSchema = z
+  .array(LatLonSchema)
+  .min(4)
+  .refine((r) => r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1], 'ring is not closed');
+
+export const LandZoneSchema = z.object({
+  id: landId,
+  name: nonEmpty,
+  cues: nonEmpty,
+  exceptions: nonEmpty,
+  hue,
+  pattern: z.enum(['dots', 'peaks', 'hatch']),
+  polygons: z.array(z.array(RingSchema).min(1)).min(1),
+  labelAt: LatLonSchema,
+  image: nonEmpty,
+  confidence: z.enum(['high', 'medium', 'low']),
+  evidence: z.array(EvidenceSchema).min(2),
+});
+
+export const LandExampleSchema = z.object({
+  id: landId,
+  name: nonEmpty,
+  lat,
+  lon,
+  zone: nonEmpty,
+  why: nonEmpty,
+  evidence: z.array(EvidenceSchema).min(2),
+});
+
+export const LandImageSchema = z.object({
+  id: nonEmpty,
+  href: nonEmpty,
+  source: nonEmpty,
+  author: nonEmpty,
+  licence: z.literal('MIT'),
+  changes: nonEmpty,
+  alt: nonEmpty,
+});
+
+export const LandscapeSchema = z.object({
+  zones: z.array(LandZoneSchema).min(1),
+  examples: z.array(LandExampleSchema),
+  images: z.array(LandImageSchema),
+});
+
+/** Even-odd point-in-polygon over every ring of every polygon (holes subtract); rings are [lat, lon]. */
+function insideZone(polygons: [number, number][][][], pLat: number, pLon: number): boolean {
+  let inside = false;
+  for (const polygon of polygons)
+    for (const ring of polygon)
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [aLat, aLon] = ring[i];
+        const [bLat, bLon] = ring[j];
+        if (aLat > pLat !== bLat > pLat && pLon < ((bLon - aLon) * (pLat - aLat)) / (bLat - aLat) + aLon)
+          inside = !inside;
+      }
+  return inside;
+}
+
+/** Landscape checks beyond the schema: references, geometry and copy for the `land` set. */
+function landscapeErrors(country: Country): string[] {
+  const errors: string[] = [];
+  const land = country.landscape;
+  const offered = country.sets.includes('land');
+  if (offered && !land) errors.push('set land is offered but the country has no landscape');
+  if (!offered && land) errors.push('landscape is set but sets does not include land');
+  if (!land) return errors;
+  const parsed = LandscapeSchema.safeParse(land);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) errors.push(`landscape.${issue.path.join('.')}: ${issue.message}`);
+    return errors;
+  }
+  for (const d of duplicates(land.zones, (z) => z.id)) errors.push(`duplicate landscape zone id "${d}"`);
+  for (const d of duplicates(land.examples, (e) => e.id)) errors.push(`duplicate landscape example id "${d}"`);
+  for (const d of duplicates(land.images, (i) => i.id)) errors.push(`duplicate landscape image id "${d}"`);
+  const images = new Set(land.images.map((i) => i.id));
+  const zoneIds = new Set(land.zones.map((z) => z.id));
+  for (const z of land.zones) {
+    if (!images.has(z.image)) errors.push(`landscape zone ${z.id} has unknown image ${z.image}`);
+    if (!insideZone(z.polygons, z.labelAt[0], z.labelAt[1])) errors.push(`landscape zone ${z.id}: labelAt is outside its zone`);
+  }
+  for (const e of land.examples) {
+    if (!zoneIds.has(e.zone)) {
+      errors.push(`landscape example ${e.id} has unknown zone ${e.zone}`);
+      continue;
+    }
+    const inZones = land.zones.filter((z) => insideZone(z.polygons, e.lat, e.lon)).map((z) => z.id);
+    if (!inZones.includes(e.zone)) errors.push(`landscape example ${e.id} is outside its zone ${e.zone}`);
+    else if (inZones.length > 1) errors.push(`landscape example ${e.id} is in several zones: ${inZones.join(', ')}`);
+  }
+  for (const lang of LANGS) {
+    const copy = country.copy[lang];
+    // setLabels.land and tips.land are checked with every offered set.
+    if (lang === SOURCE_LANG) continue;
+    const data = copy.data ?? {};
+    for (const z of land.zones)
+      if (!data.landZones?.[z.id]) errors.push(`landscape zone ${z.id} has no ${lang} text in copy.${lang}.data.landZones`);
+    for (const e of land.examples)
+      if (!data.landExamples?.[e.id])
+        errors.push(`landscape example ${e.id} has no ${lang} text in copy.${lang}.data.landExamples`);
+    for (const i of land.images)
+      if (!data.landImages?.[i.id]) errors.push(`landscape image ${i.id} has no ${lang} text in copy.${lang}.data.landImages`);
+  }
+  return errors;
+}
+
 export interface ValidationResult {
   errors: string[];
   warnings: string[];
@@ -272,6 +387,7 @@ export function validateCountry(country: Country): ValidationResult {
   if (errors.length) return { errors, warnings };
 
   errors.push(...reliefErrors(country));
+  errors.push(...landscapeErrors(country));
 
   // Unique ids / codes / keys.
   const unique = (label: string, list: string[]) => {
@@ -408,6 +524,7 @@ export function validateCountry(country: Country): ValidationResult {
     riv: country.rivers.rivers.length,
     tel: country.phone.zones.length,
     nom: country.namePatterns.length,
+    land: country.landscape?.zones.length ?? 0,
   };
   for (const set of country.sets) {
     for (const lang of LANGS) {

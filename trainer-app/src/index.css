@@ -601,6 +601,52 @@ h1 .country {
 #map[data-relief] {
   --land: light-dark(#e6e9f0, #3a4766);
 }
+/* Landscape zones (MapView LandLayer): a soft overlay with a pattern, never hit-tested (the
+   departments below answer taps; the zone is found from the tap's coordinates). */
+#lnd {
+  pointer-events: none;
+}
+.lz {
+  stroke: var(--ink);
+  stroke-width: calc(1px / var(--z, 1));
+  stroke-opacity: 0.35;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.lz.sel {
+  stroke-opacity: 0.9;
+  stroke-width: 2px;
+}
+#map[data-set="land"] .dep {
+  stroke-opacity: 0.45;
+}
+/* The landscape card (panel): legend chips, drawing, legend row. */
+.lzchip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lzchip .sw {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.lzimg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.lzlegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
 .tip {
   position: absolute;
   pointer-events: none;

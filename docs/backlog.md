@@ -6,8 +6,11 @@ out of scope you notice as a short entry: what, where, why.
 ## Multi-country follow-ups
 
 - Landscape roadmap: [landscape spike §8](spikes/landscape/README.md) (phases 2–5). Phase 1, relief, is done
-  (#42). Next, ready to plan with the `implementation-spec` skill: the Peru costa / sierra / selva `land` set
-  pilot per the [visual meta spec](specs/visual-meta.md) (approved 2026-11-28). Then a forest and
+  (#42); phase 2, the Peru costa / sierra / selva `land` set, is built ([plan](specs/land-plan.md)). Open
+  from it: the owner's evaluation (visual-meta step 5: examples, drawings, UX on a real phone), then
+  Guatemala's landscape groups as the second country, the point at which to generalize the data into
+  visual-meta's `VisualLayer` (plan P10). The drawings are under Vite's 4 KB inline limit, so they ship
+  inside the Peru chunk rather than as separate files (plan P11 assumed separate fetches). Then a forest and
   green-vs-dry colour layer, which needs a spike first (tree cover, NDVI or aridity sources, licence check,
   myth checks, Landscape button menu; owner decision D2). Then a sourced "Landscape:" card line, and a
   terrain → place question kind.
