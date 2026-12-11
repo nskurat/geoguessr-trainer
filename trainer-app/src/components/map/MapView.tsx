@@ -9,15 +9,43 @@ import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/l
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
-import { OUTCOME_COLORS, departmentStyle, landExampleShown, landZoneStyle, layersShown, riverStyle } from '../../services/trainer/mapStyle';
+import {
+  OUTCOME_COLORS,
+  anchorShown,
+  departmentStyle,
+  landExampleShown,
+  landZoneStyle,
+  layersShown,
+  riverStyle,
+} from '../../services/trainer/mapStyle';
 import { useLanguage } from '../../state/LanguageContext';
 import type { LandZone, Relief } from '../../types/geo';
 
-/** The tooltip: text and position inside the map box. */
+/** A visual cue in the rich tooltip (mouse only, visual cues set). */
+export interface TipCue {
+  id: string;
+  name: string;
+  /** Typical here, or seen here too. */
+  typical: boolean;
+  /** Thumbnail URL; absent when the cue has no photo. */
+  thumb?: string;
+  /** Larger photo URL, shown for the first cue. */
+  photo?: string;
+  alt: string;
+  /** The cue selected in the panel, listed first. */
+  selected: boolean;
+}
+
+/** The tooltip: text and position inside the map box; with `cues`, a rich tip under a title. */
 export interface Tip {
   text: string;
   left: number;
   top: number;
+  cues?: TipCue[];
+  /** Cues not listed in a rich tip. */
+  more?: number;
+  /** `left`/`top` are the tip's top-left corner (`placeTip`), not the pointer. */
+  placed?: boolean;
 }
 
 /** Where the pointer is, in screen pixels. */
@@ -141,6 +169,8 @@ export function MapView(props: Props) {
   };
 
   const layers = layersShown(state);
+  /** The anchor of the cue shown: in Learn the selected cue, in Practice the answered one. */
+  const anchor = anchorShown(state);
   const flashPaths = useMemo(() => {
     if (!flash || flash.startsWith('g:') || ix.cityById[flash] || ix.riverById[flash]) return new Set<string>();
     return new Set(wholeGroups && ix.regionByKey[flash] ? ix.regionByKey[flash].codes : [flash]);
@@ -328,6 +358,15 @@ export function MapView(props: Props) {
         onPointerCancel={up}
         onPointerLeave={props.onLeave}
       >
+        <defs>
+          {/* Departments where a visual cue is seen "too" (mapStyle ALSO_HATCH); sized to the zoom. */}
+          {(['alsoHatch', 'alsoHatchMuted'] as const).map((id) => (
+            <pattern key={id} id={id} patternUnits="userSpaceOnUse" width={6 / z} height={6 / z} patternTransform="rotate(45)">
+              <rect width={6 / z} height={6 / z} style={{ fill: 'var(--land)' }} />
+              <rect width={2.2 / z} height={6 / z} style={{ fill: id === 'alsoHatch' ? 'var(--hl)' : 'var(--mute)' }} />
+            </pattern>
+          ))}
+        </defs>
         <g id="land" ref={landRef}>
           {groups.map((g, i) => (
             <g
@@ -530,6 +569,22 @@ export function MapView(props: Props) {
             </>
           )}
         </g>
+        {/* Visual cues: the place a very local cue is around, as a ring with its name. */}
+        <g id="anc" className="lab cty" fontSize={12 / z} strokeWidth={3 / z} style={hidden(layers.anchors)}>
+          {geometry && anchor && (
+            <AnchorMark at={geometry.projection.project(anchor.lat, anchor.lon)} name={anchor.name} z={z} />
+          )}
+          {/* "Map → photo": a ring around the asked province, which may be a few pixels wide. */}
+          {geometry && set === 'vis' && settings.kind === 'name' && round?.focus && geometry.boxes[round.focus] && (
+            <circle
+              className="ring focus"
+              cx={geometry.boxes[round.focus].cx}
+              cy={geometry.boxes[round.focus].cy}
+              r={Math.max(14 / z, Math.hypot(geometry.boxes[round.focus].w, geometry.boxes[round.focus].h) / 2 + 6 / z)}
+              strokeWidth={2.5 / z}
+            />
+          )}
+        </g>
         <g id="fx">
           {geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}
         </g>
@@ -537,8 +592,13 @@ export function MapView(props: Props) {
       <div className="msg" id="msg" style={hidden(!geometry)}>
         {props.failed ? t('app.startFailed') : t('app.loadingMap')}
       </div>
-      <div className="tip" id="tip" style={tip ? { display: 'block', left: tip.left + 'px', top: tip.top + 'px' } : { display: 'none' }}>
-        {tip?.text}
+      <div
+        className={['tip', tip?.cues && 'rich', tip?.placed && 'placed'].filter(Boolean).join(' ')}
+        id="tip"
+        aria-hidden={tip?.cues ? true : undefined}
+        style={tip ? { display: 'block', left: tip.left + 'px', top: tip.top + 'px' } : { display: 'none' }}
+      >
+        {tip?.cues ? <RichTip tip={tip} /> : tip?.text}
       </div>
       <div className="tools">
         <button id="zin" aria-label={t('map.zoomIn')} title={t('map.zoomIn')} onClick={() => zoomCentre(0.66)}>
@@ -719,6 +779,69 @@ function DistanceMark({ state, geometry }: { state: MapState; geometry: Geometry
           {target.name}
         </text>
       </g>
+    </>
+  );
+}
+
+/** A ring of constant screen size around a place, with its name. */
+function AnchorMark({ at, name, z }: { at: [number, number]; name: string; z: number }) {
+  const [x, y] = at;
+  return (
+    <g className="anchor">
+      <circle cx={x} cy={y} r={8 / z} className="ring-halo" strokeWidth={6 / z} />
+      <circle cx={x} cy={y} r={8 / z} className="ring" strokeWidth={2.5 / z} />
+      <text x={x} y={y} dx={12 / z} dy={4 / z}>
+        {name}
+      </text>
+    </g>
+  );
+}
+
+/** The rich tip: the province, then its cues with thumbnails. */
+function RichTip({ tip }: { tip: Tip }) {
+  return (
+    <>
+      <b className="tip-title">{tip.text}</b>
+      {tip.cues!.length === 0 ? (
+        <span className="tip-none">{t('info.noCues')}</span>
+      ) : (
+        tip.cues!.map((c, i) => (
+          <span key={c.id} className={['tip-cue', c.selected && 'sel', i === 0 && c.photo && 'hero'].filter(Boolean).join(' ')}>
+            {i === 0 && c.photo ? (
+              <img
+                src={c.photo}
+                alt=""
+                width={280}
+                height={186}
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.style.visibility = 'hidden';
+                }}
+              />
+            ) : c.thumb ? (
+              <img
+                src={c.thumb}
+                alt=""
+                width={56}
+                height={42}
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.style.visibility = 'hidden';
+                }}
+              />
+            ) : (
+              <i className="tip-noimg"></i>
+            )}
+            <span>
+              {c.name}
+              <small>{c.typical ? t('info.cueTypical') : t('info.cueAlso')}</small>
+            </span>
+          </span>
+        ))
+      )}
+      {!!tip.more && <span className="tip-more">{t('info.cueMore', { count: tip.more })}</span>}
     </>
   );
 }

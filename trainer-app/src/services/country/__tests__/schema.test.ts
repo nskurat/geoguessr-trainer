@@ -489,3 +489,45 @@ describe('validateCountry landscape', () => {
     expect(errorsOf((c) => delete c.copy.en.tips.land)).toContain('set land has no tip in copy.en.tips');
   });
 });
+
+describe('validateCountry: visual cues', () => {
+  const withCues = async () => {
+    const { indonesia } = await import('../../../data/indonesia');
+    return structuredClone(indonesia);
+  };
+
+  it('accepts Indonesia’s cues', async () => {
+    expect(validateCountry(await withCues()).errors).toEqual([]);
+  });
+
+  it('rejects unknown provinces, overlap of core and also, and missing translations', async () => {
+    const c = await withCues();
+    const cue = c.cues![0];
+    cue.core = [...cue.core, 'XX'];
+    cue.also = [...cue.also, cue.core[0]];
+    delete c.copy.be.data!.cues![cue.id];
+    const { errors } = validateCountry(c);
+    expect(errors).toContain(`cue ${cue.id} has unknown department XX`);
+    expect(errors).toContain(`cue ${cue.id} lists ${cue.core[0]} in both core and also`);
+    expect(errors).toContain(`cue ${cue.id} has no be text in copy.be.data.cues`);
+  });
+
+  it('requires at least one photo per cue', async () => {
+    const c = await withCues();
+    c.cues![2].photos = [];
+    expect(validateCountry(c).errors.some((e) => e.startsWith('cues[2].photos'))).toBe(true);
+  });
+
+  it('rejects photo licences outside the policy and CC licences without a link', async () => {
+    const c = await withCues();
+    c.cues![0].photos = [
+      { file: 'A.jpg', author: 'X', licence: 'CC BY-NC 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-nc/4.0' },
+      { file: 'B.jpg', author: 'X', licence: 'CC BY 4.0' },
+    ];
+    c.cues![1].photos = [{ file: 'File:C.jpg', author: 'X', licence: 'CC0' }];
+    const { errors } = validateCountry(c);
+    expect(errors.some((e) => e.startsWith('cues[0].photos.0.licence'))).toBe(true);
+    expect(errors.some((e) => e.includes('a CC BY licence needs licenceUrl'))).toBe(true);
+    expect(errors.some((e) => e.startsWith('cues[1].photos.0.file'))).toBe(true);
+  });
+});

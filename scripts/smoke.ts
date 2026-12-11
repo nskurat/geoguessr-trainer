@@ -47,6 +47,7 @@ const KINDS: Record<StudySet, string[]> = {
   riv: ['find', 'name', 'town'],
   tel: ['find', 'name'],
   nom: ['find', 'name', 'town'],
+  vis: ['find', 'name'],
   land: ['find', 'name'],
 };
 const MIME: Record<string, string> = {
@@ -107,7 +108,11 @@ const SNAPSHOT_SCRIPT = `(() => {
   const visible = (e) => getComputedStyle(e).display !== 'none' && e.style.display !== 'none';
   const texts = (sel) => [...document.querySelectorAll(sel)].filter(visible).map((e) => e.textContent.trim());
   return {
-    prompt: document.querySelector('#prompt').textContent.replace(/\\s+/g, ' ').trim(),
+    prompt: ['#prompt', '#detail']
+      .map((sel) => document.querySelector(sel)?.textContent ?? '')
+      .join(' ')
+      .replace(/\\s+/g, ' ')
+      .trim(),
     labels: texts('#labD text, #labR text, #rvl text, #zl text, #lp text'),
     dots: [...document.querySelectorAll('#cty g, #tw g')].filter(visible).length,
   };

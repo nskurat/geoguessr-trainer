@@ -1,6 +1,7 @@
 import type {
   City,
   Country,
+  Cue,
   CountryCopy,
   Department,
   LandExample,
@@ -66,6 +67,9 @@ export interface CountryIndex {
   riverById: Record<string, River>;
   riverTowns: IndexedRiverTown[];
   riverTownById: Record<string, IndexedRiverTown>;
+  /** Visual cues, localized; empty without. */
+  cues: Cue[];
+  cueById: Record<string, Cue>;
   /** The `land` set's zones, example places and drawings; empty without `Country.landscape`. */
   landZones: LandZone[];
   landZoneById: Record<string, LandZone>;
@@ -88,6 +92,7 @@ export function localizeData(
   zones: PhoneZone[];
   namePatterns: NamePattern[];
   rivers: River[];
+  cues: Cue[];
   landZones: LandZone[];
   landExamples: LandExample[];
   landImages: LandImage[];
@@ -105,6 +110,12 @@ export function localizeData(
     rivers: country.rivers.rivers.map((r) => {
       const tr = text.rivers?.[r.id];
       return tr ? { ...r, flowsInto: tr.flowsInto } : r;
+    }),
+    cues: (country.cues ?? []).map((c) => {
+      const tr = text.cues?.[c.id];
+      if (!tr) return c;
+      const anchor = c.anchor && tr.anchor ? { ...c.anchor, name: tr.anchor } : c.anchor;
+      return { ...c, name: tr.name, look: tr.look, alt: tr.alt, ...(anchor ? { anchor } : {}) };
     }),
     landZones: (country.landscape?.zones ?? []).map((z) => {
       const tr = text.landZones?.[z.id];
@@ -126,7 +137,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers, landZones, landExamples, landImages } = localizeData(country, lang);
+  const { zones, namePatterns, rivers, cues, landZones, landExamples, landImages } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -193,6 +204,8 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     riverById: byKey(rivers, (r) => r.id),
     riverTowns,
     riverTownById,
+    cues,
+    cueById: byKey(cues, (c) => c.id),
     landZones,
     landZoneById: byKey(landZones, (z) => z.id),
     landExamples,

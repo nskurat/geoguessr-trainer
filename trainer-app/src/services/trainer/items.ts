@@ -6,6 +6,7 @@
  *   suc  successor key ("vn-dong-thap"); department codes for "old on new map" questions
  *   city "c<n>"                     riv  river "r<n>"; river towns "t<n>"
  *   nom  pattern "p<n>"; towns "n<n>"
+ *   vis  cue id ("java-tile-roofs")
  *   land zone "g:<zone>" (Learn, answer choices); find-the-zone question "g:<zone>#<n>" (n 0..2);
  *        example place "x:<example>"
  *   tel  "Z<zone>_<copy>" for find-the-zone questions (each zone asked 3 times),
@@ -13,7 +14,7 @@
  */
 import { t } from '../../i18n';
 import { en, type MessageKey } from '../../i18n/en';
-import type { NamePattern } from '../../types/geo';
+import type { Cue, NamePattern } from '../../types/geo';
 import type { QuestionKind, StudySet } from '../../types/trainer';
 import type { CountryIndex } from '../country/countryIndex';
 import { exampleIdOf, zoneIdOf } from './landscape';
@@ -43,8 +44,8 @@ export const oldOnNew = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) =>
 /** Whether the answers and highlights are groups of departments, not departments. */
 export const groupAnswers = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) => isGroupSet(s.set) && !oldOnNew(s);
 
-/** Phone zones and place-name patterns: questions are about areas made of departments. */
-export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom';
+/** Phone zones, place-name patterns and visual cues: questions are about areas made of departments. */
+export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom' || set === 'vis';
 
 /** The landscape-zone set: zones `g:<id>` and example places `x:<id>`. */
 export const isLandSet = (set: StudySet) => set === 'land';
@@ -82,6 +83,20 @@ export const shortPattern = (label: string) => label.split(' (')[0];
 export const patternsIn = (ix: CountryIndex, code: string): NamePattern[] =>
   ix.namePatterns.filter((p) => p.codes.includes(code));
 
+/** How a cue relates to a department: typical there, or seen there too. */
+export type CueRole = 'core' | 'also';
+
+/** The cues seen in a department, typical ones first, each in data order. */
+export function cuesIn(ix: CountryIndex, code: string): { cue: Cue; role: CueRole }[] {
+  const core = ix.cues.filter((c) => c.core.includes(code)).map((cue) => ({ cue, role: 'core' as const }));
+  const also = ix.cues.filter((c) => c.also.includes(code)).map((cue) => ({ cue, role: 'also' as const }));
+  return [...core, ...also];
+}
+
+/** Cues that are drilled: high confidence only; "Map → photo" also needs a photo. */
+export const drilledCues = (ix: CountryIndex, kind?: QuestionKind) =>
+  ix.cues.filter((c) => c.confidence === 'H' && (kind !== 'name' || c.photos.length > 0));
+
 /** The display name of any item id. */
 export function nameOf(ix: CountryIndex, u: string, how: NameStyle = ''): string {
   const landZone = zoneIdOf(u);
@@ -100,6 +115,7 @@ export function nameOf(ix: CountryIndex, u: string, how: NameStyle = ''): string
   if (ix.riverTownById[u]) return ix.riverTownById[u].name;
   if (ix.patternById[u]) return ix.patternById[u].label;
   if (ix.nameTownById[u]) return ix.nameTownById[u].name;
+  if (ix.cueById[u]) return ix.cueById[u].name;
   const questionZone = zoneOfQuestion(ix, u);
   if (questionZone) return t('name.zone', { zone: questionZone, name: ix.phoneZoneById[questionZone].name });
   const choiceZone = zoneOfChoice(ix, u);
@@ -117,6 +133,7 @@ export function zoneOf(ix: CountryIndex, u: string): string[] {
   if (zone) return ix.departmentsInZone[zone];
   if (ix.patternById[u]) return ix.patternById[u].codes;
   if (ix.nameTownById[u]) return ix.patternById[ix.nameTownById[u].pattern].codes;
+  if (ix.cueById[u]) return ix.cueById[u].core;
   return [];
 }
 
@@ -132,6 +149,10 @@ export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
   if (set === 'nom' && d) {
     const ps = patternsIn(ix, u);
     return d.name + (ps.length ? ': ' + ps.map((p) => shortPattern(p.label)).join(' / ') : '');
+  }
+  if (set === 'vis' && d) {
+    const cs = cuesIn(ix, u);
+    return d.name + (cs.length ? ': ' + cs.map((c) => c.cue.name).join(' / ') : '');
   }
   return nameOf(ix, u, 'full');
 }
@@ -181,6 +202,7 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
           .map((d) => d.code)
       : zoneQuestionCopies(ix).flatMap((i) => ix.phoneZones.map((z) => 'Z' + z.zone + '_' + i));
   }
+  if (set === 'vis') return (mode === 'learn' ? ix.cues : drilledCues(ix, kind)).map((c) => c.id);
   if (set === 'nom')
     return kind === 'town' && mode === 'practice' ? ix.nameTowns.map((t) => t.id) : ix.namePatterns.map((p) => p.id);
   if (set === 'riv') {

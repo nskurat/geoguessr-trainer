@@ -21,8 +21,49 @@ export function learnPattern(s: MapState) {
   return selected && ix.departmentByCode[selected] ? null : ix.namePatterns[0];
 }
 
+/** Fill of a department seen "too" for a cue: the SVG hatch (`MapView` defs); `muted` after an answer. */
+export const ALSO_HATCH = 'url(#alsoHatch)';
+export const ALSO_HATCH_MUTED = 'url(#alsoHatchMuted)';
+
+/** Learn-mode visual cue: the selected one, or the first if nothing is selected; null when a department is. */
+export function learnCue(s: MapState) {
+  const { ix, selected } = s;
+  if (selected && ix.cueById[selected]) return ix.cueById[selected];
+  return selected && ix.departmentByCode[selected] ? null : (ix.cues[0] ?? null);
+}
+
+/** The anchor place to draw: the Learn cue's, or the answered question's in "Photo → map". */
+export function anchorShown(s: MapState) {
+  const { ix, settings, round } = s;
+  if (settings.set !== 'vis') return null;
+  if (settings.mode === 'learn') return learnCue(s)?.anchor ?? null;
+  if (settings.kind === 'find' && round?.current && round.waiting) return ix.cueById[round.current]?.anchor ?? null;
+  return null;
+}
+
+function cueFill(s: MapState, code: string, learn: boolean): string {
+  const { ix, settings, round, selected } = s;
+  if (learn) {
+    const c = learnCue(s);
+    // A province is selected: tint it, in a colour that does not mean "typical".
+    if (!c) return code === selected ? mix('var(--blue)', 45) : 'var(--land)';
+    // An anchored cue is lighter, so the eye goes to the ring rather than the border.
+    if (c.core.includes(code)) return mix('var(--hl)', c.anchor ? 35 : 60);
+    return c.also.includes(code) ? ALSO_HATCH : 'var(--land)';
+  }
+  if (!round || !round.current) return 'var(--land)';
+  if (settings.kind === 'name') return code === round.focus ? 'var(--blue)' : 'var(--land)';
+  const c = ix.cueById[round.current];
+  if (round.waiting && c) {
+    if (c.core.includes(code)) return round.outcome === 0 ? mix('var(--ok)', 75) : mix('var(--red)', 60);
+    if (c.also.includes(code)) return ALSO_HATCH_MUTED;
+  }
+  return 'var(--land)';
+}
+
 function zoneFill(s: MapState, code: string, learn: boolean): string {
   const { ix, settings, round } = s;
+  if (settings.set === 'vis') return cueFill(s, code, learn);
   if (settings.set === 'tel' && learn) return hueFill(ix.phoneZoneById[ix.zoneOfDepartment[code]].hue);
   if (learn) {
     const p = learnPattern(s);
@@ -155,5 +196,6 @@ export function layersShown(s: MapState) {
     zones: set === 'tel' && learn,
     prefixes: set === 'tel' && learn,
     nameTowns: set === 'nom',
+    anchors: set === 'vis',
   };
 }

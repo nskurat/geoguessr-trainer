@@ -15,11 +15,12 @@ export interface MapState {
 
 /**
  * The item the learn panel shows: the one picked, else the river of the River filter, else
- * (place names) the first pattern.
+ * (place names) the first pattern, (visual cues) the first cue.
  */
 export function learnSelection(ix: CountryIndex, settings: Settings, selected: string | null): string | null {
   if (selected || settings.mode !== 'learn') return selected;
   if (settings.set === 'riv' && settings.river !== 'all') return settings.river;
   if (settings.set === 'nom') return ix.namePatterns[0]?.id ?? null;
+  if (settings.set === 'vis') return ix.cues[0]?.id ?? null;
   return null;
 }

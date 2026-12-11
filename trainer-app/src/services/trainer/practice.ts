@@ -1,7 +1,7 @@
 /* Pure parts of the practice flow. */
 import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
-import { pickChoices, pickPatternChoices } from '../practice/distractors';
+import { pickChoices, pickCueChoices, pickPatternChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
 import { isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
 import { exampleIdOf } from './landscape';
@@ -24,6 +24,8 @@ export function choicesFor(
   roundItems: string[],
   placed: ReadonlySet<string>,
   rng: Rng,
+  /** Visual cues: the department shown (`cueFocus`). */
+  focus?: string,
 ): string[] {
   const { set } = s;
   if (isLandSet(set)) return ix.landZones.map((z) => 'g:' + z.id);
@@ -41,6 +43,9 @@ export function choicesFor(
     });
   }
   if (set === 'nom') return pickPatternChoices(answer, ix.namePatterns, rng);
+  if (set === 'vis') {
+    return pickCueChoices(answer, focus ?? ix.cueById[answer].core[0], ix.cues.filter((c) => c.photos.length > 0), rng);
+  }
   const allItems =
     set === 'riv'
       ? ix.rivers.map((r) => r.id)
@@ -51,6 +56,12 @@ export function choicesFor(
           : ix.cities.map((c) => c.id);
   return pickChoices({ answer, roundItems, allItems, groupOf: (u) => regionOf(ix, u), rng });
 }
+
+/** "Map → photo": the department shown for a cue, one of its core ones at random. */
+export const cueFocus = (ix: CountryIndex, cue: string, rng: Rng) => {
+  const core = ix.cueById[cue].core;
+  return core[Math.floor(rng() * core.length)];
+};
 
 /** Answered and waiting for the user to press Next (rather than moving on by itself). */
 export const needsNextButton = (s: Settings, r: PracticeRound) =>

@@ -4,6 +4,7 @@ import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../
 import { zoneIdOf } from '../../services/trainer/landscape';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
+import { CueCard, CueList, CuesHere } from './Cues';
 import type { PanelProps } from './types';
 
 /** "Region <b>Bretagne</b>" in a card; nothing when the country has no regions. */
@@ -59,6 +60,10 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         )}
       </>,
     );
+  }
+  if (settings.set === 'vis') {
+    if (d) return <CuesHere ix={ix} code={d.code} onSelect={onSelect} />;
+    if (ix.cueById[u]) return <CueCard ix={ix} cue={ix.cueById[u]} onSelect={onSelect} />;
   }
   if (settings.set === 'nom' && d) {
     const ps = patternsIn(ix, d.code);
@@ -194,30 +199,42 @@ function LandCard({ ix, zoneId }: { ix: PanelProps['ix']; zoneId: string }) {
   );
 }
 
-/** Learn-mode info: the zone legend (phone zones), pattern chips (place names), and the info card. */
-export function LearnInfo(p: PanelProps) {
+/** Learn mode, the side column: the list to pick from (zone legend, pattern or cue chips); nothing for map-only sets. */
+export function LearnList(p: PanelProps) {
   const { ix, settings, selected } = p;
-  if (settings.set === 'tel') {
+  if (settings.set === 'tel')
     return (
-      <>
-        {selected && ix.departmentByCode[selected] && <InfoCard {...p} />}
-        <div className="card info" style={CARD_STYLE}>
-          <div className="zleg">
-            {ix.phoneZones.map((z) => (
-              <div key={z.zone}>
-                <i style={{ background: hueFill(z.hue) }}></i>
-                <span>
-                  <b>{z.zone}</b>
-                  {` ${z.name}: ${z.description}`}
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className="hint">{ix.copy.phoneHint}</p>
+      <div className="card info" style={CARD_STYLE}>
+        <div className="zleg">
+          {ix.phoneZones.map((z) => (
+            <div key={z.zone}>
+              <i style={{ background: hueFill(z.hue) }}></i>
+              <span>
+                <b>{z.zone}</b>
+                {` ${z.name}: ${z.description}`}
+              </span>
+            </div>
+          ))}
         </div>
-      </>
+        <p className="hint">{ix.copy.phoneHint}</p>
+      </div>
     );
-  }
+  if (settings.set === 'nom')
+    return (
+      <div className="chips" style={{ marginTop: 12 }}>
+        {ix.namePatterns.map((pt) => (
+          <button
+            key={pt.id}
+            data-u={pt.id}
+            style={pt.id === selected ? { background: 'var(--ink)', color: 'var(--bg)' } : undefined}
+            onClick={() => p.onSelect(pt.id)}
+          >
+            {pt.label}
+          </button>
+        ))}
+      </div>
+    );
+  if (settings.set === 'vis') return <CueList ix={ix} selected={selected} onSelect={p.onSelect} />;
   if (settings.set === 'land') {
     const picked = selected ? zoneIdOf(selected) : undefined;
     return (
@@ -236,35 +253,20 @@ export function LearnInfo(p: PanelProps) {
             </button>
           ))}
         </div>
-        <p className="hint">{t('land.approx')}</p>
-        {picked && ix.landZoneById[picked] ? (
-          <LandCard key={picked} ix={ix} zoneId={picked} />
-        ) : (
-          <div className="card info" style={CARD_STYLE}>
-            <p>{t('land.pick')}</p>
-          </div>
-        )}
+        <p className="hint">{picked ? t('land.approx') : `${t('land.pick')} ${t('land.approx')}`}</p>
       </>
     );
   }
-  if (settings.set === 'nom') {
-    return (
-      <>
-        <div className="chips" style={{ marginTop: 12 }}>
-          {ix.namePatterns.map((pt) => (
-            <button
-              key={pt.id}
-              data-u={pt.id}
-              style={pt.id === selected ? { background: 'var(--ink)', color: 'var(--bg)' } : undefined}
-              onClick={() => p.onSelect(pt.id)}
-            >
-              {pt.label}
-            </button>
-          ))}
-        </div>
-        <InfoCard {...p} />
-      </>
-    );
+  return null;
+}
+
+/** Learn mode, below the map: the details of what was picked, with room for photos (docs/specs/learn-layout.md). */
+export function LearnDetail(p: PanelProps) {
+  // Nothing picked yet: no empty strip; the set's heading already says to hover or tap the map.
+  if (!p.selected || (p.settings.set === 'tel' && !p.ix.departmentByCode[p.selected])) return null;
+  if (p.settings.set === 'land') {
+    const zone = zoneIdOf(p.selected);
+    return zone && p.ix.landZoneById[zone] ? <LandCard key={zone} ix={p.ix} zoneId={zone} /> : null;
   }
   return <InfoCard {...p} />;
 }

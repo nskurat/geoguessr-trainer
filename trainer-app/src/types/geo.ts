@@ -122,6 +122,42 @@ export interface RiverData {
   towns: RiverTown[];
 }
 
+/** What a visual cue shows (`data/<country>/cues.json`, docs/specs/visual-cues.md). */
+export type CueCategory = 'landscape' | 'plants' | 'houses' | 'roofs';
+export const CUE_CATEGORIES: readonly CueCategory[] = ['landscape', 'plants', 'houses', 'roofs'];
+
+/** A photo on Wikimedia Commons, linked (never bundled) and credited beside the image. */
+export interface CuePhoto {
+  /** Commons file title, without "File:". */
+  file: string;
+  author: string;
+  /** Short licence name as on Commons: "CC BY-SA 4.0", "CC0", "Public domain", "Attribution". */
+  licence: string;
+  /** Absent for public domain. */
+  licenceUrl?: string;
+}
+
+/** A regional visual cue (a roof style, a crop, a landscape) and where it is seen. */
+export interface Cue {
+  /** Stable: progress is stored as `vis|<id>`. */
+  id: string;
+  category: CueCategory;
+  name: string;
+  /** What to look for, in one or two sentences. */
+  look: string;
+  /** A neutral description of the photos that never names the place. */
+  alt: string;
+  /** Departments where the cue is typical. */
+  core: string[];
+  /** Departments where it is seen too; disjoint from `core`. */
+  also: string[];
+  /** A very local cue: the place it is around, drawn as a ring. */
+  anchor?: { name: string; lat: number; lon: number };
+  /** H cues are drilled; M cues are Learn-only. */
+  confidence: 'H' | 'M';
+  photos: CuePhoto[];
+}
+
 /** SVG outlines of the departments, as published by the @svg-maps packages. */
 export interface MapOutline {
   viewBox: string;
@@ -158,6 +194,8 @@ export interface DataText {
   namePatterns?: Record<string, { label?: string; where: string; origin: string }>;
   /** By river id. */
   rivers?: Record<string, { flowsInto: string }>;
+  /** By cue id. `anchor` translates the anchor place's name where it has an exonym. */
+  cues?: Record<string, { name: string; look: string; alt: string; anchor?: string }>;
   /** By landscape zone id (`Landscape`). */
   landZones?: Record<string, { name: string; cues: string; exceptions: string }>;
   /** By landscape example id. */
@@ -321,6 +359,8 @@ export interface Country {
   phone: PhoneData;
   namePatterns: NamePattern[];
   rivers: RiverData;
+  /** Regional visual cues; a study set when `sets` includes `vis` (docs/specs/visual-cues.md). */
+  cues?: Cue[];
   /** The locator map beside the country picker. */
   locator?: Locator;
   /** The Learn map's relief layer; without it the Relief button is hidden. */

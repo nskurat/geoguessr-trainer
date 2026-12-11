@@ -299,7 +299,7 @@ label.l {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
   gap: 10px;
 }
 .home-card {
@@ -680,6 +680,29 @@ h1 .country {
 #prompt {
   grid-area: prompt;
 }
+/* Learn: the picked item's details right under the map, at its width; the side column spans both
+   rows (the flexible second row keeps a tall column from pushing the details down). */
+.app.learning {
+  grid-template-areas: "map prompt" "detail prompt";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+/* A little shorter than in Practice, so the details' heading shows above the fold. */
+.app.learning .mapbox {
+  height: clamp(360px, calc(100vh - 330px), 700px);
+}
+#detail {
+  grid-area: detail;
+  min-width: 0;
+}
+#detail > .card.info {
+  margin-top: 0 !important;
+}
+/* Text cards span the map's width: keep lines readable. */
+#detail .info > p,
+#detail .cue-text > p {
+  max-width: 62ch;
+}
 #more {
   grid-area: more;
   display: flex;
@@ -719,6 +742,9 @@ h1 .country {
 }
 .fb.mid {
   color: var(--or);
+}
+.fb.hint {
+  color: var(--blue);
 }
 .choices {
   display: grid;
@@ -883,9 +909,12 @@ kbd {
     grid-template-rows: auto;
     grid-template-areas: "prompt" "map" "more";
   }
-  /* Learning is about the map: show it first, the info card below. */
+  /* Learning is about the map: show it first, then what was picked, then the list and tips. */
   .app.learning {
-    grid-template-areas: "map" "prompt" "more";
+    grid-template-areas: "map" "detail" "prompt";
+  }
+  .app.learning .mapbox {
+    height: 64vh;
   }
   .mapbox {
     height: 64vh;
@@ -1001,5 +1030,378 @@ kbd {
   .locator,
   .guide {
     display: none;
+  }
+}
+
+/* Visual cues (docs/specs/visual-cues.md): linked photos, the cue list and card, tiles, the rich tip. */
+.cue-list .k {
+  margin: 12px 0 0;
+}
+.cue-list .chips {
+  margin-top: 4px;
+}
+.chips button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.cue-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--off);
+  font: inherit;
+  color: var(--mute);
+}
+button.cue-photo {
+  cursor: zoom-in;
+}
+.cue-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cue-photo.is-loading img {
+  opacity: 0;
+}
+.cue-photo .ph-msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--mute);
+}
+.cue-photo .ph-msg > span {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.cue-photo .ph-msg small {
+  display: block;
+}
+.cue-photo .ph-retry {
+  font: 600 12px Archivo, "Golos Text", sans-serif;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 32px;
+}
+.cue-fig.second .cue-photo {
+  width: 62%;
+}
+.credit {
+  font-size: 12px;
+  color: var(--mute);
+  margin: 4px 0 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.info p.credit {
+  font-size: 12px;
+}
+.credit a {
+  color: inherit;
+}
+/* Below the map there is room for the photo beside the text. */
+#detail .cue-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  #detail .cue-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cue-text > .k:first-child {
+  margin-top: 0;
+}
+.cue-card .look {
+  margin-top: 10px;
+  color: var(--ink);
+}
+.cue-sub {
+  margin-top: 10px !important;
+  font-weight: 600;
+}
+.cue-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.cue-legend small {
+  flex-basis: 100%;
+  font-size: 12px;
+}
+.cue-legend .sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: -2px;
+  margin-right: 5px;
+  border: 1px solid var(--line);
+}
+.cue-legend .sw.core {
+  background: color-mix(in srgb, var(--hl) 60%, var(--land));
+}
+.cue-legend .sw.also {
+  background: repeating-linear-gradient(45deg, var(--hl) 0 2px, var(--land) 2px 6px);
+}
+.cue-legend .sw.anc {
+  border: 2.5px solid var(--hl);
+  border-radius: 50%;
+  background: none;
+}
+.cue-rows {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cue-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 14px Archivo, "Golos Text", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.cue-row small {
+  display: block;
+  color: var(--mute);
+  font-weight: 400;
+  font-size: 12px;
+}
+.cue-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 320px));
+  gap: 8px;
+  margin-top: 8px;
+}
+.cue-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .cue-tile:hover {
+    border-color: var(--hl);
+  }
+}
+.cue-tile small {
+  display: block;
+  color: var(--mute);
+  font-weight: 400;
+  font-size: 12px;
+}
+.cue-tile .cue-photo.thumb {
+  width: 100%;
+}
+.cue-photo.thumb {
+  flex: 0 0 auto;
+  width: 96px;
+  margin: 0;
+  border-radius: 7px;
+}
+.cue-photo.none {
+  display: inline-block;
+}
+.prompt-photo .cue-photo {
+  margin-top: 6px;
+}
+.prompt-photo + .fb,
+.look + .fb {
+  margin-top: 8px;
+}
+#prompt > .look {
+  color: var(--ink);
+  font-size: 15px;
+  margin: 8px 0 0;
+}
+.choices.tiles {
+  grid-template-columns: 1fr 1fr;
+}
+.tile {
+  position: relative;
+}
+.choices .tile .cue-photo {
+  padding: 0;
+  min-height: 0;
+  border: 1px solid var(--line);
+  background: var(--off);
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  cursor: pointer;
+}
+.tile.ok .cue-photo {
+  outline: 4px solid var(--ok);
+  outline-offset: -1px;
+}
+.tile.no .cue-photo {
+  outline: 4px solid var(--red);
+  outline-offset: -1px;
+  opacity: 0.75;
+}
+.tile-n {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+.tile-cap {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 3px;
+  line-height: 1.25;
+}
+.photo-dialog {
+  max-width: min(92vw, 980px);
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel, var(--bg));
+  color: var(--ink);
+}
+.photo-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+.photo-dialog .cue-photo.full {
+  width: min(88vw, 960px);
+  max-height: 78vh;
+  aspect-ratio: auto;
+  margin: 0;
+  background: #000;
+}
+.photo-dialog .cue-photo.full img {
+  max-height: 78vh;
+  object-fit: contain;
+}
+.photo-dialog .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+.tip.rich {
+  white-space: normal;
+  width: 300px;
+  padding: 10px;
+  transform: translate(-50%, calc(-100% - 16px));
+}
+/* Placed by placeTip (top-left corner given); sizes match the height estimate in Trainer. */
+.tip.placed {
+  transform: none;
+}
+.tip-cue.hero {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.tip-cue.hero img {
+  display: block;
+  width: 280px;
+  height: 186px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+.tip-title {
+  display: block;
+  margin-bottom: 4px;
+}
+.tip-cue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.tip-cue.sel {
+  box-shadow: inset 3px 0 0 var(--hl);
+  padding-left: 6px;
+}
+.tip-cue img,
+.tip-noimg {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--bg) 25%, transparent);
+}
+.tip-cue small,
+.tip-none,
+.tip-more {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.tip-more {
+  margin-top: 6px;
+}
+#anc .ring {
+  fill: none;
+  stroke: var(--hl);
+}
+#anc .ring.focus {
+  stroke: var(--blue);
+}
+#anc .ring-halo {
+  fill: none;
+  stroke: var(--bg);
+  opacity: 0.85;
+}
+@media (max-width: 600px) {
+  /* The prompt photo beside the question, so the prompt and the map fit one screen. */
+  .prompt-photo {
+    float: left;
+    width: 56%;
+    margin: 0 12px 4px 0;
+  }
+  .prompt-photo .credit {
+    font-size: 11px;
+  }
+  #prompt .fb {
+    clear: both;
   }
 }

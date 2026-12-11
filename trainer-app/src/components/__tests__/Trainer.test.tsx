@@ -37,7 +37,7 @@ describe('Trainer', () => {
     expect(visible(container.querySelectorAll('#labR text'))).toContain('Bretagne');
     const prompt = container.querySelector('#prompt')!.textContent!;
     expect(prompt).toContain('Regions');
-    expect(prompt).toContain('Nothing selected yet.');
+    expect(container.querySelector('#detail')!.textContent).toBe('');
     expect(document.title).toContain('France');
   });
 
@@ -75,11 +75,11 @@ describe('Trainer', () => {
     expect(screen.queryByRole('button', { name: 'Relief' })).toBeNull();
   });
 
-  it('selects from the info card chips', async () => {
+  it('selects from the chips in the side column and shows the card below the map', async () => {
     const { container } = await renderTrainer(poland, { set: 'nom' });
     const second = poland.namePatterns[1];
     fireEvent.click(screen.getByRole('button', { name: second.label }));
-    expect(container.querySelector('#prompt h3')!.textContent).toBe(second.label);
+    expect(container.querySelector('#detail h3')!.textContent).toBe(second.label);
   });
 
   it('plays a name-it round from the keyboard: two misses, then Next', async () => {

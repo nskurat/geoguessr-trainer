@@ -48,6 +48,21 @@ files**:
 
 Other OSM data (places, boundaries, land use) still needs the owner's approval.
 
+## Linked photos (visual cues)
+
+Decided in the session of 2026-12-09, when the owner asked for linked photos and said to go
+ahead without questions; recorded here for the owner's review (`docs/specs/visual-cues.md` §9).
+
+- Visual-cue photos are **linked** from Wikimedia Commons (`Special:FilePath`), never copied into the
+  repository or the build, and shown unmodified (only Commons' own thumbnail scaling).
+- Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY and **CC BY-SA** (any version). Share-
+  alike does not reach the repository because nothing is redistributed from it. Not allowed: NC, ND,
+  GFDL-only, no clear licence, Google imagery, guide images (Plonk It, GeoHints).
+- Credit beside every photo: author, licence (linked) and Wikimedia Commons (the file page, linked once
+  the answer is shown); a footer line in every language says photos come from Commons.
+- `cues.json` records the file title, author, licence and licence URL; `validate:data` checks them.
+- Photos load from Wikimedia only when shown, without a referrer: the only third-party requests the app makes.
+
 ## Approved exceptions
 
 - **CC BY-IGO 3.0** (Creative Commons Attribution 3.0 IGO, a CC BY port for intergovernmental
@@ -87,8 +102,8 @@ owner approval. Record the file page URL, author, licence and any changes you ma
 - Every source goes in the country's `RESEARCH.md` with its URL, licence and the date checked.
 - Every required credit goes in `copy.<lang>.ts` `credits` for each interface language, and
   existing credit lines are never removed while the asset is used (AGENTS.md "Constraints").
-- Images (when the trainer gets them, see `docs/specs/visual-meta.md`) carry `source`,
-  `author`, `licence`, `url` and `changes` in the data, checked by `npm run validate:data`;
-  the licence must be one of the allowed ones above.
+- Bundled images (none yet, see `docs/specs/visual-meta.md`) carry `source`, `author`, `licence`,
+  `url` and `changes` in the data, checked by `npm run validate:data`; the licence must be one of the
+  allowed ones above. Linked photos follow "Linked photos (visual cues)".
 - A new npm dependency: check its licence (`npm view <pkg> license`) before adding it.
 - Reviewers (`review-agent-pr`) check this policy for every new asset or data source.

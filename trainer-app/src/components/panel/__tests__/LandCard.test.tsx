@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, type Settings } from '../../../services/practice/sett
 import { buildGeometry } from '../../../services/trainer/geometry';
 import { fakeBoxes, landIx } from '../../../services/trainer/__tests__/fixtures';
 import { usePractice } from '../../../state/usePractice';
+import { LearnDetail } from '../InfoCard';
 import { LearnPrompt } from '../LearnPanel';
 import { PracticePrompt } from '../PracticePanel';
 import type { PanelProps } from '../types';
@@ -47,13 +48,14 @@ describe('Learn: landscape zones', () => {
     expect(p.onSelect).toHaveBeenCalledWith('g:c');
   });
 
-  it('asks to pick a zone when none is selected', () => {
+  it('asks to pick a zone when none is selected, and shows no card below the map', () => {
     const { container } = render(<LearnPrompt {...props({})} />);
     expect(container.textContent).toContain('Tap a zone on the map or in the legend.');
+    expect(render(<LearnDetail {...props({})} />).container.innerHTML).toBe('');
   });
 
   it('shows the cues, exceptions, credit and sources of the selected zone', () => {
-    const { container } = render(<LearnPrompt {...props({}, 'g:a')} />);
+    const { container } = render(<LearnDetail {...props({}, 'g:a')} />);
     const card = container.querySelector('.info')!.textContent!;
     expect(card).toContain('Zone a');
     expect(card).toContain('cues a');
@@ -64,7 +66,7 @@ describe('Learn: landscape zones', () => {
   });
 
   it('shows the alt text when the drawing fails to load', () => {
-    const { container } = render(<LearnPrompt {...props({}, 'g:a')} />);
+    const { container } = render(<LearnDetail {...props({}, 'g:a')} />);
     fireEvent.error(container.querySelector('img.lzimg')!);
     expect(container.querySelector('img.lzimg')).toBeNull();
     expect(container.textContent).toContain('Drawing not loaded: alt a');

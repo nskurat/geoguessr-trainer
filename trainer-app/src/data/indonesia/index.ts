@@ -1,6 +1,7 @@
-import type { City, Country, Department, PhoneData, Region, Relief } from '../../types/geo';
+import type { City, Country, Cue, Department, PhoneData, Region, Relief } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
+import cues from './cues.json';
 import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
 import departments from './departments.json';
@@ -16,12 +17,13 @@ import relief from './relief.json';
  * (CC BY-IGO 3.0), built by `npm run build:outline -- indonesia`. Town coordinates: GeoNames
  * (CC BY 4.0). The seven island groups are an Area filter only (§4). Area codes: seven zones by
  * the first digit after 0, the province's next digits as local prefixes (§5).
- * No rivers, name patterns, roads or plates (§3). `npm run validate:data` checks this data.
+ * Visual cues (`cues.json`, §13): roofs, houses, plants and landscape tied to provinces, with linked
+ * (never bundled) Wikimedia Commons photos. No rivers, name patterns, roads or plates (§3). `npm run validate:data` checks this data.
  */
 export const indonesia: Country = {
   id: 'indonesia',
   name: 'Indonesia',
-  sets: ['dep', 'city', 'tel'],
+  sets: ['dep', 'city', 'tel', 'vis'],
   departmentCodes: 'hidden',
   projectionRefLat: outline.refLat,
   outline: { viewBox: outline.viewBox, locations: outline.locations, affine: outline.affine },
@@ -33,6 +35,7 @@ export const indonesia: Country = {
   phone: phone as PhoneData,
   namePatterns: [],
   rivers: { rivers: [], towns: [] },
+  cues: cues as Cue[],
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
   copy: { en: copyEn, be: copyBe, ru: copyRu },

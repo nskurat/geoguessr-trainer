@@ -14,6 +14,14 @@ out of scope you notice as a short entry: what, where, why.
   green-vs-dry colour layer, which needs a spike first (tree cover, NDVI or aridity sources, licence check,
   myth checks, Landscape button menu; owner decision D2). Then a sourced "Landscape:" card line, and a
   terrain → place question kind.
+- Visual cues (`vis` set, [spec](specs/visual-cues.md)): built for Indonesia (15 cues, 17 linked Commons photos).
+  Owner to review: linked CC BY-SA photos, the neutral "also" tap, third-party image requests (spec §9).
+  Next countries (triage in spec §10, each after a brief passes the geoguessr-pro "visual cues test"):
+  Peru (with the zone pilot), Vietnam, Thailand, then a small Ecuador set; France roofs only if
+  shown needed; Guatemala, Germany, Poland get tips. Also: photo → island group as a keyboard and
+  screen-reader alternative; Skip for a photo that fails mid-question; a yearly recheck of every linked
+  file; a road-level photo of Bangka's white sand (the second photo shows only a pale bank) and a free photo of Gorontalo's round corn hills themselves (now: corn in Sigi, hills in Gorontalo); a second source for the
+  Java tile-roof "also" list and the Mamasa tongkonan.
 - Relief layer: built (map Relief button, Learn only, all five countries; owner approved
   2026-12-02; [spike](spikes/landscape/README.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-
@@ -136,6 +144,10 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   names are deliberately kept official today.
 
 ## Known issues and ideas
+
+- Smoke flake (2026-12-10): in a full run, "peru/be/phone: the guide link should sit under the title"
+  fails now and then and passes when Peru runs alone; the check likely measures the title before its
+  web font has loaded. Wait for `document.fonts.ready` in `scripts/smoke.ts` before the header check.
 
 - Bundle size after the React port: the main script is ≈ 90 KB gzip (main before: ≈ 18 KB),
   ≈ 220 KB raw of it React DOM; country data still loads lazily. Owner's call: switch to

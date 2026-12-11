@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ControlBar, type FilterKey } from '../components/ControlBar';
 import { Header } from '../components/Header';
-import { MapView, type ScreenPoint, type Tip } from '../components/map/MapView';
-import { LearnMore, LearnPrompt } from '../components/panel/LearnPanel';
+import { MapView, type ScreenPoint, type Tip, type TipCue } from '../components/map/MapView';
+import { LearnDetail } from '../components/panel/InfoCard';
+import { LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
 import { t } from '../i18n';
@@ -11,8 +12,10 @@ import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box, type Geometry } from '../services/trainer/geometry';
 import { resolveTouch } from '../services/trainer/hitArea';
-import { isLandSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cuesIn, isLandSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { landTap, zoneItem, zonesAt } from '../services/trainer/landscape';
+import { photoUrl } from '../services/trainer/photos';
+import { placeTip } from '../services/trainer/tipPlacement';
 import { cityStyle } from '../services/trainer/mapLabels';
 import { learnSelection, type MapState } from '../services/trainer/mapState';
 import { needsNextButton } from '../services/trainer/practice';
@@ -48,6 +51,21 @@ function keepQuizInView(): void {
   window.scrollTo({ top: window.scrollY + prompt.top - 8, behavior: reduce ? 'auto' : 'smooth' });
 }
 
+/**
+ * Learn: after a pick, bring the details below the map into view without losing the map: scroll so
+ * the map's top meets the screen's top (the whole map stays visible, the details' upper part shows
+ * under it), and only when the details' top is not already well in view (docs/specs/learn-layout.md).
+ */
+function revealDetail(): void {
+  const detail = document.querySelector('#detail');
+  const map = document.querySelector('#box');
+  if (!detail || !map) return;
+  const top = detail.getBoundingClientRect().top;
+  if (top >= 0 && top <= window.innerHeight - 200) return;
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: window.scrollY + map.getBoundingClientRect().top - 8, behavior: reduce ? 'auto' : 'smooth' });
+}
+
 /** Learn and practice for one country: the header's study sets, the control bar, the map and the panel. */
 export function Trainer({ ix: base, storage, prefs }: Props) {
   const { lang } = useLanguage();
@@ -80,6 +98,11 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   const { round } = practice;
 
   const [picked, setPicked] = useState<string | null>(null);
+  // A pick (from the panel or a tap on the map) asks for the details to be shown; done after the render.
+  const [revealAsked, setRevealAsked] = useState(0);
+  useEffect(() => {
+    if (revealAsked) revealDetail();
+  }, [revealAsked]);
   const selected = learnSelection(ix, settings, picked);
   const [hovered, setHovered] = useState<string | null>(null);
   /** The tooltip, in the language it was written in; `hideAfter` ms for taps. */
@@ -221,10 +244,41 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
 
   const tipAt = (u: string, p: ScreenPoint, hideAfter?: number) => {
     const r = boxRef.current!.getBoundingClientRect();
+    const top = p.clientY - r.top;
+    // Visual cues, pointing with a mouse: the province's cues with thumbnails (a finger would cover them).
+    if (settings.set === 'vis' && hideAfter === undefined && ix.departmentByCode[u]) {
+      const all = cuesIn(ix, u).map(
+        ({ cue, role }): TipCue => ({
+          id: cue.id,
+          name: cue.name,
+          typical: role === 'core',
+          thumb: cue.photos[0] && photoUrl(cue.photos[0].file, 'thumb'),
+          photo: cue.photos[0] && photoUrl(cue.photos[0].file, 'mid'),
+          alt: cue.alt,
+          selected: cue.id === selected,
+        }),
+      );
+      const cues = [...all.filter((c) => c.selected), ...all.filter((c) => !c.selected)].slice(0, 3);
+      // The first cue with a large photo, the rest as rows (sizes as in index.css, .tip.rich).
+      const height = cues.length
+        ? 40 + (cues[0].photo ? 196 : 0) + 40 + 52 * (cues.length - 1) + (all.length > 3 ? 22 : 0)
+        : 60;
+      const at = placeTip(p.clientX - r.left, top, { w: 300, h: height }, r.width, r.height);
+      setTip({
+        text: ix.departmentByCode[u].name,
+        cues,
+        more: all.length - cues.length,
+        placed: true,
+        left: at.left,
+        top: at.top,
+        lang,
+      });
+      return;
+    }
     setTip({
       text: tipText(ix, settings.set, u),
       left: Math.min(Math.max(p.clientX - r.left, 90), r.width - 90),
-      top: p.clientY - r.top,
+      top,
       lang,
       hideAfter,
     });
@@ -258,7 +312,10 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     const u = target.unit;
     if (settings.mode === 'learn') {
       setPicked(u && !ix.cityById[u] && settings.set === 'city' ? null : u || null);
-      if (u) tipAt(u, p, 2500);
+      if (u) {
+        tipAt(u, p, 2500);
+        setRevealAsked((n) => n + 1);
+      }
       return;
     }
     practice.click(u, toSvg(p), 'neutral' in target && target.neutral);
@@ -299,8 +356,12 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     touchOnly: touchOnly(),
     onSelect: (u) => {
       setPicked(u);
+      if (settings.mode === 'learn') setRevealAsked((n) => n + 1);
       if (ix.departmentByCode[u] && settings.set === 'dep' && geometry)
         mapView.show(fitDepartments(geometry.boxes, [u], full));
+      // A visual cue: frame where it is seen, so a local cue's ring is in view.
+      const cue = ix.cueById[u];
+      if (cue && geometry) mapView.show(fitDepartments(geometry.boxes, [...cue.core, ...cue.also], full));
     },
     onPractise: () => changed({ mode: 'practice' }, false),
     onResetProgress: () => {
@@ -365,10 +426,12 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
             <PracticePrompt {...panel} />
           ) : null}
         </div>
-        <div id="more">{geometry && (learn ? <LearnMore {...panel} /> : round && <PracticeMore {...panel} />)}</div>
+        {!learn && <div id="more">{geometry && round && <PracticeMore {...panel} />}</div>}
+        {learn && <div id="detail">{geometry && <LearnDetail {...panel} />}</div>}
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
       {country.relief && <p className="hint credits">{t('credits.relief')}</p>}
+      {country.sets.includes('vis') && <p className="hint credits">{t('credits.photos')}</p>}
     </>
   );
 }

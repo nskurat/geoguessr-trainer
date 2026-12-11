@@ -5,7 +5,8 @@ import type { MapPoint } from './geometry';
 
 export interface Feedback {
   text: string;
-  tone: 'ok' | 'mid' | 'no';
+  /** `hint`: neither right nor wrong (a visual cue seen there too). */
+  tone: 'ok' | 'mid' | 'no' | 'hint';
 }
 
 /** A practice round with the question on screen. */
@@ -25,6 +26,8 @@ export interface PracticeRound extends RoundState {
   /** Bumped per question, so stale timers do nothing. */
   seq: number;
   askBy: 'num' | 'name';
+  /** "Map → photo" (visual cues): the department shown in blue, one of the cue's core ones. */
+  focus: string | null;
   choices: string[] | null;
   outcome: Outcome;
   distanceKm: number;
@@ -47,6 +50,7 @@ export function newPracticeRound(id: number, items: string[], rng: Rng, ordered 
     feedback: null,
     seq: 0,
     askBy: 'name',
+    focus: null,
     choices: null,
     outcome: 0,
     distanceKm: 0,
