@@ -174,18 +174,28 @@ export function PhotoDialog({
   );
 }
 
-/** A cue's photos (one or two), each enlarging on click, with the credit under each. */
-export function CuePhotos({ cue, linkFile, size = 'card' }: { cue: Cue; linkFile: boolean; size?: PhotoSize }) {
+/** One or two linked photos, each enlarging on click, with the credit under each. */
+export function CuePhotos({
+  photos,
+  alt,
+  linkFile,
+  size = 'card',
+}: {
+  photos: Photo[];
+  alt: string;
+  linkFile: boolean;
+  size?: PhotoSize;
+}) {
   const [open, setOpen] = useState<Photo | null>(null);
   return (
     <>
-      {cue.photos.map((photo, i) => (
+      {photos.map((photo, i) => (
         <div key={photo.file} className={i ? 'cue-fig second' : 'cue-fig'}>
-          <CuePhoto photo={photo} alt={cue.alt} size={size} onClick={() => setOpen(photo)} />
+          <CuePhoto photo={photo} alt={alt} size={size} onClick={() => setOpen(photo)} />
           <PhotoCredit photo={photo} linkFile={linkFile} />
         </div>
       ))}
-      {open && <PhotoDialog photo={open} alt={cue.alt} linkFile={linkFile} onClose={() => setOpen(null)} />}
+      {open && <PhotoDialog photo={open} alt={alt} linkFile={linkFile} onClose={() => setOpen(null)} />}
     </>
   );
 }
@@ -253,7 +263,7 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
   return (
     <div className="card info cue-card" style={CARD_STYLE}>
       <div className="cue-media">
-        <CuePhotos cue={cue} linkFile />
+        <CuePhotos photos={cue.photos} alt={cue.alt} linkFile />
       </div>
       <div className="cue-text">
         <p className="k">{categoryLabel(cue.category)}</p>

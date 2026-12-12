@@ -1,10 +1,9 @@
-import { useState } from 'react';
 import { t, termFor } from '../../i18n';
 import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
 import { zoneIdOf } from '../../services/trainer/landscape';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
-import { CueCard, CueList, CuesHere } from './Cues';
+import { CueCard, CueList, CuePhotos, CuesHere } from './Cues';
 import type { PanelProps } from './types';
 
 /** "Region <b>Bretagne</b>" in a card; nothing when the country has no regions. */
@@ -154,32 +153,14 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
   return card(null);
 }
 
-/** A landscape zone's card: drawing (alt text when it fails to load), credit, cues, exceptions, sources. */
+/** A landscape zone's card: linked photos with credit, cues, exceptions, sources. */
 function LandCard({ ix, zoneId }: { ix: PanelProps['ix']; zoneId: string }) {
-  const [failed, setFailed] = useState<string | null>(null);
   const zone = ix.landZoneById[zoneId];
   if (!zone) return null;
-  const image = ix.landImageById[zone.image];
   return (
     <div className="card info" style={CARD_STYLE}>
       <h3>{zone.name}</h3>
-      {image &&
-        (failed === image.href ? (
-          <p className="hint">{`${t('land.imageFailed')} ${image.alt}`}</p>
-        ) : (
-          <>
-            <img
-              className="lzimg"
-              src={image.href}
-              alt={image.alt}
-              width={320}
-              height={180}
-              loading="lazy"
-              onError={() => setFailed(image.href)}
-            />
-            <p className="hint">{t('land.credit', { author: image.author, licence: image.licence })}</p>
-          </>
-        ))}
+      <CuePhotos photos={zone.photos} alt={zone.alt} linkFile />
       <p className="k">{t('land.cues')}</p>
       <p>{zone.cues}</p>
       <p className="k">{t('land.exceptions')}</p>

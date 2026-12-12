@@ -39,8 +39,6 @@ export const be: Messages = {
   'land.cues': 'Што відаць',
   'land.exceptions': 'Выключэнні',
   'land.sources': 'Крыніцы',
-  'land.credit': 'Малюнак: {author}, {licence} (уласная праца, схематычны).',
-  'land.imageFailed': 'Малюнак не загрузіўся:',
 
   // Control bar
   'bar.whatToStudy': 'Што вывучаць',

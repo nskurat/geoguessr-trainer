@@ -240,15 +240,14 @@ describe('indexCountry(france)', () => {
 });
 
 describe('indexCountry landscape', () => {
-  it('indexes zones, examples and images, and is empty without landscape', () => {
+  it('indexes zones and examples, and is empty without landscape', () => {
     expect(landIx.landZones.map((z) => z.id)).toEqual(['a', 'b', 'c']);
     expect(landIx.landZoneById.b.name).toBe('Zone b');
     expect(landIx.landExampleById.e2.zone).toBe('b');
-    expect(landIx.landImageById.ia.alt).toBe('alt a');
+    expect(landIx.landZoneById.a.photos).toHaveLength(2);
     const plain = indexCountry(france, 'en');
     expect(plain.landZones).toEqual([]);
     expect(plain.landExamples).toEqual([]);
     expect(plain.landZoneById).toEqual({});
-    expect(plain.landImageById).toEqual({});
   });
 });

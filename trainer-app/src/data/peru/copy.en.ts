@@ -5,13 +5,14 @@ export const copyEn: CountryCopy = {
   countryName: 'Peru',
   area: 'South America',
   subtitle:
-    'Regions, cities, landline area codes and river valleys: learn them, then drill until they stick.',
+    'Regions, cities, area codes, river valleys, landscape and visual cues: learn them, then drill until they stick.',
   setLabels: {
     dep: 'Regions',
     city: 'Cities',
     tel: 'Area codes',
     riv: 'River valleys',
     land: 'Landscape',
+    vis: 'Visual cues',
   },
   regionTerm: { one: 'Macro-region', many: 'Macro-regions' },
   departmentTerm: { one: 'Region', many: 'Regions' },
@@ -26,8 +27,10 @@ export const copyEn: CountryCopy = {
     riv: 'Peruvian town names rarely carry the river, but Andean and Amazon roads follow valleys: the Callejón de Huaylas is the Santa, the Sacred Valley is the Urubamba, the Carretera Central climbs the Rímac. Learn each valley’s towns from source to mouth, then use Place towns.',
     land:
       'Start in Learn with the relief on: the costa is the thin desert strip along the Pacific, the sierra the mountains, the selva everything green to the east. Then drill Which zone? on real towns. In GeoGuessr the zone is the first thing a Peruvian panorama tells you: desert sand, Andean fields, or forest and red soil.',
+    vis:
+      'Cues inside each zone that point to a part of Peru: dry forest and desert scrub on the north coast, the bare south, Arequipa’s volcanoes, green northern mountains with overhanging roofs, the flat puna, the Mantaro valley, cloud-forest roads and Tarapoto’s hills. Learn the three zones first, then pick a cue to see where it is typical (filled) and where it is seen too (hatched). Left out for lack of free photos: red brick and blue glass around Lake Titicaca, sugarcane around Chiclayo and Trujillo, olive groves in Tacna. For depth, see the Plonk It guide.',
   },
   credits:
     'Region outlines and most river courses: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain); Callao is shown together with Lima Metropolitana. Area codes, cities and river towns are compiled from Wikipedia and GeoGuessr guides (see RESEARCH.md in the repository). Coordinates and courses are approximate and compiled for study, not survey-grade.' +
-    ' Landscape zones: drawn for this trainer from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO1</a> elevation (public domain) and geography references, deliberately approximate; zone drawings are our own work (MIT).',
+    ' Landscape zones: drawn for this trainer from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO1</a> elevation (public domain) and geography references, deliberately approximate.',
 };

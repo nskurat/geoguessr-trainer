@@ -7,10 +7,12 @@ out of scope you notice as a short entry: what, where, why.
 
 - Landscape roadmap: [landscape spike §8](spikes/landscape/README.md) (phases 2–5). Phase 1, relief, is done
   (#42); phase 2, the Peru costa / sierra / selva `land` set, is built ([plan](specs/land-plan.md)). Open
-  from it: the owner's evaluation (visual-meta step 5: examples, drawings, UX on a real phone), then
+  from it: the owner's evaluation (visual-meta step 5: examples, UX on a real phone), then
   Guatemala's landscape groups as the second country, the point at which to generalize the data into
-  visual-meta's `VisualLayer` (plan P10). The drawings are under Vite's 4 KB inline limit, so they ship
-  inside the Peru chunk rather than as separate files (plan P11 assumed separate fetches). Then a forest and
+  visual-meta's `VisualLayer` (plan P10). On 2026-12-12 the zone cards swapped their drawings for Commons
+  photos and Peru gained a 13-cue `vis` set ([spec](specs/peru-visual-cues.md)); open from it: free photos
+  for Titicaca brick towns, sugarcane fields and Tacna olives (now tip lines), and Peru in the yearly
+  photo link check. Then a forest and
   green-vs-dry colour layer, which needs a spike first (tree cover, NDVI or aridity sources, licence check,
   myth checks, Landscape button menu; owner decision D2). Then a sourced "Landscape:" card line, and a
   terrain → place question kind.

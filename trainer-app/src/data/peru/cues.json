@@ -1,0 +1,399 @@
+[
+  {
+    "id": "tumbes-dry-forest",
+    "category": "plants",
+    "name": "Equatorial dry forest",
+    "look": "Low, dense dry forest on sandy ground: grey, leafless trees in the dry season, green after rain, often with yellow-flowering shrubs along dirt tracks. Only in the far north-west; further south the coast is open desert.",
+    "alt": "A dirt track through low, dry scrub forest with yellow flowers",
+    "core": [
+      "TUM"
+    ],
+    "also": [
+      "PIU"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Bosque Seco Ecuatorial Tumbesino...jpg",
+        "author": "Harrison zender",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Bosque Seco Ecuatorial Tumbesino.jpg",
+        "author": "Harrison zender",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "north-desert-scrub",
+    "category": "plants",
+    "name": "Desert with shrubs and algarrobos",
+    "look": "Flat sandy desert dotted with low green shrubs and lone, umbrella-shaped algarrobo trees, often under grey skies. Typical of the northern coast around Piura and Chiclayo; the desert further south is bare.",
+    "alt": "Flat sandy ground with scattered low shrubs and a lone tree",
+    "core": [
+      "PIU",
+      "LAM"
+    ],
+    "also": [
+      "LAL"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Vegetació del desert a la província de Chiclayo.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Desert al districte de Castilla des de la Panamericana Norte02.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "south-bare-desert",
+    "category": "landscape",
+    "name": "Bare southern desert",
+    "look": "Sand and gravel with no plants at all, bare brown hills or mountains rising to the east, power lines and dunes. From south of Lima to the Chilean border; it looks like northern Chile.",
+    "alt": "Bare sandy desert without any plants, under a clear sky",
+    "core": [
+      "ICA",
+      "ARE",
+      "MOQ",
+      "TAC"
+    ],
+    "also": [
+      "LIM"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Desert entre Pisco i Chincha02.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 47.JPG",
+        "author": "Diego Delso",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "arequipa-volcanoes",
+    "category": "landscape",
+    "name": "Volcanoes above green fields",
+    "look": "A big, regular volcanic cone, bare or snow-capped, rising above green irrigated fields and a city. In Peru volcanoes are seen only in the south, around Arequipa and Moquegua.",
+    "alt": "A large cone-shaped volcano above green fields",
+    "core": [
+      "ARE"
+    ],
+    "also": [
+      "MOQ"
+    ],
+    "anchor": {
+      "name": "Arequipa",
+      "lat": -16.3989,
+      "lon": -71.535
+    },
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Volcán Misti desde la campiña.jpg",
+        "author": "Jospastor",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "28690- Arequipa and the Mitla and Chachani volcanoes.jpg",
+        "author": "Panegyrics of Granovetter",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "valley-between-bare-hills",
+    "category": "landscape",
+    "name": "Green valley between bare hills",
+    "look": "A strip of irrigated fields and trees squeezed between bare desert slopes. Coastal valleys look like this from Trujillo southwards; in the north the slopes carry more shrubs.",
+    "alt": "Green fields at the foot of bare, brown slopes",
+    "core": [
+      "LAL",
+      "ANC",
+      "LIM",
+      "ICA",
+      "ARE"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Paisatge a l'arribada a el Brujo.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "In Arequipa Peru,…Nev. Chachani,6075 m (8444390296).jpg",
+        "author": "Murray Foubister",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "north-green-mountains",
+    "category": "landscape",
+    "name": "Green northern mountains",
+    "look": "Mountains covered in shrubs, pasture and patches of trees right up to the ridges, with eucalyptus by the road. Far greener than the central and southern Andes.",
+    "alt": "A road winding between steep green mountainsides",
+    "core": [
+      "CAJ",
+      "AMA"
+    ],
+    "also": [
+      "PIU",
+      "LAL",
+      "SAM"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Paisatge del districte Magdalena amb el riu Utcubamba i la carretera 8B.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Paisatge a la sortida de Chachapoyas.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "north-overhanging-roofs",
+    "category": "roofs",
+    "name": "Overhanging roofs on posts",
+    "look": "Whitewashed adobe houses whose tiled roofs reach far over the pavement, held up by a row of wooden posts; some are brightly painted. Mostly in the northern highlands.",
+    "alt": "A row of whitewashed houses with tiled roofs overhanging on wooden posts",
+    "core": [
+      "CAJ",
+      "AMA"
+    ],
+    "also": [
+      "SAM",
+      "LAL",
+      "PIU"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Carretera 8B entre Chachapoyas i Leimebamba03.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Poble de San Bartolo, Carretera 8b entre Chachapoyas i Leimebamba.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "puna-grassland",
+    "category": "landscape",
+    "name": "Flat high grassland",
+    "look": "Wide, nearly flat grassland of yellow ichu tufts at 4,000 m or more, with shallow lakes, alpacas and distant low hills. Flat land this high is typical around Puno and Lake Junín; it can look like Bolivia.",
+    "alt": "Flat yellow grassland with tufts of grass and a low hill line",
+    "core": [
+      "PUN",
+      "PAS",
+      "JUN"
+    ],
+    "also": [
+      "CUS",
+      "AYA",
+      "HUV",
+      "ARE"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Pampa de Junín.jpg",
+        "author": "Pasajero perdido",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Crossing the high altiplano…Chivay -Juliaca-Puno, Peru…Laguna Lagunillas area…Alpacas-Cilean Flamingos (8444407550).jpg",
+        "author": "Murray Foubister",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "mantaro-valley",
+    "category": "landscape",
+    "name": "Wide flat Andean valley",
+    "look": "A broad, flat valley floor full of fields, trees and towns, with parallel ridges on both sides. The Jauja–Huancayo valley; most Andean valleys are narrow and steep.",
+    "alt": "A wide flat valley of fields and small towns between low ridges",
+    "core": [
+      "JUN"
+    ],
+    "also": [],
+    "anchor": {
+      "name": "Huancayo",
+      "lat": -12.0651,
+      "lon": -75.2049
+    },
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Valle del Mantaro visto desde Concepción 02.jpg",
+        "author": "Guillermo Carlos Gómez",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Valle del Mantaro en los Andes Centrales.jpg",
+        "author": "MI PERÚ",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "dry-andean-valleys",
+    "category": "landscape",
+    "name": "Dry deep valleys",
+    "look": "Deep, dry valleys with terraces, cactus and bare red-brown soil, roads zigzagging down the slopes. Common in the southern sierra around Ayacucho and Cusco.",
+    "alt": "A deep dry valley with terraced slopes and a river",
+    "core": [
+      "AYA",
+      "APU",
+      "CUS"
+    ],
+    "also": [
+      "HUV",
+      "ARE"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Río Sondondo.jpg",
+        "author": "Ferbr1",
+        "licence": "Public domain"
+      },
+      {
+        "file": "Abra Malaga - west slope (5055240367).jpg",
+        "author": "Dominic Sherony",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "cloud-forest-roads",
+    "category": "landscape",
+    "name": "Cloud-forest roads",
+    "look": "Winding roads cut into steep slopes of dense, tall forest, often wet and under low cloud: the edge between the Andes and the Amazon (ceja de selva).",
+    "alt": "A wet road curving along a steep, densely forested slope",
+    "core": [
+      "HUC"
+    ],
+    "also": [
+      "SAM",
+      "JUN",
+      "PAS",
+      "CUS",
+      "PUN"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Carretera 18A al districte de Chinchao en obres el 2017.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Paisatge de \"Ceja de Selva\" (Selva Alta) al districte de Chinchao, Huánuco03.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "tarapoto-hills",
+    "category": "landscape",
+    "name": "Forested hills and rice fields",
+    "look": "Rolling, forest-covered hills above a wide river and green rice fields, with low mountains in the distance. Around Tarapoto; it can look like Colombia or Brazil.",
+    "alt": "A wide river below green hills and low mountains",
+    "core": [
+      "SAM"
+    ],
+    "also": [
+      "AMA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Riu Huallaga des de la carretera de Sauce04.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Paisatge des de la carretera 5N a Morales.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "lowland-wooden-villages",
+    "category": "houses",
+    "name": "Wooden houses in the lowlands",
+    "look": "Flat land, red dirt streets, wooden houses on low posts with metal roofs, banana plants and palms. Typical of villages in the Amazon lowlands.",
+    "alt": "Wooden houses with metal roofs along a red dirt street",
+    "core": [
+      "UCA",
+      "LOR",
+      "MDD"
+    ],
+    "also": [
+      "SAM",
+      "HUC"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Carretera 5N al districte d'Uchiza02.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Paisatge al districte d'Uchiza.jpg",
+        "author": "Pitxiquin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

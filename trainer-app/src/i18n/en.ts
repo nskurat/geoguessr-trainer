@@ -41,8 +41,6 @@ export const en = {
   'land.cues': 'What you see',
   'land.exceptions': 'Exceptions',
   'land.sources': 'Sources',
-  'land.credit': 'Drawing: {author}, {licence} (own work, schematic).',
-  'land.imageFailed': 'Drawing not loaded:',
 
   // Control bar
   'bar.whatToStudy': 'What to study',

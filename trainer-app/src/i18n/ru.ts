@@ -36,8 +36,6 @@ export const ru: Messages = {
   'land.cues': 'Что видно',
   'land.exceptions': 'Исключения',
   'land.sources': 'Источники',
-  'land.credit': 'Рисунок: {author}, {licence} (собственная работа, схематичный).',
-  'land.imageFailed': 'Рисунок не загрузился:',
 
   // Control bar
   'bar.whatToStudy': 'Что изучать',

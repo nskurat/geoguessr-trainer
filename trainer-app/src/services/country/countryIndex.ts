@@ -5,7 +5,6 @@ import type {
   CountryCopy,
   Department,
   LandExample,
-  LandImage,
   LandZone,
   NamePattern,
   NameTown,
@@ -70,12 +69,11 @@ export interface CountryIndex {
   /** Visual cues, localized; empty without. */
   cues: Cue[];
   cueById: Record<string, Cue>;
-  /** The `land` set's zones, example places and drawings; empty without `Country.landscape`. */
+  /** The `land` set's zones and example places; empty without `Country.landscape`. */
   landZones: LandZone[];
   landZoneById: Record<string, LandZone>;
   landExamples: LandExample[];
   landExampleById: Record<string, LandExample>;
-  landImageById: Record<string, LandImage>;
 }
 
 const byKey = <T>(items: T[], key: (item: T) => string): Record<string, T> =>
@@ -95,7 +93,6 @@ export function localizeData(
   cues: Cue[];
   landZones: LandZone[];
   landExamples: LandExample[];
-  landImages: LandImage[];
 } {
   const text = country.copy[lang].data ?? {};
   return {
@@ -119,15 +116,11 @@ export function localizeData(
     }),
     landZones: (country.landscape?.zones ?? []).map((z) => {
       const tr = text.landZones?.[z.id];
-      return tr ? { ...z, name: tr.name, cues: tr.cues, exceptions: tr.exceptions } : z;
+      return tr ? { ...z, name: tr.name, cues: tr.cues, exceptions: tr.exceptions, alt: tr.alt } : z;
     }),
     landExamples: (country.landscape?.examples ?? []).map((e) => {
       const tr = text.landExamples?.[e.id];
       return tr ? { ...e, why: tr.why } : e;
-    }),
-    landImages: (country.landscape?.images ?? []).map((i) => {
-      const tr = text.landImages?.[i.id];
-      return tr ? { ...i, alt: tr.alt } : i;
     }),
   };
 }
@@ -137,7 +130,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers, cues, landZones, landExamples, landImages } = localizeData(country, lang);
+  const { zones, namePatterns, rivers, cues, landZones, landExamples } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -210,7 +203,6 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     landZoneById: byKey(landZones, (z) => z.id),
     landExamples,
     landExampleById: byKey(landExamples, (e) => e.id),
-    landImageById: byKey(landImages, (i) => i.id),
   };
 }
 

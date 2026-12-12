@@ -633,14 +633,6 @@ h1 .country {
   border-radius: 3px;
   border: 1px solid var(--border);
 }
-.lzimg {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-}
 .lzlegend {
   display: flex;
   flex-wrap: wrap;

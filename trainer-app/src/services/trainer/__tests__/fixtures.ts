@@ -21,9 +21,13 @@ const ev = [
   { url: 'https://example.org/a', checked: '2026-12-01' },
   { url: 'https://example.org/b', checked: '2026-12-01' },
 ];
+const photos = [
+  { file: 'Photo one.jpg', author: 'Ann', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0' },
+  { file: 'Photo two.jpg', author: 'Ann', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0' },
+];
 const zone = (id: string, lon0: number) => ({
   id, name: 'Zone ' + id, cues: 'cues ' + id, exceptions: 'exc ' + id, hue: 10, pattern: 'dots' as const,
-  polygons: [[sq(lon0)]], labelAt: [0.5, lon0 + 0.5] as LatLon, image: 'i' + id, confidence: 'high' as const, evidence: ev,
+  polygons: [[sq(lon0)]], labelAt: [0.5, lon0 + 0.5] as LatLon, alt: 'alt ' + id, photos, confidence: 'high' as const, evidence: ev,
 });
 const example = (id: string, z: string, lon: number) => ({
   id, name: 'Place ' + id, lat: 0.5, lon, zone: z, why: 'why ' + id, evidence: ev,
@@ -32,9 +36,6 @@ const example = (id: string, z: string, lon: number) => ({
 export const landscapeFixture: Landscape = {
   zones: [zone('a', 0), zone('b', 1), zone('c', 2)],
   examples: [example('e1', 'a', 0.5), example('e2', 'b', 1.5), example('e3', 'c', 2.5), example('e4', 'a', 0.4)],
-  images: ['a', 'b', 'c'].map((id) => ({
-    id: 'i' + id, href: '/' + id + '.svg', source: id + '.svg', author: 'me', licence: 'MIT' as const, changes: 'none', alt: 'alt ' + id,
-  })),
 };
 /** France with the landscape fixture, for the `land` set. */
 export const landIx = indexCountry({ ...france, sets: [...france.sets, 'land'], landscape: landscapeFixture }, 'en');
