@@ -7,12 +7,12 @@ import { LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
 import { t } from '../i18n';
-import { successorView, type CountryIndex } from '../services/country/countryIndex';
+import { scriptView, successorView, type CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box, type Geometry } from '../services/trainer/geometry';
 import { resolveTouch } from '../services/trainer/hitArea';
-import { cuesIn, isLandSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cuesIn, isCueSet, isLandSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { landTap, zoneItem, zonesAt } from '../services/trainer/landscape';
 import { photoUrl } from '../services/trainer/photos';
 import { placeTip } from '../services/trainer/tipPlacement';
@@ -83,7 +83,12 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   // The successors set reuses the regions' code paths on a view of the index (docs/specs/successors.md);
   // the header and the control bar (Area filter) keep the real index.
   const successorSet = settings.set === 'suc';
-  const ix = useMemo(() => (successorSet ? successorView(base) : base), [base, successorSet]);
+  // The scripts set likewise runs on the visual cues' code paths, with the scripts as cues (docs/specs/scripts.md §10).
+  const scriptSet = settings.set === 'scr';
+  const ix = useMemo(
+    () => (successorSet ? successorView(base) : scriptSet ? scriptView(base) : base),
+    [base, successorSet, scriptSet],
+  );
   const { progress, record, retried, resetSet, stats } = useProgress(storage);
 
   const groups = useMemo(
@@ -246,11 +251,11 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     const r = boxRef.current!.getBoundingClientRect();
     const top = p.clientY - r.top;
     // Visual cues, pointing with a mouse: the province's cues with thumbnails (a finger would cover them).
-    if (settings.set === 'vis' && hideAfter === undefined && ix.departmentByCode[u]) {
+    if (isCueSet(settings.set) && hideAfter === undefined && ix.departmentByCode[u]) {
       const all = cuesIn(ix, u).map(
         ({ cue, role }): TipCue => ({
           id: cue.id,
-          name: cue.name,
+          name: cue.samples ? `${cue.name} · ${cue.samples[0].text}` : cue.name,
           typical: role === 'core',
           thumb: cue.photos[0] && photoUrl(cue.photos[0].file, 'thumb'),
           photo: cue.photos[0] && photoUrl(cue.photos[0].file, 'mid'),

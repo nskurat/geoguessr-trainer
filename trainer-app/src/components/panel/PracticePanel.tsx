@@ -5,6 +5,7 @@ import {
   depTerm,
   isDistanceQuestion,
   isGroupSet,
+  isCueSet,
   isLandSet,
   isZoneSet,
   missed,
@@ -18,6 +19,7 @@ import { needsNextButton, rightChoice } from '../../services/trainer/practice';
 import type { Feedback } from '../../services/trainer/round';
 import { Joiner, TipsCard } from './common';
 import { CuePhoto, CuePhotos } from './Cues';
+import { sampleAt, SignBox, SignTile } from './Signs';
 import type { MessageKey } from '../../i18n/en';
 import { ProgressFor } from './ProgressFor';
 import type { PanelProps } from './types';
@@ -34,6 +36,7 @@ export function PracticePrompt(p: PanelProps) {
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
   if (set === 'vis') heading = kind === 'find' ? t('q.visFind') : t('q.visName');
+  if (set === 'scr') heading = kind === 'find' ? t('q.scrFind') : t('q.scrName');
   if (set === 'land') heading = kind === 'find' ? t('q.landFind') : t('q.landName');
   if (oldOnNew(settings)) heading = t('q.find');
 
@@ -41,13 +44,19 @@ export function PracticePrompt(p: PanelProps) {
   let sub: string;
   /** Visual cues: the photo (or the cue's description) under the question. */
   let picture: ReactNode = null;
-  if (set === 'vis') {
+  if (isCueSet(set)) {
     const cue = ix.cueById[cur];
     if (kind === 'find') {
       // The name would give the answer away: the category until it is answered.
-      target = r.waiting ? cue.name : t(`cat.${cue.category}` as MessageKey);
-      sub = t('sub.visFind', { term: depTerm(ix) });
-      picture = cue.photos.length ? (
+      // The name would give the answer away: the category until it is answered (scripts: nothing,
+      // as the family heading names the region).
+      target = r.waiting ? cue.name : cue.samples ? '' : t(`cat.${cue.category}` as MessageKey);
+      sub = t(cue.samples ? 'sub.scrFind' : 'sub.visFind', { term: depTerm(ix) });
+      picture = cue.samples ? (
+        <div className="prompt-sign">
+          <SignBox key={r.seq} samples={cue.samples} start={r.sample} reveal={r.waiting} stepper={false} />
+        </div>
+      ) : cue.photos.length ? (
         <div className="prompt-photo">
           <CuePhotos key={cue.id} photos={cue.photos.slice(0, 1)} alt={cue.alt} linkFile={r.waiting} />
         </div>
@@ -56,7 +65,9 @@ export function PracticePrompt(p: PanelProps) {
       );
     } else {
       target = r.waiting && r.focus ? ix.departmentByCode[r.focus].name : t('target.blueTerm', { term: depTerm(ix) });
-      sub = p.touchOnly ? t('sub.visNameTouch') : t('sub.visName');
+      sub = set === 'scr'
+        ? p.touchOnly ? t('sub.scrNameTouch') : t('sub.scrName')
+        : p.touchOnly ? t('sub.visNameTouch') : t('sub.visName');
     }
   } else if (oldOnNew(settings)) {
     target = nameOf(ix, cur);
@@ -142,21 +153,25 @@ export function PracticePrompt(p: PanelProps) {
         {target}
         {sub && <small>{sub}</small>}
       </p>
-      {set === 'vis' && kind === 'name' && r.choices && (
+      {isCueSet(set) && kind === 'name' && r.choices && (
         <div className="choices tiles">
           {r.choices.map((u, i) => {
             const cue = ix.cueById[u];
             const cls = r.waiting && u === right ? 'ok' : r.wrong.includes(u) ? 'no' : '';
             return (
               <div key={u} className={'tile ' + cls} data-u={u}>
-                <CuePhoto
-                  photo={cue.photos[0]}
-                  alt={cue.alt}
-                  size="card"
-                  onClick={() => p.onChoose(u)}
-                  label={`${i + 1}: ${cue.alt}`}
-                  answers
-                />
+                {cue.samples ? (
+                  <SignTile sample={sampleAt(cue.samples, r.sample + i)} n={i + 1} onClick={() => p.onChoose(u)} />
+                ) : (
+                  <CuePhoto
+                    photo={cue.photos[0]}
+                    alt={cue.alt}
+                    size="card"
+                    onClick={() => p.onChoose(u)}
+                    label={`${i + 1}: ${cue.alt}`}
+                    answers
+                  />
+                )}
                 <b className="tile-n" aria-hidden="true">
                   {i + 1}
                 </b>
@@ -166,7 +181,7 @@ export function PracticePrompt(p: PanelProps) {
           })}
         </div>
       )}
-      {kind === 'name' && set !== 'vis' && r.choices && (
+      {kind === 'name' && !isCueSet(set) && r.choices && (
         <div className="choices">
           {r.choices.map((u, i) => (
             <button

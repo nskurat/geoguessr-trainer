@@ -1,4 +1,4 @@
-import type { City, Country, Cue, Department, NamePattern, Region, Relief } from '../../types/geo';
+import type { City, Country, Cue, Department, NamePattern, Region, Relief, ScriptItem } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import cues from './cues.json';
@@ -10,6 +10,7 @@ import outline from './outline.json';
 import namePatterns from './placeNames.json';
 import regions from './regions.json';
 import relief from './relief.json';
+import scripts from './scripts.json';
 
 /*
  * India: the 28 states and 8 union territories as of 2020 (RESEARCH.md §3), on the de facto
@@ -17,12 +18,12 @@ import relief from './relief.json';
  * 1:10m (public domain), built by `npm run build:outline -- india`. Town coordinates: GeoNames
  * (CC BY 4.0). Seven groups built on shared clues are an Area filter only (§3). Plate codes are on
  * each card. No area codes or rivers: they fail the tests in §3 and are tips. Endings, visual cues
- * and scripts follow in their own PRs (§10). `npm run validate:data` checks this data.
+ * and scripts (sign lines, docs/specs/scripts.md) came in their own PRs (§10). `npm run validate:data` checks this data.
  */
 export const india: Country = {
   id: 'india',
   name: 'India',
-  sets: ['dep', 'city', 'nom', 'vis'],
+  sets: ['dep', 'city', 'nom', 'vis', 'scr'],
   departmentCodes: 'hidden',
   projectionRefLat: outline.refLat,
   // Labels of scattered units sit at their box centre: Puducherry's four enclaves put it inland in
@@ -44,6 +45,7 @@ export const india: Country = {
   phone: { zones: [], zoneByDepartement: {}, borderDepartements: [] },
   namePatterns: namePatterns as NamePattern[],
   cues: cues as Cue[],
+  scripts: scripts as ScriptItem[],
   rivers: { rivers: [], towns: [] },
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,

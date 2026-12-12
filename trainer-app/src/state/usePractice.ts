@@ -15,6 +15,7 @@ import {
   codesShown,
   cuesIn,
   isDistanceQuestion,
+  isCueSet,
   isLandSet,
   isZoneSet,
   missed,
@@ -92,7 +93,9 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     r.seq++;
     r.askBy =
       s.set === 'dep' && codesShown(ix) ? (s.ask === 'mix' ? (rng() < 0.5 ? 'num' : 'name') : s.ask) : 'name';
-    r.focus = s.set === 'vis' && s.kind === 'name' ? cueFocus(ix, r.current, rng) : null;
+    r.focus = isCueSet(s.set) && s.kind === 'name' ? cueFocus(ix, r.current, rng) : null;
+    // Scripts: which sign line each item shows in this question (docs/specs/scripts.md §2).
+    r.sample = Math.floor(rng() * 1000);
     if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng, r.focus ?? undefined);
     return r;
   };
@@ -128,7 +131,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     const where =
       settings.set === 'tel'
         ? t('fb.zoneWhere', { zone: zone!, description: ix.phoneZoneById[zone!].description })
-        : settings.set === 'vis'
+        : isCueSet(settings.set)
           ? t('fb.cueWas', { name: ix.cueById[current].name })
           : t('fb.areaWhere', { where: ix.patternById[ix.nameTownById[current]?.pattern ?? current].where });
     const verdict = o === 0 ? t('fb.correct') : o < 3 ? t('fb.tryN', { n: o + 1 }) + '.' : t('fb.missed');
@@ -217,9 +220,12 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
         return;
       }
       // A cue seen "too" here: not wrong, not the answer; no try spent.
-      if (set === 'vis' && ix.cueById[current].also.includes(unit)) {
+      if (isCueSet(set) && ix.cueById[current].also.includes(unit)) {
         const r = cloneRound(r0);
-        r.feedback = { text: t('fb.visAlso', { name: ix.departmentByCode[unit].name }), tone: 'hint' };
+        r.feedback = {
+          text: t(set === 'scr' ? 'fb.scrAlso' : 'fb.visAlso', { name: ix.departmentByCode[unit].name }),
+          tone: 'hint',
+        };
         setRound(r);
         return;
       }
@@ -234,15 +240,15 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       }
       const d = ix.departmentByCode[unit];
       const ps = patternsIn(ix, unit);
-      const cs = set === 'vis' ? cuesIn(ix, unit).filter((c) => c.role === 'core') : [];
+      const cs = isCueSet(set) ? cuesIn(ix, unit).filter((c) => c.role === 'core') : [];
       r.feedback = {
         text:
           set === 'tel'
             ? t('fb.telWrong', { name: d.name, zone: ix.zoneOfDepartment[unit] })
-            : set === 'vis'
+            : isCueSet(set)
               ? cs.length
-                ? t('fb.visWrong', { name: d.name, cues: cs.map((c) => c.cue.name).join(' / ') })
-                : t('fb.visWrongNone', { name: d.name })
+                ? t(set === 'scr' ? 'fb.scrWrong' : 'fb.visWrong', { name: d.name, cues: cs.map((c) => c.cue.name).join(' / ') })
+                : t(set === 'scr' ? 'fb.scrWrongNone' : 'fb.visWrongNone', { name: d.name })
               : ps.length
               ? t('fb.nomWrong', { name: d.name, patterns: ps.map((p) => shortPattern(p.label)).join(' / ') })
               : t('fb.nomWrongNone', { name: d.name }),
