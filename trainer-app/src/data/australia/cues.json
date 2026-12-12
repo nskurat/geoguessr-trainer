@@ -1,0 +1,165 @@
+[
+  {
+    "id": "stobie-poles",
+    "category": "roadside",
+    "name": "Stobie poles",
+    "look": "Power poles made of two steel beams with concrete filled between them, grey and flat-sided, often with a street light on an arm. Almost only South Australia, from Adelaide's suburbs to the country towns; also in Broken Hill, which takes its power from South Australia, and a few in Tasmania.",
+    "alt": "A suburban street lined with grey steel-and-concrete power poles",
+    "core": ["SA"],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      { "file": "Brompton, Adelaide - Stobie poles.jpg", "author": "Roo72", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0" },
+      { "file": "Stobie Pole in Norwood September 2025.jpg", "author": "Nick-D", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" }
+    ]
+  },
+  {
+    "id": "wa-yellow-posts",
+    "category": "roadside",
+    "name": "Yellow sign posts",
+    "look": "Street-name and road signs on posts painted bright yellow instead of bare grey metal. Common across Western Australia, rare elsewhere.",
+    "alt": "A street-name sign on a yellow post beside scrubland",
+    "core": ["WA"],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      { "file": "Damboring Road sign, 2018 (01).jpg", "author": "Bahnfrend", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" }
+    ]
+  },
+  {
+    "id": "nt-steel-poles",
+    "category": "roadside",
+    "name": "Steel power poles",
+    "look": "Tall steel poles, often rusty and with rows of holes along the shaft, carry the power lines instead of wooden poles. Typical of the Northern Territory, from Darwin down the highways; rarely in far-north Western Australia.",
+    "alt": "A tall steel power pole with cross-arms against a cloudy sky",
+    "core": ["NT"],
+    "also": ["WA"],
+    "confidence": "M",
+    "photos": [
+      { "file": "Power au4.jpg", "author": "HighVoltage 5576", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" },
+      { "file": "Steel Utility pole.jpg", "author": "Bidgee", "licence": "CC BY 3.0", "licenceUrl": "https://creativecommons.org/licenses/by/3.0" }
+    ]
+  },
+  {
+    "id": "nullarbor",
+    "category": "landscape",
+    "name": "Treeless plain",
+    "look": "Dead-flat country covered in low grey-green saltbush and bluebush, not a tree to the horizon, and one straight highway through it. The Nullarbor, on the road between Ceduna and Norseman.",
+    "alt": "A straight highway across flat, treeless scrub",
+    "core": ["SA", "WA"],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      { "file": "Eyre Highway, South Australia (on Nullarbor Plain).jpg", "author": "Chuq", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" }
+    ]
+  },
+  {
+    "id": "red-centre",
+    "category": "landscape",
+    "name": "Red outback",
+    "look": "Bright orange-red sand and soil on the road verges, spinifex and low scrub, sometimes red ridges. The centre of the country along the Stuart Highway, from northern South Australia through Alice Springs.",
+    "alt": "A highway with red verges through dry, scrubby country",
+    "core": ["NT"],
+    "also": ["SA"],
+    "confidence": "H",
+    "photos": [
+      { "file": "Stuart Highway in the Northern Territory photographed in November 2007.jpg", "author": "Prince Roy", "licence": "CC BY-SA 2.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0" },
+      { "file": "Stuart Highway (near Woomera) - panoramio.jpg", "author": "Frans-Banja Mulder", "licence": "CC BY 3.0", "licenceUrl": "https://creativecommons.org/licenses/by/3.0" }
+    ]
+  },
+  {
+    "id": "top-end",
+    "category": "landscape",
+    "name": "Tropical savanna",
+    "look": "Tall grass, thin eucalypts and palms, rust-red earth on the shoulders and, in the dry season, burnt patches. The tropical north: around Darwin and Katherine, and across the Kimberley and Cape York.",
+    "alt": "A road through tall dry grass and thin trees with red soil on the shoulder",
+    "core": ["NT"],
+    "also": ["QLD", "WA"],
+    "confidence": "H",
+    "photos": [
+      { "file": "Arnhem Highway in Marrakai, Northern Territory, 2021.jpg", "author": "Kgbo", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" }
+    ]
+  },
+  {
+    "id": "termite-mounds",
+    "category": "landscape",
+    "name": "Termite mounds",
+    "look": "Earth towers taller than a person standing in the grass beside the road, or fields of smaller grey mounds. A sign of the tropical north.",
+    "alt": "A tall termite mound in grassland with a person beside it",
+    "core": ["NT"],
+    "also": ["QLD", "WA"],
+    "confidence": "M",
+    "photos": [
+      { "file": "Termite Mound (8308711545).jpg", "author": "pixculture", "licence": "CC BY-SA 2.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0" }
+    ]
+  },
+  {
+    "id": "tasmania-green",
+    "category": "landscape",
+    "name": "Green hills and pine windbreaks",
+    "look": "Rolling green or golden pasture with rows of dark pines and cypresses as windbreaks, forested mountains behind: closer to New Zealand than to the mainland. Tasmania; parts of southern Victoria look similar.",
+    "alt": "Sheep in a pasture with a row of dark trees and hills behind",
+    "core": ["TAS"],
+    "also": ["VIC"],
+    "confidence": "M",
+    "photos": [
+      { "file": "Pindari farmlands, Bishopsbourne.jpg", "author": "Rebecca Badcock", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0" },
+      { "file": "Scenic Hill vantage of Huonville.jpg", "author": "jacobharrisau", "licence": "CC BY-SA 2.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0" }
+    ]
+  },
+  {
+    "id": "pilbara",
+    "category": "landscape",
+    "name": "Red rocky ranges",
+    "look": "Rust-red, flat-topped rocky hills covered in pale spinifex tussocks, with mining roads and iron-ore trains. The Pilbara in northern Western Australia.",
+    "alt": "Flowering grassland in front of a long rocky ridge",
+    "core": ["WA"],
+    "also": [],
+    "anchor": { "name": "Tom Price", "lat": -22.694, "lon": 117.793 },
+    "confidence": "M",
+    "photos": [
+      { "file": "Ptilotus carinatus habit.jpg", "author": "Jo Palmer", "licence": "CC BY 3.0 au", "licenceUrl": "https://creativecommons.org/licenses/by/3.0/au/deed.en" }
+    ]
+  },
+  {
+    "id": "mallee",
+    "category": "landscape",
+    "name": "Mallee scrub",
+    "look": "Low eucalypts with several thin stems rising from one base, in dense scrub or left in strips between wheat paddocks on sandy soil. The Murray Mallee and Eyre Peninsula in South Australia and north-western Victoria.",
+    "alt": "Low multi-stemmed trees over flowering ground cover",
+    "core": ["SA", "VIC"],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      { "file": "Mallee landscape (Landscape SA, CC BY 3).jpg", "author": "Person engaged by the Government of South Australia", "licence": "CC BY 3.0", "licenceUrl": "https://creativecommons.org/licenses/by/3.0" }
+    ]
+  },
+  {
+    "id": "sugarcane",
+    "category": "plants",
+    "name": "Sugar cane",
+    "look": "Dense fields of tall cane, often with narrow cane-train tracks crossing the road and green mountains behind. The Queensland coast from Cairns to Bundaberg; also the far north coast of New South Wales.",
+    "alt": "Tall green cane fields with mountains behind",
+    "core": ["QLD"],
+    "also": ["NSW"],
+    "confidence": "H",
+    "photos": [
+      { "file": "Sugar cane fields and mountains, Barron, Cairns, 2018.jpg", "author": "Kerry Raymond", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0" },
+      { "file": "Sugarcane field in Queensland, Australia 1.jpg", "author": "Phil", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0" }
+    ]
+  },
+  {
+    "id": "queenslander",
+    "category": "houses",
+    "name": "Houses on stilts",
+    "look": "Timber houses raised on stumps, with wide verandahs, tin roofs and lattice below, to keep cool and above floods. Queensland, from Brisbane north; also northern New South Wales.",
+    "alt": "A raised timber house with a verandah and a tin roof",
+    "core": ["QLD"],
+    "also": ["NSW"],
+    "confidence": "H",
+    "photos": [
+      { "file": "Queenslander style house in Sherwood, Queensland, 2022, 03.jpg", "author": "Chris Olszewski", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" },
+      { "file": "Queenslander style house in Sherwood, Queensland, 2024.jpg", "author": "Kgbo", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0" }
+    ]
+  }
+]

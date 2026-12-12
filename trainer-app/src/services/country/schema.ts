@@ -158,7 +158,8 @@ export const RiverDataSchema = z.object({
 });
 
 /** Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §4). */
-const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY( 1\.0| 2\.0| 2\.5| 3\.0| 4\.0)?|CC BY-SA( 1\.0| 2\.0| 2\.5| 3\.0| 4\.0)?)$/;
+/** A ported CC licence keeps Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports. */
+const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
 
 export const CuePhotoSchema = z
   .object({
@@ -176,7 +177,7 @@ export const CuePhotoSchema = z
 export const CueSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
-    category: z.enum(['landscape', 'plants', 'houses', 'roofs']),
+    category: z.enum(['landscape', 'plants', 'houses', 'roofs', 'roadside']),
     name: nonEmpty,
     look: nonEmpty,
     alt: nonEmpty,

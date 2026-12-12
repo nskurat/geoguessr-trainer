@@ -12,6 +12,8 @@ spec covers the cues that attach to provinces.
 - Train *regional* visual cues inside big countries: landscape and greenery, forests, plants seen
   in a region, house styles, roofs.
 - Not car meta, not country-wide infrastructure (bollards, utility poles, plates, signs).
+  *Amended 2026-12-11 (owner, for Australia):* furniture that differs **by unit** and pins it (Australia's
+  state poles and sign posts) is allowed as a fifth category, `roadside`. Country-wide furniture stays out.
 - No pictures copied into the repo: find them online, store links, show them in hover tips on the map.
 - Few cues and one or two pictures each: Plonk It and other guides exist for depth.
 - Indonesia first.
@@ -54,7 +56,7 @@ rejected photos and open doubts: `data/indonesia/RESEARCH.md` §13.
 `data/<country>/cues.json` (English text, like the other data files), optional per country:
 
 ```ts
-type CueCategory = 'landscape' | 'plants' | 'houses' | 'roofs';
+type CueCategory = 'landscape' | 'plants' | 'houses' | 'roofs' | 'roadside';
 interface CuePhoto {
   file: string;        // Commons file title, without "File:"
   author: string;      // plain text
@@ -166,4 +168,5 @@ passes the test.
 | Guatemala | **Tip** | Highlands vs Petén vs Pacific sugarcane is three areas, coverage is thin, and the Area filter already teaches it. |
 | Germany | **Tip** | North brick, central half-timber, Alpine south: a north–south gradient, not Länder; endings and rivers are sharper. |
 | Poland | **Skip** | Uniform landscape and building; Podhale highlander houses are one tip. |
+| Australia | **Built 2026-12-12** | State roadside furniture (Stobie poles, WA yellow sign posts, NT steel poles) plus the Nullarbor, the red centre, the tropical north (sugar cane, termite mounds), Queenslander houses and Tasmania. Bollards have no free road-level photos on Commons: they stay in the `dep` tip. `data/australia/RESEARCH.md` §10. |
 
