@@ -13,6 +13,9 @@ question, and QA reporting "pass" on a check that cannot see the problem.
 
 - **Full:** a new country, new study content or set, new UI behaviour, or a change to more than
   ~3 files or to other countries' behaviour.
+- **Staged:** a full-process job too big for one PR (a large country, a set needing an engine
+  change) is split at the spec into PRs that each pass the gates; `add-country` "Delivery split"
+  says when and how. One spec, one local plan per stage.
 - **Light:** a one-file fix, a copy or data correction, a skill or doc edit. Done inline, checks
   run, PR opened; no spec, no subagents (see Token rules).
 
