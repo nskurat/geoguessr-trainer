@@ -24,3 +24,9 @@ export function countryHref(search: string, country: string): string {
   params.set('country', country);
   return `?${params}`;
 }
+
+/** Countries A–Z by their name in `lang`, as the home page and the country picker list them. */
+export function byName<T extends { name: Record<string, string> }>(countries: readonly T[], lang: string): T[] {
+  const collator = new Intl.Collator(lang);
+  return [...countries].sort((a, b) => collator.compare(a.name[lang], b.name[lang]));
+}
