@@ -125,7 +125,7 @@ out of scope you notice as a short entry: what, where, why.
   **Visual cues** (`vis`) built in task 3 (11 cues, RESEARCH.md §13). Still open: **pole cues** by state
   (holey concrete in Gujarat, two-section poles in Andhra Pradesh and Telangana, Bihar's four stripes), which
   need free photos tagged by state; euphorbia hedges and gurdwaras, which need road-level photos.
-  **Scripts**: the strongest signal, which no set kind expresses: a spec with `ux-expert` first (linked sign
+  **Scripts**: design spec in `docs/specs/scripts.md` (2026-12-12, waits for the owner's gate); before it: a spec with `ux-expert` first (linked sign
   photos in `vis`, or a new question kind that shows a sample line as text, which hinges on system fonts
   covering Meitei Mayek or a bundled OFL subset); data from the owner's artifact "From Brahmi to Nastaliq",
   with its sample lines checked by a second source; reusable for Sri Lanka, Nepal and Bangladesh. Skipped,
