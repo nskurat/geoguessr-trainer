@@ -123,6 +123,20 @@ out of scope you notice as a short entry: what, where, why.
   Wales's (4 6 8 9) hide under their zone's label (the card still shows them); a nudge or a placement that avoids the
   zone label would fix it for every country. All nine rivers are in the south-east, so on a 390 px phone the
   "All rivers" labels overlap and run under the zoom stack (the River filter zooms in and is fine).
+- India (see `data/india/RESEARCH.md` §10; owner gate 2026-12-12): three follow-up PRs after "Add India".
+  **Endings** (`nom`) aimed at units that share a script: Andhra Pradesh vs Telangana (-palle, -valasa vs
+  -gudem, -pet) and the Devanagari belt (-wadi and -kheda Maharashtra, -dih Jharkhand, -sar Rajasthan, -wala
+  Punjab and Haryana); second source needed (Census village directory if its licence passes, else OSM counts).
+  **Visual cues** (`vis`): poles and pole tops by state, soil, chir and khasi pines, euphorbia fences, palms,
+  south Indian tiles; needs the **roadside furniture** cue category, built once for India and Australia.
+  **Scripts**: the strongest signal, which no set kind expresses: a spec with `ux-expert` first (linked sign
+  photos in `vis`, or a new question kind that shows a sample line as text, which hinges on system fonts
+  covering Meitei Mayek or a bundled OFL subset); data from the owner's artifact "From Brahmi to Nastaliq",
+  with its sample lines checked by a second source; reusable for Sri Lanka, Nepal and Bangladesh. Skipped,
+  each a tip line: `tel` (codes per district, signs show mobiles) and `riv` (fails the rivers test).
+  **Map layout**: on a 390 px phone the zoom stack covers the Andaman and Nicobar Islands and their label
+  (the same issue as Indonesia's Papua coast, below). Touch taps on the Chandigarh and Delhi clusters were
+  not checked on a real phone (the browser pane sends mouse clicks).
 - Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
   whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
   zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum
@@ -159,6 +173,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Known issues and ideas
 
+- Smoke flake (2026-12-12): `smoke -- indonesia --compare` reports "Learn snapshot differs" for the
+  `vis` set in one or two random languages, also when `main` is compared with its own snapshot taken
+  minutes earlier. The visual-cues Learn view is likely captured before its thumbnails or layout settle.
 - Smoke flake (2026-12-10): in a full run, "peru/be/phone: the guide link should sit under the title"
   fails now and then and passes when Peru runs alone; the check likely measures the title before its
   web font has loaded. Wait for `document.fonts.ready` in `scripts/smoke.ts` before the header check.
