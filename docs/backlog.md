@@ -128,7 +128,7 @@ out of scope you notice as a short entry: what, where, why.
   -gudem, -pet) and the Devanagari belt (-wadi and -kheda Maharashtra, -dih Jharkhand, -sar Rajasthan, -wala
   Punjab and Haryana); second source needed (Census village directory if its licence passes, else OSM counts).
   **Visual cues** (`vis`): poles and pole tops by state, soil, chir and khasi pines, euphorbia fences, palms,
-  south Indian tiles; needs the **roadside furniture** cue category, built once for India and Australia.
+  south Indian tiles; uses the **roadside** cue category that Australia's visual cues added (#66).
   **Scripts**: the strongest signal, which no set kind expresses: a spec with `ux-expert` first (linked sign
   photos in `vis`, or a new question kind that shows a sample line as text, which hinges on system fonts
   covering Meitei Mayek or a bundled OFL subset); data from the owner's artifact "From Brahmi to Nastaliq",

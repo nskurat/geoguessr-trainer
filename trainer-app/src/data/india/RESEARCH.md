@@ -168,8 +168,7 @@ Verdict: **Build** (task 3), larger than Indonesia's.
    filter can do.
 4. Commons photos: to be checked per cue. Pole photos are the risk.
 
-Pole cues need the **roadside furniture** category already logged for Australia's follow-up: build it
-once, for both countries.
+Pole cues use the **roadside** cue category that Australia's visual cues added (#66, merged 2026-12-12).
 
 ## 8. Scripts: an engine gap (task 4)
 
@@ -210,7 +209,7 @@ Siachen left as a notch, all 36 units, the seven clue groups, and the four-PR sp
 |---|---|---|---|---|
 | 1 | Add India | `dep` (36, plate codes on cards), the seven-group Area filter, `city`; flag, locator, home map, relief, copy in three languages; tips for scripts, area codes, rivers, highway numbers | the gate | L |
 | 2 | India endings | `nom` for the units that share a script | 1 | M |
-| 3 | India visual cues | `vis` + the roadside category (shared with Australia's follow-up) | 1 | L |
+| 3 | India visual cues | `vis`, using the roadside category that Australia's cues added (#66) | 1 | M |
 | 4 | Scripts | spec first (ux-expert), then the engine feature and India's data; reusable later for Sri Lanka, Nepal and Bangladesh | 1 | L |
 
 Tasks 2 and 3 touch different data files and copy keys, so they can run in parallel once task 1 is
