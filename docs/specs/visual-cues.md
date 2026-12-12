@@ -89,7 +89,7 @@ interface Cue {
 
 ## 5. Learn (ux-expert)
 
-- **Cue list first, like the place-name endings set (`nom`):** the cue chips under four category
+- **Cue list first, like the place-name endings set (`nom`):** the cue chips under category
   headings; the first cue is selected by default, so the map is never blank. No category or Area
   filter (15 cues). The Relief button is offered.
 - **The map with a cue selected:** core provinces in the `nom` highlight fill, also provinces in a

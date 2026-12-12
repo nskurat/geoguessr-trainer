@@ -149,16 +149,16 @@ Learn-only. Six H cues, so Practice has enough.
 
 | Cue | Category | Core / also | Conf. | Second source |
 |---|---|---|---|---|
-| Stobie poles | roadside | SA | H | [Stobie pole](https://en.wikipedia.org/wiki/Stobie_pole): Adelaide and around SA, "some in other places" |
+| Stobie poles | roadside | SA | H | [Stobie pole](https://en.wikipedia.org/wiki/Stobie_pole): Adelaide and around SA; also Broken Hill, central Darwin and a few thousand in Tasmania (too few to hatch NT or TAS) |
 | Yellow sign posts | roadside | WA | M | Plonk It only |
-| Steel power poles | roadside | NT / WA | M | Plonk It only; the photos show NT steel poles, not the holes up close |
+| Steel power poles | roadside | NT / WA | M | Plonk It only; the Darwin photo shows the open, holed steel frame. Most NT highways carry no power line, so the cue is for the towns |
 | Treeless plain | landscape | SA, WA | H | [Nullarbor Plain](https://en.wikipedia.org/wiki/Nullarbor_Plain): flat, almost treeless, across the SA–WA border |
 | Red outback | landscape | NT / SA | H | [Central Australia](https://en.wikipedia.org/wiki/Central_Australia) ("the Red Centre", around Alice Springs) and [Stuart Highway](https://en.wikipedia.org/wiki/Stuart_Highway); the photos show the red verges |
 | Tropical savanna | landscape | NT / QLD, WA | H | [Top End](https://en.wikipedia.org/wiki/Top_End); the Kimberley and Cape York share the climate |
 | Termite mounds | landscape | NT / QLD, WA | M | Plonk It; common knowledge, not checked further |
 | Green hills and pine windbreaks | landscape | TAS / VIC | M | Plonk It only |
 | Red rocky ranges | landscape | WA (ring at Tom Price) | M | [Pilbara](https://en.wikipedia.org/wiki/Pilbara): red earth, iron ore; Plonk It does not single it out |
-| Mallee scrub | landscape | SA, VIC | M | [Mallee (habit)](https://en.wikipedia.org/wiki/Mallee_(habit)): also WA and NSW, so weak as a clue |
+| Mallee scrub | landscape | SA, VIC / NSW, WA | M | [Mallee (habit)](https://en.wikipedia.org/wiki/Mallee_(habit)): also WA and NSW, so weak as a clue |
 | Sugar cane | plants | QLD / NSW | H | [List of sugar mills in Queensland](https://en.wikipedia.org/wiki/List_of_sugar_mills_in_Queensland): grown in Queensland, some in northern NSW |
 | Houses on stilts | houses | QLD / NSW | H | [Queenslander (architecture)](https://en.wikipedia.org/wiki/Queenslander_(architecture)): Queensland and northern NSW |
 
@@ -167,7 +167,7 @@ borders and NSW No Stopping signs. Commons has no free road-level photo of the b
 category is urban posts), so they stay in the `dep` tip. Also left out: the Wheatbelt, which looks
 like any southern farmland from the road, and the Darwin red soil, folded into the savanna.
 
-Photo notes: the first Tasmania photo is near Launceston, the second at Huonville; the pole photos
+Photo notes: the Pilbara photo is a wildflower close-up with the ridge behind; replace it if a better free one turns up. The first Tasmania photo is near Launceston, the second at Huonville; the pole photos
 are in Adelaide (Brompton, Norwood) and Darwin. Titles that name a place are never shown as text
 (the spec's `alt` rule). One photo is a ported licence (CC BY 3.0 AU): the schema now accepts a
 jurisdiction suffix, which `docs/licensing.md` allows ("any version").

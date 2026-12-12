@@ -157,8 +157,10 @@ export const RiverDataSchema = z.object({
   towns: z.array(RiverTownSchema),
 });
 
-/** Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §4). */
-/** A ported CC licence keeps Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports. */
+/**
+ * Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §4). A ported CC licence keeps
+ * Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports.
+ */
 const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
 
 export const CuePhotoSchema = z

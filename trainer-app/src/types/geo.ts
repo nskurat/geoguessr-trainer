@@ -123,7 +123,7 @@ export interface RiverData {
 }
 
 /** What a visual cue shows (`data/<country>/cues.json`, docs/specs/visual-cues.md). */
-/** `roadside`: furniture that differs by unit (Australia's state bollards and poles), never country-wide. */
+/** `roadside`: furniture that differs by unit (poles, sign posts), never country-wide. */
 export type CueCategory = 'landscape' | 'plants' | 'houses' | 'roofs' | 'roadside';
 export const CUE_CATEGORIES: readonly CueCategory[] = ['landscape', 'plants', 'houses', 'roofs', 'roadside'];
 
