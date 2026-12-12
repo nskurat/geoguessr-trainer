@@ -37,6 +37,29 @@ Run §2's outline check now: the boundary source is a spec decision.
 units, a set or grouping decision is genuinely contested, or key facts cannot be verified with
 the sources you can reach. Say exactly what you need.
 
+### Delivery split — part of the gate
+
+Decide in the brief whether the country ships as one PR or as stages, and record it in
+RESEARCH.md as a "Delivery split" table (#, PR, sets, depends on, size S/M/L), as India did (§10).
+Split when any of these holds:
+- a set needs an **engine change or a new design** (a new cue category, a new question kind:
+  India's scripts, Australia's `roadside`): its own PR, spec first;
+- a set carries **its own research load** (`vis` photos and licences, `nom` counts with a second
+  source, hand-drawn river courses) and the base PR is already L;
+- the base alone is large: about 30+ units, or three or more sets beyond `dep` and `city`.
+
+Stages:
+1. **"Add <Country>"**: `dep`, the grouping, `city`, and every set that is cheap and settled;
+   outline, flag, locator, home map, relief, copy in every language, and a **tip line for every
+   deferred signal**, so players are not left without it.
+2. **Follow-ups**, one set each, from `main` after stage 1 merges. They run in parallel when they
+   touch different data files and copy keys; one that needs a spec or engine change goes last, its
+   spec written alongside the others.
+
+Each follow-up gets a backlog entry when stage 1 merges, its own owner gate only if it brings new
+decisions, and the full QA for its set plus `--compare`. RESEARCH.md stays the spec for every stage:
+each PR adds its section (decisions, sources) and updates the split table's status.
+
 ## 2. Outline
 
 An `@svg-maps/<country>` package with matching ids (France), or an entry in `COUNTRIES` in
@@ -131,14 +154,14 @@ country the list adds Relief on (mountains where the outline says) and the small
 
 ## 7. PR
 
-Title "Add <Country>". The body has:
+Title "Add <Country>", or "<Country>: <set>" for a follow-up stage. The body has:
 - the set table with a one-line reason per set;
 - counts per file;
 - the outline source and merges;
 - what was left out and why;
 - uncertain facts with their confidence;
 - the screenshots checked;
-- the backlog entries added.
+- the backlog entries added, and for a split country the stages still to come.
 
 Comment on the issue in the requester's language with a summary and the link. Merge only on the
 owner's word.
