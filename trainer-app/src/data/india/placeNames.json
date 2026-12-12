@@ -1,0 +1,469 @@
+[
+  {
+    "id": "p0",
+    "label": "-gudem, -pet, -pally",
+    "where": "Telangana: -gudem and -pet above all in the north and east, -pally in the spelling Telangana uses (Andhra Pradesh writes -palle)",
+    "origin": "Telugu: gudem (hamlet), pet from peta (market town), palli (village)",
+    "codes": [
+      "TG"
+    ],
+    "towns": [
+      {
+        "id": "n0",
+        "name": "Kothagudem",
+        "lat": 17.551,
+        "lon": 80.618,
+        "extra": false
+      },
+      {
+        "id": "n1",
+        "name": "Suryapet",
+        "lat": 17.141,
+        "lon": 79.62,
+        "extra": false
+      },
+      {
+        "id": "n2",
+        "name": "Siddipet",
+        "lat": 18.105,
+        "lon": 78.849,
+        "extra": false
+      },
+      {
+        "id": "n3",
+        "name": "Narayanpet",
+        "lat": 16.748,
+        "lon": 77.495,
+        "extra": false
+      },
+      {
+        "id": "n4",
+        "name": "Bhupalpally",
+        "lat": 18.429,
+        "lon": 79.864,
+        "extra": false
+      },
+      {
+        "id": "n5",
+        "name": "Sadasivpet",
+        "lat": 17.619,
+        "lon": 77.953,
+        "extra": true
+      },
+      {
+        "id": "n6",
+        "name": "Narsampet",
+        "lat": 17.928,
+        "lon": 79.892,
+        "extra": true
+      },
+      {
+        "id": "n7",
+        "name": "Kukatpally",
+        "lat": 17.485,
+        "lon": 78.414,
+        "extra": true
+      },
+      {
+        "id": "n8",
+        "name": "Jogipet",
+        "lat": 17.836,
+        "lon": 78.068,
+        "extra": true
+      },
+      {
+        "id": "n9",
+        "name": "Lakshettipet",
+        "lat": 18.867,
+        "lon": 79.217,
+        "extra": true
+      },
+      {
+        "id": "n10",
+        "name": "Chunchupally",
+        "lat": 17.523,
+        "lon": 80.604,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p1",
+    "label": "-palle, -valasa, -peta",
+    "where": "Andhra Pradesh: -palle everywhere, -valasa in the north-east around Srikakulam and Vizianagaram, -peta for the market towns of the coast",
+    "origin": "Telugu, as across the border, but spelt -palle and -peta; valasa (settlement of migrants)",
+    "codes": [
+      "AP"
+    ],
+    "towns": [
+      {
+        "id": "n11",
+        "name": "Madanapalle",
+        "lat": 13.55,
+        "lon": 78.503,
+        "extra": false
+      },
+      {
+        "id": "n12",
+        "name": "Anakapalle",
+        "lat": 17.691,
+        "lon": 83.004,
+        "extra": false
+      },
+      {
+        "id": "n13",
+        "name": "Sattenapalle",
+        "lat": 16.394,
+        "lon": 80.152,
+        "extra": false
+      },
+      {
+        "id": "n14",
+        "name": "Amadalavalasa",
+        "lat": 18.41,
+        "lon": 83.903,
+        "extra": false
+      },
+      {
+        "id": "n15",
+        "name": "Jaggayyapeta",
+        "lat": 16.894,
+        "lon": 80.098,
+        "extra": false
+      },
+      {
+        "id": "n16",
+        "name": "Chipurupalle",
+        "lat": 18.311,
+        "lon": 83.568,
+        "extra": true
+      },
+      {
+        "id": "n17",
+        "name": "Kottavalasa",
+        "lat": 17.89,
+        "lon": 83.191,
+        "extra": true
+      },
+      {
+        "id": "n18",
+        "name": "Narasannapeta",
+        "lat": 18.414,
+        "lon": 84.045,
+        "extra": true
+      },
+      {
+        "id": "n19",
+        "name": "Banganapalle",
+        "lat": 15.318,
+        "lon": 78.227,
+        "extra": true
+      },
+      {
+        "id": "n20",
+        "name": "Mandapeta",
+        "lat": 16.863,
+        "lon": 81.929,
+        "extra": true
+      },
+      {
+        "id": "n21",
+        "name": "Kondapalle",
+        "lat": 16.62,
+        "lon": 80.542,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "label": "-gaon, -wadi",
+    "where": "Maharashtra, written in Devanagari like the Hindi belt: -gaon all over, -wadi most in the west, from Pune to Kolhapur and the Konkan",
+    "origin": "Marathi: gaon (village), wadi (hamlet, orchard); Assam also has -gaon, but in its own script",
+    "codes": [
+      "MH"
+    ],
+    "towns": [
+      {
+        "id": "n22",
+        "name": "Malegaon",
+        "lat": 20.55,
+        "lon": 74.535,
+        "extra": false
+      },
+      {
+        "id": "n23",
+        "name": "Jalgaon",
+        "lat": 21.003,
+        "lon": 75.566,
+        "extra": false
+      },
+      {
+        "id": "n24",
+        "name": "Khamgaon",
+        "lat": 20.707,
+        "lon": 76.568,
+        "extra": false
+      },
+      {
+        "id": "n25",
+        "name": "Kopargaon",
+        "lat": 19.882,
+        "lon": 74.476,
+        "extra": false
+      },
+      {
+        "id": "n26",
+        "name": "Sawantwadi",
+        "lat": 15.904,
+        "lon": 73.822,
+        "extra": false
+      },
+      {
+        "id": "n27",
+        "name": "Hinjawadi",
+        "lat": 18.593,
+        "lon": 73.73,
+        "extra": false
+      },
+      {
+        "id": "n28",
+        "name": "Chalisgaon",
+        "lat": 20.458,
+        "lon": 75.016,
+        "extra": true
+      },
+      {
+        "id": "n29",
+        "name": "Kurduwadi",
+        "lat": 18.093,
+        "lon": 75.416,
+        "extra": true
+      },
+      {
+        "id": "n30",
+        "name": "Tasgaon",
+        "lat": 17.037,
+        "lon": 74.602,
+        "extra": true
+      },
+      {
+        "id": "n31",
+        "name": "Majalgaon",
+        "lat": 19.155,
+        "lon": 76.21,
+        "extra": true
+      },
+      {
+        "id": "n32",
+        "name": "Shahuwadi",
+        "lat": 16.91,
+        "lon": 73.947,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "label": "-dih",
+    "where": "Jharkhand above all, spilling into southern Bihar and northern Chhattisgarh",
+    "origin": "Hindi and local languages: dih (mound, old village site)",
+    "codes": [
+      "JH",
+      "BR"
+    ],
+    "towns": [
+      {
+        "id": "n33",
+        "name": "Giridih",
+        "lat": 24.186,
+        "lon": 86.309,
+        "extra": false
+      },
+      {
+        "id": "n34",
+        "name": "Jasidih",
+        "lat": 24.514,
+        "lon": 86.646,
+        "extra": false
+      },
+      {
+        "id": "n35",
+        "name": "Pathardih",
+        "lat": 23.666,
+        "lon": 86.432,
+        "extra": false
+      },
+      {
+        "id": "n36",
+        "name": "Barwadih",
+        "lat": 23.848,
+        "lon": 84.11,
+        "extra": false
+      },
+      {
+        "id": "n37",
+        "name": "Jaridih",
+        "lat": 23.766,
+        "lon": 85.939,
+        "extra": true
+      },
+      {
+        "id": "n38",
+        "name": "Bhojudih",
+        "lat": 23.64,
+        "lon": 86.441,
+        "extra": true
+      },
+      {
+        "id": "n39",
+        "name": "Tilodih",
+        "lat": 24.212,
+        "lon": 86.247,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "label": "-sar",
+    "where": "Northern Rajasthan, in the Thar around Bikaner, Churu and Nagaur",
+    "origin": "Rajasthani: sar from sarovar (lake, tank), the village pond of the desert",
+    "codes": [
+      "RJ"
+    ],
+    "towns": [
+      {
+        "id": "n40",
+        "name": "Bidasar",
+        "lat": 27.836,
+        "lon": 74.318,
+        "extra": false
+      },
+      {
+        "id": "n41",
+        "name": "Rawatsar",
+        "lat": 29.267,
+        "lon": 74.403,
+        "extra": false
+      },
+      {
+        "id": "n42",
+        "name": "Rajaldesar",
+        "lat": 28.028,
+        "lon": 74.474,
+        "extra": false
+      },
+      {
+        "id": "n43",
+        "name": "Parvatsar",
+        "lat": 26.886,
+        "lon": 74.766,
+        "extra": false
+      },
+      {
+        "id": "n44",
+        "name": "Lunkaransar",
+        "lat": 28.501,
+        "lon": 73.755,
+        "extra": false
+      },
+      {
+        "id": "n45",
+        "name": "Napasar",
+        "lat": 27.961,
+        "lon": 73.559,
+        "extra": true
+      },
+      {
+        "id": "n46",
+        "name": "Malsisar",
+        "lat": 28.354,
+        "lon": 75.297,
+        "extra": true
+      },
+      {
+        "id": "n47",
+        "name": "Jasrasar",
+        "lat": 27.707,
+        "lon": 73.813,
+        "extra": true
+      },
+      {
+        "id": "n48",
+        "name": "Bhadasar",
+        "lat": 28.315,
+        "lon": 74.29,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "label": "-wala, -wali",
+    "where": "Punjab and western Haryana, most along the Sirsa and Firozpur borders",
+    "origin": "Punjabi and Hindi: wala (the one of, belonging to), from a founder or a feature",
+    "codes": [
+      "PB",
+      "HR"
+    ],
+    "towns": [
+      {
+        "id": "n49",
+        "name": "Dabwali",
+        "lat": 29.949,
+        "lon": 74.738,
+        "extra": false
+      },
+      {
+        "id": "n50",
+        "name": "Kalanwali",
+        "lat": 29.836,
+        "lon": 74.972,
+        "extra": false
+      },
+      {
+        "id": "n51",
+        "name": "Barwala",
+        "lat": 29.367,
+        "lon": 75.908,
+        "extra": false
+      },
+      {
+        "id": "n52",
+        "name": "Mullanwala",
+        "lat": 31.062,
+        "lon": 74.823,
+        "extra": false
+      },
+      {
+        "id": "n53",
+        "name": "Garhdiwala",
+        "lat": 31.741,
+        "lon": 75.756,
+        "extra": false
+      },
+      {
+        "id": "n54",
+        "name": "Kauranwali",
+        "lat": 30.384,
+        "lon": 74.064,
+        "extra": true
+      },
+      {
+        "id": "n55",
+        "name": "Satiawala",
+        "lat": 30.927,
+        "lon": 74.646,
+        "extra": true
+      },
+      {
+        "id": "n56",
+        "name": "Baruwali",
+        "lat": 30.538,
+        "lon": 74.654,
+        "extra": true
+      }
+    ]
+  }
+]
