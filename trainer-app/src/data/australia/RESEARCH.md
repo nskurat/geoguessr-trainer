@@ -124,7 +124,7 @@ Maitland, Newcastle; Clarence — Grafton, Maclean, Yamba; Derwent — New Norfo
 ## 8. Visual cues test (follow-up)
 
 Verdict: **Build**, as a follow-up PR (owner, 2026-12-11). At least four cues visible from the road
-(M today, one source: Plonk It; a second source is needed before they are drilled as H) split the country into 3+ areas that match states: WA striped and brown-based bollards and
+(M at the time, one source: Plonk It; a second source is needed before they are drilled as H; built in §10) split the country into 3+ areas that match states: WA striped and brown-based bollards and
 yellow sign posts, QLD black-and-yellow bollards and fluorescent sign borders, SA Stobie poles, NT
 holed metal poles; plus landscape that splits within states (tropical north Queensland and sugar
 cane, the Darwin red soil, the Nullarbor, Tasmania). The roadside cues need a new category (the
@@ -138,14 +138,48 @@ Flag: [flag-icons 7.6.0, 4x3/au.svg](https://github.com/lipis/flag-icons/blob/v7
 use. Checked 2026-12-11. Locator: a new Oceania frame (lon 106–162, centred on 24° S). Relief:
 `npm run build:relief -- australia` (1200 × 1159, 23 KB).
 
+## 10. Visual cues (`cues.json`, 2026-12-12)
+
+Built as the follow-up §8 promised, under `docs/specs/visual-cues.md`. The owner agreed on 2026-12-11 to
+state roadside furniture, which the spec had left out as infrastructure: it becomes a fifth category,
+`roadside`, limited to furniture that differs by state. Photos are linked from Wikimedia Commons; every
+author and licence was read from the Commons API (`extmetadata`) on 2026-12-12 and every photo viewed.
+H needs two sources (Plonk It's Australia guide plus Wikipedia); a cue with Plonk It alone stays M,
+Learn-only. Six H cues, so Practice has enough.
+
+| Cue | Category | Core / also | Conf. | Second source |
+|---|---|---|---|---|
+| Stobie poles | roadside | SA | H | [Stobie pole](https://en.wikipedia.org/wiki/Stobie_pole): Adelaide and around SA; also Broken Hill, central Darwin and a few thousand in Tasmania (too few to hatch NT or TAS) |
+| Yellow sign posts | roadside | WA | M | Plonk It only |
+| Steel power poles | roadside | NT / WA | M | Plonk It only; the Darwin photo shows the open, holed steel frame. Most NT highways carry no power line, so the cue is for the towns |
+| Treeless plain | landscape | SA, WA | H | [Nullarbor Plain](https://en.wikipedia.org/wiki/Nullarbor_Plain): flat, almost treeless, across the SA–WA border |
+| Red outback | landscape | NT / SA | H | [Central Australia](https://en.wikipedia.org/wiki/Central_Australia) ("the Red Centre", around Alice Springs) and [Stuart Highway](https://en.wikipedia.org/wiki/Stuart_Highway); the photos show the red verges |
+| Tropical savanna | landscape | NT / QLD, WA | H | [Top End](https://en.wikipedia.org/wiki/Top_End); the Kimberley and Cape York share the climate |
+| Termite mounds | landscape | NT / QLD, WA | M | Plonk It; common knowledge, not checked further |
+| Green hills and pine windbreaks | landscape | TAS / VIC | M | Plonk It only |
+| Red rocky ranges | landscape | WA (ring at Tom Price) | M | [Pilbara](https://en.wikipedia.org/wiki/Pilbara): red earth, iron ore; Plonk It does not single it out |
+| Mallee scrub | landscape | SA, VIC / NSW, WA | M | [Mallee (habit)](https://en.wikipedia.org/wiki/Mallee_(habit)): also WA and NSW, so weak as a clue |
+| Sugar cane | plants | QLD / NSW | H | [List of sugar mills in Queensland](https://en.wikipedia.org/wiki/List_of_sugar_mills_in_Queensland): grown in Queensland, some in northern NSW |
+| Houses on stilts | houses | QLD / NSW | H | [Queenslander (architecture)](https://en.wikipedia.org/wiki/Queenslander_(architecture)): Queensland and northern NSW |
+
+Left out: the **bollards** (WA striped and brown-based, QLD black-and-yellow), QLD fluorescent sign
+borders and NSW No Stopping signs. Commons has no free road-level photo of the bollards (its bollard
+category is urban posts), so they stay in the `dep` tip. Also left out: the Wheatbelt, which looks
+like any southern farmland from the road, and the Darwin red soil, folded into the savanna.
+
+Photo notes: the Pilbara photo is a wildflower close-up with the ridge behind; replace it if a better free one turns up. The first Tasmania photo is near Launceston, the second at Huonville; the pole photos
+are in Adelaide (Brompton, Norwood) and Darwin. Titles that name a place are never shown as text
+(the spec's `alt` rule). One photo is a ported licence (CC BY 3.0 AU): the schema now accepts a
+jurisdiction suffix, which `docs/licensing.md` allows ("any version").
+
 ## Summary
 
 Australia is an eight-unit map: the six states and two mainland territories, with Jervis Bay
 Territory inside New South Wales and the far islands left off (owner chose states over ABS regions).
 Its strongest clues are state roadside furniture (bollards, poles, sign posts), which go into the
-`dep` tip now and a visual-cue set later. Area codes group whole states (02 / 03 / 07 / 08), with the
+`dep` tip and, where Commons has photos, the `vis` set (§10). Area codes group whole states (02 / 03 / 07 / 08), with the
 next digit splitting 08 into Western Australia and South Australia–Northern Territory; four border
 towns break the rule and are named. Nine south-eastern rivers pass the rivers test through bridge
 signs and the Murray border. 97 cities, coverage-weighted toward highway towns. Sets: `dep`, `city`,
-`riv`, `tel`. Sources: Natural Earth (outline, rivers), GeoNames (towns), Wikipedia and Geoscience
+`riv`, `tel`, `vis`. Sources: Natural Earth (outline, rivers), GeoNames (towns), Wikipedia and Geoscience
 Australia (codes, lengths), Plonk It (meta, facts only).

@@ -109,11 +109,11 @@ out of scope you notice as a short entry: what, where, why.
   **Guess map** (the two-maps check of 2026-12-05): Google Maps draws Papua split into six provinces
   (2022). A split needs finer units than `suc` (unions of whole provinces) and Papua has almost no
   coverage, so skip unless that changes.
-- Australia (see `data/australia/RESEARCH.md`): **visual cues** (`vis`), agreed with the owner on 2026-12-11
-  as the next PR after the country lands: state roadside furniture (WA striped and brown-based bollards and
-  yellow sign posts, QLD black-and-yellow bollards and fluorescent sign borders, SA Stobie poles, NT holed metal
-  poles, state bus stops) needs a new cue category beside landscape / plants / houses / roofs; landscape cues
-  (tropical north Queensland and sugar cane, Darwin red soil, the Nullarbor, mallee, the Wheatbelt, Tasmania).
+- Australia (see `data/australia/RESEARCH.md`): **visual cues** built 2026-12-12 (12 cues, new `roadside`
+  category, §10). Left for later: the **bollards** (WA striped and brown-based, QLD black-and-yellow), QLD
+  fluorescent sign borders, NSW No Stopping signs and state bus stops, for want of free road-level photos on
+  Commons (they stay in the `dep` tip); the Wheatbelt; promoting the M cues (yellow posts, NT steel poles,
+  Tasmania, mallee, Pilbara, termite mounds) once a second source confirms them.
   **Finer units**: ABS SA4 regions were offered and declined (2026-12-11); revisit if players want
   within-state drilling, since the `tel` first digits would then map onto units. **-up** endings of
   south-west WA (Manjimup, Nannup) for a tip once verified. **Plates** by state: tip material, unverified.

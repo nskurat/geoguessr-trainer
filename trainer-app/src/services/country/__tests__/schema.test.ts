@@ -530,4 +530,16 @@ describe('validateCountry: visual cues', () => {
     expect(errors.some((e) => e.includes('a CC BY licence needs licenceUrl'))).toBe(true);
     expect(errors.some((e) => e.startsWith('cues[1].photos.0.file'))).toBe(true);
   });
+
+  it('accepts ported CC licences with a jurisdiction suffix', async () => {
+    const c = await withCues();
+    c.cues![0].photos = [
+      { file: 'A.jpg', author: 'X', licence: 'CC BY 3.0 au', licenceUrl: 'https://creativecommons.org/licenses/by/3.0/au/deed.en' },
+      { file: 'B.jpg', author: 'X', licence: 'CC BY-SA 2.5 au', licenceUrl: 'https://creativecommons.org/licenses/by-sa/2.5/au/deed.en' },
+    ];
+    c.cues![1].photos = [{ file: 'C.jpg', author: 'X', licence: 'CC BY 4.0 au', licenceUrl: 'https://creativecommons.org/licenses/by/4.0' }];
+    const { errors } = validateCountry(c);
+    expect(errors.some((e) => e.startsWith('cues[0].photos'))).toBe(false);
+    expect(errors.some((e) => e.startsWith('cues[1].photos.0.licence'))).toBe(true);
+  });
 });
