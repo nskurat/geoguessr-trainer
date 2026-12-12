@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import type { Country } from '../../types/geo';
+import { SCRIPT_FAMILIES, type Country, type ScriptFamily } from '../../types/geo';
 import { LANGS, SOURCE_LANG } from '../../types/i18n';
 import { projectionFromAffine } from '../geo/projection';
 import { boundsCover, reliefPlane } from '../geo/relief';
+import { inScriptOf, SAMPLE_LANGS } from './scriptBlocks';
 
 /*
  * Zod schemas mirroring `types/geo.ts`, plus `validateCountry`, which adds the
@@ -56,7 +57,7 @@ export const PhoneDataSchema = z.object({
   localPrefixJoin: z.string().optional(),
 });
 
-const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'vis', 'land']);
+const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'vis', 'scr', 'land']);
 const PluralFormsSchema = z
   .object({ zero: nonEmpty, one: nonEmpty, two: nonEmpty, few: nonEmpty, many: nonEmpty })
   .partial()
@@ -71,6 +72,9 @@ const DataTextSchema = z.object({
   rivers: z.record(z.string(), z.object({ flowsInto: nonEmpty })).optional(),
   cues: z
     .record(z.string(), z.object({ name: nonEmpty, look: nonEmpty, alt: nonEmpty, anchor: nonEmpty.optional() }))
+    .optional(),
+  scripts: z
+    .record(z.string(), z.object({ name: nonEmpty, look: nonEmpty, meanings: z.array(nonEmpty).min(1) }))
     .optional(),
   landZones: z.record(z.string(), z.object({ name: nonEmpty, cues: nonEmpty, exceptions: nonEmpty, alt: nonEmpty })).optional(),
   landExamples: z.record(z.string(), z.object({ why: nonEmpty })).optional(),
@@ -187,6 +191,33 @@ export const CueSchema = z
     anchor: z.object({ name: nonEmpty, lat, lon }).strict().optional(),
     confidence: z.enum(['H', 'M']),
     photos: z.array(CuePhotoSchema).min(1).max(2),
+  })
+  .strict();
+
+/** `data/<country>/scripts.json`: the Scripts set (docs/specs/scripts.md §4). */
+export const ScriptSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    family: z.enum(SCRIPT_FAMILIES as [ScriptFamily, ...ScriptFamily[]]),
+    name: nonEmpty,
+    look: nonEmpty,
+    core: z.array(nonEmpty).min(1),
+    also: z.array(nonEmpty),
+    confidence: z.enum(['H', 'M']),
+    samples: z
+      .array(
+        z
+          .object({
+            text: nonEmpty,
+            lang: z.enum(SAMPLE_LANGS as [string, ...string[]]),
+            translit: nonEmpty,
+            meaning: nonEmpty,
+            dir: z.literal('rtl').optional(),
+          })
+          .strict(),
+      )
+      .min(2)
+      .max(3),
   })
   .strict();
 
@@ -362,6 +393,7 @@ function dataTextErrors(country: Country): string[] {
     ['namePatterns', 'name pattern', country.namePatterns.map((p) => p.id)],
     ['rivers', 'river', country.rivers.rivers.map((r) => r.id)],
     ['cues', 'cue', (country.cues ?? []).map((c) => c.id)],
+    ['scripts', 'script', (country.scripts ?? []).map((c) => c.id)],
   ] as const;
   for (const lang of LANGS) {
     const text = country.copy[lang].data ?? {};
@@ -407,6 +439,8 @@ export function validateCountry(country: Country): ValidationResult {
   if (country.relief) check('relief', ReliefSchema, [country.relief]);
   const cues = country.cues ?? [];
   check('cues', CueSchema, cues);
+  const scripts = country.scripts ?? [];
+  check('scripts', ScriptSchema, scripts);
   // Everything below indexes into the data, so stop here if its shape is wrong.
   if (errors.length) return { errors, warnings };
 
@@ -456,6 +490,10 @@ export function validateCountry(country: Country): ValidationResult {
   unique(
     'cue id',
     cues.map((c) => c.id),
+  );
+  unique(
+    'script id',
+    scripts.map((c) => c.id),
   );
 
   // Regions and successors are optional, but when present each partitions the departments.
@@ -535,6 +573,22 @@ export function validateCountry(country: Country): ValidationResult {
       if (!departmentCodes.has(code)) errors.push(`cue ${c.id} has unknown department ${code}`);
     for (const code of c.also) if (c.core.includes(code)) errors.push(`cue ${c.id} lists ${code} in both core and also`);
   }
+  // Scripts: known departments, core and also disjoint, every line in its item's script.
+  for (const c of scripts) {
+    for (const code of [...c.core, ...c.also])
+      if (!departmentCodes.has(code)) errors.push(`script ${c.id} has unknown department ${code}`);
+    for (const code of c.also) if (c.core.includes(code)) errors.push(`script ${c.id} lists ${code} in both core and also`);
+    c.samples.forEach((s, i) => {
+      if (!inScriptOf(s.lang, s.text)) errors.push(`script ${c.id} sample ${i + 1} is not written in the script of ${s.lang}`);
+    });
+    for (const lang of LANGS) {
+      const tr = country.copy[lang].data?.scripts?.[c.id];
+      if (tr && tr.meanings.length !== c.samples.length)
+        errors.push(`copy.${lang}.data.scripts.${c.id} has ${tr.meanings.length} meanings for ${c.samples.length} samples`);
+    }
+  }
+  if (country.sets.includes('scr') && scripts.filter((c) => c.confidence === 'H').length < 4)
+    warnings.push('set scr has fewer than 4 H items: Practice will have little to ask');
   if (country.sets.includes('vis') && cues.filter((c) => c.confidence === 'H').length < 4)
     warnings.push('set vis has fewer than 4 H cues: Practice will have little to ask');
 
@@ -562,6 +616,7 @@ export function validateCountry(country: Country): ValidationResult {
     tel: country.phone.zones.length,
     nom: country.namePatterns.length,
     vis: cues.length,
+    scr: scripts.length,
     land: country.landscape?.zones.length ?? 0,
   };
   for (const set of country.sets) {

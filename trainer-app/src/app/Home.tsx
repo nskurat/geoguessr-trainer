@@ -3,7 +3,7 @@ import { LanguagePicker } from '../components/Prefs';
 import { WorldMap } from '../components/home/WorldMap';
 import { COUNTRIES, type CountryEntry } from '../data/countries';
 import { t, th } from '../i18n';
-import { countryHref } from '../services/country/choose';
+import { byName, countryHref } from '../services/country/choose';
 import { useLanguage } from '../state/LanguageContext';
 import type { WorldMapData } from '../types/geo';
 
@@ -46,10 +46,7 @@ export function Home({ last, countries = COUNTRIES, load = loadWorld }: Props) {
     document.title = t('home.title');
   }, [lang]);
 
-  const sorted = useMemo(() => {
-    const collator = new Intl.Collator(lang);
-    return [...countries].sort((a, b) => collator.compare(a.name[lang], b.name[lang]));
-  }, [countries, lang]);
+  const sorted = useMemo(() => byName(countries, lang), [countries, lang]);
   // Rendered after a language switch too, which puts `?lang` in the URL.
   const href = (id: string) => countryHref(location.search, id);
 

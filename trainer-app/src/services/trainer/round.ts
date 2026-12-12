@@ -28,6 +28,8 @@ export interface PracticeRound extends RoundState {
   askBy: 'num' | 'name';
   /** "Map → photo" (visual cues): the department shown in blue, one of the cue's core ones. */
   focus: string | null;
+  /** Scripts: picks the sign line of each item shown, `samples[(sample + i) % n]`. */
+  sample: number;
   choices: string[] | null;
   outcome: Outcome;
   distanceKm: number;
@@ -51,6 +53,7 @@ export function newPracticeRound(id: number, items: string[], rng: Rng, ordered 
     seq: 0,
     askBy: 'name',
     focus: null,
+    sample: 0,
     choices: null,
     outcome: 0,
     distanceKm: 0,

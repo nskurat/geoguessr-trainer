@@ -3,8 +3,9 @@ import { t } from '../../i18n';
 import type { MessageKey } from '../../i18n/en';
 import { cuesIn } from '../../services/trainer/items';
 import { PHOTO_WIDTHS, photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
-import { CUE_CATEGORIES, type Cue, type CuePhoto as Photo } from '../../types/geo';
+import { CUE_CATEGORIES, SCRIPT_FAMILIES, type Cue, type CuePhoto as Photo } from '../../types/geo';
 import { CARD_STYLE } from './common';
+import { SignBox, SignLine } from './Signs';
 import type { PanelProps } from './types';
 
 /**
@@ -206,7 +207,7 @@ const categoryLabel = (c: Cue['category']) => t(`cat.${c}` as MessageKey);
 export function CueList({ ix, selected, onSelect }: Pick<PanelProps, 'ix' | 'selected' | 'onSelect'>) {
   return (
     <div className="cue-list">
-      {CUE_CATEGORIES.map((cat) => {
+      {[...CUE_CATEGORIES, ...SCRIPT_FAMILIES].map((cat) => {
         const cues = ix.cues.filter((c) => c.category === cat);
         if (!cues.length) return null;
         return (
@@ -263,7 +264,11 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
   return (
     <div className="card info cue-card" style={CARD_STYLE}>
       <div className="cue-media">
-        <CuePhotos photos={cue.photos} alt={cue.alt} linkFile />
+        {cue.samples ? (
+          <SignBox key={cue.id} samples={cue.samples} reveal stepper />
+        ) : (
+          <CuePhotos photos={cue.photos} alt={cue.alt} linkFile />
+        )}
       </div>
       <div className="cue-text">
         <p className="k">{categoryLabel(cue.category)}</p>
@@ -282,7 +287,7 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
             {chips(cue.also)}
           </>
         )}
-        {cue.confidence !== 'H' && <p className="hint">{t('info.learnOnly')}</p>}
+        {cue.confidence !== 'H' && <p className="hint">{t(cue.samples ? 'info.scrLearnOnly' : 'info.learnOnly')}</p>}
         <CueLegend anchor={!!cue.anchor} />
       </div>
     </div>
@@ -299,7 +304,11 @@ export function CuesHere({ ix, code, onSelect }: { ix: PanelProps['ix']; code: s
       <div className="cue-gallery">
         {rows.map(({ cue, role }) => (
           <button key={cue.id} data-u={cue.id} className="cue-tile" onClick={() => onSelect(cue.id)}>
-            {cue.photos[0] ? (
+            {cue.samples ? (
+              <span className="sign thumb" aria-hidden="true">
+                <SignLine sample={cue.samples[0]} />
+              </span>
+            ) : cue.photos[0] ? (
               <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="mid" className="thumb" />
             ) : (
               <span className="cue-photo thumb none" aria-hidden="true"></span>

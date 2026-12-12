@@ -142,7 +142,7 @@ export interface CuePhoto {
 export interface Cue {
   /** Stable: progress is stored as `vis|<id>`. */
   id: string;
-  category: CueCategory;
+  category: CueCategory | ScriptFamily;
   name: string;
   /** What to look for, in one or two sentences. */
   look: string;
@@ -157,6 +157,40 @@ export interface Cue {
   /** H cues are drilled; M cues are Learn-only. */
   confidence: 'H' | 'M';
   photos: CuePhoto[];
+  /** Scripts set only: the sign lines shown instead of photos (docs/specs/scripts.md). */
+  samples?: ScriptSample[];
+}
+
+/** Chip groups of the Scripts set, in this order. */
+export type ScriptFamily = 'northBar' | 'northNoBar' | 'south' | 'east' | 'other';
+export const SCRIPT_FAMILIES: readonly ScriptFamily[] = ['northBar', 'northNoBar', 'south', 'east', 'other'];
+
+/** One sign line in a script (`data/<country>/scripts.json`). */
+export interface ScriptSample {
+  /** The line in its script; a generic sign phrase that never names a place. */
+  text: string;
+  /** BCP 47 tag, for fonts and screen readers ("pa", "mni-Mtei"). */
+  lang: string;
+  /** Simplified Latin transliteration. */
+  translit: string;
+  /** English meaning; translated in `copy.<lang>.ts`. */
+  meaning: string;
+  dir?: 'rtl';
+}
+
+/** A script (or a script used for one language) and where it is written on signs. */
+export interface ScriptItem {
+  /** Stable: progress is stored as `scr|<id>`. */
+  id: string;
+  family: ScriptFamily;
+  name: string;
+  /** What to look for, in one or two sentences. */
+  look: string;
+  core: string[];
+  also: string[];
+  /** H items are drilled; M items are Learn-only. */
+  confidence: 'H' | 'M';
+  samples: ScriptSample[];
 }
 
 /** SVG outlines of the departments, as published by the @svg-maps packages. */
@@ -197,6 +231,8 @@ export interface DataText {
   rivers?: Record<string, { flowsInto: string }>;
   /** By cue id. `anchor` translates the anchor place's name where it has an exonym. */
   cues?: Record<string, { name: string; look: string; alt: string; anchor?: string }>;
+  /** The Scripts set: name, look and one meaning per sample, in order. */
+  scripts?: Record<string, { name: string; look: string; meanings: string[] }>;
   /** By landscape zone id (`Landscape`). */
   landZones?: Record<string, { name: string; cues: string; exceptions: string; alt: string }>;
   /** By landscape example id. */
@@ -349,6 +385,8 @@ export interface Country {
   rivers: RiverData;
   /** Regional visual cues; a study set when `sets` includes `vis` (docs/specs/visual-cues.md). */
   cues?: Cue[];
+  /** The `scr` set's data; required exactly when `sets` includes `scr`. */
+  scripts?: ScriptItem[];
   /** The locator map beside the country picker. */
   locator?: Locator;
   /** The Learn map's relief layer; without it the Relief button is hidden. */

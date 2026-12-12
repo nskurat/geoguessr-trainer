@@ -48,6 +48,7 @@ const KINDS: Record<StudySet, string[]> = {
   tel: ['find', 'name'],
   nom: ['find', 'name', 'town'],
   vis: ['find', 'name'],
+  scr: ['find', 'name'],
   land: ['find', 'name'],
 };
 const MIME: Record<string, string> = {
@@ -176,6 +177,31 @@ async function checkRelief(page: Page, label: string, shot: string | null, error
 }
 
 /** The home page: the world map and the list each link every country; the map opens a trainer. */
+/**
+ * Scripts (docs/specs/scripts.md §7): every sign line must render in a real font. A letter as wide as
+ * the missing-glyph box counts as a box; a line that is half boxes fails. The probe first proves it
+ * sees boxes, on private-use characters no font draws.
+ */
+async function checkGlyphs(page: Page, country: Country, label: string, errors: string[]): Promise<void> {
+  const lines = (country.scripts ?? []).flatMap((s) => s.samples.map((x) => ({ id: s.id, text: x.text })));
+  const { probe, missing } = await page.evaluate(async (list) => {
+    const font = "28px 'Sign Meetei Mayek', system-ui, sans-serif";
+    await Promise.all(list.map((l) => document.fonts.load(font, l.text)));
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    ctx.font = font;
+    const box = ctx.measureText('\u0378').width;
+    // No named inner functions: the runner's transform would wrap them in a helper the page lacks.
+    const all = [{ id: 'probe', text: '\uE000\uE001\uE002' }, ...list].map((l) => {
+      const letters = [...l.text].filter((ch) => /\p{L}|\p{Co}/u.test(ch));
+      const boxes = letters.filter((ch) => Math.abs(ctx.measureText(ch).width - box) < 0.5).length;
+      return { line: `${l.id}: ${l.text}`, boxed: boxes * 2 >= letters.length };
+    });
+    return { probe: all[0].boxed, missing: all.slice(1).filter((l) => l.boxed).map((l) => l.line) };
+  }, lines);
+  if (!probe) errors.push(`${label}: the glyph probe cannot see missing glyphs`);
+  for (const m of missing) errors.push(`${label}: no font for ${m}`);
+}
+
 async function checkHome(browser: Browser, siteUrl: string, errors: string[], shotsDir: string | null): Promise<void> {
   for (const lang of LANGS) {
     const label = `home/${lang}`;
@@ -273,6 +299,7 @@ async function main(): Promise<void> {
             if (flag('--shots')) await page.screenshot({ path: join(shotsDir, `${set}-${lang}-${view}.png`) });
             if (view === 'desktop') {
               await checkLocator(page, country, lang, `${country.id}/${lang}/${set}/${view}`, errors);
+              if (set === 'scr' && lang === LANGS[0]) await checkGlyphs(page, country, `${country.id}/scr/glyphs`, errors);
               if (country.relief && set === country.sets[0])
                 await checkRelief(page, `${country.id}/${lang}/relief`, flag('--shots') ? join(shotsDir, `relief-${lang}-desktop.png`) : null, errors);
             }

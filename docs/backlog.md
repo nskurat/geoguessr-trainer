@@ -125,11 +125,8 @@ out of scope you notice as a short entry: what, where, why.
   **Visual cues** (`vis`) built in task 3 (11 cues, RESEARCH.md §13). Still open: **pole cues** by state
   (holey concrete in Gujarat, two-section poles in Andhra Pradesh and Telangana, Bihar's four stripes), which
   need free photos tagged by state; euphorbia hedges and gurdwaras, which need road-level photos.
-  **Scripts**: design spec in `docs/specs/scripts.md` (2026-12-12, approved by the owner; build next); before it: a spec with `ux-expert` first (linked sign
-  photos in `vis`, or a new question kind that shows a sample line as text, which hinges on system fonts
-  covering Meitei Mayek or a bundled OFL subset); data from the owner's artifact "From Brahmi to Nastaliq",
-  with its sample lines checked by a second source; reusable for Sri Lanka, Nepal and Bangladesh. Skipped,
-  each a tip line: `tel` (codes per district, signs show mobiles) and `riv` (fails the rivers test).
+  **Scripts**: built (2026-12-12), the `scr` set (`docs/specs/scripts.md` §11). Open: a native reader for
+  the sample lines; more Meitei and Latin-local lines once Wiktionary or a reader confirms them.
   **Map layout**: on a 390 px phone the zoom stack covers the Andaman and Nicobar Islands and their label
   (the same issue as Indonesia's Papua coast, below). Touch taps on the Chandigarh and Delhi clusters were
   not checked on a real phone (the browser pane sends mouse clicks).

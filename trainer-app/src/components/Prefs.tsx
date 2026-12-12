@@ -1,6 +1,6 @@
 import { COUNTRIES } from '../data/countries';
 import { LANGUAGES, t } from '../i18n';
-import { homeHref } from '../services/country/choose';
+import { byName, homeHref } from '../services/country/choose';
 import { useLanguage } from '../state/LanguageContext';
 import { LANGS, type Lang } from '../types/i18n';
 
@@ -40,7 +40,7 @@ export function CountryPicker({ current, countries = COUNTRIES }: { current: str
           location.assign(url);
         }}
       >
-        {countries.map((c) => (
+        {byName(countries, lang).map((c) => (
           <option key={c.id} value={c.id}>
             {c.name[lang]}
           </option>

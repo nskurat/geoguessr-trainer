@@ -3,7 +3,7 @@ import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
 import { pickChoices, pickCueChoices, pickPatternChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
-import { isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
+import { drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
 import { exampleIdOf } from './landscape';
 import type { PracticeRound } from './round';
 
@@ -43,8 +43,11 @@ export function choicesFor(
     });
   }
   if (set === 'nom') return pickPatternChoices(answer, ix.namePatterns, rng);
-  if (set === 'vis') {
-    return pickCueChoices(answer, focus ?? ix.cueById[answer].core[0], ix.cues.filter((c) => c.photos.length > 0), rng);
+  if (isCueSet(set)) {
+    // Scripts: distractors only from the drilled items, so a Hindi state never shows a Marathi tile
+    // (the same letters) or an unlearned Urdu one.
+    const from = set === 'scr' ? drilledCues(ix, 'name') : ix.cues.filter(hasMedia);
+    return pickCueChoices(answer, focus ?? ix.cueById[answer].core[0], from, rng);
   }
   const allItems =
     set === 'riv'

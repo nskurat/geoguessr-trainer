@@ -1,5 +1,5 @@
 /* Colours of the map's departments and rivers, and which layers show. */
-import { groupAnswers, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
+import { groupAnswers, isCueSet, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
 import { exampleIdOf, zoneIdOf } from './landscape';
 import type { MapState } from './mapState';
 import { revealed } from './round';
@@ -35,7 +35,7 @@ export function learnCue(s: MapState) {
 /** The anchor place to draw: the Learn cue's, or the answered question's in "Photo → map". */
 export function anchorShown(s: MapState) {
   const { ix, settings, round } = s;
-  if (settings.set !== 'vis') return null;
+  if (!isCueSet(settings.set)) return null;
   if (settings.mode === 'learn') return learnCue(s)?.anchor ?? null;
   if (settings.kind === 'find' && round?.current && round.waiting) return ix.cueById[round.current]?.anchor ?? null;
   return null;
@@ -63,7 +63,7 @@ function cueFill(s: MapState, code: string, learn: boolean): string {
 
 function zoneFill(s: MapState, code: string, learn: boolean): string {
   const { ix, settings, round } = s;
-  if (settings.set === 'vis') return cueFill(s, code, learn);
+  if (isCueSet(settings.set)) return cueFill(s, code, learn);
   if (settings.set === 'tel' && learn) return hueFill(ix.phoneZoneById[ix.zoneOfDepartment[code]].hue);
   if (learn) {
     const p = learnPattern(s);
@@ -196,6 +196,6 @@ export function layersShown(s: MapState) {
     zones: set === 'tel' && learn,
     prefixes: set === 'tel' && learn,
     nameTowns: set === 'nom',
-    anchors: set === 'vis',
+    anchors: isCueSet(set),
   };
 }

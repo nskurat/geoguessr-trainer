@@ -1397,3 +1397,97 @@ button.cue-photo {
     clear: both;
   }
 }
+
+/* SCRIPTS (docs/specs/scripts.md §5–6): a sign line as plain text on a plate, in the device's font for
+   its script (Meitei Mayek from a bundled subset, registered in components/panel/Signs.tsx). No road-sign colours: they would hint at a state. */
+.sign {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+.sign-line {
+  font-family: 'Sign Meetei Mayek', system-ui, sans-serif;
+  font-size: 28px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.sign-translit {
+  color: var(--mute);
+  font-size: 14px;
+}
+.sign-meaning {
+  font-size: 15px;
+}
+.sign-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.sign-step button {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+.prompt-sign {
+  margin-top: 6px;
+}
+.prompt-sign + .fb {
+  margin-top: 8px;
+}
+.choices .tile .sign-tile {
+  width: 100%;
+  min-height: 72px;
+  justify-content: center;
+  padding: 8px 10px 8px 32px;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.sign-tile .sign-line {
+  font-size: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sign-tile .sign-line[dir='rtl'] {
+  text-align: right;
+}
+.tile.ok .sign-tile {
+  outline: 4px solid var(--ok);
+  outline-offset: -1px;
+}
+.tile.no .sign-tile {
+  outline: 4px solid var(--red);
+  outline-offset: -1px;
+  opacity: 0.75;
+}
+.sign.thumb {
+  padding: 6px 8px;
+  border-width: 1px;
+}
+.sign.thumb .sign-line {
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 600px) {
+  .sign-line {
+    font-size: 24px;
+  }
+}

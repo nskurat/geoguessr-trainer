@@ -4,7 +4,7 @@ import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
-import { groupAnswers, isGroupSet } from '../../services/trainer/items';
+import { groupAnswers, isCueSet, isGroupSet } from '../../services/trainer/items';
 import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
@@ -575,7 +575,7 @@ export function MapView(props: Props) {
             <AnchorMark at={geometry.projection.project(anchor.lat, anchor.lon)} name={anchor.name} z={z} />
           )}
           {/* "Map → photo": a ring around the asked province, which may be a few pixels wide. */}
-          {geometry && set === 'vis' && settings.kind === 'name' && round?.focus && geometry.boxes[round.focus] && (
+          {geometry && isCueSet(set) && settings.kind === 'name' && round?.focus && geometry.boxes[round.focus] && (
             <circle
               className="ring focus"
               cx={geometry.boxes[round.focus].cx}

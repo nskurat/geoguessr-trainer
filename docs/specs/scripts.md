@@ -227,6 +227,22 @@ The questions as asked:
 - An also tap neutral.
 - Keys 1–4 and ← → working.
 
+## 11. As built (India PR 4, 2026-12-12)
+
+Changes from the text above, decided while building:
+- **Families:** five, matching the §5 headings (`northBar`, `northNoBar`, `south`, `east`, `other`);
+  Odia sits under East.
+- **Tiles:** 2 × 2 at every width (the side column is too narrow for 1 × 4); 72 px minimum height.
+- **Distractors:** only drilled (H) items, so a Hindi state never shows a Marathi tile (same letters).
+- **Engine:** `isCueSet` (not `isCueLike`); `scriptView` serves the scripts as cues to the `vis` paths.
+- **Font:** the whole Meitei Mayek block (5.9 KB WOFF2) is registered with the FontFace API in
+  `Signs.tsx`; the dev server does not resolve a relative `url()` in `index.css` under the base path.
+- **Samples:** only lines whose words, or their base forms, are in Wiktionary (2026-12-12). Odia,
+  Telugu, Assamese, Meitei and Latin-local have two lines; Meitei and Latin-local are single words.
+- **Learn-only note:** its own line (`info.scrLearnOnly`), not the visual cues' "varies too much".
+- **Also in this PR (owner, 2026-12-12):** the country picker lists countries A–Z by their name in the
+  interface language, like the home page (`byName`, `services/country/choose.ts`).
+
 ## Summary
 
 - Scripts are India's strongest clue, and no set drills them.
@@ -241,4 +257,4 @@ The questions as asked:
 - Fonts come from the system, plus a tiny bundled Meitei subset. A smoke check catches empty-box
   glyphs.
 - The code is country-agnostic and reusable for Nepal, Bangladesh or Sri Lanka.
-- Five decisions in §9 wait for the owner.
+- Built as specified, with the changes listed in §11.

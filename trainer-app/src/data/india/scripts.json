@@ -1,0 +1,448 @@
+[
+  {
+    "id": "hindi",
+    "family": "northBar",
+    "name": "Hindi (Devanagari)",
+    "look": "A headline bar joins the letters of each word, and most letters hang from a vertical stem on the right.",
+    "core": [
+      "UP",
+      "MP",
+      "BR",
+      "JH",
+      "CT",
+      "RJ",
+      "HR",
+      "DL",
+      "HP",
+      "UT",
+      "CH"
+    ],
+    "also": [
+      "JK",
+      "SK"
+    ],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "सरकारी उच्च माध्यमिक विद्यालय",
+        "lang": "hi",
+        "translit": "sarkārī ucc mādhyamik vidyālay",
+        "meaning": "Government higher secondary school"
+      },
+      {
+        "text": "राष्ट्रीय राजमार्ग",
+        "lang": "hi",
+        "translit": "rāṣṭrīya rājmārg",
+        "meaning": "National highway"
+      },
+      {
+        "text": "पुलिस थाना",
+        "lang": "hi",
+        "translit": "pulis thānā",
+        "meaning": "Police station"
+      }
+    ]
+  },
+  {
+    "id": "marathi",
+    "family": "northBar",
+    "name": "Marathi (Devanagari)",
+    "look": "The same script as Hindi; the letter ळ (ḷa), which Hindi lacks, gives Marathi away.",
+    "core": [
+      "MH"
+    ],
+    "also": [
+      "GA",
+      "DH"
+    ],
+    "confidence": "M",
+    "samples": [
+      {
+        "text": "राज्य मार्ग परिवहन महामंडळ",
+        "lang": "mr",
+        "translit": "rājya mārg parivahan mahāmaṇḍaḷ",
+        "meaning": "State road transport corporation"
+      },
+      {
+        "text": "जिल्हा परिषद प्राथमिक शाळा",
+        "lang": "mr",
+        "translit": "jilhā pariṣad prāthamik śāḷā",
+        "meaning": "District council primary school"
+      },
+      {
+        "text": "ग्रामीण रुग्णालय",
+        "lang": "mr",
+        "translit": "grāmīṇ rugṇālay",
+        "meaning": "Rural hospital"
+      }
+    ]
+  },
+  {
+    "id": "gurmukhi",
+    "family": "northBar",
+    "name": "Gurmukhi",
+    "look": "A headline bar like Hindi, but simpler, squarer letters with few stems; the open-topped ੳ is a giveaway.",
+    "core": [
+      "PB"
+    ],
+    "also": [
+      "CH",
+      "HR",
+      "DL"
+    ],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "ਸਰਕਾਰੀ ਸਕੂਲ",
+        "lang": "pa",
+        "translit": "sarkārī skūl",
+        "meaning": "Government school"
+      },
+      {
+        "text": "ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ",
+        "lang": "pa",
+        "translit": "tuhāḍā suāgat hai",
+        "meaning": "Welcome"
+      },
+      {
+        "text": "ਪੁਲਿਸ ਥਾਣਾ",
+        "lang": "pa",
+        "translit": "pulis thāṇā",
+        "meaning": "Police station"
+      }
+    ]
+  },
+  {
+    "id": "gujarati",
+    "family": "northNoBar",
+    "name": "Gujarati",
+    "look": "Letters like Devanagari with no headline bar: each letter stands on its own.",
+    "core": [
+      "GJ"
+    ],
+    "also": [
+      "DH"
+    ],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "આપનું સ્વાગત છે",
+        "lang": "gu",
+        "translit": "āpnũ svāgat che",
+        "meaning": "Welcome"
+      },
+      {
+        "text": "સરકારી દવાખાનું",
+        "lang": "gu",
+        "translit": "sarkārī davākhānũ",
+        "meaning": "Government dispensary"
+      },
+      {
+        "text": "પોલીસ સ્ટેશન",
+        "lang": "gu",
+        "translit": "polīs sṭeśan",
+        "meaning": "Police station"
+      }
+    ]
+  },
+  {
+    "id": "bengali",
+    "family": "east",
+    "name": "Bengali",
+    "look": "A headline bar with pointed, triangular letters below it.",
+    "core": [
+      "WB",
+      "TR"
+    ],
+    "also": [
+      "AS",
+      "JH"
+    ],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "উচ্চ বিদ্যালয়",
+        "lang": "bn",
+        "translit": "uccho bidyaloy",
+        "meaning": "High school"
+      },
+      {
+        "text": "সরকারি হাসপাতাল",
+        "lang": "bn",
+        "translit": "sorkari haspatal",
+        "meaning": "Government hospital"
+      },
+      {
+        "text": "স্বাগতম",
+        "lang": "bn",
+        "translit": "sbagotom",
+        "meaning": "Welcome"
+      }
+    ]
+  },
+  {
+    "id": "assamese",
+    "family": "east",
+    "name": "Assamese",
+    "look": "The Bengali script plus two letters Bengali lacks: ৰ (r with a slash) and ৱ (w).",
+    "core": [
+      "AS"
+    ],
+    "also": [],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "চৰকাৰী বিদ্যালয়",
+        "lang": "as",
+        "translit": "sorkari bidyaloy",
+        "meaning": "Government school"
+      },
+      {
+        "text": "ৰাজ্যিক চৰকাৰ",
+        "lang": "as",
+        "translit": "rajyik sorkar",
+        "meaning": "State government"
+      }
+    ]
+  },
+  {
+    "id": "odia",
+    "family": "east",
+    "name": "Odia",
+    "look": "No bar: a round canopy arches over nearly every letter.",
+    "core": [
+      "OR"
+    ],
+    "also": [],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "ଉଚ୍ଚ ବିଦ୍ୟାଳୟ",
+        "lang": "or",
+        "translit": "uccha bidyāḷaya",
+        "meaning": "High school"
+      },
+      {
+        "text": "ଡାକ୍ତରଖାନା",
+        "lang": "or",
+        "translit": "ḍāktarakhānā",
+        "meaning": "Hospital"
+      }
+    ]
+  },
+  {
+    "id": "telugu",
+    "family": "south",
+    "name": "Telugu",
+    "look": "Round letters, many with a small check-mark tick on top.",
+    "core": [
+      "AP",
+      "TG"
+    ],
+    "also": [],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "రాష్ట్ర రోడ్డు రవాణా సంస్థ",
+        "lang": "te",
+        "translit": "rāṣṭra roḍḍu ravāṇā saṁstha",
+        "meaning": "State road transport corporation"
+      },
+      {
+        "text": "ప్రభుత్వ ఆసుపత్రి",
+        "lang": "te",
+        "translit": "prabhutva āsupatri",
+        "meaning": "Government hospital"
+      }
+    ]
+  },
+  {
+    "id": "kannada",
+    "family": "south",
+    "name": "Kannada",
+    "look": "Round like Telugu, but the tops are flatter, with a horizontal hooked stroke instead of a tick.",
+    "core": [
+      "KA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "ರಾಜ್ಯ ರಸ್ತೆ ಸಾರಿಗೆ ಸಂಸ್ಥೆ",
+        "lang": "kn",
+        "translit": "rājya raste sārige saṁsthe",
+        "meaning": "State road transport corporation"
+      },
+      {
+        "text": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ",
+        "lang": "kn",
+        "translit": "sarkāri āspatre",
+        "meaning": "Government hospital"
+      },
+      {
+        "text": "ಸರ್ಕಾರಿ ಪ್ರಾಥಮಿಕ ಶಾಲೆ",
+        "lang": "kn",
+        "translit": "sarkāri prāthamika śāle",
+        "meaning": "Government primary school"
+      }
+    ]
+  },
+  {
+    "id": "tamil",
+    "family": "south",
+    "name": "Tamil",
+    "look": "Angular letters with few loops and small dots above some of them.",
+    "core": [
+      "TN",
+      "PY"
+    ],
+    "also": [],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "அரசு போக்குவரத்துக் கழகம்",
+        "lang": "ta",
+        "translit": "aracu pōkkuvarattuk kaḻakam",
+        "meaning": "State transport corporation"
+      },
+      {
+        "text": "அரசு மருத்துவமனை",
+        "lang": "ta",
+        "translit": "aracu maruttuvamaṉai",
+        "meaning": "Government hospital"
+      },
+      {
+        "text": "அரசு மேல்நிலைப் பள்ளி",
+        "lang": "ta",
+        "translit": "aracu mēlnilaip paḷḷi",
+        "meaning": "Government higher secondary school"
+      }
+    ]
+  },
+  {
+    "id": "malayalam",
+    "family": "south",
+    "name": "Malayalam",
+    "look": "The roundest script in India: bubbly loops and long words.",
+    "core": [
+      "KL",
+      "LD"
+    ],
+    "also": [
+      "PY"
+    ],
+    "confidence": "H",
+    "samples": [
+      {
+        "text": "സ്വാഗതം",
+        "lang": "ml",
+        "translit": "svāgataṁ",
+        "meaning": "Welcome"
+      },
+      {
+        "text": "സർക്കാർ ആശുപത്രി",
+        "lang": "ml",
+        "translit": "sarkkār āśupatri",
+        "meaning": "Government hospital"
+      },
+      {
+        "text": "പോലീസ് സ്റ്റേഷൻ",
+        "lang": "ml",
+        "translit": "pōlīs sṟṟēṣan",
+        "meaning": "Police station"
+      }
+    ]
+  },
+  {
+    "id": "meitei",
+    "family": "east",
+    "name": "Meitei Mayek",
+    "look": "Its own letters, without a bar, often beside Bengali script, which older signs use alone.",
+    "core": [
+      "MN"
+    ],
+    "also": [],
+    "confidence": "M",
+    "samples": [
+      {
+        "text": "ꯂꯝꯕꯤ",
+        "lang": "mni-Mtei",
+        "translit": "lambi",
+        "meaning": "Road"
+      },
+      {
+        "text": "ꯌꯨꯝ",
+        "lang": "mni-Mtei",
+        "translit": "yum",
+        "meaning": "House"
+      }
+    ]
+  },
+  {
+    "id": "latin",
+    "family": "other",
+    "name": "Latin letters, local language",
+    "look": "Only Latin letters, in words that are neither English nor Hindi: Mizo, Khasi, Garo or a Naga language.",
+    "core": [
+      "MZ",
+      "ML",
+      "NL"
+    ],
+    "also": [
+      "AR"
+    ],
+    "confidence": "M",
+    "samples": [
+      {
+        "text": "Khublei",
+        "lang": "kha",
+        "translit": "khublei",
+        "meaning": "Thank you (Khasi)"
+      },
+      {
+        "text": "Sorkar",
+        "lang": "lus",
+        "translit": "sorkar",
+        "meaning": "Government (Mizo)"
+      }
+    ]
+  },
+  {
+    "id": "urdu",
+    "family": "other",
+    "name": "Urdu (Nastaliq)",
+    "look": "Right to left, joined letters sloping down towards the end of each word.",
+    "core": [
+      "JK"
+    ],
+    "also": [
+      "TG",
+      "UP",
+      "BR"
+    ],
+    "confidence": "M",
+    "samples": [
+      {
+        "text": "خوش آمدید",
+        "lang": "ur",
+        "translit": "xush āmadīd",
+        "meaning": "Welcome",
+        "dir": "rtl"
+      },
+      {
+        "text": "سرکاری اسکول",
+        "lang": "ur",
+        "translit": "sarkārī iskūl",
+        "meaning": "Government school",
+        "dir": "rtl"
+      },
+      {
+        "text": "پولیس اسٹیشن",
+        "lang": "ur",
+        "translit": "polīs isṭeshan",
+        "meaning": "Police station",
+        "dir": "rtl"
+      }
+    ]
+  }
+]

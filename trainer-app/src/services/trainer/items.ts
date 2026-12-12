@@ -45,7 +45,9 @@ export const oldOnNew = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) =>
 export const groupAnswers = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) => isGroupSet(s.set) && !oldOnNew(s);
 
 /** Phone zones, place-name patterns and visual cues: questions are about areas made of departments. */
-export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom' || set === 'vis';
+/** Visual cues and scripts: zone sets whose items are cues (photos or sign lines). */
+export const isCueSet = (set: StudySet) => set === 'vis' || set === 'scr';
+export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom' || isCueSet(set);
 
 /** The landscape-zone set: zones `g:<id>` and example places `x:<id>`. */
 export const isLandSet = (set: StudySet) => set === 'land';
@@ -95,7 +97,10 @@ export function cuesIn(ix: CountryIndex, code: string): { cue: Cue; role: CueRol
 
 /** Cues that are drilled: high confidence only; "Map → photo" also needs a photo. */
 export const drilledCues = (ix: CountryIndex, kind?: QuestionKind) =>
-  ix.cues.filter((c) => c.confidence === 'H' && (kind !== 'name' || c.photos.length > 0));
+  ix.cues.filter((c) => c.confidence === 'H' && (kind !== 'name' || hasMedia(c)));
+
+/** A cue that can be a Practice tile: a photo, or sign lines. */
+export const hasMedia = (c: Cue) => c.photos.length > 0 || (c.samples?.length ?? 0) > 0;
 
 /** The display name of any item id. */
 export function nameOf(ix: CountryIndex, u: string, how: NameStyle = ''): string {
@@ -150,7 +155,7 @@ export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
     const ps = patternsIn(ix, u);
     return d.name + (ps.length ? ': ' + ps.map((p) => shortPattern(p.label)).join(' / ') : '');
   }
-  if (set === 'vis' && d) {
+  if (isCueSet(set) && d) {
     const cs = cuesIn(ix, u);
     return d.name + (cs.length ? ': ' + cs.map((c) => c.cue.name).join(' / ') : '');
   }
@@ -202,7 +207,7 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
           .map((d) => d.code)
       : zoneQuestionCopies(ix).flatMap((i) => ix.phoneZones.map((z) => 'Z' + z.zone + '_' + i));
   }
-  if (set === 'vis') return (mode === 'learn' ? ix.cues : drilledCues(ix, kind)).map((c) => c.id);
+  if (isCueSet(set)) return (mode === 'learn' ? ix.cues : drilledCues(ix, kind)).map((c) => c.id);
   if (set === 'nom')
     return kind === 'town' && mode === 'practice' ? ix.nameTowns.map((t) => t.id) : ix.namePatterns.map((p) => p.id);
   if (set === 'riv') {

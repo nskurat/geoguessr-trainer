@@ -1,5 +1,5 @@
 import { t, termFor } from '../../i18n';
-import { codesShown, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
+import { codesShown, isCueSet, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
 import { zoneIdOf } from '../../services/trainer/landscape';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
@@ -60,7 +60,7 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
       </>,
     );
   }
-  if (settings.set === 'vis') {
+  if (isCueSet(settings.set)) {
     if (d) return <CuesHere ix={ix} code={d.code} onSelect={onSelect} />;
     if (ix.cueById[u]) return <CueCard ix={ix} cue={ix.cueById[u]} onSelect={onSelect} />;
   }
@@ -215,7 +215,7 @@ export function LearnList(p: PanelProps) {
         ))}
       </div>
     );
-  if (settings.set === 'vis') return <CueList ix={ix} selected={selected} onSelect={p.onSelect} />;
+  if (isCueSet(settings.set)) return <CueList ix={ix} selected={selected} onSelect={p.onSelect} />;
   if (settings.set === 'land') {
     const picked = selected ? zoneIdOf(selected) : undefined;
     return (

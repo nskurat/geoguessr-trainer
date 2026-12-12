@@ -551,3 +551,43 @@ describe('validateCountry: visual cues', () => {
     expect(errors.some((e) => e.startsWith('cues[1].photos.0.licence'))).toBe(true);
   });
 });
+
+describe('validateCountry: scripts', () => {
+  const withScripts = async () => {
+    const { india } = await import('../../../data/india');
+    return structuredClone(india);
+  };
+
+  it('accepts India’s scripts', async () => {
+    expect(validateCountry(await withScripts()).errors).toEqual([]);
+  });
+
+  it('rejects a line in the wrong script, unknown states, overlap and mismatched meanings', async () => {
+    const c = await withScripts();
+    const [hindi, marathi] = c.scripts!;
+    hindi.samples[0] = { ...hindi.samples[0], text: 'ਸਰਕਾਰੀ ਸਕੂਲ' };
+    hindi.core = [...hindi.core, 'XX'];
+    marathi.also = [...marathi.also, 'MH'];
+    c.copy.ru.data!.scripts!.marathi.meanings.pop();
+    const { errors } = validateCountry(c);
+    expect(errors).toContain('script hindi sample 1 is not written in the script of hi');
+    expect(errors).toContain('script hindi has unknown department XX');
+    expect(errors).toContain('script marathi lists MH in both core and also');
+    expect(errors).toContain('copy.ru.data.scripts.marathi has 2 meanings for 3 samples');
+  });
+
+  it('requires 2–3 samples and a known language', async () => {
+    const c = await withScripts();
+    c.scripts![0].samples = c.scripts![0].samples.slice(0, 1);
+    c.scripts![1].samples[0] = { ...c.scripts![1].samples[0], lang: 'xx' };
+    const { errors } = validateCountry(c);
+    expect(errors.some((e) => e.startsWith('scripts[0].samples'))).toBe(true);
+    expect(errors.some((e) => e.startsWith('scripts[1].samples.0.lang'))).toBe(true);
+  });
+
+  it('needs a translation per script in every language', async () => {
+    const c = await withScripts();
+    delete c.copy.be.data!.scripts!.tamil;
+    expect(validateCountry(c).errors).toContain('script tamil has no be text in copy.be.data.scripts');
+  });
+});

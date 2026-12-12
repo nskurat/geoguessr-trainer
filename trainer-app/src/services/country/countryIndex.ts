@@ -69,6 +69,8 @@ export interface CountryIndex {
   /** Visual cues, localized; empty without. */
   cues: Cue[];
   cueById: Record<string, Cue>;
+  /** The Scripts set's items as cues (samples, no photos), localized; empty without. */
+  scripts: Cue[];
   /** The `land` set's zones and example places; empty without `Country.landscape`. */
   landZones: LandZone[];
   landZoneById: Record<string, LandZone>;
@@ -91,6 +93,7 @@ export function localizeData(
   namePatterns: NamePattern[];
   rivers: River[];
   cues: Cue[];
+  scripts: Cue[];
   landZones: LandZone[];
   landExamples: LandExample[];
 } {
@@ -114,6 +117,23 @@ export function localizeData(
       const anchor = c.anchor && tr.anchor ? { ...c.anchor, name: tr.anchor } : c.anchor;
       return { ...c, name: tr.name, look: tr.look, alt: tr.alt, ...(anchor ? { anchor } : {}) };
     }),
+    scripts: (country.scripts ?? []).map((c) => {
+      const tr = text.scripts?.[c.id];
+      const samples = c.samples.map((s, i) => (tr?.meanings[i] ? { ...s, meaning: tr.meanings[i] } : s));
+      // The cue code paths serve the set: the family is the chip group, the alt the first meaning.
+      return {
+        id: c.id,
+        category: c.family,
+        name: tr?.name ?? c.name,
+        look: tr?.look ?? c.look,
+        alt: samples[0].meaning,
+        core: c.core,
+        also: c.also,
+        confidence: c.confidence,
+        photos: [],
+        samples,
+      };
+    }),
     landZones: (country.landscape?.zones ?? []).map((z) => {
       const tr = text.landZones?.[z.id];
       return tr ? { ...z, name: tr.name, cues: tr.cues, exceptions: tr.exceptions, alt: tr.alt } : z;
@@ -130,7 +150,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers, cues, landZones, landExamples } = localizeData(country, lang);
+  const { zones, namePatterns, rivers, cues, scripts, landZones, landExamples } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -199,6 +219,7 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     riverTownById,
     cues,
     cueById: byKey(cues, (c) => c.id),
+    scripts,
     landZones,
     landZoneById: byKey(landZones, (z) => z.id),
     landExamples,
@@ -207,6 +228,20 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
 }
 
 const views = new WeakMap<CountryIndex, CountryIndex>();
+const scriptViews = new WeakMap<CountryIndex, CountryIndex>();
+
+/**
+ * The index with the scripts as its cues, for the `scr` set (docs/specs/scripts.md §10): the `vis`
+ * code paths (list, card, map fills, questions) serve it, and a cue with `samples` shows sign text
+ * where a visual cue shows photos. Memoized per index.
+ */
+export function scriptView(ix: CountryIndex): CountryIndex {
+  const cached = scriptViews.get(ix);
+  if (cached) return cached;
+  const view: CountryIndex = { ...ix, cues: ix.scripts, cueById: byKey(ix.scripts, (c) => c.id) };
+  scriptViews.set(ix, view);
+  return view;
+}
 
 /**
  * The index with the successors as its regions, for the `suc` set: the departments and cities
