@@ -1,6 +1,7 @@
-import type { City, Country, Department, NamePattern, Region, Relief } from '../../types/geo';
+import type { City, Country, Cue, Department, NamePattern, Region, Relief } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
+import cues from './cues.json';
 import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
 import departments from './departments.json';
@@ -21,7 +22,7 @@ import relief from './relief.json';
 export const india: Country = {
   id: 'india',
   name: 'India',
-  sets: ['dep', 'city', 'nom'],
+  sets: ['dep', 'city', 'nom', 'vis'],
   departmentCodes: 'hidden',
   projectionRefLat: outline.refLat,
   // Labels of scattered units sit at their box centre: Puducherry's four enclaves put it inland in
@@ -42,6 +43,7 @@ export const india: Country = {
   cities: cities as City[],
   phone: { zones: [], zoneByDepartement: {}, borderDepartements: [] },
   namePatterns: namePatterns as NamePattern[],
+  cues: cues as Cue[],
   rivers: { rivers: [], towns: [] },
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
