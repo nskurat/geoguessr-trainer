@@ -1,0 +1,94 @@
+[
+  {
+    "key": "himalaya",
+    "name": "Himalaya",
+    "capital": "Srinagar",
+    "hue": 205,
+    "codes": [
+      "JK",
+      "LA",
+      "HP",
+      "UT"
+    ]
+  },
+  {
+    "key": "northwest",
+    "name": "North-West",
+    "capital": "Chandigarh",
+    "hue": 35,
+    "codes": [
+      "PB",
+      "HR",
+      "CH",
+      "DL",
+      "RJ"
+    ]
+  },
+  {
+    "key": "heartland",
+    "name": "Centre",
+    "capital": "Lucknow",
+    "hue": 88,
+    "codes": [
+      "UP",
+      "MP",
+      "BR",
+      "JH",
+      "CT"
+    ]
+  },
+  {
+    "key": "east",
+    "name": "East",
+    "capital": "Kolkata",
+    "hue": 275,
+    "codes": [
+      "WB",
+      "OR"
+    ]
+  },
+  {
+    "key": "west",
+    "name": "West",
+    "capital": "Mumbai",
+    "hue": 320,
+    "codes": [
+      "GJ",
+      "MH",
+      "GA",
+      "DH"
+    ]
+  },
+  {
+    "key": "south",
+    "name": "South",
+    "capital": "Chennai",
+    "hue": 135,
+    "codes": [
+      "AP",
+      "TG",
+      "KA",
+      "TN",
+      "KL",
+      "PY",
+      "LD",
+      "AN"
+    ]
+  },
+  {
+    "key": "northeast",
+    "name": "North-East",
+    "capital": "Guwahati",
+    "hue": 175,
+    "codes": [
+      "AS",
+      "AR",
+      "MN",
+      "ML",
+      "MZ",
+      "NL",
+      "TR",
+      "SK"
+    ]
+  }
+]

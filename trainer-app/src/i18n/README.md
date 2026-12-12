@@ -133,6 +133,14 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | regency (Indonesian kabupaten) | акруга (ru округ) | skarnik.by «округ» → акруга |
 | roof tile; tin (roof); saddle-shaped; oil (palm); shrubs | дахоўка; бляшаны; седлападобны; алейная пальма; кустоўе | skarnik.by (черепица, жестяной, седловидный, масличный, кустарник) |
 | bajaj; becak (Indonesian vehicles) | баджай; бечак (ru баджадж; бечак) | own transliteration, not looked up |
+| India; South Asia (locator area) | Індыя (ж.: «Уся Індыя»); Паўднёвая Азія; ru Индия, Южная Азия | not looked up (standard forms) |
+| union territory (India) | саюзная тэрыторыя («Штаты і саюзныя тэрыторыі»); ru союзная территория | skarnik: союзный → саюзны, территория → тэрыторыя; the phrase not looked up |
+| region (India's study groups) | рэгіён, as for France and Peru | the groups are ours, not an official level (Area filter only) |
+| plate code (India card) | «Код на нумарах» (ru «Код на номерах») | own wording, as Vietnam's «Коды на нумарах» |
+| Indic scripts: Devanagari, Gurmukhi, Gujarati, Bengali, Odia, Kannada, Telugu, Tamil, Malayalam, Meitei | дэванагары, гурмукхі, гуджараці, бенгальскае, орыя, канада, тэлугу, тамільскае, малаялам, мейтэй (ru деванагари, гурмукхи, гуджарати, бенгальское, ория, каннада, телугу, тамильское, малаялам, мейтей) | not looked up: transliterated after the Russian forms; «пісьмо» is the noun they qualify |
+| tick mark (Telugu letters) | птушачка (ru галочка) | own wording, not looked up |
+| district (Indian area codes) | акруга (ru округ) | as for the Indonesian kabupaten |
+| Indian state, region and town names (Uttar Pradesh, North-East, Sri Vijaya Puram) | kept in English, undeclined, like place names; the group names are English for the same reason (English is official in India and on its signs) | as for other countries |
 
 ## The language switch (UX)
 
