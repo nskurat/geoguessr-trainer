@@ -198,11 +198,9 @@ export interface DataText {
   /** By cue id. `anchor` translates the anchor place's name where it has an exonym. */
   cues?: Record<string, { name: string; look: string; alt: string; anchor?: string }>;
   /** By landscape zone id (`Landscape`). */
-  landZones?: Record<string, { name: string; cues: string; exceptions: string }>;
+  landZones?: Record<string, { name: string; cues: string; exceptions: string; alt: string }>;
   /** By landscape example id. */
   landExamples?: Record<string, { why: string }>;
-  /** By landscape image id. */
-  landImages?: Record<string, { alt: string }>;
 }
 
 /** A source behind a landscape fact. `checked` is an ISO date. */
@@ -223,7 +221,10 @@ export interface LandZone {
   polygons: LatLon[][][];
   /** Where the zone's name is drawn. */
   labelAt: LatLon;
-  image: string;                 // LandImage.id
+  /** English neutral description of the photos; translations in `DataText.landZones`. */
+  alt: string;
+  /** One or two linked Commons photos, shown like a visual cue's. */
+  photos: CuePhoto[];
   confidence: 'high' | 'medium' | 'low';
   evidence: Evidence[];          // >= 2
 }
@@ -241,21 +242,7 @@ export interface LandExample {
   evidence: Evidence[];          // >= 2
 }
 
-/** A drawing on a zone card. Only our own MIT drawings in the pilot (visual-meta decision 2). */
-export interface LandImage {
-  id: string;
-  /** Vite asset URL, set in the country's index.ts. */
-  href: string;
-  /** Repository path of the source file, e.g. "trainer-app/src/data/peru/land/costa.svg". */
-  source: string;
-  author: string;
-  licence: 'MIT';
-  changes: string;               // "none"
-  /** English alt text; translations in `DataText.landImages`. */
-  alt: string;
-}
-
-export interface Landscape { zones: LandZone[]; examples: LandExample[]; images: LandImage[] }
+export interface Landscape { zones: LandZone[]; examples: LandExample[] }
 
 /**
  * The picker's locator map (`locator.json`, `npm run build:locator`): the country in a fixed

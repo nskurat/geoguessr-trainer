@@ -3,7 +3,7 @@ import { france } from '../../../data/france';
 import { germany } from '../../../data/germany';
 import { peru } from '../../../data/peru';
 import { poland } from '../../../data/poland';
-import type { Country, LandExample, LandImage, LandZone } from '../../../types/geo';
+import type { Country, LandExample, LandZone } from '../../../types/geo';
 import { LANGS, SOURCE_LANG } from '../../../types/i18n';
 import { RiverSchema, validateCountry } from '../schema';
 
@@ -385,7 +385,15 @@ describe('validateCountry landscape', () => {
     pattern: 'dots',
     polygons: square(0, lon0),
     labelAt: [5, lon0 + 5],
-    image: id,
+    alt: `alt ${id}`,
+    photos: [
+      {
+        file: `${id}.jpg`,
+        author: 'Ann',
+        licence: 'CC BY-SA 4.0',
+        licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      },
+    ],
     confidence: 'high',
     evidence: evidence(),
   });
@@ -398,15 +406,6 @@ describe('validateCountry landscape', () => {
     why: 'why',
     evidence: evidence(),
   });
-  const image = (id: string): LandImage => ({
-    id,
-    href: `/${id}.svg`,
-    source: `x/${id}.svg`,
-    author: 'me',
-    licence: 'MIT',
-    changes: 'none',
-    alt: `alt ${id}`,
-  });
 
   const valid = (): Country => {
     const c = clone();
@@ -414,7 +413,6 @@ describe('validateCountry landscape', () => {
     c.landscape = {
       zones: [zone('aa', 0), zone('bb', 10), zone('cc', 20)],
       examples: [example('ex-a', 'aa', 5), example('ex-b', 'bb', 15), example('ex-c', 'cc', 25)],
-      images: [image('aa'), image('bb'), image('cc')],
     };
     for (const lang of LANGS) {
       const copy = c.copy[lang];
@@ -423,9 +421,8 @@ describe('validateCountry landscape', () => {
       if (lang === SOURCE_LANG) continue;
       copy.data = {
         ...copy.data,
-        landZones: Object.fromEntries(['aa', 'bb', 'cc'].map((id) => [id, { name: id, cues: 'c', exceptions: 'e' }])),
+        landZones: Object.fromEntries(['aa', 'bb', 'cc'].map((id) => [id, { name: id, cues: 'c', exceptions: 'e', alt: 'a' }])),
         landExamples: Object.fromEntries(['ex-a', 'ex-b', 'ex-c'].map((id) => [id, { why: 'w' }])),
-        landImages: Object.fromEntries(['aa', 'bb', 'cc'].map((id) => [id, { alt: 'a' }])),
       };
     }
     return c;
@@ -456,12 +453,23 @@ describe('validateCountry landscape', () => {
   });
 
   it('flags an example inside two zones', () => {
-    const errors = errorsOf((c) => c.landscape!.zones.push({ ...zone('dd', 0), image: 'aa' }));
+    const errors = errorsOf((c) => c.landscape!.zones.push(zone('dd', 0)));
     expect(errors.some((e) => e.includes('landscape example ex-a is in several zones'))).toBe(true);
   });
 
-  it('flags a zone with a missing image', () => {
-    expect(errorsOf((c) => (c.landscape!.zones[0].image = 'nope'))).toContain('landscape zone aa has unknown image nope');
+  it('flags a zone without photos', () => {
+    const errors = errorsOf((c) => (c.landscape!.zones[0].photos = []));
+    expect(errors.some((e) => e.includes('landscape.zones.0.photos'))).toBe(true);
+  });
+
+  it('flags a zone photo with a bad licence', () => {
+    const errors = errorsOf((c) => (c.landscape!.zones[0].photos[0].licence = 'All rights reserved'));
+    expect(errors.some((e) => e.includes('landscape.zones.0.photos.0.licence'))).toBe(true);
+  });
+
+  it('flags a missing alt translation of a zone', () => {
+    const errors = errorsOf((c) => delete (c.copy.be.data!.landZones!.aa as { alt?: string }).alt);
+    expect(errors.some((e) => e.includes('landZones.aa.alt'))).toBe(true);
   });
 
   it('flags a zone with one evidence only', () => {

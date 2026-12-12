@@ -54,22 +54,26 @@ describe('Learn: landscape zones', () => {
     expect(render(<LearnDetail {...props({})} />).container.innerHTML).toBe('');
   });
 
-  it('shows the cues, exceptions, credit and sources of the selected zone', () => {
+  it('shows the cues, exceptions, photos and sources of the selected zone', () => {
     const { container } = render(<LearnDetail {...props({}, 'g:a')} />);
     const card = container.querySelector('.info')!.textContent!;
     expect(card).toContain('Zone a');
     expect(card).toContain('cues a');
     expect(card).toContain('exc a');
-    expect(card).toContain('Drawing: me, MIT');
+    expect(card).toContain('Ann');
     expect(container.querySelectorAll('.info a[href^="https://example.org/"]').length).toBe(2);
-    expect(container.querySelector('img.lzimg')!.getAttribute('alt')).toBe('alt a');
+    const imgs = [...container.querySelectorAll('.info img')];
+    expect(imgs).toHaveLength(2);
+    expect(imgs.map((i) => i.getAttribute('alt'))).toEqual(['alt a', 'alt a']);
   });
 
-  it('shows the alt text when the drawing fails to load', () => {
+  it('credits each photo with a link to its licence', () => {
     const { container } = render(<LearnDetail {...props({}, 'g:a')} />);
-    fireEvent.error(container.querySelector('img.lzimg')!);
-    expect(container.querySelector('img.lzimg')).toBeNull();
-    expect(container.textContent).toContain('Drawing not loaded: alt a');
+    const licence = [...container.querySelectorAll<HTMLAnchorElement>('.info a')].filter(
+      (a) => a.getAttribute('href') === 'https://creativecommons.org/licenses/by-sa/4.0',
+    );
+    expect(licence).toHaveLength(2);
+    expect(licence[0].textContent).toContain('CC BY-SA 4.0');
   });
 });
 

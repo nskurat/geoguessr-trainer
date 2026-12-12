@@ -1,5 +1,9 @@
 # Peru `land` set pilot: implementation plan
 
+> **2026-12-12:** the zone drawings (P11, `LandImage`, `.lzimg`, `land.credit`, `land.imageFailed`) were
+> replaced by two linked Commons photos per zone, and Peru gained a `vis` set: see
+> [peru-visual-cues.md](peru-visual-cues.md). The rest of this plan stands.
+
 **Status:** approved by the owner on 2026-12-11 (gate G1: P1–P12). Design: [visual-meta.md](visual-meta.md)
 (approved 2026-11-28, owner decisions 1–9); roadmap: [landscape spike §8](../spikes/landscape/README.md),
 phase 2. Baseline: `npm test` 367 tests, 45 files.

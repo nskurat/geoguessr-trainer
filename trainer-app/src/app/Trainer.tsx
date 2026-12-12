@@ -431,7 +431,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
       {country.relief && <p className="hint credits">{t('credits.relief')}</p>}
-      {country.sets.includes('vis') && <p className="hint credits">{t('credits.photos')}</p>}
+      {(country.sets.includes('vis') || country.sets.includes('land')) && <p className="hint credits">{t('credits.photos')}</p>}
     </>
   );
 }

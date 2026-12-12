@@ -49,7 +49,7 @@ export function PracticePrompt(p: PanelProps) {
       sub = t('sub.visFind', { term: depTerm(ix) });
       picture = cue.photos.length ? (
         <div className="prompt-photo">
-          <CuePhotos key={cue.id} cue={{ ...cue, photos: cue.photos.slice(0, 1) }} linkFile={r.waiting} />
+          <CuePhotos key={cue.id} photos={cue.photos.slice(0, 1)} alt={cue.alt} linkFile={r.waiting} />
         </div>
       ) : (
         <p className="look">{cue.look}</p>

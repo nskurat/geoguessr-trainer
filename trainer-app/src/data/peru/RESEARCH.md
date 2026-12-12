@@ -205,7 +205,8 @@ reference for a fact from the source actually used to compile it.
 | `rivers.json` | English/Spanish Wikipedia river and town pages, e.g. [Huallaga](https://es.wikipedia.org/wiki/R%C3%ADo_Huallaga), [Urubamba](https://es.wikipedia.org/wiki/R%C3%ADo_Urubamba) and [Rímac](https://es.wikipedia.org/wiki/R%C3%ADo_R%C3%ADmac); see §7 for waypoint details | Wikipedia CC BY-SA text not used; trainer hand courses (MIT) | Facts: lengths, outlets, town locations/river associations. Claude Opus 5.5 connected approximate headwater and mouth points and published town/landmark coordinates for Urubamba and Rímac; no map tracing documented. Huallaga's town drill omits towns in the article and adds Aucayacu from its own article | n | OK |
 | `landscape.json` (zones) | Trainer-drawn lines (§9) derived from [NOAA ETOPO1][etopo] 1′ elevation via [ERDDAP `etopo180`][etopo-erddap]; checked against [Geography of Peru][geo-peru] and [Plonk It Peru][plonk-peru] | ETOPO1 public domain (US Government); polygons trainer work (MIT) | Elevation thresholds and smoothing in a scratch script; only the simplified lines are bundled, never the grid | n — credited in every footer as good practice | OK — owner gate G2 |
 | `landscape.json` (examples) | English Wikipedia article of each town (altitude, setting) plus ETOPO1 at the point | Facts only; no Wikipedia text copied | 24 places chosen by the trainer; `why` lines written in our own words | n | OK — owner gate G2 |
-| `land/costa.svg`, `land/sierra.svg`, `land/selva.svg` | Drawn for this repository by Claude Opus 5.5 (schematic, no source image) | MIT (own work) | Original drawings; credit beside each image and in the footer | n | OK — owner gate G2 |
+| `landscape.json` (zone photos), `cues.json` (cue photos) | [Wikimedia Commons](https://commons.wikimedia.org/) files listed in §10, linked by file title | CC BY-SA 2.0 / 4.0 and public domain, per file | Linked and shown unmodified, never bundled; author and licence beside each photo, Commons in the footer | y — beside each photo | OK — replaced the 2026-12-11 drawings |
+| `cues.json` (text) | [Plonk It Peru][plonk-peru] (facts), §9 zone method | Trainer work (MIT); guide expression not used | 13 cues in our own words; regions chosen by the trainer | n | OK |
 | `copy.en.ts`, `copy.be.ts` | Trainer copy based on this brief and Belarusian port; Plonk It Peru and the telephone article used for factual comparisons | Trainer work (MIT); guide and Wikipedia expression not licensed for this use | Workflow tips and translations of trainer data; spot checks on mobile/landline wording and coastal-road guidance did not identify a close copy | n | OK |
 
 The Wikipedia telephone table was checked on the audit date; its footnote identifies
@@ -223,9 +224,8 @@ separate primary-source row-by-row verification is claimed.
 
 ## 8. Backlog: signals the engine cannot express
 
-- **Landscape sub-zones** (Piura flat desert, Ica–Tacna desert, altiplano, Chinchaycocha,
-  Tarapoto hills): the three broad bands are now the `land` set (§9); sub-zones wait for the
-  pilot's evaluation.
+- **Landscape sub-zones**: the three bands are the `land` set (§9) and the cues inside them the
+  `vis` set (§10). Still missing a free photo: Titicaca brick towns, sugarcane fields, Tacna olives.
 - **Highway numbers** (1N/1S, 3N/3S, 5N/5S, 22, 26, 28B, 30C…) with km markers — tip material only (the road set was dropped, `docs/specs/roads.md`).
 - **Coverage map** — Amazon gaps, Iquitos as an island, trekker/train lines — to down-weight uncovered areas.
 - **Pole-sticker city codes** (north coast, Tacna) and yellow vertical pole numbers.
@@ -279,5 +279,57 @@ Satipo (16), Chincha Alta (20), Tingo María (22), Quillabamba (25, eastern slop
 (green mangrove coast, unlike the rest of the costa); Huánuco (dry valley next to the forest);
 Oxapampa, Jaén, Bagua Grande, Chachapoyas, Moquegua, Arequipa (see the known simplifications).
 
-**Drawings.** `land/*.svg`, about 1.1–1.3 KB each, drawn for this repository (MIT): schematic
-scenes with no text, no source image and no real place depicted.
+**Drawings** (2026-12-11, removed 2026-12-12): three schematic SVGs, replaced on the zone cards by
+Commons photos (§10).
+
+## 10. Visual cues inside the zones (`vis` set, 2026-12-12)
+
+Why: the owner judged the three bands alone "not enough" and asked for Indonesia-style cues with
+free photos (spec: `docs/specs/peru-visual-cues.md`, approved as proposed on 2026-12-12). The band
+says which third of the country; the cues inside it narrow the region, which is how Plonk It's
+Peru region clues work.
+
+**Cue sources.** Every cue is from [Plonk It Peru][plonk-peru] step 2 or 3 (read 2026-12-12) and
+matches the zone method of §9 and [Geography of Peru][geo-peru]: Tumbes dry forest, the flat
+Piura desert, the barren Ica–Arequipa–Tacna desert, Arequipa's volcanoes, coastal valleys between
+bare hills, shrubby northern mountains, overhanging roofs on wooden posts in the north, the flat
+puna of Puno and Lake Junín (Chinchaycocha), the Jauja–Huancayo valley, red soil around Ayacucho
+and Cusco, the hills around Tarapoto. The cloud-forest roads and lowland villages come from §9's
+selva description and the photos' own locations. Correction: Plonk It places Peru's volcanoes in
+the "south-east"; they are in the south-west (Arequipa, Moquegua), so the cue says "the south".
+Confidence: H when Plonk It states the cue for that area and it is visible from the road in most
+of its coverage; M (Learn only) for the valley strips (coast-wide, a weak split), the dry valleys
+(Plonk It itself says use red soil with caution) and the lowland villages (photos from the
+Huallaga lowlands in San Martín, not from Ucayali or Loreto).
+
+**Photos.** Linked from Wikimedia Commons, never bundled (`docs/licensing.md`). Found through
+Commons search and category walks; most road-level shots are one photographer's series along the
+Panamericana and roads 3N, 5N, 8B and 18A (Pitxiquin). Author and licence of each file read from
+the Commons API on 2026-12-12; the two public-domain files are a Flickr Public Domain Mark passed
+by FlickreviewR (Mantaro valley) and `{{PD-self}}` (Río Sondondo). The zone cards' six photos are
+listed in `landscape.json`; they replaced the drawings of §9.
+
+| Cue | Conf. | Core | Also | Photos (author, licence) |
+|---|---|---|---|---|
+| `tumbes-dry-forest` | H | TUM | PIU | [Bosque Seco Ecuatorial Tumbesino...jpg](https://commons.wikimedia.org/wiki/File:Bosque_Seco_Ecuatorial_Tumbesino...jpg) (Harrison zender, CC BY-SA 4.0); [Bosque Seco Ecuatorial Tumbesino.jpg](https://commons.wikimedia.org/wiki/File:Bosque_Seco_Ecuatorial_Tumbesino.jpg) (Harrison zender, CC BY-SA 4.0) |
+| `north-desert-scrub` | H | PIU, LAM | LAL | [Vegetació del desert a la província de Chiclayo.jpg](https://commons.wikimedia.org/wiki/File:Vegetació_del_desert_a_la_província_de_Chiclayo.jpg) (Pitxiquin, CC BY-SA 4.0); [Desert al districte de Castilla des de la Panamericana Norte02.jpg](https://commons.wikimedia.org/wiki/File:Desert_al_districte_de_Castilla_des_de_la_Panamericana_Norte02.jpg) (Pitxiquin, CC BY-SA 4.0) |
+| `south-bare-desert` | H | ICA, ARE, MOQ, TAC | LIM | [Desert entre Pisco i Chincha02.jpg](https://commons.wikimedia.org/wiki/File:Desert_entre_Pisco_i_Chincha02.jpg) (Pitxiquin, CC BY-SA 4.0); [Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 47.JPG](https://commons.wikimedia.org/wiki/File:Líneas_de_Nazca,_Nazca,_Perú,_2015-07-29,_DD_47.JPG) (Diego Delso, CC BY-SA 4.0) |
+| `arequipa-volcanoes` | H | ARE | MOQ | [Volcán Misti desde la campiña.jpg](https://commons.wikimedia.org/wiki/File:Volcán_Misti_desde_la_campiña.jpg) (Jospastor, CC BY-SA 4.0); [28690- Arequipa and the Mitla and Chachani volcanoes.jpg](https://commons.wikimedia.org/wiki/File:28690-_Arequipa_and_the_Mitla_and_Chachani_volcanoes.jpg) (Panegyrics of Granovetter, CC BY-SA 2.0) |
+| `valley-between-bare-hills` | M | LAL, ANC, LIM, ICA, ARE | — | [Paisatge a l'arribada a el Brujo.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_a_l'arribada_a_el_Brujo.jpg) (Pitxiquin, CC BY-SA 4.0); [In Arequipa Peru,…Nev. Chachani,6075 m (8444390296).jpg](https://commons.wikimedia.org/wiki/File:In_Arequipa_Peru,…Nev._Chachani,6075_m_%288444390296%29.jpg) (Murray Foubister, CC BY-SA 2.0) |
+| `north-green-mountains` | H | CAJ, AMA | PIU, LAL, SAM | [Paisatge del districte Magdalena amb el riu Utcubamba i la carretera 8B.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_del_districte_Magdalena_amb_el_riu_Utcubamba_i_la_carretera_8B.jpg) (Pitxiquin, CC BY-SA 4.0); [Paisatge a la sortida de Chachapoyas.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_a_la_sortida_de_Chachapoyas.jpg) (Pitxiquin, CC BY-SA 4.0) |
+| `north-overhanging-roofs` | H | CAJ, AMA | SAM, LAL, PIU | [Carretera 8B entre Chachapoyas i Leimebamba03.jpg](https://commons.wikimedia.org/wiki/File:Carretera_8B_entre_Chachapoyas_i_Leimebamba03.jpg) (Pitxiquin, CC BY-SA 4.0); [Poble de San Bartolo, Carretera 8b entre Chachapoyas i Leimebamba.jpg](https://commons.wikimedia.org/wiki/File:Poble_de_San_Bartolo,_Carretera_8b_entre_Chachapoyas_i_Leimebamba.jpg) (Pitxiquin, CC BY-SA 4.0) |
+| `puna-grassland` | H | PUN, PAS, JUN | CUS, AYA, HUV, ARE | [Pampa de Junín.jpg](https://commons.wikimedia.org/wiki/File:Pampa_de_Junín.jpg) (Pasajero perdido, CC BY-SA 4.0); [Crossing the high altiplano…Chivay -Juliaca-Puno, Peru…Laguna Lagunillas area…Alpacas-Cilean Flamingos (8444407550).jpg](https://commons.wikimedia.org/wiki/File:Crossing_the_high_altiplano…Chivay_-Juliaca-Puno,_Peru…Laguna_Lagunillas_area…Alpacas-Cilean_Flamingos_%288444407550%29.jpg) (Murray Foubister, CC BY-SA 2.0) |
+| `mantaro-valley` | H | JUN | — | [Valle del Mantaro visto desde Concepción 02.jpg](https://commons.wikimedia.org/wiki/File:Valle_del_Mantaro_visto_desde_Concepción_02.jpg) (Guillermo Carlos Gómez, CC BY-SA 4.0); [Valle del Mantaro en los Andes Centrales.jpg](https://commons.wikimedia.org/wiki/File:Valle_del_Mantaro_en_los_Andes_Centrales.jpg) (MI PERÚ, Public domain) |
+| `dry-andean-valleys` | M | AYA, APU, CUS | HUV, ARE | [Río Sondondo.jpg](https://commons.wikimedia.org/wiki/File:Río_Sondondo.jpg) (Ferbr1, Public domain); [Abra Malaga - west slope (5055240367).jpg](https://commons.wikimedia.org/wiki/File:Abra_Malaga_-_west_slope_%285055240367%29.jpg) (Dominic Sherony, CC BY-SA 2.0) |
+| `cloud-forest-roads` | H | HUC | SAM, JUN, PAS, CUS, PUN | [Carretera 18A al districte de Chinchao en obres el 2017.jpg](https://commons.wikimedia.org/wiki/File:Carretera_18A_al_districte_de_Chinchao_en_obres_el_2017.jpg) (Pitxiquin, CC BY-SA 4.0); [Paisatge de "Ceja de Selva" (Selva Alta) al districte de Chinchao, Huánuco03.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_de_"Ceja_de_Selva"_%28Selva_Alta%29_al_districte_de_Chinchao,_Huánuco03.jpg) (Pitxiquin, CC BY-SA 4.0) |
+| `tarapoto-hills` | H | SAM | AMA | [Riu Huallaga des de la carretera de Sauce04.jpg](https://commons.wikimedia.org/wiki/File:Riu_Huallaga_des_de_la_carretera_de_Sauce04.jpg) (Pitxiquin, CC BY-SA 4.0); [Paisatge des de la carretera 5N a Morales.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_des_de_la_carretera_5N_a_Morales.jpg) (Pitxiquin, CC BY-SA 4.0) |
+| `lowland-wooden-villages` | M | UCA, LOR, MDD | SAM, HUC | [Carretera 5N al districte d'Uchiza02.jpg](https://commons.wikimedia.org/wiki/File:Carretera_5N_al_districte_d'Uchiza02.jpg) (Pitxiquin, CC BY-SA 4.0); [Paisatge al districte d'Uchiza.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_al_districte_d'Uchiza.jpg) (Pitxiquin, CC BY-SA 4.0) |
+
+**Left out.** Red brick and blue glass near Lake Titicaca (Plonk It H; no free photo of a brick
+town found under Juliaca, Ilave, Azángaro or Ayaviri: one tip line); sugarcane around Chiclayo and
+Trujillo (Commons has historic and harvest close-ups only) and olives in Tacna (none): tip line;
+pine plantations (most of the highlands, not regional); Iquitos mototaxis, Puerto Maldonado's
+yellow vests, Lima's lamp posts (vehicles and street furniture, outside the cue scope of
+`docs/specs/visual-cues.md` §1); the 5N and 30C through flat lowland forest (no road-level photo).
+Weaker photos kept on the owner's word: the hazy first Tumbes shot, El Brujo (flat fields) and the
+overcast second Tarapoto shot.

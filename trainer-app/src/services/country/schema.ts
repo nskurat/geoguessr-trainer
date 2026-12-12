@@ -72,9 +72,8 @@ const DataTextSchema = z.object({
   cues: z
     .record(z.string(), z.object({ name: nonEmpty, look: nonEmpty, alt: nonEmpty, anchor: nonEmpty.optional() }))
     .optional(),
-  landZones: z.record(z.string(), z.object({ name: nonEmpty, cues: nonEmpty, exceptions: nonEmpty })).optional(),
+  landZones: z.record(z.string(), z.object({ name: nonEmpty, cues: nonEmpty, exceptions: nonEmpty, alt: nonEmpty })).optional(),
   landExamples: z.record(z.string(), z.object({ why: nonEmpty })).optional(),
-  landImages: z.record(z.string(), z.object({ alt: nonEmpty })).optional(),
 });
 
 /** A country's interface text in one language. */
@@ -258,7 +257,8 @@ export const LandZoneSchema = z.object({
   pattern: z.enum(['dots', 'peaks', 'hatch']),
   polygons: z.array(z.array(RingSchema).min(1)).min(1),
   labelAt: LatLonSchema,
-  image: nonEmpty,
+  alt: nonEmpty,
+  photos: z.array(CuePhotoSchema).min(1).max(2),
   confidence: z.enum(['high', 'medium', 'low']),
   evidence: z.array(EvidenceSchema).min(2),
 });
@@ -273,20 +273,9 @@ export const LandExampleSchema = z.object({
   evidence: z.array(EvidenceSchema).min(2),
 });
 
-export const LandImageSchema = z.object({
-  id: nonEmpty,
-  href: nonEmpty,
-  source: nonEmpty,
-  author: nonEmpty,
-  licence: z.literal('MIT'),
-  changes: nonEmpty,
-  alt: nonEmpty,
-});
-
 export const LandscapeSchema = z.object({
   zones: z.array(LandZoneSchema).min(1),
   examples: z.array(LandExampleSchema),
-  images: z.array(LandImageSchema),
 });
 
 /** Even-odd point-in-polygon over every ring of every polygon (holes subtract); rings are [lat, lon]. */
@@ -318,11 +307,8 @@ function landscapeErrors(country: Country): string[] {
   }
   for (const d of duplicates(land.zones, (z) => z.id)) errors.push(`duplicate landscape zone id "${d}"`);
   for (const d of duplicates(land.examples, (e) => e.id)) errors.push(`duplicate landscape example id "${d}"`);
-  for (const d of duplicates(land.images, (i) => i.id)) errors.push(`duplicate landscape image id "${d}"`);
-  const images = new Set(land.images.map((i) => i.id));
   const zoneIds = new Set(land.zones.map((z) => z.id));
   for (const z of land.zones) {
-    if (!images.has(z.image)) errors.push(`landscape zone ${z.id} has unknown image ${z.image}`);
     if (!insideZone(z.polygons, z.labelAt[0], z.labelAt[1])) errors.push(`landscape zone ${z.id}: labelAt is outside its zone`);
   }
   for (const e of land.examples) {
@@ -344,8 +330,6 @@ function landscapeErrors(country: Country): string[] {
     for (const e of land.examples)
       if (!data.landExamples?.[e.id])
         errors.push(`landscape example ${e.id} has no ${lang} text in copy.${lang}.data.landExamples`);
-    for (const i of land.images)
-      if (!data.landImages?.[i.id]) errors.push(`landscape image ${i.id} has no ${lang} text in copy.${lang}.data.landImages`);
   }
   return errors;
 }
