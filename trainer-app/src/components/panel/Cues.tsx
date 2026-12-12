@@ -8,7 +8,7 @@ import { CARD_STYLE } from './common';
 import type { PanelProps } from './types';
 
 /**
- * Visual cues in the panel (docs/specs/visual-cues.md §5–6): linked Commons photos with their
+ * Visual cues in the panel (docs/specs/visual-cues.md §3–4): linked Commons photos with their
  * credit, the enlarged view, the cue list, the cue card and a province's cues.
  */
 

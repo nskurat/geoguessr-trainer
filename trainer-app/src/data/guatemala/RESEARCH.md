@@ -206,7 +206,7 @@ knows how far along the Pan-American they are. This is **M**; no OSM data is use
 
 Landscape zones, volcano silhouettes, chicken buses and tuk-tuks, pole and road-marking details,
 Maya dress by municipality, the km-marker system and departmental road codes. They feed
-`docs/specs/visual-meta.md`. All are **L/M**: the data lives in the player's head, not on the
+`docs/specs/landscape.md`. All are **L/M**: the data lives in the player's head, not on the
 map.
 
 ## 10. Sources and licences

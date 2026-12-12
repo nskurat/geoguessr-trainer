@@ -7,17 +7,6 @@ top of it. The owner rejected it: the list to pick from (cue chips) dropped belo
 direction: keep the narrow column, and put the details of the chosen item (pictures or text) below
 the map and the column.
 
-## Problem (state shown vs expected)
-
-**Before PR 61** (1440 × 900, Indonesia, Visual cues, Learn):
-- **Shown:** the cue's photo was below the cue list in a 340 px column, under the fold; hover tips had
-  72 × 54 px thumbnails.
-- **Expected:** photos large and in reach, the list in view.
-
-**After PR 61:**
-- **Shown:** the photo was in view, but the list had dropped below it.
-- **Expected:** both the photo and the list visible.
-
 ## Decision
 
 1. **Desktop Learn grid** (`.app.learning`):

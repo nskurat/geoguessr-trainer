@@ -131,10 +131,10 @@ study set.**
   **M**). The Learn map colours the regions by group.
 - Why no `reg` set: the names (Norte, Centro, Sur) are ours, not on signs, and Norte and Sur
   each mix coast and sierra, so the first thing a Peruvian panorama tells you (costa,
-  sierra or selva, `docs/specs/visual-meta.md`) is not what the set drills. Drilling "which
+  sierra or selva, `docs/specs/landscape.md`) is not what the set drills. Drilling "which
   group is Áncash in?" teaches the partition only.
 - Open alternative for the owner: drop the grouping entirely once the costa / sierra /
-  selva layer (`docs/specs/visual-meta.md` §5) exists, since that layer is the landscape
+  selva layer (`docs/specs/landscape.md`) exists, since that layer is the landscape
   grouping players really use. Until then the filter keeps the 25 regions and 79 cities
   learnable in coherent chunks.
 - Saved settings with `set: 'reg'` fall back to the first offered set (`dep`); a saved Area
@@ -237,7 +237,7 @@ separate primary-source row-by-row verification is claimed.
 
 ## 9. Landscape zones: costa / sierra / selva (`land` set, 2026-12-11)
 
-Plan and decisions: `docs/specs/land-plan.md` (owner gate G1, P1–P12). Confidence **H** for
+Decisions: `docs/specs/landscape.md` (owner gate G1, P1–P12). Confidence **H** for
 the three broad bands (§2 #1); the borders are deliberately approximate.
 
 **Method.** NOAA ETOPO1 (1′, public domain), fetched as a 2′ subset (lat −19…1, lon −82…−66)
@@ -285,7 +285,7 @@ Commons photos (§10).
 ## 10. Visual cues inside the zones (`vis` set, 2026-12-12)
 
 Why: the owner judged the three bands alone "not enough" and asked for Indonesia-style cues with
-free photos (spec: `docs/specs/peru-visual-cues.md`, approved as proposed on 2026-12-12). The band
+free photos (`docs/specs/visual-cues.md`, approved by the owner on 2026-12-12). The band
 says which third of the country; the cues inside it narrow the region, which is how Plonk It's
 Peru region clues work.
 

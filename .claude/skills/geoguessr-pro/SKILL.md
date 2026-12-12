@@ -64,7 +64,8 @@ what to drill, what to skip, why.
      endings, the Area filter); landscape matters most where those are weak;
   4. **free photos exist** on Wikimedia Commons for most cues (check licences before promising).
   Write the verdict as Build / Small set / Tip / Skip with the cues that decide it, as in
-  `docs/specs/visual-cues.md` §10. Only an official level players meet (France's régions)
+  `docs/specs/visual-cues.md` §7; building one follows the `visual-cues` skill.
+- **Grouping (`regions`) is optional.** Only an official level players meet (France's régions)
   or groups with real Street View signals (Germany's Ost); never to chunk a list (Poland's NUTS-1
   were removed). Say whether it is a `reg` study set (knowing the groups helps), an Area filter
   only (shared clues, names ours: Germany, Peru, Guatemala, Thailand, Vietnam) or both (France).
@@ -85,7 +86,8 @@ Calibration:
 - Vietnam: the 63 pre-2025 provinces, the 34 since 2025 as `suc`, a 10-zone `tel`, plate codes
   on the card.
 - Indonesia: `vis` (15 cues: roofs, houses, crops, landscape across islands with weak other
-  signals). Poland: no `vis` (uniform; one tip).
+  signals). Peru: `land` (costa / sierra / selva) plus 13 cues inside the zones. Australia: `vis`
+  with `roadside` (state poles and sign posts). Poland: no `vis` (uniform; one tip).
 
 ## Deliverables
 

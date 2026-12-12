@@ -122,5 +122,5 @@ Hua Hin – Chumphon – Ranong – Krabi – Trang – Hat Yai – Sadao), two-
   open their info card on a click at 1280 and 390 px; Samut Songkhram is only 6 × 7 px at 390 px at
   the full view (zoom in on phones).
 - Province names overlapped at the full view (77 units): fixed in the engine by running department
-  labels through the same collision pass as region labels (`docs/specs/thailand-plan.md`, T4).
+  labels through the same collision pass as region labels.
 - Not checked: a real iPhone, and the Practice question kinds beyond what the smoke test plays.

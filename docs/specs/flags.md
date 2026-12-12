@@ -1,34 +1,20 @@
-# Country flags
+# Country plate, flag and guide link
 
-> **Superseded in part (2026-12-08):** the flag now sits on the country's plate beside the
-> title, pinned to the locator map's lower right corner (24 × 18 px desktop, 20 × 15 phone,
-> ringed in `--bg`), with the guide link under the title; the picker shows text only. See
-> "Country plate and guide link" below. The SVG, border, decorative role and Peru rules stand.
+**Status:** built 2026-12-08 (the flag first sat in the picker, 2026-11; replaced).
 
-The country picker shows the selected country's flag immediately before its native
-select. The name remains visible and is the accessible indication of the country;
-the flag is decorative (`alt=""`, `aria-hidden="true"`). Use an SVG, not an emoji:
-regional-indicator emoji do not reliably render as flags on Windows.
+## Flag
 
-Use the 4:3 flag-icons variant at 20 × 15 CSS pixels, with a 1 px `--line` border
-inside that footprint so white fields remain visible in both themes. The image is
-available from the registry before the country data loads and is not interactive.
-The native select retains its label, keyboard and platform phone behaviour; its
-options remain text-only. Country changes, refresh, Back, loading and language
-switching retain their existing behaviour.
+- The 4:3 [flag-icons](https://github.com/lipis/flag-icons) SVG (MIT, `data/FLAGS-LICENSE.md`), never
+  an emoji (regional-indicator emoji do not render as flags on Windows). Decorative (`alt=""`,
+  `aria-hidden="true"`): the country name is the accessible identity.
+- Pinned to the locator map's lower right corner (24 × 18 px desktop, 20 × 15 phone), ringed in
+  `--bg`, with a 1 px `--line` border so white fields show in both themes. Available from the
+  registry before the country data loads; not interactive. Never repeated in the title.
+- The everyday civil variant (Peru's plain red–white–red); ask the owner only if that is contested.
+- The pickers top right are native selects with text-only options: a custom listbox with flags
+  would cost keyboard, screen-reader and phone behaviour.
 
-On desktop the flag sits in the preferences at the right of the title; on a 390 px
-phone it sits in the first row before the country select, opposite the language
-select. Keep this row compact for the planned informative country locator
-(built: `components/LocatorMap.tsx`). Do not repeat the flag in the title: the country name there
-already identifies it, and another image adds clutter on phones. A custom listbox
-would show a flag for every option, but would add keyboard, screen-reader and
-mobile interaction complexity and consume space for the locator.
-
-Peru uses the plain red–white–red civil flag: it is the everyday flag and reads
-clearly at this size. The flag-icons `pe.svg` is already this variant.
-
-## Country plate and guide link (2026-12-08)
+## Plate and guide link
 
 The country's identity is one group at the left of the header: the **plate** (the locator map,
 76 × 57 px desktop, 56 × 44 phone, with the flag on its corner) spans the title, subtitle and a
