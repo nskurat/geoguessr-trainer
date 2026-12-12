@@ -1,7 +1,7 @@
 # Scripts: which state writes this sign
 
-**Status:** draft for the owner's gate, 2026-12-12. India task 4 (`data/india/RESEARCH.md` §8, §10).
-Roles: geoguessr-pro (what to drill), ux-expert (how). Nothing is built until the owner settles §9.
+**Status:** approved by the owner, 2026-12-12 (§9: decisions 1–4 as recommended). India task 4
+(`data/india/RESEARCH.md` §8, §10). Roles: geoguessr-pro (what to drill), ux-expert (how).
 
 ## 1. Problem
 
@@ -181,6 +181,12 @@ Same layout as `vis` (`docs/specs/learn-layout.md`).
 - Sample text meets AA contrast in both themes (`--ink` on `--card`).
 
 ## 9. Owner decisions
+
+Settled 2026-12-12: a separate `scr` set; the items as in §3; the bundled Meitei subset; Wiktionary
+as the second source for samples. Build as India's PR 4 after this spec merges.
+
+The questions as asked:
+
 
 1. **A separate set `scr`** (recommended) or a "script" category inside `vis`.
 2. **Items:** Devanagari split into Hindi and Marathi; Latin-local and Urdu as Learn-only items;
