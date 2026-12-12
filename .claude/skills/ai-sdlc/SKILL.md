@@ -20,8 +20,8 @@ question, and QA reporting "pass" on a check that cannot see the problem.
 
 | # | Stage | Model | Mandatory skills | Output |
 |---|---|---|---|---|
-| 1 | Spec | Opus | `ux-expert` for anything players see; `geoguessr-pro` for new learnable content and as reviewer of every new-country spec; `add-country` for a country | Design spec or `RESEARCH.md`, then the plan (`implementation-spec`) |
-| A | Gate | owner | — | Approval of the decisions that are theirs |
+| 1 | Spec | Opus | `ux-expert` for anything players see; `geoguessr-pro` for new learnable content and as reviewer of every new-country spec; `add-country` for a country | Committed spec (`docs/specs/` or `RESEARCH.md`), then a local plan in `.cache/plans/` (`implementation-spec`) |
+| A | Gate | owner | — | Approval of the spec's decisions that are theirs |
 | 2 | Implementation | Sonnet, Haiku | `implementation-spec` | Code, data, docs; no commits |
 | 3 | QA | Sonnet | `ux-expert` routine, the plan's Gates | One-page report with screenshot paths |
 | 4 | Review | Opus | `review-agent-pr` for other agents' PRs | Fix tasks, or the go-ahead |
@@ -31,6 +31,16 @@ question, and QA reporting "pass" on a check that cannot see the problem.
 
 - Load skills inline: a skill is instructions, not a worker. Settle every question; ask the
   owner theirs (scope, UX trade-offs, licences, dependencies, interface wording).
+- **Every decision lands in the committed spec**, never only in the plan, a chat or a PR comment.
+  The spec's shape (one or two pages; examples: `docs/specs/landscape.md`, `successors.md`):
+  1. a **status** line: proposed / approved (owner, date) / built (date, PR);
+  2. **why**: the player need, in a few lines;
+  3. **decisions**, one line each with the rejected alternative, owner decisions dated;
+  4. **rules** a later change must keep (UX, data, licences);
+  5. **open**: questions for the owner, and what is left for later (also in the backlog).
+  No tasks, models, baselines or code contracts: those are the local plan's.
+- A country's spec is its `RESEARCH.md`; a small feature without a spec section puts its
+  decision in `docs/backlog.md` "Settled decisions".
 - **Spec review** (a new country or a large spec): one fresh-context reviewer, one-page answer.
   - Use Opus for judgement (the `geoguessr-pro` review of a country) and Sonnet for
     completeness (names in the contracts, done-when commands).
@@ -42,7 +52,8 @@ question, and QA reporting "pass" on a check that cannot see the problem.
 
 Implementation starts only after the owner approves the spec or their decisions. If you ask one
 decision and assume the rest, say so in the question; never record an approval the owner did not
-see. When the owner says to pause after the spec, stop there.
+see. Write each answer into the spec as soon as it is given (the decision and its date). When the
+owner says to pause after the spec, stop there; resume in the same checkout, where the local plan is.
 
 ### 2 · Implementation
 
@@ -54,6 +65,12 @@ context are done inline. Parallel tasks only when their files do not overlap.
 
 - **Run:** `typecheck`, `lint`, `test`, `validate:data`, `build`, then `smoke` on all countries
   with `--compare` against a `main` snapshot, plus `--shots` for the changed country.
+  - The `main` snapshot, taken once per branch in a throwaway worktree (`$S` = scratchpad):
+    `git worktree add $S/main-wt origin/main && cd $S/main-wt && npm ci && npm run build &&
+    npm run smoke -- --snapshot $S/main.json`; then on the branch `npm run build && npm run smoke
+    -- --compare $S/main.json`. Remove the worktree after.
+  - Known flakes (`docs/backlog.md`): the `vis` Learn snapshot in one or two random languages,
+    and Peru's header check in a full run. Re-run the one country before calling it a regression.
 - **Shoot:** `smoke --shots` covers every set × language × width. Playwright adds the brief's
   shot list: the 8–10 risky screens in the states the change affects, always including the
   densest area, the phone layout, the longest language, dark, and the smallest units tapped.
@@ -73,7 +90,10 @@ context are done inline. Parallel tasks only when their files do not overlap.
 - **Look yourself** at 3–6 worst-case screenshots (the densest area, the phone, the longest
   language, dark). Re-check what QA flagged or could not see.
 - **Fixes:** small ones inline. Larger ones go back to Sonnet as a task under "Added after QA"
-  or "Added after review" in the plan; then QA re-runs only the affected checks.
+  or "Added after review" in the local plan; then QA re-runs only the affected checks. A fix that
+  changes a decision (behaviour, data, UX) edits the spec first, then gets its task.
+- **Spec matches the build:** before the go-ahead, the spec's decisions and rules describe what the
+  diff does, and its status line says built. No plan file in the diff.
 - A mistake that could recur goes into the relevant skill.
 
 ### 5 · PR and CI

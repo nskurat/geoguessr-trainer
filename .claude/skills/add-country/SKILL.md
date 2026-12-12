@@ -8,11 +8,12 @@ description: End-to-end pipeline for adding a country to this GeoGuessr map trai
 Turn "add <country>" (in any language) into a merged-quality PR. This skill is the procedure;
 `geoguessr-pro` holds the judgement (what to drill, grouping, rivers test, unit granularity) and
 `ux-expert` the browser routine. A wrong fact shipped to players is worse than a smaller country:
-keep the gates. Thailand and Vietnam are the latest end-to-end examples (RESEARCH.md, copy, PR).
+keep the gates. India and Vietnam are the latest end-to-end examples (RESEARCH.md, copy, PR).
 
 Run it as the `ai-sdlc` process: stage 1 (Opus) is §1–4, then a fresh-context `geoguessr-pro`
-review of RESEARCH.md and the owner gate; stage 2 follows `implementation-spec` (Opus keeps
-the data, sources and wording; wiring of a few lines is inline); stage 3 is §5–6 as QA; stage 4
+review of RESEARCH.md and the owner gate; stage 2 follows `implementation-spec` (RESEARCH.md is
+the committed spec, the plan stays local in `.cache/plans/`; Opus keeps the data, sources and
+wording; wiring of a few lines is inline); stage 3 is §5–6 as QA; stage 4
 review; then §7.
 
 ## 0. Read first
@@ -44,6 +45,8 @@ exact projection `affine`, and `riverCourses.json`; delete it if the country has
 Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfalls:
 
 - Ids are ISO 3166-2 suffixes; NE sometimes tags two features alike (Peru's Lima): `idOverrides`.
+- NE admin-1 names can be wrong (Vietnam's VN-39 is "Đông Nam Bộ" for Đồng Nai): `nameOverrides`,
+  keyed by the NE name.
 - A wrong unit indistinguishable on Street View: `merge` (Peru's Callao into Lima).
 - Wrong or missing units: NE admin-1 can be off by 10+ km (Vietnam's Cần Thơ) or miss a unit
   created since. Test every unit capital by point-in-polygon (the build's `checks` cover a
