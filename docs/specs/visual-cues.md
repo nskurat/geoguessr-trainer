@@ -1,57 +1,26 @@
 # Visual cues: what a region looks like, with linked photos
 
-**Status:** built for Indonesia, 2026-12-09. The owner asked for the first version without questions;
-the decisions in §9 were taken in the session and wait for the owner's review.
-Reconciles the owner's request of 2026-12-09 with two subtracks: geoguessr-pro (which cues, which
-photos) and ux-expert (Learn and Practice). It reworks [visual-meta.md](visual-meta.md): that spec's
-landscape-zone pilot (Peru costa / sierra / selva, hand-drawn zones) stays on the roadmap; this
-spec covers the cues that attach to provinces.
+**Status:** built for Indonesia (2026-12-09, 15 cues), Peru (2026-12-12, 13 cues inside the
+[landscape](landscape.md) zones) and Australia (2026-12-12, 12 cues). Each country's cues, sources,
+photo checks and rejected photos are in its `RESEARCH.md` (Indonesia §13, Peru §10, Australia §10).
+To add a `vis` set to a country, use the `visual-cues` skill.
 
-## 1. What the owner asked
+## 1. Scope (owner, 2026-12-09)
 
-- Train *regional* visual cues inside big countries: landscape and greenery, forests, plants seen
-  in a region, house styles, roofs.
-- Not car meta, not country-wide infrastructure (bollards, utility poles, plates, signs).
-  *Amended 2026-12-11 (owner, for Australia):* furniture that differs **by unit** and pins it (Australia's
-  state poles and sign posts) is allowed as a fifth category, `roadside`. Country-wide furniture stays out.
-- No pictures copied into the repo: find them online, store links, show them in hover tips on the map.
-- Few cues and one or two pictures each: Plonk It and other guides exist for depth.
-- Indonesia first.
+- *Regional* visual cues inside big countries: landscape and greenery, forests, crops, house
+  styles, roofs. Not car meta and not country-wide infrastructure. *Amended 2026-12-11 (Australia):*
+  furniture that differs **by unit** and pins it (state poles, sign posts) is a fifth category,
+  `roadside`.
+- Photos are **linked** from Wikimedia Commons, never bundled (this replaced the earlier rule of our
+  own drawings only; Peru's zone drawings were replaced too, 2026-12-12: no drawings for visuals);
+  linked, unmodified CC BY-SA is allowed with credit (`docs/licensing.md`).
+- Few cues with one or two photos each: guides exist for depth. Cue text in our own words; M cues are
+  Learn-only; place names never translated.
+- Cues attach to **provinces**: `core` (typical) and `also` (seen too), plus an optional **anchor**
+  place for a very local cue. A cue that spans an island lists every province of it in `core`, so
+  grading asks for the island, with no separate group grading.
 
-## 2. What changes against visual-meta.md
-
-| Old (2026-11-28) | Now | Why |
-|---|---|---|
-| Owner decision 2: our own schematic drawings only, bundled | **Linked Wikimedia Commons photos**, never bundled | Owner's request: links, not copies |
-| Decision 7: no CC BY-SA images | **Linked, unmodified BY-SA allowed with credit** (*pending the owner's approval*) | Nothing is redistributed from the repo, so share-alike does not reach it; 4 of 14 illustrated Indonesian cues have only BY-SA photos |
-| Image budget ≤ 150 KB bundled | Nothing bundled; thumbnails load only when shown (tip 120 px, card 500 px, enlarged 960 px) | |
-| Zones as hand-drawn polygons | Cues attach to **provinces**: `core` (typical) and `also` (seen too), plus an optional **anchor** place for a very local cue | Indonesian cues are mostly province-shaped; polygons stay the Peru pilot |
-| One `land` set per country | One `vis` set ("Visual cues") per country with cue data | |
-
-Unchanged: M and L cues are Learn-only (decision 5); no Google imagery or guide images; cue
-text in our own words; place names never translated.
-
-## 3. Content (geoguessr-pro)
-
-15 cues for Indonesia in four categories (landscape and forest, plants and crops, house styles,
-roofs). 11 are H and drilled; 4 are M and Learn-only (Kalimantan wooden houses, Java sawah, teak
-forest, lontar palms). Dropped after checking: Papua highlands (no coverage), Kalimantan
-peat/blackwater, rice terraces on their own, Sulawesi two-level roofs, South Kalimantan karst,
-Nias and Lombok roofs, swiftlet houses. Maluku has no cue worth drilling and gets none.
-
-Three H cues split the country by island rather than by province (Java's tile roofs, oil palm,
-dry Nusa Tenggara). Their `core` already lists every province of that spread, so grading on
-`core` asks for "Java", not "Central Java"; no separate group grading is needed.
-
-Photos: 21 Commons files, at least one for every cue (`validate:data` requires it), each checked
-through the Commons API (author, licence, licence URL, file page) on 2026-12-09, Gorontalo's two and
-the second photos of Bangka and Bali on 2026-12-11. Licences: CC0 2, public domain 2,
-attribution-only 1, CC BY 6, CC BY-SA 10. Gorontalo's
-round corn hills themselves have no free photo: its first photo is corn below hills in Sigi (Sulawesi
-Tengah, a "seen too" province), its second Gorontalo's hills cleared for shifting cultivation. Research, sources,
-rejected photos and open doubts: `data/indonesia/RESEARCH.md` §13.
-
-## 4. Data contract
+## 2. Data contract
 
 `data/<country>/cues.json` (English text, like the other data files), optional per country:
 
@@ -87,7 +56,7 @@ interface Cue {
   no `File:` prefix or URL in `file`.
 - Footer credit line in every language: "Photos: Wikimedia Commons, credited beside each photo."
 
-## 5. Learn (ux-expert)
+## 3. Learn (ux-expert)
 
 - **Cue list first, like the place-name endings set (`nom`):** the cue chips under category
   headings; the first cue is selected by default, so the map is never blank. No category or Area
@@ -110,7 +79,7 @@ interface Cue {
   on failure the alt text (neutral, never naming the place) stands in, with "Photo didn't load" and
   Retry; a failed tile stays pickable by its description. Failed tip thumbnails are hidden. `referrerpolicy="no-referrer"`, lazy, async.
 
-## 6. Practice (ux-expert + geoguessr-pro)
+## 4. Practice (ux-expert + geoguessr-pro)
 
 Items are the H cues (`vis|<id>`). Practice needs at least 4.
 
@@ -127,7 +96,7 @@ Items are the H cues (`vis|<id>`). Practice needs at least 4.
 - No rich tips in Practice; hover outline as in `nom`.
 - `name` uses only cues with photos.
 
-## 7. Engine (summary)
+## 5. Engine (summary)
 
 `vis` is a zone-type set modelled on `nom`: `StudySet` + `'vis'`; `Country.cues` and
 `ix.cues` / `ix.cueById` (localized); `items.ts` (pool, nameOf, `cuesIn`, `unitFromHit`, tip
@@ -135,15 +104,7 @@ text); `mapStyle.ts` (core, hatch, reveal); `usePractice` (neutral also tap); `p
 (`pickCueChoices`); `MapView` (hatch pattern, `anc` layer, rich tip); new `CuePhoto`, `CueList`;
 branches in `InfoCard` and `PracticePanel`. No new storage key or colour token.
 
-## 8. Not in this version (backlog)
-
-- Photo → island group as a keyboard and screen-reader alternative to `find`.
-- Skip for a photo that fails during a question (now: its neutral description stands in).
-- Phone map height from the outline's aspect ratio (Indonesia wastes ~230 px of sea).
-- Second countries: Thailand, Vietnam, Peru (with the zone pilot), Ecuador.
-- A recheck of every linked file once a year (files can be deleted or relicensed on Commons).
-
-## 9. Decided in the session (owner to review)
+## 6. Decided in the session (owner to review)
 
 1. **CC BY-SA linked photos are allowed** (6 of 17 files), credited beside the photo
    (`docs/licensing.md`, "Linked photos"). Without them Sumba, dry Nusa Tenggara, lontar and Bangka
@@ -152,7 +113,7 @@ branches in `InfoCard` and `PracticePanel`. No new storage key or colour token.
 3. **Third-party requests:** photos load from Wikimedia servers only when shown, without a referrer.
    The app had no third-party requests before.
 
-## 10. Other countries (geoguessr-pro triage, 2026-12-10)
+## 7. Other countries (geoguessr-pro triage, 2026-12-10)
 
 A first pass from the player's view, from knowledge rather than research: every line is M until a
 country brief checks it (the skill's "visual cues test"). A country gets `vis` only when that brief
@@ -160,7 +121,7 @@ passes the test.
 
 | Country | Verdict | Why (cues that split the country) |
 |---|---|---|
-| Peru | **Built** (2026-12-12) | 13 cues inside the costa / sierra / selva zones, with Commons photos: [peru-visual-cues.md](peru-visual-cues.md). The 2026-12-10 ideas of white sillar, Cusco roofs and stilt houses were dropped (not in Plonk It's region clues, or no free photo). |
+| Peru | **Built** (2026-12-12) | 13 cues inside the costa / sierra / selva zones (`data/peru/RESEARCH.md` §10). The 2026-12-10 ideas of white sillar, Cusco roofs and stilt houses were dropped (not in Plonk It's region clues, or no free photo). |
 | Vietnam | **Build** | Red basalt soil with coffee and pepper (Central Highlands); terraced rice and stilt houses (northwest); coconut palms and canals (Mekong delta); tube houses are national and stay a tip. Units are small, so cues group many provinces. |
 | Thailand | **Build** | Rubber and oil palm (south, east), flat dry paddies with sugarcane and cassava (Isan), teak hills and Lanna roofs (north), mosques of the deep south. Area codes are rarely on signs, so the landscape carries the region. |
 | Ecuador | **Small set** | Three bands (coast, sierra, oriente) with bamboo stilt houses and banana or cacao on the coast, páramo, and rainforest; few cues beyond the bands, and `tel` already splits them. ~6 cues. |

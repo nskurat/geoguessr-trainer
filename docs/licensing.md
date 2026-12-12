@@ -32,8 +32,9 @@ the owner on the issue or PR.
 
 ## OpenStreetMap road data (ODbL)
 
-Approved by the owner on 2026-11-28 for road geometry and road numbers. ODbL allows any use,
-including commercial, but data derived from OSM must stay available under ODbL and be
+Approved by the owner on 2026-11-28 for road geometry and road numbers. **Not in use** since the
+road-number set was dropped (2026-12-08, `docs/specs/roads.md`); the rules stand for any future road data.
+ODbL allows any use, including commercial, but data derived from OSM must stay available under ODbL and be
 credited. It does not affect the MIT code or our other data **as long as it stays in separate
 files**:
 
@@ -51,9 +52,10 @@ Other OSM data (places, boundaries, land use) still needs the owner's approval.
 ## Linked photos (visual cues)
 
 Decided in the session of 2026-12-09, when the owner asked for linked photos and said to go
-ahead without questions; recorded here for the owner's review (`docs/specs/visual-cues.md` §9).
+ahead without questions; recorded here for the owner's review (`docs/specs/visual-cues.md` §6).
 
-- Visual-cue photos are **linked** from Wikimedia Commons (`Special:FilePath`), never copied into the
+- Pictures of places (visual cues, landscape zones) are photos, not our own drawings (owner, 2026-12-12).
+- Visual-cue and zone photos are **linked** from Wikimedia Commons (`Special:FilePath`), never copied into the
   repository or the build, and shown unmodified (only Commons' own thumbnail scaling).
 - Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY and **CC BY-SA** (any version, national ports such as CC BY 3.0 AU included). Share-
   alike does not reach the repository because nothing is redistributed from it. Not allowed: NC, ND,
@@ -102,8 +104,8 @@ owner approval. Record the file page URL, author, licence and any changes you ma
 - Every source goes in the country's `RESEARCH.md` with its URL, licence and the date checked.
 - Every required credit goes in `copy.<lang>.ts` `credits` for each interface language, and
   existing credit lines are never removed while the asset is used (AGENTS.md "Constraints").
-- Bundled images (none yet, see `docs/specs/visual-meta.md`) carry `source`, `author`, `licence`,
-  `url` and `changes` in the data, checked by `npm run validate:data`; the licence must be one of the
-  allowed ones above. Linked photos follow "Linked photos (visual cues)".
+- Bundled images (none today: the app links photos instead) would carry `source`, `author`,
+  `licence`, `url` and `changes` in the data, checked by `npm run validate:data`. Linked photos follow
+  "Linked photos (visual cues)".
 - A new npm dependency: check its licence (`npm view <pkg> license`) before adding it.
 - Reviewers (`review-agent-pr`) check this policy for every new asset or data source.

@@ -38,6 +38,8 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
     --blue --river --hl`, and the outcome colours `--ok --y --or --red`.
   - Colours are `light-dark()` tokens; a new colour needs both themes.
 - Images, icons and fonts follow `docs/licensing.md`. Say where any picture comes from and where its credit goes.
+  - A picture of a place or a landscape is a linked Commons photo (`visual-cues` skill), never a
+    drawing we make; a cue without a free photo becomes a tip line.
 - Country terms and sets come from the data and `copy.<lang>.ts`; interface text comes from `t()`
   keys. Belarusian and Russian run longer and use the Cyrillic fallback font (Golos Text): check
   every language.
@@ -72,6 +74,19 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
   Learn fills each new unit in one hue, with thick new borders, thin old ones and the new names.
   Practice shows only the new borders. Names are hidden for find and name-it, and shown for "Old on
   new map", where reading them is the skill.
+- **Home page** (no `?country=`): a world map with the trainer's countries lit and flag cards A–Z
+  below; the last country is marked «Continue», never opened by itself; the header's «All
+  countries» link returns to it.
+- **Learn layout** (`docs/specs/learn-layout.md`): a 340 px side column with the list to pick from,
+  tips, Practice and progress; the picked item's details below the map at its width (a photo left,
+  text right); a pick scrolls so the whole map shows with the details under it.
+- **Visual cues** (`docs/specs/visual-cues.md` §3–4): core units filled, "also" units hatched, an
+  anchor ring; a 4:3 photo frame with the credit under it and a 960 px enlarge dialog; the hover tip
+  shows photos (mouse only); an "also" tap in Practice is neutral. Photos load lazily, without a
+  referrer; a failed photo shows its neutral alt text and Retry.
+- **Relief and landscape** (`docs/specs/landscape.md`): the map's Relief button, Learn only, on every
+  set; Peru's `land` zones over the relief in Learn, no overlay before the answer in Practice, and a
+  tap near a zone border is neutral.
 
 ## What to design for
 

@@ -1,0 +1,74 @@
+---
+name: visual-cues
+description: Add or extend a `vis` set (regional visual cues with linked Wikimedia Commons photos) for a country in this GeoGuessr map trainer — the visual cues test, a cue brief, finding and licence-checking Commons photos through the API, cues.json and its translations, wiring, validation and the photo-specific QA. Use when asked to add visual cues, landscape or house-style cues, photos, or a `vis` set to a country, or to recheck or replace cue photos.
+---
+
+# Visual cues for a country
+
+The set's design (scope, data contract, Learn and Practice) is `docs/specs/visual-cues.md`; this
+skill is the procedure, built from Indonesia, Peru and Australia. `geoguessr-pro` judges which cues
+are worth drilling; `ux-expert` owns how they show. Light path in `ai-sdlc` terms when the engine is
+untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inline.
+
+## 1. Verdict and brief (Opus, gate)
+
+1. Run the `geoguessr-pro` **visual cues test** (≥ 4 H cues visible from the road, 3+ areas that
+   match groups of units, adds to the sets already offered, free photos exist). Write the verdict as
+   Build / Small set / Tip / Skip and update the triage table (spec §7).
+2. In `data/<id>/RESEARCH.md`, a section "Visual cues (`cues.json`, <date>)": a table of cue,
+   category (`landscape`, `plants`, `houses`, `roofs`, `roadside` only for furniture that differs by
+   unit), `core` / `also` units, confidence, and the second source. **H needs two sources** (Plonk It
+   plus Wikipedia or an official page); Plonk It alone is M and Learn-only. Practice needs ≥ 4 H cues.
+3. List what was left out and why (no free photo, national not regional, outside the scope).
+4. Owner gate: the cue list, the weaker photos, any new category or licence question.
+
+## 2. Photos from Wikimedia Commons
+
+- Search Commons categories and file search for each cue; prefer road-level views that look like a
+  panorama over landmarks and close-ups. One or two photos per cue; every cue needs one.
+- Read the licence from the API, never from the page by eye (one call for up to 50 titles):
+  `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|url&titles=File:A.jpg|File:B.jpg`
+  - `extmetadata.LicenseShortName` → `licence`; `LicenseUrl` → `licenceUrl` (absent for public
+    domain; for `{{Attribution}}` record the template page).
+  - `Artist` is HTML: strip tags and talk links ("Ezagren (bicara / talk)" → "Ezagren").
+  - Allowed: PD, CC0, Attribution, CC BY x, CC BY-SA x, national ports (CC BY 3.0 AU). Never NC, ND,
+    GFDL-only, unclear, Google imagery or guide images (`docs/licensing.md`).
+- **Look at every photo** (`Special:FilePath/<file>?width=500` into the scratchpad, then Read it):
+  the cue must be visible and the photo must not show a sign or name that gives the place away.
+  Commons serves fixed widths only (120 / 500 / 960; 640 returns 400).
+- For the owner's review, a contact sheet of the chosen photos in `.cache/` (not committed).
+- `alt` describes the photo neutrally and never names the place (titles often do: they are shown only
+  after the answer).
+
+## 3. Data and copy
+
+- `data/<id>/cues.json` per the spec's contract (§2): stable kebab-case ids (progress keys
+  `vis|<id>`), `core` non-empty and disjoint from `also`, `anchor` only for a very local cue,
+  `confidence` H or M, `file` without `File:` or URL.
+- `index.ts`: `import cues from './cues.json'`, `cues: cues as Cue[]`, and `'vis'` in `sets`
+  (after the existing sets).
+- Every `copy.<lang>.ts`: `setLabels.vis`, `tips.vis`, `data.cues[id] = { name, look, alt, anchor? }`
+  in be and ru, the subtitle naming the cues if the others name their sets, and the footer line
+  "Photos: Wikimedia Commons, credited beside each photo" (never remove an existing credit).
+- Belarusian and Russian wording stays with Opus; record new terms in `i18n/README.md`.
+
+## 4. Check
+
+- `npm run validate:data` (photos, licences, translations, counts), `typecheck`, `lint`, `test`,
+  `build`; `smoke -- <id> --shots` (its `vis` kinds are `find` and `name`).
+- Screens to look at: the cue card with one and with two photos, a province with several cues
+  (gallery), the hover tip, the `find` prompt on a 390 px phone (photo beside the text), `name` tiles
+  2 × 2, a dark-theme photo, the longest language. The `vis` Learn snapshot can flake in
+  `--compare` (backlog): re-run the country before calling it a regression.
+
+## 5. PR
+
+Body: the verdict, the cue table (category, core, confidence), photo licence counts, the cues left
+out, the weaker photos, and the owner questions. Backlog: photos still wanted and M cues to promote
+once a second source confirms them.
+
+## Recheck or replace photos
+
+Files can be deleted or relicensed on Commons. Re-run the API call for every `file` in the
+country's `cues.json`; a missing page or a licence outside the allowed list means a replacement
+(§2) or dropping the photo; update the checked date in RESEARCH.md.

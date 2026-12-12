@@ -1,8 +1,7 @@
 # Provinces after a reform: the `suc` study set
 
-Owner request 2026-12-05: Vietnam should also be learnable as Google Maps draws it today, the
-34 provinces since the 1 July 2025 merger. Owner said "spec and implement", so the decisions
-below were made by Opus and are listed in the PR for review.
+**Status:** built for Vietnam, 2026-12-05 (PR #54). Owner request: Vietnam should also be learnable
+as Google Maps draws it today, the 34 provinces since the 1 July 2025 merger.
 
 ## Why (geoguessr-pro)
 
@@ -44,66 +43,13 @@ The 63 stay the `dep` set (the clue side). The `suc` set teaches the guess side.
 - **Keys:** `vn-<slug>` so they never collide with department codes or region keys (the card
   looks up regions first).
 
-## Contracts
+## How it is built
 
-`types/geo.ts`
-```ts
-// Department: remove `successor`.
-// Country, after `regions`:
-  /**
-   * The units after a later reform, each a whole set of departments (Vietnam: the 34 provinces
-   * since 2025). Shown on department cards; a study set when `sets` includes `suc`.
-   */
-  successors?: Region[];
-// CountryCopy, after `successorLabel`:
-  /** The units after the reform ("Province (since 2025)"); required exactly when the country has successors. */
-  successorTerm?: Term;
-```
-`types/trainer.ts`: `StudySet` and `STUDY_SETS` gain `'suc'` (after `dep`).
-
-`services/country/countryIndex.ts`: `successors: Region[]`, `successorOf: Record<string, string>`
-(department code → key), `successorByKey`. `successorView(ix)`: `{ ...ix, regions: successors,
-regionByKey: successorByKey, departments with region = successor key, cities likewise, copy:
-{ ...copy, regionTerm: successorTerm, successorLabel: undefined } }`, memoized per index.
-
-`services/trainer/items.ts`:
-- `isGroupSet(set)` = `reg` or `suc` (the set's units are groups of departments).
-- `oldOnNew(s)` = `suc`, practice, kind `town`.
-- `groupAnswers(s)` = `isGroupSet(set) && !oldOnNew(s)`: answers and highlights are groups.
-- `pool`: `suc` → successor keys, or placed department codes for `oldOnNew`.
-- `scopeCodes`, `areaFilterShown`: `suc` ignores the Area filter like `reg`.
-- `unitFromHit`: `suc` → the group key, or the department code for `oldOnNew`.
-
-`services/practice/settings.ts` `fitKindToSet`: `town` is valid for `suc`.
-
-Validation (`schema.ts`): successors partition the departments (same rules as regions); keys
-unique and distinct from department codes and region keys; `suc` in `sets` needs successors;
-`successorTerm` and `successorLabel` required exactly when there are successors; `suc` counts
-successors for the empty-set check.
-
-i18n (`en` / `be` / `ru`):
-| key | en | be | ru |
-|---|---|---|---|
-| `kind.suc.town` | Old on new map | Старыя на новай | Старые на новой |
-| `sub.oldOnNew` | {term} until 2025: tap where it lies today. | {term} да 2025: пакажыце, дзе яна цяпер. | {term} до 2025: покажите, где она сейчас. |
-
-Vietnam copy: `setLabels.suc` "Provinces (since 2025)" / «Правінцыі (з 2025)» / «Провинции (с
-2025)»; `successorTerm` "Province (since 2025)"; a `tips.suc`.
-
-## Plan
-
-Done inline by Opus (one intertwined change, ~15 files; a subagent's start-up cost would exceed
-the typing). Order: types and schema → index and items → map style, labels, MapView → panels and
-Trainer → Vietnam data and copy → tests → docs (backlog, RESEARCH §4, skills).
-
-Tests (unit): `successorView` swaps groups; `pool` / `unitFromHit` for the three `suc` kinds;
-`validateCountry` errors for a successor missing a department, a key colliding with a code, `suc`
-without successors; `fitKindToSet` keeps `town` for `suc`. Components: the department card shows
-the successor line from `successors`.
-
-## Gates
-
-- Learn screenshot of `suc` at 1280 and 390 px, both themes: hues distinct, thick new borders,
-  labels readable in the Mekong delta and the Red River delta (densest).
-- "Old on new map": a tap in Tiền Giang (east Đồng Tháp) is right, in old Đồng Tháp wrong.
-- `smoke --compare` against main: other countries unchanged.
+- `Country.successors?: Region[]` (the region shape), with `successorTerm` and `successorLabel` in
+  every copy; the department card's "Since July 2025, part of …" line is looked up from it.
+- `successorView(ix)` (`countryIndex.ts`) swaps the regions for the successors, memoized per index;
+  `items.ts` has `isGroupSet`, `oldOnNew` and `groupAnswers` for the three kinds; `fitKindToSet`
+  allows `town` for `suc`.
+- `validateCountry`: successors partition the departments; keys unique and distinct from department
+  codes and region keys; `suc` in `sets` needs successors.
+- Tests: `services/trainer/__tests__/successors.test.ts`.

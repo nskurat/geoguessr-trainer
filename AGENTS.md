@@ -6,9 +6,9 @@ in one place; this file points to the skills and docs that own the details.
 ## What this is
 
 A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, Guatemala,
-Thailand, Vietnam, Indonesia, Ecuador and Australia: regions, departments, units after a reform (Vietnam's 34 provinces,
+Thailand, Vietnam, Indonesia, Ecuador, Australia and India: regions, departments, units after a reform (Vietnam's 34 provinces,
 `docs/specs/successors.md`), cities, rivers, landline zones, place-name endings, regional visual cues with linked photos
-(`docs/specs/visual-cues.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/land-plan.md`)
+(`docs/specs/visual-cues.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/landscape.md`)
 (each country offers only the sets worth drilling; a road-number set was tried and dropped,
 `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
 rounds, Leitner spaced repetition in localStorage). Interface in Belarusian (default), English
@@ -91,6 +91,9 @@ trainer-app/src/
 ## Constraints
 
 - Data JSON is hand-curated study data, approximate; change it deliberately, keep `validate:data` clean.
+- Pictures of what a place looks like (cues, zones, landscape) are real photos **linked** from
+  Wikimedia Commons, credited beside each photo, never bundled; never draw our own SVG illustrations
+  for them (owner, 2026-12-12: Peru's zone drawings were replaced). Procedure: `visual-cues` skill.
 - Only MIT-compatible content is bundled (policy and approved exceptions: `docs/licensing.md`).
   Attribution is a licence requirement: never remove a credit line from a country's
   `copy.<lang>.ts` footer (France's svg-maps outline, GeoNames, …).
@@ -114,9 +117,10 @@ trainer-app/src/
 ## Process and records
 
 - Delivery process (stages, models, gates, token rules): `ai-sdlc` skill; small fixes take its
-  light path. Plans: `implementation-spec`. A new country: `add-country`. Roles: `geoguessr-pro`
-  (what to drill, data review), `ux-expert` (map and quiz UX, the Playwright routine). Another
-  agent's PR: `review-agent-pr` (the Copilot agent's environment:
-  `.github/workflows/copilot-setup-steps.yml`).
+  light path. Every decision lands in a committed spec (`docs/specs/`, or a country's
+  RESEARCH.md); plans (`implementation-spec`) stay local in `.cache/plans/`, never committed.
+- Skills: a new country `add-country`; a `vis` set `visual-cues`; roles `geoguessr-pro` (what to
+  drill, data review) and `ux-expert` (map and quiz UX, the Playwright routine); another agent's PR
+  `review-agent-pr` (the Copilot agent's environment: `.github/workflows/copilot-setup-steps.yml`).
 - `docs/backlog.md` is the only tracker: open work, known issues, settled decisions, what is next.
   Out-of-scope things you notice go there, not fixed in passing.

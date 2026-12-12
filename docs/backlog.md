@@ -5,41 +5,35 @@ out of scope you notice as a short entry: what, where, why.
 
 ## Multi-country follow-ups
 
-- Landscape roadmap: [landscape spike §8](spikes/landscape/README.md) (phases 2–5). Phase 1, relief, is done
-  (#42); phase 2, the Peru costa / sierra / selva `land` set, is built ([plan](specs/land-plan.md)). Open
-  from it: the owner's evaluation (visual-meta step 5: examples, UX on a real phone), then
-  Guatemala's landscape groups as the second country, the point at which to generalize the data into
-  visual-meta's `VisualLayer` (plan P10). On 2026-12-12 the zone cards swapped their drawings for Commons
-  photos and Peru gained a 13-cue `vis` set ([spec](specs/peru-visual-cues.md)); open from it: free photos
-  for Titicaca brick towns, sugarcane fields and Tacna olives (now tip lines), and Peru in the yearly
-  photo link check. Then a forest and
-  green-vs-dry colour layer, which needs a spike first (tree cover, NDVI or aridity sources, licence check,
-  myth checks, Landscape button menu; owner decision D2). Then a sourced "Landscape:" card line, and a
-  terrain → place question kind.
-- Visual cues (`vis` set, [spec](specs/visual-cues.md)): built for Indonesia (15 cues, 17 linked Commons photos).
-  Owner to review: linked CC BY-SA photos, the neutral "also" tap, third-party image requests (spec §9).
-  Next countries (triage in spec §10, each after a brief passes the geoguessr-pro "visual cues test"):
-  Peru (with the zone pilot), Vietnam, Thailand, then a small Ecuador set; France roofs only if
-  shown needed; Guatemala, Germany, Poland get tips. Also: photo → island group as a keyboard and
-  screen-reader alternative; Skip for a photo that fails mid-question; a yearly recheck of every linked
-  file; a road-level photo of Bangka's white sand (the second photo shows only a pale bank) and a free photo of Gorontalo's round corn hills themselves (now: corn in Sigi, hills in Gorontalo); a second source for the
-  Java tile-roof "also" list and the Mamasa tongkonan.
-- Relief layer: built (map Relief button, Learn only, all five countries; owner approved
-  2026-12-02; [spike](spikes/landscape/README.md)). Mobile QA 2026-12-02 (Playwright WebKit and
+- Landscape ([spec](specs/landscape.md), roadmap): the owner's evaluation of Peru's `land` pilot (examples,
+  a real phone); Guatemala's landscape groups as the second `land` country, generalizing the data then;
+  forest and green-vs-dry colour (spike first, owner decision D2); a sourced "Landscape:" card line; a
+  terrain → place question kind. Peru `vis` leftovers: free photos for Titicaca brick towns, sugarcane
+  fields and Tacna olives (now tip lines).
+- Visual cues (`vis`, [spec](specs/visual-cues.md)): built for Indonesia, Peru and Australia. Owner to
+  review: linked CC BY-SA photos, the neutral "also" tap, third-party image requests (spec §6). Next, each
+  after a brief passes the geoguessr-pro "visual cues test" (triage in spec §7): India (planned, below),
+  Vietnam, Thailand, a small Ecuador set; France roofs only if shown needed. Engine: photo → island group
+  as a keyboard and screen-reader alternative; Skip for a photo that fails mid-question. A yearly
+  recheck of every linked file (a script reading the Commons API would make it cheap). Indonesia: a
+  road-level photo of Bangka's white sand, a free photo of Gorontalo's corn hills themselves, a second
+  source for the Java tile-roof "also" list and the Mamasa tongkonan.
+- Relief layer: built (map Relief button, Learn only, every country; owner approved
+  2026-12-02; [spec](specs/landscape.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-
   thread time to pan and pinch at 4× CPU throttle, no frame over 50 ms. Open: a real iPhone (Safari
   GPU, two-finger pinch), contrast for countries other than Peru and France, and the `.webp` files
-  churning when a `sharp` upgrade changes libwebp. Green / dry colour stays with the visual-meta
-  `land` set (spike D2).
+  churning when a `sharp` upgrade changes libwebp. Green / dry colour stays with the `land` set
+  (landscape roadmap, D2).
 - Phones (iPhone SE / 13): on first load the map's zoom stack, now with the Relief button last,
   can sit at the bottom edge of the viewport, and 1–2 labels (France "Corse", south Peru) sit under
   the stack. Consider a two-column stack or moving it to the top right on small screens.
 - Peru department route prefixes (AR-, CU-…): tip material at most, once the full list is
   verified (the road set was dropped, see Settled decisions).
 - Peru signals the engine can't express yet (see `data/peru/RESEARCH.md` §8): landscape
-  zones (costa / sierra / selva and sub-zones), highway numbers and km markers, coverage
-  gaps (Iquitos is an isolated island of coverage), pole stickers, the Moquegua bollard,
-  Lima's inverted-J lamp posts, mototaxi types, crops and soil, volcanoes, Titicaca brick.
+  sub-zones, highway numbers and km markers, coverage gaps (Iquitos is an isolated island of
+  coverage), pole stickers, the Moquegua bollard, Lima's inverted-J lamp posts, mototaxi types,
+  volcanoes.
 - Peru data gaps: Mantaro course (U-shaped lower course not mapped reliably), Chira towns,
   and a few hand-drawn course stretches (Urubamba source, Quillabamba–Sepahua) accurate to
   only a few km.
@@ -58,7 +52,7 @@ out of scope you notice as a short entry: what, where, why.
   GeoGuessr signals and the river lengths in its RESEARCH.md / rivers.json were written
   while the web was blocked and should be re-checked against plonkit and Wikipedia.
 - Guatemala (see `data/guatemala/RESEARCH.md`): **Signals the engine can't
-  express yet** (feed the visual-meta spec): landscape zones (Pacific lowlands, highlands, dry
+  express yet** (candidates for `vis` or `land`): landscape zones (Pacific lowlands, highlands, dry
   east, Verapaces, Petén), volcano silhouettes, chicken buses, tuk-tuks, poles, road markings,
   Maya dress by municipality. **Street View coverage** of Petén and the Franja Transversal del
   Norte, and the GeoGuessr-meta claims, are unverified (plonkit and geohints were unreachable):
@@ -174,6 +168,12 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Known issues and ideas
 
+- Licensing questions for the owner (from the 2026-11-28 audit): how the original artifact's France
+  city, prefecture and river-waypoint data was compiled (else a separately sourced replacement);
+  the inputs of Germany's hand-added Elbe, Weser and Ems points; self-hosting Archivo and Golos Text
+  (`@fontsource/*`, OFL notices) to drop the Google Fonts requests; whether the allowed-licence list
+  covers dev-only tools (MPL-2.0, Blue Oak).
+
 - Smoke flake (2026-12-12): `smoke -- indonesia --compare` reports "Learn snapshot differs" for the
   `vis` set in one or two random languages, also when `main` is compared with its own snapshot taken
   minutes earlier. The visual-cues Learn view is likely captured before its thumbnails or layout settle.
@@ -273,16 +273,5 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   retry) is never shown on the map by its earlier outcome (colour, label, dot) beyond the
   feedback right after answering; it shows its outcome once finished (`revealed` in
   `services/trainer/round.ts`, used by `mapStyle` and `mapLabels`).
-- No framework in the first cut, to keep behaviour identical to the artifact.
 - Map outlines are bundled from npm (`@svg-maps/france.departments`) instead of loaded from
   a CDN at runtime.
-- JSON data is validated by zod (`npm run validate:data`), and that runs in CI.
-- Visual design follows the original artifact (tricolore-blue accent, Archivo, road-atlas
-  look), not the Nihongo style.
-- Trainer code never names a country; country specifics are data in `data/<country>/`.
-- Paths derive from `import.meta.env.BASE_URL`; the site is served from `/geoguessr-trainer/`.
-- Belarusian is the default interface language (whatever the browser's language); English via
-  the picker or `?lang=en`, remembered once chosen.
-- Interface languages: English (source) and Belarusian in the official orthography; place
-  names stay official (Latin script); country copy is per language in
-  `data/<country>/copy.<lang>.ts`, loaded with the country; switching re-renders in place.

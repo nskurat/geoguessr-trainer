@@ -17,7 +17,7 @@
  * It covers the country's box plus a margin: the outline's corners when the outline carries
  * its affine, otherwise the cities' box widened by MARGIN_DEG. One shading curve for every
  * country (FLAT, GAMMA), so relief is comparable between countries and never exaggerated per
- * country. See docs/spikes/landscape/README.md for the design and its review.
+ * country. See docs/specs/landscape.md for the design.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';

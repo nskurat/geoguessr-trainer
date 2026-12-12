@@ -30,5 +30,5 @@ coverage/
 # Agent worktrees
 .claude/worktrees/
 
-# Downloaded source data (scripts/build-outline.ts)
+# Downloaded source data, screenshots and local implementation plans (.cache/plans/)
 .cache/

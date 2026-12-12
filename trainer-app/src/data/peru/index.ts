@@ -43,9 +43,9 @@ export const peru: Country = {
     })),
     towns: rivers.towns,
   },
-  // Costa / sierra / selva (RESEARCH.md §9, docs/specs/land-plan.md).
+  // Costa / sierra / selva (RESEARCH.md §9, docs/specs/landscape.md).
   landscape: landscape as Landscape,
-  // Visual cues inside the zones (RESEARCH.md §10, docs/specs/peru-visual-cues.md).
+  // Visual cues inside the zones (RESEARCH.md §10, docs/specs/visual-cues.md).
   cues: cues as Cue[],
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,

@@ -1,5 +1,5 @@
 /*
- * Linked Wikimedia Commons photos of visual cues (docs/specs/visual-cues.md §4): never bundled,
+ * Linked Wikimedia Commons photos of visual cues (docs/specs/visual-cues.md §2): never bundled,
  * loaded from Commons only when shown. Commons serves fixed thumbnail widths only (a width such
  * as 640 is refused), so every size here is one of its standard steps.
  */
