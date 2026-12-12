@@ -126,9 +126,8 @@ out of scope you notice as a short entry: what, where, why.
   zone label would fix it for every country. All nine rivers are in the south-east, so on a 390 px phone the
   "All rivers" labels overlap and run under the zoom stack (the River filter zooms in and is fine).
 - India (see `data/india/RESEARCH.md` §10; owner gate 2026-12-12): three follow-up PRs after "Add India".
-  **Endings** (`nom`) aimed at units that share a script: Andhra Pradesh vs Telangana (-palle, -valasa vs
-  -gudem, -pet) and the Devanagari belt (-wadi and -kheda Maharashtra, -dih Jharkhand, -sar Rajasthan, -wala
-  Punjab and Haryana); second source needed (Census village directory if its licence passes, else OSM counts).
+  **Endings** (`nom`) built in task 2 (six patterns, RESEARCH.md §12); the full view of a small pattern area
+  (Telangana, Jharkhand) draws overlapping example labels, as Germany's endings do, until the player zooms in.
   **Visual cues** (`vis`): poles and pole tops by state, soil, chir and khasi pines, euphorbia fences, palms,
   south Indian tiles; uses the **roadside** cue category that Australia's visual cues added (#66).
   **Scripts**: the strongest signal, which no set kind expresses: a spec with `ux-expert` first (linked sign

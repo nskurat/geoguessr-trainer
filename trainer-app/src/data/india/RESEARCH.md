@@ -249,7 +249,35 @@ tips from task 1.
   codes (`dep`); highways and milestones, renamed towns, and metro area codes (`city`). The highway
   numbering rule and milestone colours are left out until a second source confirms them.
 
-## Summary
+## 12. Built in task 2: endings (2026-12-12)
+
+Each ending was counted per state in two independent sources: GeoNames populated places (557,295
+assigned to a state by point-in-polygon on the Natural Earth outline) and Wikidata items that are
+villages of India (Q56436498, CC0; 74,936 with coordinates, imported from the Census, not from
+GeoNames). Figures are places per 1,000 in the state, GeoNames / Wikidata. Wikidata is uneven (it
+holds 16,716 villages in Andhra Pradesh and 38,474 in West Bengal but few in the north), so its rates
+are a check on the direction, not on the size.
+
+| Pattern | State | Rate in the state (GN / WD) | Next state (GN / WD) |
+|---|---|---|---|
+| -gudem | TG | 64.7 / 53.9 | AP 16.7 / 9.4 |
+| -pet | TG | 41.7 / 35.9 | AP 2.1 / 1.3 (but big AP towns keep -pet: Narasaraopet, Chilakalurupet) |
+| -pally, -palli | TG | 209 / 37.6 (-palli) | AP 80 / 5.8 |
+| -palle | AP | 205 / 113 | TG 12.5 / 54 |
+| -valasa | AP | 35.0 / 30.2 | OR 7.4 / 14.6 |
+| -peta | AP | 41.2 / 22.9 | TG 15.6 / 25.3 (a weak split, kept inside the AP pattern only) |
+| -gaon | MH | 109 / 88 | AS 91 / n.a. (Assam has its own script), UT 41 |
+| -wadi | MH | 26.7 / 65.7 | KA 2.5 / 8.0 |
+| -dih | JH | 83.8 / 44.6 | CT 35.7 / n.a., BR 18.3 / 10.0 |
+| -sar | RJ | 26.1 / 80.0 | GJ 10.0 / 15.4 |
+| -wala | PB | 54.1 / 32.2 | HR 24.2 / 16.0, UT 20.3 / n.a. |
+
+Left out: -kheda / -khera (the sources disagree, MH against MP, and the spelling varies); -guda
+(Odisha, own script); -halli (Karnataka) and -patti (Tamil Nadu), which the script already gives, are
+a tip line; -pur, -nagar and -abad are everywhere. Spellings follow the official town names where
+GeoNames differs (Kothagudem, Suryapet, Amadalavalasa, Sawantwadi, Kurduwadi). Each pattern shows 4–6
+spread examples in Learn and keeps 2–4 more for Practice (`extra`). Etymologies are M (one source each).
+
 
 - **Units and outline.** India is a 36-unit map: 28 states and 8 union territories. Natural Earth
   already has the current units (Ladakh, the merged DNHDD) on the de facto borders, so the outline
