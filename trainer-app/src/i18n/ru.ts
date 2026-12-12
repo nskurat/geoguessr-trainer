@@ -215,6 +215,7 @@ export const ru: Messages = {
   'cat.plants': 'Растения и культуры',
   'cat.houses': 'Типы домов',
   'cat.roofs': 'Крыши',
+  'cat.roadside': 'У дороги',
   'legend.typical': 'типично',
   'legend.also': 'встречается',
   'legend.anchor': 'около этого места',

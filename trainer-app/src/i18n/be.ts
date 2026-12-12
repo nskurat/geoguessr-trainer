@@ -218,6 +218,7 @@ export const be: Messages = {
   'cat.plants': 'Расліны і культуры',
   'cat.houses': 'Тыпы дамоў',
   'cat.roofs': 'Дахі',
+  'cat.roadside': 'Ля дарогі',
   'legend.typical': 'тыпова',
   'legend.also': 'сустракаецца',
   'legend.anchor': 'каля гэтага месца',

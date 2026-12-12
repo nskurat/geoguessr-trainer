@@ -214,6 +214,7 @@ export const en = {
   'cat.plants': 'Plants and crops',
   'cat.houses': 'House styles',
   'cat.roofs': 'Roofs',
+  'cat.roadside': 'Roadside',
   'legend.typical': 'typical',
   'legend.also': 'seen too',
   'legend.anchor': 'around this place',

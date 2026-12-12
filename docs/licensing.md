@@ -55,7 +55,7 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
 
 - Visual-cue photos are **linked** from Wikimedia Commons (`Special:FilePath`), never copied into the
   repository or the build, and shown unmodified (only Commons' own thumbnail scaling).
-- Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY and **CC BY-SA** (any version). Share-
+- Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY and **CC BY-SA** (any version, national ports such as CC BY 3.0 AU included). Share-
   alike does not reach the repository because nothing is redistributed from it. Not allowed: NC, ND,
   GFDL-only, no clear licence, Google imagery, guide images (Plonk It, GeoHints).
 - Credit beside every photo: author, licence (linked) and Wikimedia Commons (the file page, linked once
