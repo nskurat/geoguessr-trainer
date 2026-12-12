@@ -99,6 +99,11 @@ interface CountryConfig {
   merge?: Record<string, { from: string[]; name: string }>;
   /** Simplification threshold overriding MIN_TRIANGLE_AREA (a detailed source with long coasts). */
   minTriangleArea?: number;
+  /**
+   * Units whose islands below MIN_RING_AREA are kept (a unit made only of tiny islands, such as
+   * India's Lakshadweep, would otherwise keep just its largest one, far from its capital).
+   */
+  keepSmallIslands?: string[];
   /** Expected number of Natural Earth admin-1 units, before merging (sanity check). */
   expectedUnits: number;
   rivers: RiverSpec[];
@@ -482,6 +487,57 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Broken Hill', lat: -31.956, lon: 141.466, id: 'NSW' },
     ],
   },
+  india: {
+    adm0: 'IND',
+    isoPrefix: 'IN-',
+    // All 36 states and union territories as of 2020 (Ladakh 2019, the merged DNHDD 2020), on the
+    // de facto borders; the Siachen Glacier is a separate NE feature and stays off the map, a notch
+    // in Ladakh (owner, 2026-12-12; data/india/RESEARCH.md §4, §9). Both island territories are kept.
+    expectedUnits: 36,
+    // Natural Earth's long borders and island coasts give 181 KB at the default; 0.03 gives 133 KB.
+    minTriangleArea: 0.03,
+    // Lakshadweep is all coral islands of a few km²: keep them all, or only Minicoy would remain;
+    // likewise Diu, the third piece of Dadra and Nagar Haveli and Daman and Diu.
+    keepSmallIslands: ['LD', 'DH'],
+    // No river set (RESEARCH.md §3): town names do not carry India's rivers.
+    rivers: [],
+    checks: [
+      { name: 'Srinagar', lat: 34.08, lon: 74.8, id: 'JK' },
+      { name: 'Jammu', lat: 32.73, lon: 74.86, id: 'JK' },
+      { name: 'Leh', lat: 34.16, lon: 77.58, id: 'LA' },
+      { name: 'Kargil', lat: 34.56, lon: 76.13, id: 'LA' },
+      { name: 'Shimla', lat: 31.1, lon: 77.17, id: 'HP' },
+      { name: 'Chandigarh', lat: 30.73, lon: 76.78, id: 'CH' },
+      { name: 'Mohali', lat: 30.7, lon: 76.72, id: 'PB' },
+      { name: 'Panchkula', lat: 30.69, lon: 76.86, id: 'HR' },
+      { name: 'Delhi', lat: 28.63, lon: 77.22, id: 'DL' },
+      { name: 'Gurugram', lat: 28.46, lon: 77.03, id: 'HR' },
+      { name: 'Noida', lat: 28.57, lon: 77.32, id: 'UP' },
+      { name: 'Dehradun', lat: 30.32, lon: 78.03, id: 'UT' },
+      { name: 'Jaipur', lat: 26.91, lon: 75.79, id: 'RJ' },
+      { name: 'Gandhinagar', lat: 23.22, lon: 72.65, id: 'GJ' },
+      { name: 'Silvassa', lat: 20.27, lon: 73.01, id: 'DH' },
+      { name: 'Daman', lat: 20.41, lon: 72.83, id: 'DH' },
+      { name: 'Mumbai', lat: 19.08, lon: 72.88, id: 'MH' },
+      { name: 'Panaji', lat: 15.49, lon: 73.83, id: 'GA' },
+      { name: 'Bengaluru', lat: 12.97, lon: 77.59, id: 'KA' },
+      { name: 'Chennai', lat: 13.08, lon: 80.27, id: 'TN' },
+      { name: 'Puducherry', lat: 11.93, lon: 79.83, id: 'PY' },
+      { name: 'Karaikal', lat: 10.92, lon: 79.84, id: 'PY' },
+      { name: 'Yanam', lat: 16.73, lon: 82.21, id: 'PY' },
+      { name: 'Hyderabad', lat: 17.39, lon: 78.49, id: 'TG' },
+      { name: 'Amaravati', lat: 16.51, lon: 80.52, id: 'AP' },
+      { name: 'Raipur', lat: 21.25, lon: 81.63, id: 'CT' },
+      { name: 'Kolkata', lat: 22.57, lon: 88.36, id: 'WB' },
+      { name: 'Siliguri', lat: 26.73, lon: 88.4, id: 'WB' },
+      { name: 'Gangtok', lat: 27.33, lon: 88.61, id: 'SK' },
+      { name: 'Guwahati', lat: 26.14, lon: 91.74, id: 'AS' },
+      { name: 'Shillong', lat: 25.58, lon: 91.89, id: 'ML' },
+      { name: 'Imphal', lat: 24.82, lon: 93.94, id: 'MN' },
+      { name: 'Agartala', lat: 23.83, lon: 91.28, id: 'TR' },
+      { name: 'Port Blair', lat: 11.62, lon: 92.73, id: 'AN' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -843,7 +899,8 @@ async function main() {
     let polys = polygonsOf(u.geometry).filter((p) => p[0].length >= 4);
     const areas = polys.map((p) => Math.abs(signedArea(p[0])));
     const largest = areas.indexOf(Math.max(...areas));
-    polys = polys.filter((_, i) => i === largest || areas[i] >= MIN_RING_AREA);
+    const keepSmall = cfg.keepSmallIslands?.includes(u.id) ?? false;
+    polys = polys.filter((_, i) => keepSmall || i === largest || areas[i] >= MIN_RING_AREA);
     // Exterior rings one way, holes the other, so nonzero fill renders holes.
     const rings: Pt[][] = [];
     for (const p of polys) {
