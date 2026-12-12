@@ -128,8 +128,9 @@ out of scope you notice as a short entry: what, where, why.
 - India (see `data/india/RESEARCH.md` §10; owner gate 2026-12-12): three follow-up PRs after "Add India".
   **Endings** (`nom`) built in task 2 (six patterns, RESEARCH.md §12); the full view of a small pattern area
   (Telangana, Jharkhand) draws overlapping example labels, as Germany's endings do, until the player zooms in.
-  **Visual cues** (`vis`): poles and pole tops by state, soil, chir and khasi pines, euphorbia fences, palms,
-  south Indian tiles; uses the **roadside** cue category that Australia's visual cues added (#66).
+  **Visual cues** (`vis`) built in task 3 (11 cues, RESEARCH.md §13). Still open: **pole cues** by state
+  (holey concrete in Gujarat, two-section poles in Andhra Pradesh and Telangana, Bihar's four stripes), which
+  need free photos tagged by state; euphorbia hedges and gurdwaras, which need road-level photos.
   **Scripts**: the strongest signal, which no set kind expresses: a spec with `ux-expert` first (linked sign
   photos in `vis`, or a new question kind that shows a sample line as text, which hinges on system fonts
   covering Meitei Mayek or a bundled OFL subset); data from the owner's artifact "From Brahmi to Nastaliq",

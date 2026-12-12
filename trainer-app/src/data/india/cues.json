@@ -1,0 +1,289 @@
+[
+ {
+  "id": "cold-desert",
+  "category": "landscape",
+  "name": "Cold mountain desert",
+  "look": "Bare brown and grey mountains with no trees on the slopes, a thin road winding over gravel, and green only where poplars and willows line a stream. Ladakh, and Spiti and Lahaul across the passes.",
+  "alt": "A road winding through bare brown mountains under clouds",
+  "core": [
+   "LA"
+  ],
+  "also": [
+   "HP"
+  ],
+  "confidence": "H",
+  "photos": [
+   {
+    "file": "Road and Landscape along Srinagar-Leh Highway, India.jpg",
+    "author": "Reyazsopore",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "file": "NH505 Spiti Kaza Losar Jun18 D72 7800.jpg",
+    "author": "Timothy Gonsalves",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
+ },
+ {
+  "id": "thar-sand",
+  "category": "landscape",
+  "name": "Sand and thorny scrub",
+  "look": "Pale sand drifting over the road edges, low dunes, and scattered thorny trees such as khejri on flat land. The Thar in western and northern Rajasthan.",
+  "alt": "Rippled pale sand with a few thorny trees",
+  "core": [
+   "RJ"
+  ],
+  "also": [
+   "GJ",
+   "PB",
+   "HR"
+  ],
+  "confidence": "H",
+  "photos": [
+   {
+    "file": "Ganganagar Gharsana tehsil desert.jpg",
+    "author": "Shivender Singh",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
+ },
+ {
+  "id": "black-soil",
+  "category": "landscape",
+  "name": "Black soil",
+  "look": "Fields of dark grey to black earth that cracks in the dry season, often with cotton or sorghum, on flat land broken by low flat-topped hills. The Deccan lava plateau, with Maharashtra at its heart.",
+  "alt": "A ploughed field of dark soil under trees",
+  "core": [
+   "MH"
+  ],
+  "also": [
+   "MP",
+   "GJ",
+   "TG",
+   "KA"
+  ],
+  "confidence": "H",
+  "photos": [
+   {
+    "file": "A farm waiting for rain, note black regur soil - panoramio.jpg",
+    "author": "Ganesh Dhamodkar",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
+ },
+ {
+  "id": "red-soil",
+  "category": "landscape",
+  "name": "Red soil",
+  "look": "Bright brick-red earth in fields and on road shoulders, with palms and scrub. Common in the south and east of the peninsula, from Tamil Nadu to Chhattisgarh and western Odisha.",
+  "alt": "A ploughed red field with palm trees behind",
+  "core": [
+   "TN",
+   "CT"
+  ],
+  "also": [
+   "OR",
+   "JH",
+   "KA",
+   "AP"
+  ],
+  "confidence": "M",
+  "photos": [
+   {
+    "file": "Red soil of Tirunelveli District.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
+ },
+ {
+  "id": "chir-pines",
+  "category": "plants",
+  "name": "Long-needled pines",
+  "look": "Open forests of tall pines with long drooping needles and bare, grassy ground beneath, on the lower Himalayan slopes. Uttarakhand and Himachal Pradesh, also Jammu.",
+  "alt": "Open pine forest on a slope, mountains behind",
+  "core": [
+   "UT",
+   "HP"
+  ],
+  "also": [
+   "JK"
+  ],
+  "confidence": "H",
+  "photos": [
+   {
+    "file": "Pinus roxburghii Almora 1.jpg",
+    "author": "Rick Bradley",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "file": "Pinus roxburghii Dharamsala 3.jpg",
+    "author": "Dainis Matisons",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
+ },
+ {
+  "id": "tea-gardens",
+  "category": "plants",
+  "name": "Tea gardens",
+  "look": "Waist-high, clipped tea bushes in neat rows under thin, scattered shade trees, beside a flat road. Upper Assam above all; also the Dooars and Darjeeling in West Bengal, Tripura, and the hills of the far south.",
+  "alt": "A road past rows of low bushes under tall thin trees",
+  "core": [
+   "AS"
+  ],
+  "also": [
+   "WB",
+   "TR",
+   "TN",
+   "KL"
+  ],
+  "confidence": "H",
+  "photos": [
+   {
+    "file": "K RoadThroughTeaGarden.jpg",
+    "author": "Kaushik s at English Wikipedia",
+    "licence": "Attribution"
+   },
+   {
+    "file": "Tea Garden in Tinsukia District.JPG",
+    "author": "Keshabn",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
+ },
+ {
+  "id": "palmyra",
+  "category": "plants",
+  "name": "Palmyra palms",
+  "look": "Tall, straight palms with a round crown of stiff fan-shaped leaves, lining roads and field edges on dry plains. Tamil Nadu above all; also Andhra Pradesh and Odisha.",
+  "alt": "A straight road lined with tall fan palms",
+  "core": [
+   "TN"
+  ],
+  "also": [
+   "AP",
+   "OR",
+   "PY"
+  ],
+  "confidence": "M",
+  "photos": [
+   {
+    "file": "Road with Palmyra palm trees 1 JEG6337.jpg",
+    "author": "PJeganathan",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
+ },
+ {
+  "id": "coconut-green",
+  "category": "plants",
+  "name": "Coconut palms everywhere",
+  "look": "Dense coconut palms over houses and rice fields, very green, with almost no open land between settlements. Kerala; also coastal Karnataka and Goa.",
+  "alt": "A village road between coconut palms and green fields",
+  "core": [
+   "KL"
+  ],
+  "also": [
+   "GA",
+   "KA",
+   "LD"
+  ],
+  "confidence": "M",
+  "photos": [
+   {
+    "file": "The road going through the paddy-feed of Mukkunnu village.JPG",
+    "author": "Sreemukkunnu",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
+ },
+ {
+  "id": "prayer-flags",
+  "category": "roadside",
+  "name": "Prayer flags",
+  "look": "Strings of small coloured flags across roads, passes and bridges, and tall poles with long white flags near houses. The Buddhist Himalaya: Ladakh, Sikkim and Tawang; also Spiti and Darjeeling.",
+  "alt": "A misty mountain road with strings of coloured flags",
+  "core": [
+   "LA",
+   "SK"
+  ],
+  "also": [
+   "AR",
+   "HP",
+   "WB"
+  ],
+  "confidence": "M",
+  "photos": [
+   {
+    "file": "A misty road in Tawang, Arunachal Pradesh (India, 2017).jpg",
+    "author": "Arushi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
+ },
+ {
+  "id": "orange-tiles",
+  "category": "roofs",
+  "name": "Orange clay tiles",
+  "look": "Low houses with neat roofs of orange interlocking clay tiles, ridged in lines. Common in Tamil Nadu and Kerala; also Karnataka and Goa.",
+  "alt": "A low white house with an orange tiled roof",
+  "core": [
+   "TN",
+   "KL"
+  ],
+  "also": [
+   "KA",
+   "GA",
+   "PY"
+  ],
+  "confidence": "M",
+  "photos": [
+   {
+    "file": "House with Mangalore tiles.jpg",
+    "author": "SnapMeUp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
+ },
+ {
+  "id": "assam-type",
+  "category": "houses",
+  "name": "Light houses with tin roofs",
+  "look": "Houses with thin walls of wood or plastered bamboo on a low plinth, painted window frames and sloping corrugated tin roofs, often red or green. Assam and its hill neighbours.",
+  "alt": "A low house with a red corrugated roof behind a gate",
+  "core": [
+   "AS"
+  ],
+  "also": [
+   "ML",
+   "MN",
+   "NL",
+   "TR",
+   "AR",
+   "MZ"
+  ],
+  "confidence": "M",
+  "photos": [
+   {
+    "file": "Assam Type House (39709).jpg",
+    "author": "পাপৰি বৰা",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
+ }
+]

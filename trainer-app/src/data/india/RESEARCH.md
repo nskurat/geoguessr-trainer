@@ -279,6 +279,45 @@ GeoNames differs (Kothagudem, Suryapet, Amadalavalasa, Sawantwadi, Kurduwadi). E
 spread examples in Learn and keeps 2–4 more for Practice (`extra`). Etymologies are M (one source each).
 
 
+## 13. Built in task 3: visual cues (2026-12-12)
+
+Eleven cues, five of them H and drilled in Practice. The H cues have a second source beside Plonk It,
+English Wikipedia read through the API on 2026-12-12: "Ladakh" (a high-altitude desert), "Thar Desert"
+(Rajasthan), "Vertisol" (the Deccan Plateau), "Pinus roxburghii" (Uttarakhand, Himachal Pradesh) and
+"Assam tea" (the Brahmaputra valley). The six M cues are Learn only, because their spread is wide or
+rests on Plonk It alone: red soil, palmyra palms, Kerala's coconut cover, orange clay tiles, Assam-type
+houses and prayer flags ("Prayer flag" ties them to Tibetan Buddhism but names no Indian state).
+
+| Cue | Core | Also | Conf. |
+|---|---|---|---|
+| Cold mountain desert | LA | HP | H |
+| Sand and thorny scrub | RJ | GJ, PB, HR | H |
+| Black soil | MH | MP, GJ, TG, KA | H |
+| Red soil | TN, CT | OR, JH, KA, AP | M |
+| Long-needled pines (chir) | UT, HP | JK | H |
+| Tea gardens | AS | WB, TR, TN, KL | H |
+| Palmyra palms | TN | AP, OR, PY | M |
+| Coconut palms everywhere | KL | GA, KA, LD | M |
+| Prayer flags (roadside) | LA, SK | AR, HP, WB | M |
+| Orange clay tiles (roofs) | TN, KL | KA, GA, PY | M |
+| Light houses with tin roofs | AS | ML, MN, NL, TR, AR, MZ | M |
+
+**Photos:** 14 Commons files, author and licence checked through the Commons API on 2026-12-12, and
+each one looked at. Licences: CC BY 2.0 ×2, CC BY 3.0, CC BY 4.0, CC BY-SA 3.0 ×3, CC BY-SA 4.0 ×6,
+Attribution ×1. Where the photos were taken: the Leh highway near Fotu La; the Spiti valley above
+Kaza (HP, an "also" unit); Ganganagar district; a farm near 20.95° N 76.45° E (Maharashtra); Almora;
+near Dharamsala; NH37 in Assam; Tinsukia; Tawang; Tirunelveli; SH25 near Trichy; Mukkunnu (Kerala);
+Coimbatore district (the tile house); Golaghat area (the Assam-type house). Authors are as Commons
+gives them, shortened only by dropping "from <city>" on Flickr imports.
+
+**Dropped:** euphorbia hedges (Commons only has close-ups of single plants); gurdwaras (only interiors
+of one temple); a Chang La photo whose sign names the pass (it would give away the answer in
+Practice); every **pole** cue. Commons has many Indian poles, but none tagged by state that show the
+Plonk It features (holey concrete, two-section, inverted triangle tops, Bihar's four stripes), so poles
+stay in the tip and in the backlog until such photos exist.
+
+## Summary
+
 - **Units and outline.** India is a 36-unit map: 28 states and 8 union territories. Natural Earth
   already has the current units (Ladakh, the merged DNHDD) on the de facto borders, so the outline
   needs no other source.
