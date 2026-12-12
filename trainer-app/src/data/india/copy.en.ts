@@ -1,0 +1,24 @@
+import type { CountryCopy } from '../../types/geo';
+
+/** India's interface text in English (the source language). */
+export const copyEn: CountryCopy = {
+  countryName: 'India',
+  area: 'South Asia',
+  subtitle: 'States, union territories and cities: learn them, then drill until they stick.',
+  setLabels: {
+    dep: 'States and union territories',
+    city: 'Cities',
+  },
+  regionTerm: { one: 'Region', many: 'Regions' },
+  departmentTerm: { one: 'State', many: 'States' },
+  seatLabel: 'Capital',
+  plateLabel: 'Plate code',
+  allAreas: 'All of India',
+  phoneHint: '',
+  tips: {
+    dep: 'Read the script first: it narrows the state more than anything else. Gurmukhi is Punjab; Gujarati, with no bar along the top, Gujarat and Daman and Diu; Odia, with round arcs over the letters, Odisha; Kannada Karnataka; Telugu, with tick marks on top, Andhra Pradesh and Telangana; Tamil Tamil Nadu and Puducherry; Malayalam, round and looped, Kerala; Meitei script Manipur. Bengali is West Bengal and Tripura, and Assam when you see ৰ or ৱ. Mizoram writes Mizo in Latin letters, and Meghalaya’s signs are almost all English. Devanagari covers the ten Hindi-speaking units from Himachal Pradesh and Rajasthan to Bihar and Chhattisgarh, plus Marathi in Maharashtra (look for ळ), Konkani in Goa and Nepali in Sikkim: there, poles, soil and trees decide. Learn one region at a time with the Area filter: the regions are a study grouping of states with shared clues, not an official one. Chandigarh is its own territory and the capital of both Punjab and Haryana. The Yamuna divides Haryana from Uttar Pradesh, the Chambal Rajasthan from Madhya Pradesh. Plate codes are on each card; Street View blurs plates, but trucks often paint the code on their body.',
+    city: 'Coverage mostly follows highways, so learn the towns along them; direction signs and milestones give the next town and its distance, usually in English and the local script. Anchor each state on its capital and its largest city. Several towns were renamed: Bangalore is Bengaluru, Allahabad Prayagraj, Port Blair Sri Vijaya Puram, and older imagery may still show the old name. Area codes are not worth learning beyond the big cities (011 Delhi, 022 Mumbai, 033 Kolkata, 044 Chennai, 080 Bengaluru, 040 Hyderabad): they cover districts, not states, and most signs show mobile numbers. Smaller towns appear as you zoom in.',
+  },
+  credits:
+    'State outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), on the borders India administers; the Siachen Glacier is not drawn. Locator map and relief: Natural Earth. Town coordinates: <a href="https://www.geonames.org/">GeoNames</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Plate codes follow the regional transport office series. Data compiled for study (see RESEARCH.md in the repository); coordinates are approximate, not survey-grade, and borders are not an endorsement of any claim.',
+};

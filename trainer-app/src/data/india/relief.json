@@ -1,0 +1,16 @@
+{
+  "source": "Natural Earth SR_HR v2.0.0 (1:10m shaded relief), public domain",
+  "refLat": 21.1,
+  "bounds": [
+    62.3448,
+    -39.3921,
+    92.0644,
+    -5.3284
+  ],
+  "size": [
+    1122,
+    1200
+  ],
+  "flat": 200,
+  "gamma": 1.3
+}
