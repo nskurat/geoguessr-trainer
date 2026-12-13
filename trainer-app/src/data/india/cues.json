@@ -55,13 +55,13 @@
   "id": "black-soil",
   "category": "landscape",
   "name": "Black soil",
-  "look": "Fields of dark grey to black earth that cracks in the dry season, often with cotton or sorghum, on flat land broken by low flat-topped hills. The Deccan lava plateau, with Maharashtra at its heart.",
+  "look": "Fields of dark grey to black earth that cracks in the dry season, often with cotton or sorghum, on flat land broken by low flat-topped hills. The Deccan lava plateau: Maharashtra at its heart, and the Malwa plateau of Madhya Pradesh.",
   "alt": "A ploughed field of dark soil under trees",
   "core": [
-   "MH"
+   "MH",
+   "MP"
   ],
   "also": [
-   "MP",
    "GJ",
    "TG",
    "KA"
@@ -80,17 +80,19 @@
   "id": "red-soil",
   "category": "landscape",
   "name": "Red soil",
-  "look": "Bright brick-red earth in fields and on road shoulders, with palms and scrub. Common in the south and east of the peninsula, from Tamil Nadu to Chhattisgarh and western Odisha.",
+  "look": "Bright brick-red earth in fields and on road shoulders, with palms and scrub. Common in the south and east of the peninsula, from Tamil Nadu and Karnataka to Chhattisgarh and western Odisha.",
   "alt": "A ploughed red field with palm trees behind",
   "core": [
    "TN",
-   "CT"
+   "KA",
+   "CT",
+   "OR"
   ],
   "also": [
-   "OR",
+   "AP",
+   "TG",
    "JH",
-   "KA",
-   "AP"
+   "KL"
   ],
   "confidence": "M",
   "photos": [
@@ -149,15 +151,48 @@
   "confidence": "H",
   "photos": [
    {
-    "file": "K RoadThroughTeaGarden.jpg",
-    "author": "Kaushik s at English Wikipedia",
-    "licence": "Attribution"
+    "file": "Assam Tea Garden in Dibrugarh,India.jpg",
+    "author": "Nilotpal Hazarika123",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    },
    {
-    "file": "Tea Garden in Tinsukia District.JPG",
-    "author": "Keshabn",
+    "file": "Beautiful Tea Garden of Dibrugarh,Assam.jpg",
+    "author": "Nilotpal Hazarika123",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
+  ]
+ },
+ {
+  "id": "sugarcane",
+  "category": "plants",
+  "name": "Sugarcane",
+  "look": "Dense fields of tall, thick, grass-like stalks, and cut cane piled high on carts, tractor trolleys and trucks along country roads in the cutting season. Uttar Pradesh above all, on the flat plain; also the cane belts of Maharashtra and Karnataka, and Bihar, Haryana and Punjab.",
+  "alt": "Tall, thick stalks of cane in a field and piled on a cart",
+  "core": [
+   "UP"
+  ],
+  "also": [
+   "MH",
+   "KA",
+   "BR",
+   "HR",
+   "PB"
+  ],
+  "confidence": "H",
+  "photos": [
+   {
+    "file": "Sugarcane laden cart.jpg",
+    "author": "Sanjeev Kohli",
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "file": "Field of sugarcane (Uttar Pradesh).jpg",
+    "author": "Mayank 3031",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }
   ]
  },
@@ -214,7 +249,7 @@
   "category": "roadside",
   "name": "Prayer flags",
   "look": "Strings of small coloured flags across roads, passes and bridges, and tall poles with long white flags near houses. The Buddhist Himalaya: Ladakh, Sikkim and Tawang; also Spiti and Darjeeling.",
-  "alt": "A misty mountain road with strings of coloured flags",
+  "alt": "Long strings of small coloured flags stretched across a mountain slope",
   "core": [
    "LA",
    "SK"
@@ -227,10 +262,16 @@
   "confidence": "M",
   "photos": [
    {
-    "file": "A misty road in Tawang, Arunachal Pradesh (India, 2017).jpg",
-    "author": "Arushi",
+    "file": "Prayer Flags South Stakrimo Padum Oct22 A7C 03826.jpg",
+    "author": "Timothy Gonsalves",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "file": "Road Trip To Yumthang (66381411).jpeg",
+    "author": "Arindam Das",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
    }
   ]
  },
@@ -239,7 +280,7 @@
   "category": "roofs",
   "name": "Orange clay tiles",
   "look": "Low houses with neat roofs of orange interlocking clay tiles, ridged in lines. Common in Tamil Nadu and Kerala; also Karnataka and Goa.",
-  "alt": "A low white house with an orange tiled roof",
+  "alt": "A small house with a clay-tiled roof among coconut palms",
   "core": [
    "TN",
    "KL"
@@ -252,8 +293,8 @@
   "confidence": "M",
   "photos": [
    {
-    "file": "House with Mangalore tiles.jpg",
-    "author": "SnapMeUp",
+    "file": "Tiled roof house in Nilambur, India.jpg",
+    "author": "Vis M",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }

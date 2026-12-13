@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estimateLabelSize, nudges, placeLabels, type LabelBox } from '../labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox } from '../labelCollision';
 
 const label = (key: string, x: number, y: number, priority: number, extra: Partial<LabelBox> = {}): LabelBox => ({
   key,
@@ -68,5 +68,54 @@ describe('nudges', () => {
     const upOnly = nudges({ x: 0, y: 0, width: 100, height: 10 }, (_x, y) => y < 0);
     expect(upOnly.every((o) => o.dy < 0)).toBe(true);
     expect(nudges({ x: 0, y: 0, width: 100, height: 10 }, () => false)).toEqual([]);
+  });
+});
+
+describe('dotNamesOnLeft', () => {
+  const name = (key: string, x: number, y: number, text = 'Bengaluru') => ({ key, x, y, text });
+
+  it('keeps a name right of its dot when nothing is in the way', () => {
+    expect(dotNamesOnLeft([name('a', 100, 100)], [{ x: 100, y: 100 }], 12, 7, 4).size).toBe(0);
+  });
+
+  it('moves a name left when its right box covers another dot', () => {
+    const dots = [{ x: 100, y: 100 }, { x: 150, y: 102 }];
+    expect([...dotNamesOnLeft([name('a', 100, 100)], dots, 12, 7, 4)]).toEqual(['a']);
+  });
+
+  it('ignores dots above or below the line', () => {
+    const dots = [{ x: 100, y: 100 }, { x: 150, y: 130 }];
+    expect(dotNamesOnLeft([name('a', 100, 100)], dots, 12, 7, 4).size).toBe(0);
+  });
+
+  it('stays right when the left side is blocked too', () => {
+    const dots = [{ x: 100, y: 100 }, { x: 150, y: 100 }, { x: 50, y: 100 }];
+    expect(dotNamesOnLeft([name('a', 100, 100)], dots, 12, 7, 4).size).toBe(0);
+  });
+});
+
+describe('dotNamesOnLeft, names against names', () => {
+  it('does not flip a name onto a name placed before it', () => {
+    // "Jaisalmer" sits right of x=0; "Jaipur" at x=90 is blocked on the right by a dot, and its
+    // left box would land on "Jaisalmer": both sides cost one, so it stays right.
+    const names = [
+      { key: 'j', x: 0, y: 0, text: 'Jaisalmer' },
+      { key: 'p', x: 90, y: 0, text: 'Jaipur' },
+    ];
+    const dots = [{ x: 0, y: 0 }, { x: 90, y: 0 }, { x: 120, y: 0 }];
+    expect(dotNamesOnLeft(names, dots, 12, 7, 4).has('p')).toBe(false);
+  });
+});
+
+describe('dotNamesOnLeft, a name that comes later', () => {
+  it('does not flip a name onto one that comes after it in the list', () => {
+    // "Clermont-Ferrand" at x=100 is blocked on the right by a dot; on its left sits "Limoges",
+    // listed after it, whose name runs right over the same place. Both sides cost one: stay right.
+    const names = [
+      { key: 'c', x: 100, y: 0, text: 'Clermont-Ferrand' },
+      { key: 'l', x: 0, y: 0, text: 'Limoges' },
+    ];
+    const dots = [{ x: 100, y: 0 }, { x: 0, y: 0 }, { x: 140, y: 0 }];
+    expect(dotNamesOnLeft(names, dots, 12, 7, 4).has('c')).toBe(false);
   });
 });

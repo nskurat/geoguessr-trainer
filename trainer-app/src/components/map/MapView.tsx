@@ -5,7 +5,7 @@ import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/g
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
 import { groupAnswers, isCueSet, isGroupSet } from '../../services/trainer/items';
-import { estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
@@ -81,6 +81,15 @@ interface Props {
 }
 
 const hidden = (show: boolean) => (show ? undefined : { display: 'none' });
+
+/** A name in the dot-name layer: shown or not, and whether its dot is drawn. */
+interface DotNameEntry {
+  id: string;
+  name: string;
+  show: boolean;
+  dot: boolean;
+  className?: string;
+}
 const RED = 'var(--red)';
 
 /**
@@ -297,12 +306,45 @@ export function MapView(props: Props) {
     const [x, y] = geometry!.pos[id];
     return <circle cx={x} cy={y} r={(big ? 7 : 3.6) / z} strokeWidth={1.5 / z} style={fill ? { fill } : undefined} />;
   };
-  /** A dot's name, drawn in the label layer above every dot. */
-  const dotLabel = (id: string, name: string, show: boolean, className?: string) => {
-    const [x, y] = geometry!.pos[id];
+  // Dot names, and which of them go left of their dot: a name whose right side would cover
+  // another shown dot (Bengaluru over Chennai at India's full view) moves left if that is clear.
+  const dotNames: DotNameEntry[] = geometry
+    ? [
+        ...ix.riverTowns.map((t) => {
+          const show = layers.rivers && riverTownStyle(state, t.id).show;
+          return { id: t.id, name: t.name, show, dot: show };
+        }),
+        ...ix.nameTowns.map((t) => {
+          const show = layers.nameTowns && nameTownShown(state, t.id);
+          return { id: t.id, name: t.name, show, dot: show };
+        }),
+        ...ix.landExamples.map((e) => {
+          const s = landExampleShown(state, e.id);
+          return { id: 'x:' + e.id, name: e.name, show: s.text, dot: s.dot };
+        }),
+        ...ix.cities.map((c) => {
+          const s = cityStyle(state, c.id);
+          return { id: c.id, name: c.name, show: s.dot && s.text, dot: s.dot, className: s.pulse ? 'pulse' : undefined };
+        }),
+      ]
+    : [];
+  const dotNameSides = geometry
+    ? dotNamesOnLeft(
+        dotNames.filter((n) => n.show).map((n) => ({ key: n.id, x: geometry.pos[n.id][0] * z, y: geometry.pos[n.id][1] * z, text: n.name })),
+        dotNames.filter((n) => n.dot).map((n) => ({ x: geometry.pos[n.id][0] * z, y: geometry.pos[n.id][1] * z })),
+        12,
+        7,
+        4,
+      )
+    : new Set<string>();
+  /** A dot's name, drawn in the label layer above every dot: right of it, or left of it (`left`). */
+  const dotLabel = (n: DotNameEntry) => {
+    const [x, y] = geometry!.pos[n.id];
+    const left = dotNameSides.has(n.id);
+    const className = [n.className, left && 'left'].filter(Boolean).join(' ') || undefined;
     return (
-      <text key={id} data-l={id} x={x} y={y} dx={7 / z} className={className} style={hidden(show)}>
-        {name}
+      <text key={n.id} data-l={n.id} x={x} y={y} dx={(left ? -7 : 7) / z} className={className} style={hidden(n.show)}>
+        {n.name}
       </text>
     );
   };
@@ -555,17 +597,7 @@ export function MapView(props: Props) {
         <g id="dotL" className="lab cty" fontSize={12 / z} strokeWidth={3 / z}>
           {geometry && (
             <>
-              {ix.riverTowns.map((town) =>
-                dotLabel(town.id, town.name, layers.rivers && riverTownStyle(state, town.id).show),
-              )}
-              {ix.nameTowns.map((town) =>
-                dotLabel(town.id, town.name, layers.nameTowns && nameTownShown(state, town.id)),
-              )}
-              {ix.landExamples.map((e) => dotLabel('x:' + e.id, e.name, landExampleShown(state, e.id).text))}
-              {ix.cities.map((c) => {
-                const s = cityStyle(state, c.id);
-                return dotLabel(c.id, c.name, s.dot && s.text, s.pulse ? 'pulse' : undefined);
-              })}
+              {dotNames.map(dotLabel)}
             </>
           )}
         </g>

@@ -61,7 +61,7 @@ and Google shows that version only to users inside India. **Owner decision neede
 
 **Myths.** One myth: "Bengali script means West Bengal." Tripura uses the same script, and so does
 Assam, which adds ৰ and ৱ. A second: "Devanagari is Hindi." Maharashtra's Marathi uses it too (with ळ),
-and so do Goa's Konkani and Sikkim's Nepali. Script alone cannot split the ten Hindi-speaking units (plus Maharashtra);
+and so do Goa's Konkani and Sikkim's Nepali. Script alone cannot split the eleven Hindi-speaking units (plus Maharashtra);
 poles, landscape and endings do that work. (H, Plonk It + artifact)
 
 ## 3. Study-set decisions (proposed)
@@ -164,8 +164,10 @@ Verdict: **Build** (task 3), larger than Indonesia's.
    fences, black and red soil, south Indian tiles, tea. All M today, from one source (Plonk It); each
    needs a second source before it is drilled as H.
 2. They split the country into well over three areas that match groups of states.
-3. They add something: they split the ten Hindi-speaking units, which neither script nor the Area
-   filter can do.
+3. They add something: they split the eleven Hindi-speaking units, which neither script nor the Area
+   filter can do. As built (task 3), only part of that holds: the Thar (Rajasthan), red soil (Chhattisgarh)
+   and chir pines (Uttarakhand, Himachal Pradesh) are core in the belt; Uttar Pradesh, Bihar, Jharkhand,
+   Madhya Pradesh, Haryana, Delhi and Chandigarh had no core cue (regression review, 2026-12-13). The fixes of 2026-12-13 (§13) give Uttar Pradesh sugarcane and Madhya Pradesh black soil; Bihar, Jharkhand, Haryana, Delhi and Chandigarh still have none, because the evidence is not there (§13).
 4. Commons photos: to be checked per cue. Pole photos are the risk.
 
 Pole cues use the **roadside** cue category that Australia's visual cues added (#66, merged 2026-12-12).
@@ -188,6 +190,36 @@ The fonts decide (b):
 
 Several units share a script, so a question answers with a group (all Devanagari units count). The
 artifact's sample lines need a check by a second source or a native reader before they ship (M).
+
+## 8a. Scripts: additions and checks (2026-12-13)
+
+From the regression review. Sources read on 2026-12-13: The Ladakh Official Languages Regulation, 2025
+(No. 3 of 2025, Gazette of India Extraordinary, 2 June 2025, read from the PDF), en Wikipedia
+"Official languages of India" (1391123823), "Ladakhi language" (1386418151), "Sikkimese language"
+(1384917561), "Languages of Sikkim", "Andaman and Nicobar Islands" (1390647605; 2011 Census figures), "Tibetan alphabet", Wiktionary (revisions 84580655,
+96354803, 90126259, 81842360, 96260868, 96270162) and Python `unicodedata` on every Tibetan line.
+
+| Change | Evidence | Conf. |
+|---|---|---|
+| **New item: Tibetan (Bhoti)**, family `other`, core LA, also SK, **Learn only**, 3 lines | Gazette s. 3: English, Hindi, Urdu, **Bhoti** and Purgi are Ladakh's official languages (in force "from such date as the Administrator may appoint": whether it has been notified is unverified). Wikipedia: Ladakhi (Bhoti) is written in the Tibetan script; Sikkimese (Bhutia) is an official language of Sikkim (Sikkim Official Languages Act, 1977) and is written in it too. On the road: Commons has a Ladakh signboard in Tibetan script beside English (File "Ajay Tallam Women's Alliance of Ladakh Sign in Leh.jpg", seen 2026-12-13). Plonk It's India guide says nothing about Tibetan script | **M**: two sources agree on the language and the script, but none says how often road signs show it, and Plonk It does not list it. So it is not drilled |
+| Tibetan lines | བཀྲ་ཤིས་བདེ་ལེགས "tashi delek" (a greeting: blessings and good luck), དགོན་པ "gonpa" (monastery), ཐུགས་རྗེ་ཆེ "thukjeche" (thank you). Each is a Wiktionary headword with the same meaning; `unicodedata` shows only Tibetan-block letters plus tsheg. No place name | M |
+| Tibetan transliteration | Spoken, simplified (Wiktionary's Lhasa-based pronunciation and "tashi delek", "gonpa" as loanwords). Ladakhi speakers pronounce more letters than Lhasa speakers (Wikipedia "Ladakhi language"), so it is a reading aid, not the Ladakhi sound | M |
+| Urdu: **LA added to `also`** | Same Gazette s. 3 lists Urdu as official in Ladakh. Sign frequency unverified (Kargil side) | M (the item was already M, Learn only) |
+| Hindi: **AN added to `also`** | Wikipedia "Official languages of India" and the territory's infobox: Hindi and English are the official languages of the Andaman and Nicobar Islands. Sign frequency unverified | M |
+| Bengali স্বাগতম "sbagotom" to **"shagotom"** | Wiktionary: borrowed from Sanskrit स्वागतम्, "welcome"; initial স্ব is read /ʃ/ (the usual "shagotom"). The other Bengali lines keep "s" (সরকারি "sorkari") and are left as they are | M |
+| Malayalam "pōlīs sṟṟēṣan" to **"pōlīs sṭēṣan"** | Wiktionary സ്റ്റേഷൻ, IPA /steːʂɐn/, a loan from "station". Matches the other lines' macron style | M |
+
+**Left as they are, with reasons:**
+- **A&N for Bengali, Tamil, Telugu or Malayalam:** not added. Wikipedia gives only the 2011 Census shares of
+  mother tongues (Bengali 28.5 %, Tamil 15.2 %, Telugu 13.2 %, Hindi 12.9 %, Malayalam 7.2 %). Nothing
+  read says these scripts appear on signs, and an `also` tells the player the script is seen there. Add
+  them if a sign photo or Plonk It line shows it.
+- **HP and AR as `also` of Tibetan:** no source read ties Tibetan signs to them (Lahaul and Spiti, Tawang).
+- **Drilled or not:** the Tibetan item is Learn only (M), as the spec says (docs/specs/scripts.md §3), so the
+  drilled set stays ten and the `tips.scr` sentence still says ten. Its list of Learn-only scripts now
+  names Tibetan (all three languages).
+- **Engine:** `lang: "bo"` needs one line in `services/country/scriptBlocks.ts` (`bo: /[ༀ-࿿]/`), and the
+  tests that count India's Learn items (14 to 15) change with it.
 
 ## 9. Owner decisions for the gate
 
@@ -228,7 +260,7 @@ tips from task 1.
 - **Labels:** box-centre labels are moved for Puducherry (onto the town, not the middle of the
   peninsula), the Andamans and Lakshadweep (onto their islands), DNHDD (east, so its long name stays
   on screen on a phone) and Arunachal Pradesh (off the right edge on a phone).
-- **Regions:** the seven groups of §3. The heartland group is named "Centre", for short labels.
+- **Regions:** the seven groups of §3. The heartland group is named "Hindi heartland" (it was "Centre" until 2026-12-13: Bihar and Jharkhand are eastern India to Indians, so "Centre" misled).
   Group names stay in English in every language, as other countries keep their local-language names.
 - **Cities:** 95 entries from GeoNames, all checked by point-in-polygon on the outline, 18 tier 1.
   Choices about capitals:
@@ -281,7 +313,7 @@ spread examples in Learn and keeps 2–4 more for Practice (`extra`). Etymologie
 
 ## 13. Built in task 3: visual cues (2026-12-12)
 
-Eleven cues, five of them H and drilled in Practice. The H cues have a second source beside Plonk It,
+Eleven cues, five of them H and drilled in Practice (twelve and six after the fixes of 2026-12-13, below). The H cues have a second source beside Plonk It,
 English Wikipedia read through the API on 2026-12-12: "Ladakh" (a high-altitude desert), "Thar Desert"
 (Rajasthan), "Vertisol" (the Deccan Plateau), "Pinus roxburghii" (Uttarakhand, Himachal Pradesh) and
 "Assam tea" (the Brahmaputra valley). The six M cues are Learn only, because their spread is wide or
@@ -292,10 +324,11 @@ houses and prayer flags ("Prayer flag" ties them to Tibetan Buddhism but names n
 |---|---|---|---|
 | Cold mountain desert | LA | HP | H |
 | Sand and thorny scrub | RJ | GJ, PB, HR | H |
-| Black soil | MH | MP, GJ, TG, KA | H |
-| Red soil | TN, CT | OR, JH, KA, AP | M |
+| Black soil | MH | MP, GJ, TG, KA | H (2026-12-13: core MH, MP; also GJ, TG, KA) |
+| Red soil | TN, CT | OR, JH, KA, AP | M (re-split 2026-12-13: core TN, KA, CT, OR; also AP, TG, JH, KL) |
 | Long-needled pines (chir) | UT, HP | JK | H |
 | Tea gardens | AS | WB, TR, TN, KL | H |
+| Sugarcane (added 2026-12-13) | UP | MH, KA, BR, HR, PB | H |
 | Palmyra palms | TN | AP, OR, PY | M |
 | Coconut palms everywhere | KL | GA, KA, LD | M |
 | Prayer flags (roadside) | LA, SK | AR, HP, WB | M |
@@ -307,7 +340,8 @@ each one looked at. Licences: CC BY 2.0 ×2, CC BY 3.0, CC BY 4.0, CC BY-SA 3.0 
 Attribution ×1. Where the photos were taken: the Leh highway near Fotu La; the Spiti valley above
 Kaza (HP, an "also" unit); Ganganagar district; a farm near 20.95° N 76.45° E (Maharashtra); Almora;
 near Dharamsala; NH37 in Assam; Tinsukia; Tawang; Tirunelveli; SH25 near Trichy; Mukkunnu (Kerala);
-Coimbatore district (the tile house); Golaghat area (the Assam-type house). Authors are as Commons
+Nilambur, Kerala (the tile house; the first pick, in Coimbatore district, showed a readable TN
+plate and was replaced on 2026-12-13); Golaghat area (the Assam-type house). Authors are as Commons
 gives them, shortened only by dropping "from <city>" on Flickr imports.
 
 **Dropped:** euphorbia hedges (Commons only has close-ups of single plants); gurdwaras (only interiors
@@ -315,6 +349,69 @@ of one temple); a Chang La photo whose sign names the pass (it would give away t
 Practice); every **pole** cue. Commons has many Indian poles, but none tagged by state that show the
 Plonk It features (holey concrete, two-section, inverted triangle tops, Bihar's four stripes), so poles
 stay in the tip and in the backlog until such photos exist.
+
+### Regression fixes (2026-12-13)
+
+Sources read on 2026-12-13: Plonk It's India guide (browser, `get_page_text`); en Wikipedia via the API
+(revisions): "Red soil" (1381136137), "Madhya Pradesh" (1391305441), "Malwa" (1389286102), "Sugar industry in
+India" (1386004676, 2017–18 production by state, from APEDA), "Indo-Gangetic Plain" (1388870120), "Chota
+Nagpur Plateau" (1390132492), "Sal (tree)", "Agriculture in India".
+
+**Red soil, re-split.** Plonk It: "mainly near the southern west coast and in and around Chhattisgarh and
+western Odisha", plus a Tamil Nadu spotlight (flat bushy landscape with very red soil in the south).
+Wikipedia "Red soil" (India): Tamil Nadu, Karnataka, southern Maharashtra, Telangana, Andhra Pradesh,
+Chhattisgarh, Odisha, the Chota Nagpur plateau of Jharkhand, and the Western Ghats piedmont. Both name Tamil
+Nadu, Karnataka (the west coast), Chhattisgarh and Odisha, so these are **core**; Andhra Pradesh, Telangana
+and Jharkhand (Wikipedia only) and Kerala (the west-coast belt, Plonk It) are **also**. Before: core TN, CT;
+also OR, JH, KA, AP. Southern Maharashtra is left out (Maharashtra is the black-soil heart). Still **M**
+and Learn only: Wikipedia's passage rests on weak web sources, the spread is two areas far apart, and one photo.
+
+**Black soil: Madhya Pradesh to core.** Wikipedia "Madhya Pradesh" (black soil "most predominantly in the
+Malwa region, Mahakoshal and southern Bundelkhand") and "Malwa" (the black volcanic soil is "ideal for
+cotton", a Deccan Traps plateau), with Plonk It's "Maharashtra and adjacent regions". H as before. Core MH,
+MP; also GJ, TG, KA. No free Commons photo shows black soil in Madhya Pradesh (searches for black soil,
+cotton, soybean and wheat fields there found only wheat harvests in Raisen, which do not show the soil), so
+the photo stays the Maharashtra one.
+
+**New cue: sugarcane (plants), H.** Plonk It: "most commonly found in the north in and around Uttar Pradesh,
+and in the southwest". Wikipedia "Sugar industry in India", production 2017–18: Uttar Pradesh 46.75 %,
+Maharashtra 22.06 %, Karnataka 7.50 %, Tamil Nadu 4.39 %, Bihar 3.71 %, Gujarat 3.20 %, Haryana 2.56 %,
+Punjab 2.13 %. Core UP; also MH, KA (the south-west), BR, HR, PB (the north). Seasonal (cut from November to
+March, per the Commons description), so the look text names carts and trolleys too.
+
+**Photos changed** (author, licence and category read through the Commons API on 2026-12-13; every file
+looked at):
+
+| Cue | File | Author, licence | Where |
+|---|---|---|---|
+| Sugarcane | Sugarcane laden cart.jpg | Sanjeev Kohli, CC BY-SA 3.0 | Hastinapur (UP): buffalo cart loaded with cane on a shady road (categories "Carts in Uttar Pradesh", "Sugar cane production in India"); 576 px wide, so the 960 px view is small |
+| Sugarcane | Field of sugarcane (Uttar Pradesh).jpg | Mayank 3031, CC BY-SA 4.0 | Basti district (UP), GPS 26.82 N 82.58 E: a close view of standing cane |
+| Tea gardens | Assam Tea Garden in Dibrugarh,India.jpg | Nilotpal Hazarika123, CC BY-SA 4.0 | Dibrugarh, Upper Assam (GPS 27.40 N 94.93 E): a road between tea rows and shade trees; now first, replaces K RoadThroughTeaGarden (tea only far off) |
+| Tea gardens | Beautiful Tea Garden of Dibrugarh,Assam.jpg | Nilotpal Hazarika123, CC0 | Dibrugarh (GPS 27.48 N 94.93 E): tea under shade trees; replaces the Tinsukia photo, which has more verge than tea |
+| Prayer flags | Prayer Flags South Stakrimo Padum Oct22 A7C 03826.jpg | Timothy Gonsalves, CC BY-SA 4.0 | Zanskar, **Ladakh** (core): flag strings over a slope, a road beside it; replaces the Tawang photo (Arunachal, an "also" unit) |
+| Prayer flags | Road Trip To Yumthang (66381411).jpeg | Arindam Das, CC BY 3.0 | Yumthang valley, **Sikkim** (core, GPS 27.91 N 88.71 E, category "Prayer flags in Sikkim"): flags across a river valley |
+
+No sign or plate is readable in any of them. Titles name places and show only after the answer. The `alt`
+text of prayer flags and the `look` of black soil and red soil changed, so their be and ru text changed too.
+Candidates seen and not used: "Sugarcane Agriculture.jpg" (CC BY-SA 4.0, near Hapur, UP: harvest workers
+fill the frame), "File.sugacane crop.jpg" (a pile of stalks), "Bridge over Indus, Ladakh, India.jpg" (flags
+too small), "Road to Namgyal Tsemo Gompa 12.jpg" (a close view of printed flags).
+
+**Hindi-belt candidates rejected, with reasons:**
+
+| Candidate | Why not |
+|---|---|
+| Brick-kiln chimneys of the Indo-Gangetic plain | Not in Plonk It's guide; no Wikipedia passage found that ties them to a region (search of the API, 2026-12-13); they also stand in West Bengal, Punjab and Odisha. No source, so not even M |
+| Flat irrigated wheat and mustard plain, eucalyptus rows (Haryana, Punjab, west UP) | Plonk It: only "very fertile with extremely flat and open agricultural fields" for the northern plains, and canola "in and around Rajasthan". Wikipedia (Agriculture in India, Wheat): Punjab, Haryana and western UP lead wheat. A flat field is a gradient shared with Punjab, West Bengal and Madhya Pradesh, and a wheat photo cannot be told from Raisen's. The eucalyptus rows have no source. Left out as a cue; the `dep` tip could carry one line |
+| Sal forest and rocky red uplands, Chota Nagpur (Jharkhand) | Wikipedia "Chota Nagpur Plateau": sal is the predominant forest; "Sal (tree)": it also grows in Chhattisgarh, Odisha, Assam, Bengal and the Haryana foothills. Not in Plonk It. One source and a wide range: M at best, so no H cue. Jharkhand stays in red soil's `also` |
+| Bihar: four-stripe pole paint, red-and-white painted trees, wooden huts with a cross pattern; Delhi's five-stripe poles; NW Bihar / NE Uttar Pradesh whitewashed clay huts | Plonk It only, so M; no free Commons photo tagged by state found (the pole-photo finding of 2026-12-12 stands). Nothing to ship |
+| Chandigarh's blue sector signs and street lights | Plonk It only (also Mohali, Panchkula). Commons searches (2026-12-13) found no photo of the signs; a sign would also show the answer, "Sector" and the city |
+| Madhya Pradesh: inverted-A poles, rounded roof tiles, date palms | Plonk It only, no photos of poles; tiles and palms are not specific to the state |
+
+**Result.** Uttar Pradesh (sugarcane) and Madhya Pradesh (black soil) now have a core H cue. Bihar,
+Jharkhand, Haryana, Delhi and Chandigarh still have none: every candidate for them rests on Plonk It alone
+or has no free photo, and M cues are Learn only. Backlog candidates: a photo of Bihar's painted trees or
+four-stripe poles, and a second source for them.
 
 ## Summary
 

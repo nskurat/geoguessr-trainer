@@ -1,5 +1,5 @@
 [
-  {"id": "c0", "name": "New Delhi", "code": "DL", "lat": 28.652, "lon": 77.231, "tier": 1},
+  {"id": "c0", "name": "New Delhi", "code": "DL", "lat": 28.614, "lon": 77.209, "tier": 1},
   {"id": "c1", "name": "Mumbai", "code": "MH", "lat": 19.073, "lon": 72.883, "tier": 1},
   {"id": "c2", "name": "Kolkata", "code": "WB", "lat": 22.563, "lon": 88.363, "tier": 1},
   {"id": "c3", "name": "Chennai", "code": "TN", "lat": 13.088, "lon": 80.278, "tier": 1},
@@ -93,5 +93,5 @@
   {"id": "c91", "name": "Dibrugarh", "code": "AS", "lat": 27.48, "lon": 94.908, "tier": 2},
   {"id": "c92", "name": "Silchar", "code": "AS", "lat": 24.827, "lon": 92.798, "tier": 2},
   {"id": "c93", "name": "Dimapur", "code": "NL", "lat": 25.912, "lon": 93.722, "tier": 2},
-  {"id": "c94", "name": "Tawang", "code": "AR", "lat": 27.574, "lon": 91.795, "tier": 2}
+  {"id": "c94", "name": "Tawang", "code": "AR", "lat": 27.586, "lon": 91.859, "tier": 2}
 ]

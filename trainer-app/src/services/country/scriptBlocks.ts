@@ -18,6 +18,7 @@ const BLOCKS: Record<string, RegExp> = {
   ml: /[ഀ-ൿ]/,
   'mni-Mtei': /[ꯀ-꯿]/,
   ur: /[؀-ۿ]/,
+  bo: /[ༀ-࿿]/,
 };
 const LATIN_LANGS = new Set(['en', 'lus', 'kha', 'grt']);
 /** Anything but Latin letters, digits, punctuation and spaces. */

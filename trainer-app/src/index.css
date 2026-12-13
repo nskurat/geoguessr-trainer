@@ -497,6 +497,9 @@ select:focus-visible,
   text-anchor: start;
   dominant-baseline: central;
 }
+.cty text.left {
+  text-anchor: end;
+}
 #tw circle {
   pointer-events: none;
 }
@@ -989,6 +992,9 @@ kbd {
     padding: 0 10px;
   }
   select {
+    min-height: 40px;
+  }
+  .chips button {
     min-height: 40px;
   }
   .card {

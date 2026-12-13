@@ -2,7 +2,7 @@
   {
     "id": "p0",
     "label": "-gudem, -pet, -pally",
-    "where": "Telangana: -gudem and -pet above all in the north and east, -pally in the spelling Telangana uses (Andhra Pradesh writes -palle)",
+    "where": "Telangana: -gudem, -pet and -pally, the spellings Telangana uses (Andhra Pradesh tends to write -palle and -peta; a tendency, with many exceptions)",
     "origin": "Telugu: gudem (hamlet), pet from peta (market town), palli (village)",
     "codes": [
       "TG"
@@ -90,7 +90,7 @@
   {
     "id": "p1",
     "label": "-palle, -valasa, -peta",
-    "where": "Andhra Pradesh: -palle everywhere, -valasa in the north-east around Srikakulam and Vizianagaram, -peta for the market towns of the coast",
+    "where": "Andhra Pradesh: -palle everywhere, -valasa in the north-east around Srikakulam and Vizianagaram; -peta leans to Andhra Pradesh but many towns keep -pet (Narasaraopet)",
     "origin": "Telugu, as across the border, but spelt -palle and -peta; valasa (settlement of migrants)",
     "codes": [
       "AP"
@@ -266,7 +266,7 @@
   {
     "id": "p3",
     "label": "-dih",
-    "where": "Jharkhand above all, spilling into southern Bihar and northern Chhattisgarh",
+    "where": "Jharkhand above all, spilling into southern Bihar",
     "origin": "Hindi and local languages: dih (mound, old village site)",
     "codes": [
       "JH",
@@ -327,7 +327,7 @@
   {
     "id": "p4",
     "label": "-sar",
-    "where": "Northern Rajasthan, in the Thar around Bikaner, Churu and Nagaur",
+    "where": "Northern Rajasthan, in the Thar around Bikaner, Churu and Nagaur; a few big towns elsewhere too (Amritsar, Hisar)",
     "origin": "Rajasthani: sar from sarovar (lake, tank), the village pond of the desert",
     "codes": [
       "RJ"
@@ -401,7 +401,7 @@
   {
     "id": "p5",
     "label": "-wala, -wali",
-    "where": "Punjab and western Haryana, most along the Sirsa and Firozpur borders",
+    "where": "Punjab and western Haryana, thinning out into the Uttarakhand plains",
     "origin": "Punjabi and Hindi: wala (the one of, belonging to), from a founder or a feature",
     "codes": [
       "PB",
@@ -459,7 +459,7 @@
       },
       {
         "id": "n56",
-        "name": "Baruwali",
+        "name": "Bariwala",
         "lat": 30.538,
         "lon": 74.654,
         "extra": true
