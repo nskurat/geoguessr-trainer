@@ -991,6 +991,9 @@ kbd {
   select {
     min-height: 40px;
   }
+  .chips button {
+    min-height: 40px;
+  }
   .card {
     padding: 12px 14px;
   }

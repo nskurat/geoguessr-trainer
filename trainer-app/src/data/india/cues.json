@@ -239,7 +239,7 @@
   "category": "roofs",
   "name": "Orange clay tiles",
   "look": "Low houses with neat roofs of orange interlocking clay tiles, ridged in lines. Common in Tamil Nadu and Kerala; also Karnataka and Goa.",
-  "alt": "A low white house with an orange tiled roof",
+  "alt": "A small house with a clay-tiled roof among coconut palms",
   "core": [
    "TN",
    "KL"
@@ -252,8 +252,8 @@
   "confidence": "M",
   "photos": [
    {
-    "file": "House with Mangalore tiles.jpg",
-    "author": "SnapMeUp",
+    "file": "Tiled roof house in Nilambur, India.jpg",
+    "author": "Vis M",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }

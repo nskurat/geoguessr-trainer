@@ -61,7 +61,7 @@ and Google shows that version only to users inside India. **Owner decision neede
 
 **Myths.** One myth: "Bengali script means West Bengal." Tripura uses the same script, and so does
 Assam, which adds ৰ and ৱ. A second: "Devanagari is Hindi." Maharashtra's Marathi uses it too (with ळ),
-and so do Goa's Konkani and Sikkim's Nepali. Script alone cannot split the ten Hindi-speaking units (plus Maharashtra);
+and so do Goa's Konkani and Sikkim's Nepali. Script alone cannot split the eleven Hindi-speaking units (plus Maharashtra);
 poles, landscape and endings do that work. (H, Plonk It + artifact)
 
 ## 3. Study-set decisions (proposed)
@@ -164,8 +164,10 @@ Verdict: **Build** (task 3), larger than Indonesia's.
    fences, black and red soil, south Indian tiles, tea. All M today, from one source (Plonk It); each
    needs a second source before it is drilled as H.
 2. They split the country into well over three areas that match groups of states.
-3. They add something: they split the ten Hindi-speaking units, which neither script nor the Area
-   filter can do.
+3. They add something: they split the eleven Hindi-speaking units, which neither script nor the Area
+   filter can do. As built (task 3), only part of that holds: the Thar (Rajasthan), red soil (Chhattisgarh)
+   and chir pines (Uttarakhand, Himachal Pradesh) are core in the belt; Uttar Pradesh, Bihar, Jharkhand,
+   Madhya Pradesh, Haryana, Delhi and Chandigarh have no core cue (regression review, 2026-12-13).
 4. Commons photos: to be checked per cue. Pole photos are the risk.
 
 Pole cues use the **roadside** cue category that Australia's visual cues added (#66, merged 2026-12-12).
@@ -307,7 +309,8 @@ each one looked at. Licences: CC BY 2.0 ×2, CC BY 3.0, CC BY 4.0, CC BY-SA 3.0 
 Attribution ×1. Where the photos were taken: the Leh highway near Fotu La; the Spiti valley above
 Kaza (HP, an "also" unit); Ganganagar district; a farm near 20.95° N 76.45° E (Maharashtra); Almora;
 near Dharamsala; NH37 in Assam; Tinsukia; Tawang; Tirunelveli; SH25 near Trichy; Mukkunnu (Kerala);
-Coimbatore district (the tile house); Golaghat area (the Assam-type house). Authors are as Commons
+Nilambur, Kerala (the tile house; the first pick, in Coimbatore district, showed a readable TN
+plate and was replaced on 2026-12-13); Golaghat area (the Assam-type house). Authors are as Commons
 gives them, shortened only by dropping "from <city>" on Flickr imports.
 
 **Dropped:** euphorbia hedges (Commons only has close-ups of single plants); gurdwaras (only interiors

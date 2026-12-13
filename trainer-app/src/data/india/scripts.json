@@ -239,7 +239,9 @@
       "AP",
       "TG"
     ],
-    "also": [],
+    "also": [
+      "PY"
+    ],
     "confidence": "H",
     "samples": [
       {
@@ -400,9 +402,9 @@
         "meaning": "Thank you (Khasi)"
       },
       {
-        "text": "Sorkar",
+        "text": "Sawrkar",
         "lang": "lus",
-        "translit": "sorkar",
+        "translit": "sawrkar",
         "meaning": "Government (Mizo)"
       }
     ]
@@ -425,7 +427,7 @@
       {
         "text": "خوش آمدید",
         "lang": "ur",
-        "translit": "xush āmadīd",
+        "translit": "khush āmadīd",
         "meaning": "Welcome",
         "dir": "rtl"
       },
