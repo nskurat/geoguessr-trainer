@@ -35,7 +35,11 @@ what to drill, what to skip, why.
   the two disagree, the bridge between them is the most valuable drill.
 - **Visible and regional.** On the clue side, drill only what a panorama shows (plate,
   shop-sign number, bollard, pole, language, landscape) and what splits the country;
-  nationwide signals get a tip at most.
+  nationwide signals get a tip at most, or, when they recognise the country in an NMPZ
+  still view (bollards, poles, sign designs, lines), an item in Country meta (`docs/specs/country-meta.md`, `country-meta` skill).
+- **The reshoot test.** Drill only what would survive Google reshooting the whole country with
+  one car and one camera. Never car, camera generation, blur, coverage dates or season (owner,
+  2026-12-13).
 - **Rank by frequency × sharpness.** Area codes matter only where printed on signs and regional;
   plates are usually blurred, so they're worth it only when large and stable (France's number).
   Zones that nearly repeat the Area grouping teach little: keep `tel` only if the next digits

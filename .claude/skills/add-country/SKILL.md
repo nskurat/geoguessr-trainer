@@ -124,6 +124,8 @@ and `scripts/validate-content.ts`.
   - Display rules: `docs/specs/flags.md`.
 - **Locator and home map:** add its ISO code to `scripts/lib/countryIso.ts` and its frame to `FRAMES` in
   `scripts/build-locator.ts`, then `npm run build:locator -- <id>` and `npm run build:world`.
+- **Country meta:** once the world page exists (`docs/specs/country-meta.md`), the country's
+  bollards, poles, signs and lines that recognise it in an NMPZ view (`country-meta` skill).
 - **Relief:** `npm run build:relief -- <id>` loads the country from the registry.
   - Order: write `index.ts` without `relief`, register it, build, then import `relief.json` /
     `relief.webp` as the other countries do.

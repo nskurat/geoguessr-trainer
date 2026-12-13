@@ -18,6 +18,12 @@ out of scope you notice as a short entry: what, where, why.
   recheck of every linked file (a script reading the Commons API would make it cheap). Indonesia: a
   road-level photo of Bangka's white sand, a free photo of Gorontalo's corn hills themselves, a second
   source for the Java tile-roof "also" list and the Mamasa tongkonan.
+- Country meta ([spec](specs/country-meta.md), approved 2026-12-13): a world page (`?country=world`) with a
+  `meta` set built on the `vis` engine, recognising each trainer country in an NMPZ still view by its
+  bollards, poles, signs, road lines and barriers; never recording meta. Owner decisions in spec §9
+  (sign diagrams allowed, names, plates later). Next: engine (full process), items for every trainer country with the
+  `country-meta` skill. Parked (spec §8): look-alike groups of neighbours, once the trainer has more
+  countries. Australia's state bollards stay in `vis`.
 - Relief layer: built (map Relief button, Learn only, every country; owner approved
   2026-12-02; [spec](specs/landscape.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-

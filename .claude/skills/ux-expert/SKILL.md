@@ -88,6 +88,9 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
   set; Peru's `land` zones over the relief in Learn, no overlay before the answer in Practice, and a
   tap near a zone border is neutral.
 
+Approved, not built: Country meta (`docs/specs/country-meta.md` §4–5), a world page whose units
+are the trainer's countries, a same-category photo grid to compare, and wrong-answer feedback that shows the clicked country's version beside the prompt's.
+
 ## What to design for
 
 - **Map interaction:**

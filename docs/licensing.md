@@ -64,6 +64,10 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
   the answer is shown); a footer line in every language says photos come from Commons.
 - `cues.json` records the file title, author, licence and licence URL; `validate:data` checks them.
 - Photos load from Wikimedia only when shown, without a referrer: the only third-party requests the app makes.
+- **Official road-sign diagrams** (Commons SVGs of a country's sign designs, usually public domain as
+  official works) may stand for a `signs` item in Country meta, linked and credited like a photo and
+  labelled "Sign design"; a road photo is preferred when one exists (owner, 2026-12-13,
+  `docs/specs/country-meta.md` §9). They are the real design, not our drawing.
 
 ## Approved exceptions
 

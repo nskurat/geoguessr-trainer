@@ -119,7 +119,8 @@ trainer-app/src/
 - Delivery process (stages, models, gates, token rules): `ai-sdlc` skill; small fixes take its
   light path. Every decision lands in a committed spec (`docs/specs/`, or a country's
   RESEARCH.md); plans (`implementation-spec`) stay local in `.cache/plans/`, never committed.
-- Skills: a new country `add-country`; a `vis` set `visual-cues`; roles `geoguessr-pro` (what to
+- Skills: a new country `add-country`; a `vis` set `visual-cues`; a country's items for the world
+  page's Country meta (`docs/specs/country-meta.md`, approved, not built) `country-meta`; roles `geoguessr-pro` (what to
   drill, data review) and `ux-expert` (map and quiz UX, the Playwright routine); another agent's PR
   `review-agent-pr` (the Copilot agent's environment: `.github/workflows/copilot-setup-steps.yml`).
 - `docs/backlog.md` is the only tracker: open work, known issues, settled decisions, what is next.
