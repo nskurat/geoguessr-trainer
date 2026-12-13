@@ -19,7 +19,8 @@
     ],
     "also": [
       "JK",
-      "SK"
+      "SK",
+      "AN"
     ],
     "confidence": "H",
     "samples": [
@@ -169,13 +170,13 @@
       {
         "text": "সরকারি হাসপাতাল",
         "lang": "bn",
-        "translit": "sorkari haspatal",
+        "translit": "shorkari haspatal",
         "meaning": "Government hospital"
       },
       {
         "text": "স্বাগতম",
         "lang": "bn",
-        "translit": "sbagotom",
+        "translit": "shagotom",
         "meaning": "Welcome"
       }
     ]
@@ -350,7 +351,7 @@
       {
         "text": "പോലീസ് സ്റ്റേഷൻ",
         "lang": "ml",
-        "translit": "pōlīs sṟṟēṣan",
+        "translit": "pōlīs sṭēṣan",
         "meaning": "Police station"
       }
     ]
@@ -410,6 +411,39 @@
     ]
   },
   {
+    "id": "tibetan",
+    "family": "other",
+    "name": "Tibetan (Bhoti)",
+    "look": "Narrow letters under a flat top line, with vowel marks above and below, consonants piled into little towers, and a small dot between syllables.",
+    "core": [
+      "LA"
+    ],
+    "also": [
+      "SK"
+    ],
+    "confidence": "M",
+    "samples": [
+      {
+        "text": "བཀྲ་ཤིས་བདེ་ལེགས",
+        "lang": "bo",
+        "translit": "tashi delek",
+        "meaning": "Greeting: blessings and good luck"
+      },
+      {
+        "text": "དགོན་པ",
+        "lang": "bo",
+        "translit": "gonpa",
+        "meaning": "Monastery"
+      },
+      {
+        "text": "ཐུགས་རྗེ་ཆེ",
+        "lang": "bo",
+        "translit": "thukjeche",
+        "meaning": "Thank you"
+      }
+    ]
+  },
+  {
     "id": "urdu",
     "family": "other",
     "name": "Urdu (Nastaliq)",
@@ -420,7 +454,8 @@
     "also": [
       "TG",
       "UP",
-      "BR"
+      "BR",
+      "LA"
     ],
     "confidence": "M",
     "samples": [

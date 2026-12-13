@@ -497,6 +497,9 @@ select:focus-visible,
   text-anchor: start;
   dominant-baseline: central;
 }
+.cty text.left {
+  text-anchor: end;
+}
 #tw circle {
   pointer-events: none;
 }

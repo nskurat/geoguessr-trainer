@@ -80,3 +80,49 @@ export function nudges(
     { dx: w, dy: h },
   ].filter((o) => inside(label.x + o.dx, label.y + o.dy));
 }
+
+export interface DotName {
+  key: string;
+  /** The dot's centre, px. */
+  x: number;
+  y: number;
+  text: string;
+}
+
+/**
+ * Which dot names go left of their dot. Every name starts right of its dot (`offset` px away);
+ * a name whose box covers another shown dot (`dots`, `radius` px around each) or another name
+ * moves left when the box there covers fewer of them, judged against every other name where it
+ * sits now (two passes). Positions are in screen pixels, so the answer changes with the zoom.
+ */
+export function dotNamesOnLeft(
+  names: DotName[],
+  dots: { x: number; y: number }[],
+  fontSize: number,
+  offset: number,
+  radius: number,
+): Set<string> {
+  const height = fontSize * 1.15;
+  const sides = names.map((n) => {
+    const w = estimateLabelSize(n.text, fontSize).width;
+    return {
+      right: { x: n.x + offset + w / 2, y: n.y, width: w, height },
+      left: { x: n.x - offset - w / 2, y: n.y, width: w, height },
+    };
+  });
+  const onLeft = names.map(() => false);
+  const box = (i: number) => (onLeft[i] ? sides[i].left : sides[i].right);
+  const conflicts = (b: Rect, i: number) =>
+    dots.filter(
+      (d) =>
+        (d.x !== names[i].x || d.y !== names[i].y) &&
+        overlap(b, { x: d.x, y: d.y, width: 2 * radius, height: 2 * radius }, 0),
+    ).length + names.filter((_, j) => j !== i && overlap(b, box(j), 1)).length;
+  for (let pass = 0; pass < 2; pass++) {
+    names.forEach((_, i) => {
+      const r = conflicts(sides[i].right, i);
+      onLeft[i] = r > 0 && conflicts(sides[i].left, i) < r;
+    });
+  }
+  return new Set(names.filter((_, i) => onLeft[i]).map((n) => n.key));
+}

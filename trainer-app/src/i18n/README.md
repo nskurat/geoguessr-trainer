@@ -138,6 +138,8 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | region (India's study groups) | рэгіён, as for France and Peru | the groups are ours, not an official level (Area filter only) |
 | plate code (India card) | «Код на нумарах» (ru «Код на номерах») | own wording, as Vietnam's «Коды на нумарах» |
 | Indic scripts: Devanagari, Gurmukhi, Gujarati, Bengali, Odia, Kannada, Telugu, Tamil, Malayalam, Meitei | дэванагары, гурмукхі, гуджараці, бенгальскае, орыя, канада, тэлугу, тамільскае, малаялам, мейтэй (ru деванагари, гурмукхи, гуджарати, бенгальское, ория, каннада, телугу, тамильское, малаялам, мейтей) | not looked up: transliterated after the Russian forms; «пісьмо» is the noun they qualify |
+| Tibetan script (Bhoti, Ladakh) | тыбецкае пісьмо (бхоці) (ru тибетское письмо (бхоти)) | not looked up: the usual adjective, with the Indian name in brackets as for Jawi |
+| sugarcane | цукровы трыснёг (ru сахарный тростник) | be.wikipedia «Цукровы трыснёг» unverified; the plant name in Belarusian dictionaries |
 | tick mark (Telugu letters) | птушачка (ru галочка) | own wording, not looked up |
 | district (Indian area codes) | акруга (ru округ) | as for the Indonesian kabupaten |
 | Indian state, region and town names (Uttar Pradesh, North-East, Sri Vijaya Puram) | kept in English, undeclined, like place names; the group names are English for the same reason (English is official in India and on its signs) | as for other countries |

@@ -130,17 +130,12 @@ out of scope you notice as a short entry: what, where, why.
   **Map layout**: on a 390 px phone the zoom stack covers the Andaman and Nicobar Islands and their label
   (the same issue as Indonesia's Papua coast, below). Touch taps on the Chandigarh and Delhi clusters were
   not checked on a real phone (the browser pane sends mouse clicks).
-  **Regression review 2026-12-13** (left for later): no `vis` cue is core in Uttar Pradesh, Bihar, Jharkhand,
-  Madhya Pradesh, Haryana, Delhi or Chandigarh, though splitting the Hindi belt was the point of the set (RESEARCH.md
-  §7); red soil's core/also split (TN, CT vs AP, KA) rests on Plonk It alone; the prayer-flags photo is in Arunachal
-  (an "also" state) and the tea-gardens one shows tea only far off (the Tinsukia photo is better). `scr` covers no
-  script for Ladakh (Tibetan / Bhoti) or the Andaman and Nicobar Islands, so they are never asked; Urdu in Ladakh is
-  unverified. Transliterations: Malayalam "sṟṟēṣan" reads oddly, Bengali "sbagotom" is approximate. The "Centre"
-  Area group holds Bihar and Jharkhand, which Indians call the east.
-- Dot names (every country): a town's name always sits right of its dot and is not checked against other dots,
-  so it can run over a neighbour's dot. India's `city` Learn at the full view, 1280 px: "Bengaluru" ends on
-  Chennai's dot (regression review 2026-12-13). A pure placement step (flip the label left when its box covers a
-  shown dot and the left box does not) in `services/trainer/` would fix it for every country.
+  **Regression review 2026-12-13** (left for later): Bihar, Jharkhand, Haryana, Delhi and Chandigarh still have
+  no core `vis` cue (brick kilns, the wheat plain, sal forest and the Bihar poles were looked at and lack a second
+  source or a free photo, RESEARCH.md §13); the sugarcane photos are weak (no road-level photo on Commons) and black
+  soil's only photo is in Maharashtra, though Madhya Pradesh is now core. `scr`: Urdu in Ladakh is official on paper
+  (Ladakh Official Languages Regulation, 2025) but may not be in force yet; the Andaman and Nicobar Islands get only
+  Hindi as "also" (no evidence for Bengali or Tamil signs). The Belarusian «цукровы трыснёг» wants a native check.
 - Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
   whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
   zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum

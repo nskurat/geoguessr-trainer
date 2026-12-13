@@ -52,7 +52,7 @@ describe('Scripts: the index view', () => {
     expect(ix.cues.map((c) => c.id)).toContain('gurmukhi');
     expect(ix.cueById.gurmukhi.samples!.length).toBeGreaterThanOrEqual(2);
     expect(ix.cues.every((c) => c.photos.length === 0)).toBe(true);
-    expect(scriptView(indexCountry(india, 'en')).cues).toHaveLength(14);
+    expect(scriptView(indexCountry(india, 'en')).cues).toHaveLength(15);
   });
 
   it('translates names, looks and meanings, never the lines', () => {
@@ -63,7 +63,7 @@ describe('Scripts: the index view', () => {
   });
 
   it('drills the ten H scripts in both kinds and learns all fourteen', () => {
-    expect(pool(ix, { ...DEFAULT_SETTINGS, set: 'scr', mode: 'learn' }, placed)).toHaveLength(14);
+    expect(pool(ix, { ...DEFAULT_SETTINGS, set: 'scr', mode: 'learn' }, placed)).toHaveLength(15);
     for (const kind of ['find', 'name'] as const) {
       const items = pool(ix, { ...DEFAULT_SETTINGS, set: 'scr', mode: 'practice', kind }, placed);
       expect(items).toHaveLength(10);
