@@ -191,7 +191,7 @@ describe('usePractice: country meta', () => {
     expect(round().tapped).toBe('22');
     expect(round().feedback!.tone).toBe('no');
     expect(round().feedback!.text).toContain(fr.departmentByCode['22'].name);
-    expect(round().feedback!.text).toContain('Compare');
+    expect(round().feedback!.text).toContain('beside the photo');
   });
 
   it('says what a country has nothing of in the category', () => {

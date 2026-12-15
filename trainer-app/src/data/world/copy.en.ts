@@ -18,5 +18,5 @@ export const copyEn: CountryCopy = {
   },
   phoneHint: '',
   credits:
-    'Country outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Photos: Wikimedia Commons, credited beside each photo.',
+    'Country outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).',
 };

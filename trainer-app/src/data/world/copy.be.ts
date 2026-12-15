@@ -21,7 +21,7 @@ export const copyBe: CountryCopy = {
   },
   phoneHint: '',
   credits:
-    'Контуры краін: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (грамадскі набытак). Фота: Wikimedia Commons, з аўтарствам побач з кожным фота.',
+    'Контуры краін: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (грамадскі набытак).',
   data: {
     departments: {
       FRA: 'Францыя',
@@ -35,6 +35,7 @@ export const copyBe: CountryCopy = {
       IDN: 'Інданезія',
       AUS: 'Аўстралія',
       IND: 'Індыя',
+      BRA: 'Бразілія',
     },
     meta: {
       'fr-bollard': {

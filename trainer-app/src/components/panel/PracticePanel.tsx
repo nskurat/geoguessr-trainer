@@ -212,7 +212,7 @@ export function PracticePrompt(p: PanelProps) {
           ))}
         </div>
       )}
-      <p className={`fb ${feedback ? feedback.tone : ''}`}>{feedback ? feedback.text : ''}</p>
+      <p className={`fb ${feedback ? feedback.tone : ''}`} role="status" aria-live="polite">{feedback ? feedback.text : ''}</p>
       {needsNextButton(settings, r) && (
         <div className="row">
           <button className="btn pri" id="nextBtn" onClick={p.onNext}>

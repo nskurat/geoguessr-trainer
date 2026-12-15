@@ -266,7 +266,7 @@ export const en = {
   'sub.metaFind': 'Tap the country where this is standard.',
   'target.metaCountry': 'The country ringed in blue',
   'fb.metaAlso': 'Seen in {name} too, but standard elsewhere. Try again.',
-  'fb.metaWrong': 'Not there: that’s {name}. Compare:',
+  'fb.metaWrong': 'Not there: that’s {name}. Its design is beside the photo.',
   'fb.metaWrongNone': 'Not there: that’s {name}. Nothing is listed for it in “{category}”.',
   'info.standardIn': 'Standard in',
   'info.otherCountries': 'In other countries',

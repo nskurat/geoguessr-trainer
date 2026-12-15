@@ -21,7 +21,7 @@ export const copyRu: CountryCopy = {
   },
   phoneHint: '',
   credits:
-    'Контуры стран: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (общественное достояние). Фото: Wikimedia Commons, с авторством рядом с каждым фото.',
+    'Контуры стран: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (общественное достояние).',
   data: {
     departments: {
       FRA: 'Франция',
@@ -35,6 +35,7 @@ export const copyRu: CountryCopy = {
       IDN: 'Индонезия',
       AUS: 'Австралия',
       IND: 'Индия',
+      BRA: 'Бразилия',
     },
     meta: {
       'fr-bollard': {

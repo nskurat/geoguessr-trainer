@@ -21,7 +21,10 @@ rename them.
   forbids. Kept H: the yellow plate with a black border is the design.
 - **Mutual `also`:** Poland's and Vietnam's yellow warning triangles with a red border list each
   other as `also`; what sets Vietnam's apart is the red-and-white striped post (its `look`).
-- **Little listed yet** (< 2 H items with photos): Thailand (1), Indonesia (0), India (0). Their
+- **Brazil** joined the trainer the same day (PR #77): on the world page through `build:world`, in
+  the yellow-centre-line item's core (Brazil paints yellow centre lines, as the rest of the
+  Americas); its own items are a later pass with the `country-meta` skill.
+- **Little listed yet** (< 2 H items with photos): Thailand (1), Indonesia (0), India (0), Brazil (1). Their
   Plonk It items are M until a second source is read (Thai Department of Highways and Indian
   IRC:67 texts were not reachable). Photo and source wants are in `docs/backlog.md`.
 

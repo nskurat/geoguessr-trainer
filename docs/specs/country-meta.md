@@ -1,8 +1,9 @@
 # Country meta: which country is this panorama?
 
-**Status:** approved by the owner, 2026-12-13 (§9: decisions 1–4 as recommended); not built. Roles: geoguessr-pro (what goes in), ux-expert
-(how it shows). To build a country's items, use the `country-meta` skill once the engine (§6)
-exists.
+**Status:** approved by the owner, 2026-12-13 (§9: decisions 1–4 as recommended); built
+2026-12-15 (branch `feat/country-meta`): the engine, and 26 items across the 12 trainer countries
+(`data/world/RESEARCH.md`). Roles: geoguessr-pro (what goes in), ux-expert (how it shows). To add
+or extend a country's items, use the `country-meta` skill.
 
 ## 1. Why
 
@@ -152,6 +153,11 @@ Items are the H items (`meta|<id>`). Practice needs at least 4.
 8. **Map:** the outline carries the other land as `background` (muted, not hit) and a pin per
    country (`pins`); the pins are the keyboard stops, in name order, and Enter acts as a tap.
 9. The world page counts as "last opened": the home card shows "Continue" on it.
+10. **Practice feedback is a live region** (`role="status"`), for every set, as §5 asks.
+11. **The world page's units come from `scripts/lib/countryIso.ts`:** `build:world` writes them
+    (English names from Natural Earth) and `validate:data` fails on a trainer country that is
+    missing there or lacks a translated name; under 2 H items with photos it warns "little listed
+    yet". This is how a new country can't skip its meta (`add-country` §3).
 
 ## 7. Rules a later change must keep
 

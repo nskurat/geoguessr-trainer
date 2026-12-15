@@ -89,19 +89,8 @@ const world = await loadNE('110m', 'admin_0_countries');
 const isoOf = (props: Record<string, unknown> | null) => String(props?.ISO_A3 === '-99' ? props?.ADM0_A3 : props?.ISO_A3);
 const ours = new Map(Object.entries(ISO_A3).map(([id, iso]) => [iso, id]));
 
-const ENGLISH: Record<string, string> = {
-  france: 'France',
-  germany: 'Germany',
-  poland: 'Poland',
-  peru: 'Peru',
-  ecuador: 'Ecuador',
-  guatemala: 'Guatemala',
-  thailand: 'Thailand',
-  vietnam: 'Vietnam',
-  indonesia: 'Indonesia',
-  australia: 'Australia',
-  india: 'India',
-};
+/** Each trainer country's English name, from Natural Earth (the world page's unit names). */
+const ENGLISH: Record<string, string> = {};
 const countries: Record<string, { d: string; x: number; y: number; lat: number; lon: number }> = {};
 for (const [id, iso] of Object.entries(ISO_A3)) {
   const own = world.features.filter((f) => isoOf(f.properties) === iso);
@@ -111,6 +100,7 @@ for (const [id, iso] of Object.entries(ISO_A3)) {
     .flatMap((f) => polygonsOf(f.geometry))
     .filter((p) => !keep || p[0].some(([lon, lat]) => lon >= keep.lon[0] && lon <= keep.lon[1] && lat >= keep.lat[0] && lat <= keep.lat[1]));
   const props = own[0].properties ?? {};
+  ENGLISH[id] = String(props.NAME_EN ?? props.NAME);
   const [x, y] = project([Number(props.LABEL_X), Number(props.LABEL_Y)]);
   countries[id] = { d: pathOf(polys, 0), x: r1(x), y: r1(y), lat: r1(Number(props.LABEL_Y)), lon: r1(Number(props.LABEL_X)) };
 }

@@ -270,7 +270,7 @@ export const be: Messages = {
   'sub.metaFind': 'Націсніце краіну, дзе гэта стандарт.',
   'target.metaCountry': 'Краіна ў сінім коле',
   'fb.metaAlso': 'Сустракаецца і ў {name}, але стандарт — у іншай краіне. Паспрабуйце яшчэ.',
-  'fb.metaWrong': 'Не тут: гэта {name}. Параўнайце:',
+  'fb.metaWrong': 'Не тут: гэта {name}. Яе варыянт — побач з фота.',
   'fb.metaWrongNone': 'Не тут: гэта {name}. У катэгорыі «{category}» для гэтай краіны нічога няма.',
   'info.standardIn': 'Стандарт у',
   'info.otherCountries': 'У іншых краінах',

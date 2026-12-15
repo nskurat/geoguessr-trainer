@@ -77,7 +77,7 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 - A new trainer country joins the world map through `scripts/lib/countryIso.ts` and
   `build:world` (`add-country` already does this).
 - Every `copy.<lang>.ts` in `data/world/`: `data.meta[id] = { name, look, alt }` in be and ru, and
-  the footer line "Photos: Wikimedia Commons, credited beside each photo". Keep the Natural Earth
+  no photo line of its own (the trainer adds `credits.photos` for the `meta` set). Keep the Natural Earth
   credit. Belarusian and Russian wording stays with Opus; record new terms (bollard, delineator,
   guardrail…) in `i18n/README.md`.
 - If the country's own tips describe these signals, leave a short pointer to Country meta in

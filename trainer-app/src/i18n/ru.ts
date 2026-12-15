@@ -267,7 +267,7 @@ export const ru: Messages = {
   'sub.metaFind': 'Нажмите страну, где это стандарт.',
   'target.metaCountry': 'Страна в синем круге',
   'fb.metaAlso': 'Встречается и в {name}, но стандарт — в другой стране. Попробуйте ещё.',
-  'fb.metaWrong': 'Не там: это {name}. Сравните:',
+  'fb.metaWrong': 'Не там: это {name}. Её вариант — рядом с фото.',
   'fb.metaWrongNone': 'Не там: это {name}. В категории «{category}» для этой страны ничего нет.',
   'info.standardIn': 'Стандарт в',
   'info.otherCountries': 'В других странах',
