@@ -1,0 +1,614 @@
+[
+  {
+    "id": "fr-bollard",
+    "category": "bollards",
+    "name": "Pointed round white post",
+    "look": "A round white post with a small cone on top and one reflective collar near the top, grey-white or red; in snowy mountains everything above the collar can be red. The other bollards in the trainer are flat-sided or slanted at the top: the cone gives it away.",
+    "alt": "A bend in a country road lined with round white posts with pointed tops",
+    "core": [
+      "FRA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Virage avec balises J1 en Camargue.jpg",
+        "author": "Marc Mongenet",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Balises de virage.JPG",
+        "author": "Roulex 45",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "fr-chevron",
+    "category": "signs",
+    "name": "Blue chevron board",
+    "look": "Curve boards with white chevrons on a deep blue background, from one square board to long boards of three to five chevrons, on two grey legs. Most other trainer countries use red on white or black on yellow.",
+    "alt": "Two blue boards with white chevrons on the outside of a mountain bend",
+    "core": [
+      "FRA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "2 balises J4 multichevron.jpg",
+        "author": "Marc Mongenet",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "J4.jpg",
+        "author": "Roulex 45",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "fr-edge-dashes",
+    "category": "markings",
+    "name": "Broken edge line",
+    "look": "On ordinary roads the line along the edge of the carriageway is not solid but long dashes with gaps as long as the dashes; the centre line has shorter dashes. Most other trainer countries paint a solid edge line or none.",
+    "alt": "A rural bend with a broken white edge line and white posts on the verge",
+    "core": [
+      "FRA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Route de la Limagne (D 1093, Randan), fin VL 70 2024-09-15.JPG",
+        "author": "Tabl-trai",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "de-bollard",
+    "category": "bollards",
+    "name": "Slanted post with a black band",
+    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. The black band and the slant set it apart from the other trainer countries' bollards.",
+    "alt": "A forest road with white roadside posts with black bands on both verges",
+    "core": [
+      "DEU"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Brüggen, Swalmener Straße, 2020-06 CN-01.jpg",
+        "author": "Steffen Schmitz",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Bernau Schwanebecker Chaussee 20230514 02.jpg",
+        "author": "NutzerAusBerlin",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "id": "de-town-sign",
+    "category": "signs",
+    "name": "Yellow town sign",
+    "look": "Town entry and exit signs are yellow rectangles with black lettering and a black border, often in a metal frame; the exit sign adds a red diagonal stripe. Town signs in the other trainer countries are not yellow.",
+    "alt": "A blank yellow sign with a black border (sign design)",
+    "core": [
+      "DEU"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Ort.svg",
+        "author": "Augiasstallputzer",
+        "licence": "Public domain",
+        "diagram": true
+      }
+    ]
+  },
+  {
+    "id": "pl-bollard",
+    "category": "bollards",
+    "name": "Red-banded white post",
+    "look": "A white post with a red band wrapped all the way round near the top, holding a red reflector on the front and a white one on the back; small black road and kilometre numbers often sit below. A thinner, curved version stands on guardrails.",
+    "alt": "A white roadside post with a red band and a red reflector beside a two-lane road",
+    "core": [
+      "POL"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Dk9 o2.jpg",
+        "author": "Yayek",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "file": "Dw133 2.jpg",
+        "author": "Adm02",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-pole",
+    "category": "poles",
+    "name": "Holey concrete pole",
+    "look": "A thin grey concrete pole with a row of see-through holes along its length, usually stopping short of the ground; two are often joined side by side or set as an A-frame. Bulkier holey poles exist in neighbouring countries outside the trainer.",
+    "alt": "A slim concrete utility pole with holes beside a suburban road",
+    "core": [
+      "POL"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Roadside concrete pole.jpg",
+        "author": "HighVoltage 5576",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Utility poles and road.jpg",
+        "author": "HighVoltage 5576",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-warning-sign",
+    "category": "signs",
+    "name": "Yellow warning triangle",
+    "look": "Warning triangles have a yellow field, a thin red border and black symbols. The other European trainer countries use white triangles; Vietnam's yellow triangles have a much wider red border.",
+    "alt": "A yellow triangular warning sign for bends beside a rural road",
+    "core": [
+      "POL"
+    ],
+    "also": [
+      "VNM"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "POL DK75 Mochnaczka w kierunku Tylicza.JPG",
+        "author": "Krzysztof Lasoń",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-chevron",
+    "category": "signs",
+    "name": "Red-on-white chevron board",
+    "look": "Curve and roundabout boards are white with red chevrons, as single square boards or long boards across the bend. France's are blue; most other trainer countries use black on yellow.",
+    "alt": "A bend lined with white boards bearing red chevrons",
+    "core": [
+      "POL",
+      "DEU"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Kózki ~21jedevv.jpg",
+        "author": "Grzegorz W. Tężycki",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Biala-Podlaska-U-3-sign-19QWJTTM.jpg",
+        "author": "Grzegorz W. Tężycki",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-double-line",
+    "category": "markings",
+    "name": "Double centre line",
+    "look": "Two white lines side by side in the middle of ordinary two-lane roads, both solid or one solid and one dashed, where many countries paint a single line. All permanent lines are white; yellow is only for roadworks.",
+    "alt": "A two-lane road through forest with a double white centre line",
+    "core": [
+      "POL"
+    ],
+    "also": [
+      "AUS"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "2024-09-11 Droga wojewódzka nr 182 koło Klempicza.jpg",
+        "author": "Miko101",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "pe-signpost",
+    "category": "signs",
+    "name": "Black-and-white striped sign post",
+    "look": "Warning and regulatory signs stand on a post painted in wide black and white bands, usually set in a small concrete block at the foot. In South America only this country stripes its sign posts as standard; elsewhere they are grey metal or wood. Some areas paint the bands black and yellow.",
+    "alt": "A yellow diamond warning sign on a black-and-white banded post beside a road through fields",
+    "core": [
+      "PER"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Carretera a Canta.jpg",
+        "author": "Edward Martinez",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Señal de tránsito inclinada.jpg",
+        "author": "Lesly Condor Iturrizaga",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "pe-pare-sign",
+    "category": "signs",
+    "name": "Stop sign reading PARE",
+    "look": "A red octagon with PARE in white. South America writes PARE; Central America and Mexico write ALTO, and the other trainer countries use STOP or their own script, so the one word settles the region.",
+    "alt": "A red octagonal stop sign with a white word",
+    "core": [
+      "PER",
+      "ECU"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "PE road sign R-1.svg",
+        "author": "Government of the Republic of Peru – Ministry of Transport and Communications",
+        "licence": "Public domain",
+        "diagram": true
+      }
+    ]
+  },
+  {
+    "id": "pe-yellow-centre-line",
+    "category": "markings",
+    "name": "Yellow centre line, white edge lines",
+    "look": "The line between the two directions is yellow (single dashed, solid, or a double line where overtaking is banned) and the edge lines are white, as across the Americas and in Thailand. European, Australian and Indian roads use white centre lines instead.",
+    "alt": "A two-lane road with a yellow centre line and white edge lines",
+    "core": [
+      "PER",
+      "ECU",
+      "GTM",
+      "BRA",
+      "THA"
+    ],
+    "also": [
+      "VNM",
+      "IDN"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Road to Patulul.jpg",
+        "author": "HighVoltage 5576",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "14-Pan-American Highway (Peru)-nX-7.jpg",
+        "author": "PsamatheM",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "ec-chevrons",
+    "category": "signs",
+    "name": "Rows of yellow chevron signs on curves",
+    "look": "Square yellow signs with a black chevron, placed one after another all the way round a bend, often five or more in view at once. Neighbouring countries use the same sign but far more sparingly; a curve lined with them points here.",
+    "alt": "A mountain road curving left, lined with a row of yellow signs with black chevrons",
+    "core": [
+      "ECU"
+    ],
+    "also": [
+      "PER",
+      "GTM"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "41 señalizacion saracay piñas (12523270644).jpg",
+        "author": "MunicipioPinas from Piñas, Ecuador",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "file": "Loja, Ecuador - panoramio (17).jpg",
+        "author": "Angel Vázquez",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "gt-alto-sign",
+    "category": "signs",
+    "name": "Stop sign reading ALTO",
+    "look": "A red octagon with ALTO in white, the Central American and Mexican wording. South American countries write PARE on the same sign, so ALTO tells this country from the Andean ones.",
+    "alt": "A street corner with a red octagonal stop sign on a post",
+    "core": [
+      "GTM"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Zona 2 San Pedro, San Pedro Sacatepéquez, Guatemala - panoramio (1).jpg",
+        "author": "mardoqueo sagastume",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "SIECA road sign R-1-1.svg",
+        "author": "Secretariat for Central American Economic Integration",
+        "licence": "Public domain",
+        "diagram": true
+      }
+    ]
+  },
+  {
+    "id": "th-bollard",
+    "category": "bollards",
+    "name": "Black-banded square bollard",
+    "look": "A short, square white post with a pointed top and a black band (often two) near the top, standing every few dozen metres on the verge. Square and pointed tells it from round European posts; the white-topped red post is the neighbouring design further east.",
+    "alt": "A mountain road with white roadside posts banded in black and a white signpost with a black foot",
+    "core": [
+      "THA"
+    ],
+    "also": [
+      "IDN"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Mountain Road in Ko Pha Ngan 2.jpg",
+        "author": "Christophe95",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "th-signpost",
+    "category": "signs",
+    "name": "White signpost with a black foot",
+    "look": "Sign posts are thick, square-section and white, with the bottom half-metre or so painted black. Look at the foot of any warning or chevron sign: a white post ending in black is the giveaway.",
+    "alt": "A winding road with yellow warning and chevron signs on white posts painted black at the bottom",
+    "core": [
+      "THA"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Ko Pha Ngan, April, 2018-1.jpg",
+        "author": "Alexey Komarov",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "vn-bollard",
+    "category": "bollards",
+    "name": "White post with a red top",
+    "look": "A stubby square concrete post, about knee height, painted white with the top ten centimetres red. They stand in rows along curves, embankments and canal-side lanes.",
+    "alt": "A narrow lane beside a canal lined with short white posts with red tops",
+    "core": [
+      "VNM"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Ninh Bình - rural road near Mua Cave Feb 2024.jpg",
+        "author": "Dominic Nelson",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "vn-warning-sign",
+    "category": "signs",
+    "name": "Yellow triangle on a red-and-white post",
+    "look": "Warning signs are yellow triangles with a red border, and the post under them is striped red and white. The triangle alone also fits a few European countries; together with the striped post it is unmistakable.",
+    "alt": "A country road with a yellow, red-bordered warning triangle on a red-and-white striped post",
+    "core": [
+      "VNM"
+    ],
+    "also": [
+      "POL"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Road going up the Son Tra Mountain.jpg",
+        "author": "Christophe95",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Cam Kim road.jpg",
+        "author": "Dragfyre",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "vn-yellow-dashes",
+    "category": "markings",
+    "name": "Short yellow centre dashes",
+    "look": "A yellow centre line broken into short dashes with long gaps between them, with white edge lines. Other yellow-line countries mostly paint longer dashes or solid lines.",
+    "alt": "A divided highway with short yellow dashes between the lanes and a guardrail on the verge",
+    "core": [
+      "VNM"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Vietnam road.jpg",
+        "author": "Shyamal",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "id-bollard",
+    "category": "bollards",
+    "name": "Black post with yellow bands",
+    "look": "A slim round post, black with two or three yellow bands, sometimes with a red reflector, standing in rows along the verge. Black-and-white banded posts are common too, so the yellow banding is the sharper clue.",
+    "alt": "A row of black posts with yellow bands along the edge of a road",
+    "core": [
+      "IDN"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Marka Jalan Patok Pembatas Jalan Raya.jpg",
+        "author": "SATELIT BM",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "in-signpost",
+    "category": "signs",
+    "name": "Black-and-white banded signpost",
+    "look": "Sign posts are painted in alternating black and white bands from the ground up, under round red-bordered or triangular signs. Kerbs and crash-barrier blocks are often painted in the same black and white.",
+    "alt": "A curving highway with a speed sign on a black-and-white post and black-and-white kerb blocks",
+    "core": [
+      "IND"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "National highways of India NH 27 (old NH 76) Rajasthan Roads March 2015 e.jpg",
+        "author": "TeshTesh",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Go slow sign.jpg",
+        "author": "adbh266",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "in-milestone",
+    "category": "signs",
+    "name": "Milestone with a coloured dome",
+    "look": "A white stone block with a coloured rounded top. They stand every kilometre, low by the verge.",
+    "alt": "A rural road by a pond with a white roadside stone topped in orange and banded posts",
+    "core": [
+      "IND"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Govindpur, Odisha, India - panoramio.jpg",
+        "author": "Deepak das",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "au-bollard",
+    "category": "bollards",
+    "name": "White post with a red reflector",
+    "look": "A white post, often slightly flat, with a red rectangular reflector on the side facing traffic on the left of the road and a white one on the other side. The red reflector stops at the edge of the post rather than wrapping round it.",
+    "alt": "A straight two-lane highway through scrub with white roadside posts, one showing a red reflector",
+    "core": [
+      "AUS"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Eyre Highway, South Australia (near Kimba).jpg",
+        "author": "Chuq",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "au-chevron",
+    "category": "signs",
+    "name": "Black-and-yellow or black-and-white chevrons",
+    "look": "Curve chevrons come as a black arrow on yellow, or a white arrow on black, usually one big arrow per sign and several signs round the bend.",
+    "alt": "Motorcyclists on a bend with black arrows on yellow signs along a guardrail",
+    "core": [
+      "AUS"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Old Pacific Highway, Cowan (36647370215).jpg",
+        "author": "FotoSleuth",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "au-speed-sign",
+    "category": "signs",
+    "name": "Speed number in a red ring on a white board",
+    "look": "The speed limit is a black number in a red ring, printed on a large upright white rectangle rather than on a round sign alone.",
+    "alt": "A highway with two speed signs, a number in a red ring on a white board, on each side",
+    "core": [
+      "AUS"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Barton Highway near Murrumbateman (1).jpg",
+        "author": "Bidgee",
+        "licence": "CC BY-SA 3.0 au",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+      }
+    ]
+  }
+]

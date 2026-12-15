@@ -3,6 +3,7 @@ import { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { france } from '../../data/france';
 import { germany } from '../../data/germany';
+import { world } from '../../data/world/index';
 import { setLanguage } from '../../i18n';
 import { indexCountry } from '../../services/country/countryIndex';
 import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/settings';
@@ -288,5 +289,65 @@ describe('MapView', () => {
       expect((zones[0] as unknown as HTMLElement).style.fill).toBe('var(--red)');
       expect([...c.querySelectorAll<HTMLElement>('#land .dep')].some((d) => d.style.fill === 'var(--red)')).toBe(false);
     });
+  });
+});
+
+describe('MapView: Country meta pins and background', () => {
+  const wix = indexCountry(world, 'en');
+  const wboxes = Object.fromEntries(wix.departments.map((d) => [d.code, { x: 0, y: 0, w: 10, h: 10, cx: 5, cy: 5 }]));
+
+  async function renderWorld(onPick = vi.fn()) {
+    const view = render(
+      <LanguageProvider initial="en" preferences={prefs}>
+        <MapView
+          state={{ ix: wix, settings: { ...DEFAULT_SETTINGS, set: 'meta' }, round: null, selected: null, z: 2 }}
+          groups={landGroups(world)}
+          geometry={buildGeometry(wix, wboxes)}
+          view={parseViewBox(world.outline.viewBox)}
+          hovered={null}
+          flash={null}
+          tip={null}
+          svgRef={createRef()}
+          boxRef={createRef()}
+          onMeasure={() => {}}
+          onResize={() => {}}
+          onHover={() => {}}
+          onLeave={() => {}}
+          onTap={() => {}}
+          onZoom={() => {}}
+          onPan={() => {}}
+          onReset={() => {}}
+          onPick={onPick}
+        />
+      </LanguageProvider>,
+    );
+    await screen.findByRole('button', { name: 'Zoom in' });
+    return { ...view, onPick };
+  }
+
+  it('draws #bg before #land and #pins after #anc, before #fx, one focusable pin per country in name order', async () => {
+    const { container } = await renderWorld();
+    const ids = [...container.querySelectorAll('#map > [id]')].map((e) => e.id);
+    expect(ids.indexOf('bg')).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf('bg')).toBeLessThan(ids.indexOf('land'));
+    expect(ids.indexOf('pins')).toBeGreaterThan(ids.indexOf('anc'));
+    expect(ids.indexOf('pins')).toBeLessThan(ids.indexOf('fx'));
+    const pins = [...container.querySelectorAll<SVGGElement>('#pins .pin')];
+    expect(pins).toHaveLength(Object.keys(world.outline.pins!).length);
+    const names = pins.map((p) => p.getAttribute('aria-label')!);
+    expect(names).toEqual([...names].sort(new Intl.Collator('en').compare));
+    expect(pins[0].getAttribute('tabindex')).toBe('0');
+    expect(pins[0].getAttribute('role')).toBe('button');
+    expect(container.querySelector('.dep.pin, .pin.dep')).toBeNull();
+  });
+
+  it('picks a country on Enter and Space', async () => {
+    const { container, onPick } = await renderWorld();
+    const pin = container.querySelector<SVGGElement>('#pins .pin')!;
+    fireEvent.keyDown(pin, { key: 'Enter' });
+    fireEvent.keyDown(pin, { key: ' ' });
+    fireEvent.keyDown(pin, { key: 'a' });
+    expect(onPick).toHaveBeenCalledTimes(2);
+    expect(onPick).toHaveBeenCalledWith(pin.dataset.code);
   });
 });

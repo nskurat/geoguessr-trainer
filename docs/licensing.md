@@ -61,7 +61,10 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
   alike does not reach the repository because nothing is redistributed from it. Not allowed: NC, ND,
   GFDL-only, no clear licence, Google imagery, guide images (Plonk It, GeoHints).
 - Credit beside every photo: author, licence (linked) and Wikimedia Commons (the file page, linked once
-  the answer is shown); a footer line in every language says photos come from Commons.
+  the answer is shown); a footer line in every language says photos come from Commons. While a
+  Practice question is on screen, the prompt photo's author waits for the answer too ("author shown
+  after the answer"), because a name often tells the country (owner, 2026-12-15); the licence and the
+  Commons credit stay visible, and the full credit appears with the answer.
 - `cues.json` records the file title, author, licence and licence URL; `validate:data` checks them.
 - Photos load from Wikimedia only when shown, without a referrer: the only third-party requests the app makes.
 - **Official road-sign diagrams** (Commons SVGs of a country's sign designs, usually public domain as

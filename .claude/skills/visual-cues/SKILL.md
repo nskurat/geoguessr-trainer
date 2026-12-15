@@ -26,6 +26,10 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
 
 - Search Commons categories and file search for each cue; prefer road-level views that look like a
   panorama over landmarks and close-ups. One or two photos per cue; every cue needs one.
+- **Use the script:** `npm run photo -- "<File>" […]` reads author and licence from the API,
+  checks the licence, prints the paste-ready `photos` entry and saves a 500 px preview in
+  `.cache/photos/` to look at; `npm run photos:contact -- <country> [category]` renders the
+  contact sheet. The steps below are what it does, for when it can't.
 - Read the licence from the API, never from the page by eye (one call for up to 50 titles):
   `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|url&titles=File:A.jpg|File:B.jpg`
   - `extmetadata.LicenseShortName` → `licence`; `LicenseUrl` → `licenceUrl` (absent for public
@@ -69,6 +73,6 @@ once a second source confirms them.
 
 ## Recheck or replace photos
 
-Files can be deleted or relicensed on Commons. Re-run the API call for every `file` in the
-country's `cues.json`; a missing page or a licence outside the allowed list means a replacement
+Files can be deleted or relicensed on Commons. Run `npm run photos:recheck [-- <country>]` (every
+photo of cues, landscape zones and the world's `meta.json`; prints only differences); a missing page or a licence outside the allowed list means a replacement
 (§2) or dropping the photo; update the checked date in RESEARCH.md.

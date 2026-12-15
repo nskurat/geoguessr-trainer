@@ -109,6 +109,17 @@ Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, da
 included (owner, 2026-12-03). If auto mode blocks
 Auto-fix or the merge, do not retry or work around it: hand it to the owner.
 
+## Long jobs and shared checkouts
+
+- **Work in your own worktree** (`git worktree add .claude/worktrees/<feature> -b <branch>`), never
+  in the shared root checkout: other sessions switch its branch (2026-12-15: four commits of a
+  feature landed on local `main`). Check `git branch --show-current` before each commit.
+- **Keep resumable state in `.cache/`**, not the scratchpad: a status table at the top of the local
+  plan (step, state, where its output is), updated after every step; subagents' outputs written
+  or copied there. Name that folder in the brief as the one place a "don't edit the repo"
+  subagent may write.
+- Parallel research agents share the Commons API's rate limit: give them `npm run photo`.
+
 ## Token rules
 
 - **A subagent costs ~90k tokens before it starts.** Delegate only work bigger than that, or

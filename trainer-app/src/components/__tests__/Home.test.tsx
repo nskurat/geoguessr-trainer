@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Home } from '../../app/Home';
-import { COUNTRIES } from '../../data/countries';
+import { TRAINER_COUNTRIES, WORLD } from '../../data/countries';
 import world from '../../data/world.json';
 import type { PreferenceStorage } from '../../services/storage/preferences';
 import { LanguageProvider } from '../../state/LanguageContext';
@@ -21,7 +21,7 @@ function renderHome(props: Partial<Parameters<typeof Home>[0]> = {}) {
 describe('world.json', () => {
   it('has a shape and a pin inside the frame for every registry country', () => {
     const [, , w, h] = data.viewBox.split(' ').map(Number);
-    for (const c of COUNTRIES) {
+    for (const c of TRAINER_COUNTRIES) {
       const entry = data.countries[c.id];
       expect(entry?.d, c.id).toMatch(/^M/);
       expect(entry.x).toBeGreaterThan(0);
@@ -37,10 +37,10 @@ describe('Home', () => {
     const { container } = renderHome();
     await screen.findByRole('group', { name: 'World map: the countries you can study are lit' });
     expect(document.title).toBe('GeoGuessr map trainer');
-    for (const c of COUNTRIES) expect(container.querySelector(`#wm-${c.id}`)?.getAttribute('href')).toBe(`?country=${c.id}`);
+    for (const c of TRAINER_COUNTRIES) expect(container.querySelector(`#wm-${c.id}`)?.getAttribute('href')).toBe(`?country=${c.id}`);
     const cards = [...container.querySelectorAll('#homeList a')];
     const names = cards.map((a) => a.textContent);
-    expect(names).toEqual(COUNTRIES.map((c) => c.name.en).sort((a, b) => a.localeCompare(b, 'en')));
+    expect(names).toEqual(TRAINER_COUNTRIES.map((c) => c.name.en).sort((a, b) => a.localeCompare(b, 'en')));
     expect(cards.map((a) => a.getAttribute('href'))).toContain('?country=peru');
   });
 
@@ -57,6 +57,21 @@ describe('Home', () => {
     expect(container.querySelector('#wm-france')?.classList.contains('on')).toBe(true);
   });
 
+  it('offers the world page apart from the countries, and marks it when opened last', async () => {
+    const { container, unmount } = renderHome();
+    await screen.findByRole('group', { name: /World map/ });
+    const meta = container.querySelector('#homeMeta');
+    expect(meta?.getAttribute('href')).toBe(`?country=${WORLD!.id}`);
+    expect(meta?.textContent).toContain(WORLD!.name.en);
+    expect(container.querySelector('#homeList #homeMeta')).toBeNull();
+    expect(container.querySelector('#wm-world')).toBeNull();
+    expect(meta?.querySelector('.home-last')).toBeNull();
+    unmount();
+    const again = renderHome({ last: WORLD!.id });
+    await screen.findByRole('group', { name: /World map/ });
+    expect(again.container.querySelector('#homeMeta .home-last')?.textContent).toBe('Continue');
+  });
+
   it('marks the country opened last', async () => {
     renderHome({ last: 'germany' });
     expect((await screen.findByText('Continue')).closest('a')?.getAttribute('href')).toBe('?country=germany');
@@ -66,7 +81,7 @@ describe('Home', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { container } = renderHome({ load: () => Promise.reject(new Error('offline')) });
     await screen.findByText('The world map could not load. The countries are listed below.');
-    expect(container.querySelectorAll('#homeList a')).toHaveLength(COUNTRIES.length);
+    expect(container.querySelectorAll('#homeList a')).toHaveLength(TRAINER_COUNTRIES.length);
     error.mockRestore();
   });
 });

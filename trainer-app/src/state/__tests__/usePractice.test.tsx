@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setLanguage } from '../../i18n';
+import type { Cue } from '../../types/geo';
 import { haversineKm } from '../../services/geo/projection';
 import type { Settings } from '../../services/practice/settings';
 import { buildGeometry } from '../../services/trainer/geometry';
@@ -164,5 +165,47 @@ describe('usePractice: a missed item that comes back', () => {
     act(() => practice().click(missed, origin));
     later();
     expect(cityStyle(state(), missed)).toMatchObject({ dot: true, text: true, fill: OUTCOME_COLORS[0] });
+  });
+});
+
+describe('usePractice: country meta', () => {
+  const photo = { file: 'A.jpg', author: 'Ann', licence: 'CC BY 4.0', licenceUrl: 'https://example.org' };
+  const item = (id: string, category: string, core: string[], also: string[] = []) =>
+    ({ id, category, name: id, look: '', alt: '', core, also, confidence: 'H', photos: [photo] }) as unknown as Cue;
+  const cues = [item('b1', 'bollards', ['29'], ['56']), item('b2', 'bollards', ['22']), item('p1', 'poles', ['22'])];
+  const ix = { ...fr, cues, cueById: Object.fromEntries(cues.map((c) => [c.id, c])) };
+
+  beforeEach(() => setLanguage('en'));
+
+  function meta() {
+    const settings = stateOf(fr, { settings: { mode: 'practice', set: 'meta', kind: 'find' } }).settings;
+    const hook = renderHook(() => usePractice({ ix, settings, geometry, progress: {}, record: () => {}, rng: () => 0 }));
+    act(() => hook.result.current.start(['b1']));
+    return { practice: () => hook.result.current, round: () => hook.result.current.round! };
+  }
+
+  it('compares a wrong tap and remembers it', () => {
+    const { practice, round } = meta();
+    act(() => practice().click('22', origin));
+    expect(round().tries).toBe(1);
+    expect(round().tapped).toBe('22');
+    expect(round().feedback!.tone).toBe('no');
+    expect(round().feedback!.text).toContain(fr.departmentByCode['22'].name);
+    expect(round().feedback!.text).toContain('beside the photo');
+  });
+
+  it('says what a country has nothing of in the category', () => {
+    const { practice, round } = meta();
+    act(() => practice().click('35', origin));
+    expect(round().tapped).toBe('35');
+    expect(round().feedback!.text).toContain('Bollards');
+  });
+
+  it('treats an also country as a hint that spends no try', () => {
+    const { practice, round } = meta();
+    act(() => practice().click('56', origin));
+    expect(round().tries).toBe(0);
+    expect(round().tapped).toBeNull();
+    expect(round().feedback).toMatchObject({ tone: 'hint' });
   });
 });

@@ -22,6 +22,8 @@ export function learnSelection(ix: CountryIndex, settings: Settings, selected: s
   if (selected || settings.mode !== 'learn') return selected;
   if (settings.set === 'riv' && settings.river !== 'all') return settings.river;
   if (settings.set === 'nom') return ix.namePatterns[0]?.id ?? null;
+  if (settings.set === 'meta' && settings.cat !== 'all')
+    return ix.cues.find((c) => c.category === settings.cat)?.id ?? ix.cues[0]?.id ?? null;
   if (isCueSet(settings.set)) return ix.cues[0]?.id ?? null;
   return null;
 }

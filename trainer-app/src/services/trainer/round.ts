@@ -22,6 +22,8 @@ export interface PracticeRound extends RoundState {
   /** Answered; waiting for the user (or a timer) to move on. */
   waiting: boolean;
   wrong: string[];
+  /** Country meta: the last wrong map tap (its country), compared with the answer; null otherwise. */
+  tapped: string | null;
   feedback: Feedback | null;
   /** Bumped per question, so stale timers do nothing. */
   seq: number;
@@ -49,6 +51,7 @@ export function newPracticeRound(id: number, items: string[], rng: Rng, ordered 
     locked: false,
     waiting: false,
     wrong: [],
+    tapped: null,
     feedback: null,
     seq: 0,
     askBy: 'name',

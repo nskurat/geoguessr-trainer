@@ -1,7 +1,7 @@
 /* Pure parts of the practice flow. */
 import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
-import { pickChoices, pickCueChoices, pickPatternChoices } from '../practice/distractors';
+import { pickChoices, pickCueChoices, pickMetaChoices, pickPatternChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
 import { drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
 import { exampleIdOf } from './landscape';
@@ -43,6 +43,7 @@ export function choicesFor(
     });
   }
   if (set === 'nom') return pickPatternChoices(answer, ix.namePatterns, rng);
+  if (set === 'meta') return pickMetaChoices(answer, focus ?? ix.cueById[answer].core[0], drilledCues(ix, 'name'), rng);
   if (isCueSet(set)) {
     // Scripts: distractors only from the drilled items, so a Hindi state never shows a Marathi tile
     // (the same letters) or an unlearned Urdu one.

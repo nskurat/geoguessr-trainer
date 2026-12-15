@@ -14,7 +14,7 @@
  */
 import { t } from '../../i18n';
 import { en, type MessageKey } from '../../i18n/en';
-import type { Cue, NamePattern } from '../../types/geo';
+import { META_CATEGORIES, type Cue, type MetaCategory, type NamePattern } from '../../types/geo';
 import type { QuestionKind, StudySet } from '../../types/trainer';
 import type { CountryIndex } from '../country/countryIndex';
 import { exampleIdOf, zoneIdOf } from './landscape';
@@ -46,7 +46,10 @@ export const groupAnswers = (s: Pick<Settings, 'set' | 'mode' | 'kind'>) => isGr
 
 /** Phone zones, place-name patterns and visual cues: questions are about areas made of departments. */
 /** Visual cues and scripts: zone sets whose items are cues (photos or sign lines). */
-export const isCueSet = (set: StudySet) => set === 'vis' || set === 'scr';
+export const isCueSet = (set: StudySet) => set === 'vis' || set === 'scr' || set === 'meta';
+
+/** The world page's Country meta set. */
+export const isMetaSet = (set: StudySet) => set === 'meta';
 export const isZoneSet = (set: StudySet) => set === 'tel' || set === 'nom' || isCueSet(set);
 
 /** The landscape-zone set: zones `g:<id>` and example places `x:<id>`. */
@@ -93,6 +96,28 @@ export function cuesIn(ix: CountryIndex, code: string): { cue: Cue; role: CueRol
   const core = ix.cues.filter((c) => c.core.includes(code)).map((cue) => ({ cue, role: 'core' as const }));
   const also = ix.cues.filter((c) => c.also.includes(code)).map((cue) => ({ cue, role: 'also' as const }));
   return [...core, ...also];
+}
+
+/** The meta items seen in a country, typical ones first (same order as `cuesIn`); call on the meta view. */
+export function metaIn(ix: CountryIndex, code: string): { cue: Cue; role: CueRole }[] {
+  return cuesIn(ix, code);
+}
+
+/** The categories that have at least one item (call on the meta view), in `META_CATEGORIES` order. */
+export const metaCategories = (ix: CountryIndex): MetaCategory[] =>
+  META_CATEGORIES.filter((c) => ix.cues.some((x) => x.category === c));
+
+/** The categories with at least 4 high-confidence items with a photo: enough for "Map → photo" (spec §3.4). */
+export const nameCategories = (ix: CountryIndex): MetaCategory[] =>
+  META_CATEGORIES.filter((c) => ix.cues.filter((x) => x.category === c && x.confidence === 'H' && hasMedia(x)).length >= 4);
+
+/**
+ * What a wrong tap on `unit` is compared with: its first core item of `category`, else its
+ * first "also" item of it, else nothing.
+ */
+export function compareItem(ix: CountryIndex, unit: string, category: string): Cue | null {
+  const here = cuesIn(ix, unit).filter((x) => x.cue.category === category);
+  return (here.find((x) => x.role === 'core') ?? here.find((x) => x.role === 'also'))?.cue ?? null;
 }
 
 /** Cues that are drilled: high confidence only; "Map → photo" also needs a photo. */
@@ -206,6 +231,13 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
           )
           .map((d) => d.code)
       : zoneQuestionCopies(ix).flatMap((i) => ix.phoneZones.map((z) => 'Z' + z.zone + '_' + i));
+  }
+  if (isMetaSet(set)) {
+    if (mode === 'learn') return ix.cues.map((c) => c.id);
+    const names = kind === 'name' ? nameCategories(ix) : null;
+    return drilledCues(ix, kind)
+      .filter((c) => (settings.cat === 'all' || c.category === settings.cat) && (!names || names.includes(c.category as MetaCategory)))
+      .map((c) => c.id);
   }
   if (isCueSet(set)) return (mode === 'learn' ? ix.cues : drilledCues(ix, kind)).map((c) => c.id);
   if (set === 'nom')

@@ -18,12 +18,24 @@ out of scope you notice as a short entry: what, where, why.
   recheck of every linked file (a script reading the Commons API would make it cheap). Indonesia: a
   road-level photo of Bangka's white sand, a free photo of Gorontalo's corn hills themselves, a second
   source for the Java tile-roof "also" list and the Mamasa tongkonan.
-- Country meta ([spec](specs/country-meta.md), approved 2026-12-13): a world page (`?country=world`) with a
-  `meta` set built on the `vis` engine, recognising each trainer country in an NMPZ still view by its
-  bollards, poles, signs, road lines and barriers; never recording meta. Owner decisions in spec §9
-  (sign diagrams allowed, names, plates later). Next: engine (full process), items for every trainer country with the
-  `country-meta` skill. Parked (spec §8): look-alike groups of neighbours, once the trainer has more
-  countries. Australia's state bollards stay in `vis`.
+- Country meta ([spec](specs/country-meta.md)): built 2026-12-15, the world page (`?country=world`)
+  with the `meta` set and 26 items ([research](../trainer-app/src/data/world/RESEARCH.md)). Open:
+  - **Little listed yet:** Thailand, Indonesia, India (Plonk It items need a second source: the Thai
+    Department of Highways guide-post standard, IRC:67), Brazil (only the shared yellow centre line;
+    its own pass with the `country-meta` skill).
+  - **Photos wanted** (none usable on Commons, 2026-12-15): Peru's triangular bollards and
+    black-and-yellow guardrails, Ecuador's bollards and ladder poles, Guatemala's pink and green
+    poles, Thai pole holes, Indian trident pole tops, Poland's red-reflector guardrail; the
+    Indonesian, Vietnamese and Indian milestones without legible place names. No `barriers` item yet.
+  - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
+    `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-signpost`, `in-milestone`,
+    `au-chevron`.
+  - **UX (QA 2026-12-15):** at 390 px the world map fills about half its frame and the European pins
+    sit 6–8 px apart, so the first tap zooms (by design) with no hint; the Learn category buttons wrap
+    to two rows in be and ru at 1280 px; the hover tip (about 300 × 400 px) covers the map east of the
+    country.
+  - Parked (spec §8): look-alike groups of neighbours. Later (§9): plates, script and driving side.
+  Australia's state bollards stay in `vis`.
 - Relief layer: built (map Relief button, Learn only, every country; owner approved
   2026-12-02; [spec](specs/landscape.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-

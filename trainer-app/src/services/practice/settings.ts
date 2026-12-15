@@ -6,6 +6,7 @@ import {
   type QuestionKind,
   type StudySet,
 } from '../../types/trainer';
+import { META_CATEGORIES, type MetaCategory } from '../../types/geo';
 
 export type AskBy = 'name' | 'num' | 'mix';
 export type LabelMode = 'auto' | 'num' | 'name' | 'off';
@@ -25,6 +26,8 @@ export interface Settings {
   river: string;
   size: RoundSize;
   phoneFilter: PhoneFilter;
+  /** Country meta: the category drilled in Practice, or 'all'. */
+  cat: 'all' | MetaCategory;
   /** The relief layer under the Learn map (the map's Relief button); false when the country has none. */
   relief: boolean;
   /** The relief under the `land` set's Learn map; separate from `relief` so other sets are unchanged. */
@@ -41,6 +44,7 @@ export const DEFAULT_SETTINGS: Settings = {
   river: 'all',
   size: '20',
   phoneFilter: 'border',
+  cat: 'all',
   relief: false,
   landRelief: true,
 };
@@ -69,6 +73,7 @@ export function normalizeSettings(
     river: oneOf(['all', ...valid.riverIds], r.river, d.river),
     size: oneOf(['10', '20', '40', 'all'] as const, r.size, d.size),
     phoneFilter: oneOf(['border', 'all'] as const, r.phoneFilter, d.phoneFilter),
+    cat: oneOf(['all', ...META_CATEGORIES] as const, r.cat, d.cat),
     relief: valid.relief === true && r.relief === true,
     landRelief: valid.relief === true && r.landRelief !== false,
   };
@@ -82,6 +87,9 @@ export function normalizeSettings(
 export function fitKindToSet(settings: Settings): Settings {
   const townOk = settings.set === 'riv' || settings.set === 'nom' || settings.set === 'suc';
   if ((settings.kind === 'town' && !townOk) || (settings.kind === 'dot' && settings.set !== 'city'))
+    return { ...settings, kind: 'find' };
+  // Country meta asks "find" and "name" only.
+  if (settings.set === 'meta' && settings.kind !== 'find' && settings.kind !== 'name')
     return { ...settings, kind: 'find' };
   return settings;
 }

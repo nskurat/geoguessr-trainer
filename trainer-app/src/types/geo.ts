@@ -136,13 +136,15 @@ export interface CuePhoto {
   licence: string;
   /** Absent for public domain. */
   licenceUrl?: string;
+  /** An official sign diagram (spec §9.1), captioned "Sign design". */
+  diagram?: boolean;
 }
 
 /** A regional visual cue (a roof style, a crop, a landscape) and where it is seen. */
 export interface Cue {
   /** Stable: progress is stored as `vis|<id>`. */
   id: string;
-  category: CueCategory | ScriptFamily;
+  category: CueCategory | ScriptFamily | MetaCategory;
   name: string;
   /** What to look for, in one or two sentences. */
   look: string;
@@ -159,6 +161,23 @@ export interface Cue {
   photos: CuePhoto[];
   /** Scripts set only: the sign lines shown instead of photos (docs/specs/scripts.md). */
   samples?: ScriptSample[];
+}
+
+/** Categories of the world page's Country meta set (docs/specs/country-meta.md §2). */
+export type MetaCategory = 'bollards' | 'poles' | 'signs' | 'markings' | 'barriers';
+export const META_CATEGORIES: readonly MetaCategory[] = ['bollards', 'poles', 'signs', 'markings', 'barriers'];
+
+/** A roadside design that recognises a country (`data/world/meta.json`); the `Cue` shape without `anchor`. */
+export interface MetaItem {
+  id: string;
+  category: MetaCategory;
+  name: string;
+  look: string;
+  alt: string;
+  core: string[];
+  also: string[];
+  confidence: 'H' | 'M';
+  photos: CuePhoto[];
 }
 
 /** Chip groups of the Scripts set, in this order. */
@@ -203,6 +222,10 @@ export interface MapOutline {
    * to SVG units, as [[a, b, c], [d, e, f]]. Without it the projection is fitted from anchors.
    */
   affine?: number[][];
+  /** Land drawn muted under the units, never hit (the world page's other countries). */
+  background?: string;
+  /** A pin per unit, by code, in viewBox units: keeps small units findable and focusable. */
+  pins?: Record<string, [number, number]>;
 }
 
 /** A term in its singular and plural forms, e.g. Département / Départements. */
@@ -237,6 +260,10 @@ export interface DataText {
   landZones?: Record<string, { name: string; cues: string; exceptions: string; alt: string }>;
   /** By landscape example id. */
   landExamples?: Record<string, { why: string }>;
+  /** By meta item id. */
+  meta?: Record<string, { name: string; look: string; alt: string }>;
+  /** Department names that are exonyms (the world page's countries), by code. */
+  departments?: Record<string, string>;
 }
 
 /** A source behind a landscape fact. `checked` is an ISO date. */
@@ -385,6 +412,8 @@ export interface Country {
   rivers: RiverData;
   /** Regional visual cues; a study set when `sets` includes `vis` (docs/specs/visual-cues.md). */
   cues?: Cue[];
+  /** The `meta` set's items; required exactly when `sets` includes `meta`. */
+  meta?: MetaItem[];
   /** The `scr` set's data; required exactly when `sets` includes `scr`. */
   scripts?: ScriptItem[];
   /** The locator map beside the country picker. */

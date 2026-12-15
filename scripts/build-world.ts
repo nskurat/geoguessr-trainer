@@ -89,7 +89,9 @@ const world = await loadNE('110m', 'admin_0_countries');
 const isoOf = (props: Record<string, unknown> | null) => String(props?.ISO_A3 === '-99' ? props?.ADM0_A3 : props?.ISO_A3);
 const ours = new Map(Object.entries(ISO_A3).map(([id, iso]) => [iso, id]));
 
-const countries: Record<string, { d: string; x: number; y: number }> = {};
+/** Each trainer country's English name, from Natural Earth (the world page's unit names). */
+const ENGLISH: Record<string, string> = {};
+const countries: Record<string, { d: string; x: number; y: number; lat: number; lon: number }> = {};
 for (const [id, iso] of Object.entries(ISO_A3)) {
   const own = world.features.filter((f) => isoOf(f.properties) === iso);
   if (!own.length) throw new Error(`${id}: ${iso} not in Natural Earth admin-0`);
@@ -98,8 +100,9 @@ for (const [id, iso] of Object.entries(ISO_A3)) {
     .flatMap((f) => polygonsOf(f.geometry))
     .filter((p) => !keep || p[0].some(([lon, lat]) => lon >= keep.lon[0] && lon <= keep.lon[1] && lat >= keep.lat[0] && lat <= keep.lat[1]));
   const props = own[0].properties ?? {};
+  ENGLISH[id] = String(props.NAME_EN ?? props.NAME);
   const [x, y] = project([Number(props.LABEL_X), Number(props.LABEL_Y)]);
-  countries[id] = { d: pathOf(polys, 0), x: r1(x), y: r1(y) };
+  countries[id] = { d: pathOf(polys, 0), x: r1(x), y: r1(y), lat: r1(Number(props.LABEL_Y)), lon: r1(Number(props.LABEL_X)) };
 }
 const others = world.features.filter((f) => !ours.has(isoOf(f.properties)) && isoOf(f.properties) !== 'ATA');
 
@@ -111,8 +114,19 @@ const out = {
     others.flatMap((f) => polygonsOf(f.geometry)),
     MIN_AREA,
   ),
-  countries,
+  countries: Object.fromEntries(Object.entries(countries).map(([id, c]) => [id, { d: c.d, x: c.x, y: c.y }])),
 };
 const json = JSON.stringify(out, null, 1) + '\n';
 writeFileSync(join(ROOT, 'trainer-app', 'src', 'data', 'world.json'), json);
+
+// The world page's outline (data/world/outline.json): same frame; trainer countries are the units.
+const outline = {
+  source: out.source,
+  viewBox: out.viewBox,
+  background: out.land,
+  locations: Object.entries(countries).map(([id, c]) => ({ id: ISO_A3[id], name: ENGLISH[id], path: c.d })),
+  units: Object.entries(countries).map(([id, c]) => ({ code: ISO_A3[id], name: ENGLISH[id], lat: c.lat, lon: c.lon })),
+  pins: Object.fromEntries(Object.entries(countries).map(([id, c]) => [ISO_A3[id], [c.x, c.y]])),
+};
+writeFileSync(join(ROOT, 'trainer-app', 'src', 'data', 'world', 'outline.json'), JSON.stringify(outline, null, 1) + '\n');
 console.log(`world.json: ${(json.length / 1024).toFixed(1)} KB, ${(gzipSync(json).length / 1024).toFixed(1)} KB gzip`);

@@ -10,11 +10,10 @@ procedure. `geoguessr-pro` judges what is worth drilling; `ux-expert` owns how i
 search and licence checks are shared with `visual-cues` (its §2): read that too. Look-alike groups
 of neighbours are parked (spec §8): don't build them unless the owner revives them.
 
-**Before you start:** the `meta` engine (spec §6) must exist (`'meta'` in `types/trainer.ts`,
-`data/world/`). If it doesn't, stop after step 1 and hand the brief to the `ai-sdlc` process:
-the engine is a full-process job. One country's items on a built engine take the light path:
-brief in `data/world/RESEARCH.md`, owner gate, then data inline. A new country (`add-country`)
-does this as one of its steps.
+**Before you start:** the `meta` engine is built (2026-12-15). One country's items take the light
+path: brief in `data/world/RESEARCH.md`, owner gate, then data inline. A new country
+(`add-country` §3, "Country meta") does this as a required step, after `build:world` has put it on
+the world page and its name is in every `data/world/copy.<lang>.ts` `data.departments`.
 
 ## 1. The country brief (Opus, gate)
 
@@ -55,18 +54,19 @@ does this as one of its steps.
   `Guardrails in <country>`, `Road markings in <country>`, `Road signs in <country>`,
   `Diagrams of road signs of <country>` (official SVGs), plus file search (`srnamespace=6`) for
   the rest. Count first: `action=query&prop=categoryinfo&titles=Category:A|Category:B`.
-- **Licence:** read it from the API only (`visual-cues` §2, the same allowed list). For official
-  sign SVGs the licence is usually a PD template for official works: record it as given.
-- **Look at every photo** at 500 px (`Special:FilePath/<file>?width=500` into the scratchpad,
-  then Read it):
+- **Licence and preview: `npm run photo -- "<File>" […]`** prints the paste-ready entry (author
+  and licence from the API, licence checked against `visual-cues` §2) and saves the 500 px preview
+  in `.cache/photos/`. For official sign SVGs the licence is usually a PD template for official
+  works: record it as given, and add `"diagram": true`.
+- **Look at every photo** at 500 px (the preview the script saved: Read it):
   - **the first photo is the road view:** the object seen from the road, in context, about as
     big as in a panorama frame. A close-up can be the second photo;
   - **no text gives the country away:** no place names, no plate country strip (`PL`, `D`, `F`),
     no local-language words on a non-sign item;
   - for a sign item, the language is part of the design; a place name on it is not allowed.
 - One or two photos per item. `alt` describes the object neutrally and never names the country.
-- Make a contact sheet of each category across the trainer's countries, side by side, in `.cache/`
-  for the owner. If two countries' photos can't be told apart at tile size, the `look` text has to
+- Make a contact sheet of each category across the trainer's countries, side by side:
+  `npm run photos:contact -- world <category>` (in `.cache/contact/`) for the owner. If two countries' photos can't be told apart at tile size, the `look` text has to
   say how, or the item is not H.
 
 ## 3. Data and copy
@@ -77,7 +77,7 @@ does this as one of its steps.
 - A new trainer country joins the world map through `scripts/lib/countryIso.ts` and
   `build:world` (`add-country` already does this).
 - Every `copy.<lang>.ts` in `data/world/`: `data.meta[id] = { name, look, alt }` in be and ru, and
-  the footer line "Photos: Wikimedia Commons, credited beside each photo". Keep the Natural Earth
+  no photo line of its own (the trainer adds `credits.photos` for the `meta` set). Keep the Natural Earth
   credit. Belarusian and Russian wording stays with Opus; record new terms (bollard, delineator,
   guardrail…) in `i18n/README.md`.
 - If the country's own tips describe these signals, leave a short pointer to Country meta in
@@ -105,6 +105,6 @@ and M items to promote once a second source confirms them.
 
 ## Recheck
 
-As in `visual-cues` ("Recheck or replace photos"), for every `file` in `meta.json`. Also check
+`npm run photos:recheck -- world`, then as in `visual-cues` ("Recheck or replace photos"). Also check
 for redesigns: a country changing its bollard or sign standard turns an H item into a dated
 note, and both designs may need to coexist for years.

@@ -13,7 +13,9 @@ Thailand, Vietnam, Indonesia, Ecuador, Australia, India and Brazil: regions, dep
 `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
 rounds, Leitner spaced repetition in localStorage). Interface in Belarusian (default), English
 and Russian (`?lang=en|ru`). No backend; the code is country-agnostic and each country is a data
-folder. Without `?country=` the site opens a home page: a world map with the countries lit. GitHub Pages at `https://nskurat.github.io/geoguessr-trainer/`, deployed by
+folder. Without `?country=` the site opens a home page: a world map with the countries lit, and a
+Country meta card for the world page (`?country=world`, `docs/specs/country-meta.md`): which country
+it is from its bollards, poles, signs and road lines. GitHub Pages at `https://nskurat.github.io/geoguessr-trainer/`, deployed by
 `.github/workflows/deploy.yml` on push to `main`.
 
 Stack: Vite 8, React 19, TypeScript strict, Vitest 4 (node for logic, jsdom + Testing Library for
@@ -34,6 +36,9 @@ From the repo root (no nested `package.json`).
 | `npm run build:locator [-- <id>]` / `build:relief -- <id>` | Picker locator map / Learn relief layer (Natural Earth) |
 | `npm run build:world` | Home page world map, `data/world.json` (Natural Earth; codes in `scripts/lib/countryIso.ts`) |
 | `npm run render:outline -- <id>` | PNG of outline, rivers and city dots (`.cache/render/<id>.png`) |
+| `npm run photo -- "<File>" […]` | Commons lookup: paste-ready `CuePhoto` JSON (or a licence/missing problem) + 500 px preview in `.cache/photos/` |
+| `npm run photos:recheck [-- <country>…]` | Every linked photo against Commons: missing, licence or author changed (prints differences) |
+| `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff |
 | `npm run test:coverage` | Coverage report |
 
@@ -54,7 +59,8 @@ trainer-app/src/
                       useAnchoredMap, useSettled
   types/              geo.ts (Country and its parts), trainer.ts (StudySet, Mode, …), i18n.ts (LANGS)
   i18n/               en.ts (defines the keys), be.ts, ru.ts, index.ts (t/th), README.md (terms)
-  data/countries.ts   Registry (lazy loads, flags); data/world.json (home map); data/<country>/: JSON, index.ts (the Country),
+  data/countries.ts   Registry (lazy loads, flags; `world` = the Country meta page); data/world.json (home map);
+                      data/world/ (Country meta: meta.json, outline from build:world); data/<country>/: JSON, index.ts (the Country),
                       copy.<lang>.ts, flag.svg, outline.json, locator.json, relief.*, RESEARCH.md
   services/country/   countryIndex (lookups, localized data), schema (zod, validateCountry), choose
   services/i18n/      format (interpolation, plurals), negotiate (URL → saved → default)

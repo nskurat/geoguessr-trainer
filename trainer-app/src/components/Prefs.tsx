@@ -28,6 +28,7 @@ export function HomeLink() {
  */
 export function CountryPicker({ current, countries = COUNTRIES }: { current: string; countries?: typeof COUNTRIES }) {
   const { lang } = useLanguage();
+  const world = countries.filter((c) => c.kind === 'world');
   return (
     <label className="l" id="countryL" style={countries.length > 1 ? undefined : { display: 'none' }}>
       <span>{t('bar.country')}</span>
@@ -40,11 +41,25 @@ export function CountryPicker({ current, countries = COUNTRIES }: { current: str
           location.assign(url);
         }}
       >
-        {byName(countries, lang).map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name[lang]}
-          </option>
-        ))}
+        {world.length > 0 && (
+          <optgroup label={t('bar.worldGroup')}>
+            {world.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name[lang]}
+              </option>
+            ))}
+          </optgroup>
+        )}
+        <optgroup label={t('home.countries')}>
+          {byName(
+            countries.filter((c) => c.kind !== 'world'),
+            lang,
+          ).map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name[lang]}
+            </option>
+          ))}
+        </optgroup>
       </select>
     </label>
   );

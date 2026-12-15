@@ -13,12 +13,16 @@ import type { PanelProps } from './types';
  * credit, the enlarged view, the cue list, the cue card and a province's cues.
  */
 
-/** "Photo: author · licence · Wikimedia Commons"; the file link (titles often name the place) only when `linkFile`. */
+/**
+ * "Photo: author · licence · Wikimedia Commons". `linkFile` false means a question is on screen: the
+ * file link (titles often name the place) and the author (a name often tells the country) wait for
+ * the answer (owner, 2026-12-15).
+ */
 export function PhotoCredit({ photo, linkFile }: { photo: Photo; linkFile: boolean }) {
   const link = { target: '_blank', rel: 'noopener noreferrer' };
   return (
     <p className="credit">
-      {t('photo.by', { author: photo.author })}
+      {linkFile ? t('photo.by', { author: photo.author }) : t('photo.byLater')}
       {' · '}
       {photo.licenceUrl ? (
         <a href={photo.licenceUrl} {...link}>

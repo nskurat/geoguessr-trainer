@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SCRIPT_FAMILIES, type Country, type ScriptFamily } from '../../types/geo';
+import { META_CATEGORIES, SCRIPT_FAMILIES, type Country, type MetaCategory, type ScriptFamily } from '../../types/geo';
 import { LANGS, SOURCE_LANG } from '../../types/i18n';
 import { projectionFromAffine } from '../geo/projection';
 import { boundsCover, reliefPlane } from '../geo/relief';
@@ -27,7 +27,8 @@ export const RegionSchema = z.object({
 export const DepartmentSchema = z.object({
   code: nonEmpty,
   name: nonEmpty,
-  prefecture: nonEmpty,
+  /** Empty on the world page, whose "departments" are countries without a seat. */
+  prefecture: z.string(),
   lat,
   lon,
   plate: nonEmpty.optional(),
@@ -57,7 +58,7 @@ export const PhoneDataSchema = z.object({
   localPrefixJoin: z.string().optional(),
 });
 
-const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'vis', 'scr', 'land']);
+const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'vis', 'scr', 'land', 'meta']);
 const PluralFormsSchema = z
   .object({ zero: nonEmpty, one: nonEmpty, two: nonEmpty, few: nonEmpty, many: nonEmpty })
   .partial()
@@ -78,6 +79,8 @@ const DataTextSchema = z.object({
     .optional(),
   landZones: z.record(z.string(), z.object({ name: nonEmpty, cues: nonEmpty, exceptions: nonEmpty, alt: nonEmpty })).optional(),
   landExamples: z.record(z.string(), z.object({ why: nonEmpty })).optional(),
+  meta: z.record(z.string(), z.object({ name: nonEmpty, look: nonEmpty, alt: nonEmpty })).optional(),
+  departments: z.record(z.string(), nonEmpty).optional(),
 });
 
 /** A country's interface text in one language. */
@@ -114,6 +117,8 @@ export const CountryMetaSchema = z.object({
     viewBox: z.string().regex(/^-?[\d.]+[ ,]-?[\d.]+[ ,][\d.]+[ ,][\d.]+$/),
     locations: z.array(z.object({ id: nonEmpty, name: z.string(), path: nonEmpty })).min(1),
     affine: z.array(z.array(z.number()).length(3)).length(2).optional(),
+    background: nonEmpty.optional(),
+    pins: z.record(z.string(), z.tuple([z.number(), z.number()])).optional(),
   }),
   /** Every supported language is required: a missing one fails as `copy.<lang>`. */
   copy: z.object(Object.fromEntries(LANGS.map((lang) => [lang, CountryCopySchema]))),
@@ -164,7 +169,7 @@ export const RiverDataSchema = z.object({
  * Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §2). A ported CC licence keeps
  * Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports.
  */
-const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
+export const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
 
 export const CuePhotoSchema = z
   .object({
@@ -175,6 +180,7 @@ export const CuePhotoSchema = z
     author: nonEmpty,
     licence: z.string().regex(PHOTO_LICENCE, 'licence must be CC0, Public domain, Attribution, CC BY or CC BY-SA'),
     licenceUrl: z.url().optional(),
+    diagram: z.boolean().optional(),
   })
   .strict()
   .refine((p) => !p.licence.startsWith('CC BY') || !!p.licenceUrl, 'a CC BY licence needs licenceUrl');
@@ -189,6 +195,21 @@ export const CueSchema = z
     core: z.array(nonEmpty).min(1),
     also: z.array(nonEmpty),
     anchor: z.object({ name: nonEmpty, lat, lon }).strict().optional(),
+    confidence: z.enum(['H', 'M']),
+    photos: z.array(CuePhotoSchema).min(1).max(2),
+  })
+  .strict();
+
+/** `data/world/meta.json`: the `meta` set (docs/specs/country-meta.md §6): a cue without an anchor. */
+export const MetaItemSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    category: z.enum(META_CATEGORIES as [MetaCategory, ...MetaCategory[]]),
+    name: nonEmpty,
+    look: nonEmpty,
+    alt: nonEmpty,
+    core: z.array(nonEmpty).min(1),
+    also: z.array(nonEmpty),
     confidence: z.enum(['H', 'M']),
     photos: z.array(CuePhotoSchema).min(1).max(2),
   })
@@ -394,6 +415,7 @@ function dataTextErrors(country: Country): string[] {
     ['rivers', 'river', country.rivers.rivers.map((r) => r.id)],
     ['cues', 'cue', (country.cues ?? []).map((c) => c.id)],
     ['scripts', 'script', (country.scripts ?? []).map((c) => c.id)],
+    ['meta', 'meta item', (country.meta ?? []).map((c) => c.id)],
   ] as const;
   for (const lang of LANGS) {
     const text = country.copy[lang].data ?? {};
@@ -441,6 +463,8 @@ export function validateCountry(country: Country): ValidationResult {
   check('cues', CueSchema, cues);
   const scripts = country.scripts ?? [];
   check('scripts', ScriptSchema, scripts);
+  const meta = country.meta ?? [];
+  check('meta', MetaItemSchema, meta);
   // Everything below indexes into the data, so stop here if its shape is wrong.
   if (errors.length) return { errors, warnings };
 
@@ -494,6 +518,10 @@ export function validateCountry(country: Country): ValidationResult {
   unique(
     'script id',
     scripts.map((c) => c.id),
+  );
+  unique(
+    'meta id',
+    meta.map((c) => c.id),
   );
 
   // Regions and successors are optional, but when present each partitions the departments.
@@ -573,6 +601,20 @@ export function validateCountry(country: Country): ValidationResult {
       if (!departmentCodes.has(code)) errors.push(`cue ${c.id} has unknown department ${code}`);
     for (const code of c.also) if (c.core.includes(code)) errors.push(`cue ${c.id} lists ${code} in both core and also`);
   }
+  // Meta items: known departments, core and also disjoint.
+  for (const c of meta) {
+    for (const code of [...c.core, ...c.also])
+      if (!departmentCodes.has(code)) errors.push(`meta item ${c.id} has unknown department ${code}`);
+    for (const code of c.also) if (c.core.includes(code)) errors.push(`meta item ${c.id} lists ${code} in both core and also`);
+  }
+  if (country.sets.includes('meta')) {
+    if (meta.filter((c) => c.confidence === 'H').length < 4)
+      warnings.push('set meta has fewer than 4 H items: Practice will have little to ask');
+    for (const d of country.departments) {
+      const listed = meta.filter((c) => c.confidence === 'H' && c.core.includes(d.code) && c.photos.length > 0).length;
+      if (listed < 2) warnings.push(`${d.code}: little listed yet`);
+    }
+  }
   // Scripts: known departments, core and also disjoint, every line in its item's script.
   for (const c of scripts) {
     for (const code of [...c.core, ...c.also])
@@ -617,6 +659,7 @@ export function validateCountry(country: Country): ValidationResult {
     nom: country.namePatterns.length,
     vis: cues.length,
     scr: scripts.length,
+    meta: meta.length,
     land: country.landscape?.zones.length ?? 0,
   };
   for (const set of country.sets) {
@@ -626,7 +669,16 @@ export function validateCountry(country: Country): ValidationResult {
     }
     if (!setData[set]) errors.push(`set ${set} is offered but has no data`);
   }
+  if (meta.length && !country.sets.includes('meta')) errors.push('meta data is given but sets does not include meta');
   errors.push(...dataTextErrors(country));
+  for (const lang of LANGS) {
+    for (const code of Object.keys(country.copy[lang].data?.departments ?? {}))
+      if (!departmentCodes.has(code)) errors.push(`copy.${lang}.data.departments translates unknown department ${code}`);
+    if (lang !== SOURCE_LANG && country.sets.includes('meta'))
+      for (const d of country.departments)
+        if (!country.copy[lang].data?.departments?.[d.code])
+          errors.push(`department ${d.code} has no ${lang} name in copy.${lang}.data.departments`);
+  }
   for (const code of Object.keys(country.phone.localPrefixes ?? {})) {
     if (!departmentCodes.has(code)) errors.push(`local prefixes given for unknown department ${code}`);
   }

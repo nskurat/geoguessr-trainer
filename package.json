@@ -20,7 +20,10 @@
     "build:world": "tsx scripts/build-world.ts",
     "smoke": "tsx scripts/smoke.ts",
     "build:relief": "tsx scripts/build-relief.ts",
-    "render:outline": "tsx scripts/render-outline.ts"
+    "render:outline": "tsx scripts/render-outline.ts",
+    "photo": "tsx scripts/photo.ts",
+    "photos:recheck": "tsx scripts/photos-recheck.ts",
+    "photos:contact": "tsx scripts/photos-contact.ts"
   },
   "dependencies": {
     "@svg-maps/france.departments": "^1.0.1",

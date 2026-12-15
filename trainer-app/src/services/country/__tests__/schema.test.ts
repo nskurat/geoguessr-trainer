@@ -3,7 +3,8 @@ import { france } from '../../../data/france';
 import { germany } from '../../../data/germany';
 import { peru } from '../../../data/peru';
 import { poland } from '../../../data/poland';
-import type { Country, LandExample, LandZone } from '../../../types/geo';
+import { world } from '../../../data/world/index';
+import type { Country, LandExample, LandZone, MetaItem } from '../../../types/geo';
 import { LANGS, SOURCE_LANG } from '../../../types/i18n';
 import { RiverSchema, validateCountry } from '../schema';
 
@@ -589,5 +590,58 @@ describe('validateCountry: scripts', () => {
     const c = await withScripts();
     delete c.copy.be.data!.scripts!.tamil;
     expect(validateCountry(c).errors).toContain('script tamil has no be text in copy.be.data.scripts');
+  });
+});
+
+describe('validateCountry meta', () => {
+  const photo = { file: 'A.jpg', author: 'Me', licence: 'CC0' };
+  const item = (id: string, over: Partial<MetaItem> = {}): MetaItem => ({
+    id,
+    category: 'bollards',
+    name: `Item ${id}`,
+    look: 'Look.',
+    alt: 'Alt.',
+    core: ['FRA'],
+    also: [],
+    confidence: 'H',
+    photos: [photo],
+    ...over,
+  });
+  const withMeta = (items: MetaItem[]): Country => {
+    const c = structuredClone(world);
+    c.meta = items;
+    for (const lang of LANGS) {
+      if (lang === SOURCE_LANG) continue;
+      c.copy[lang].data!.meta = Object.fromEntries(items.map((m) => [m.id, { name: m.name, look: m.look, alt: m.alt }]));
+    }
+    return c;
+  };
+
+  it('accepts a valid item and warns about thin coverage', () => {
+    const { errors, warnings } = validateCountry(withMeta([item('a')]));
+    expect(errors).toEqual([]);
+    expect(warnings).toContain('DEU: little listed yet');
+    expect(warnings).toContain('set meta has fewer than 4 H items: Practice will have little to ask');
+  });
+
+  it('flags a bad category and core overlapping also', () => {
+    const bad = withMeta([item('a', { category: 'cars' as MetaItem['category'] })]);
+    expect(validateCountry(bad).errors.some((e) => e.startsWith('meta[0].category'))).toBe(true);
+    const both = withMeta([item('a', { core: ['FRA'], also: ['FRA'] })]);
+    expect(validateCountry(both).errors).toContain('meta item a lists FRA in both core and also');
+  });
+
+  it('flags an unknown department and a missing translation', () => {
+    expect(validateCountry(withMeta([item('a', { core: ['XXX'] })])).errors).toContain('meta item a has unknown department XXX');
+    const c = withMeta([item('a')]);
+    delete c.copy.be.data!.meta!.a;
+    expect(validateCountry(c).errors).toContain('meta item a has no be text in copy.be.data.meta');
+  });
+
+  it('needs data exactly when the set is offered', () => {
+    expect(validateCountry(withMeta([])).errors).toContain('set meta is offered but has no data');
+    const c = withMeta([item('a')]);
+    c.sets = ['dep'];
+    expect(validateCountry(c).errors).toContain('meta data is given but sets does not include meta');
   });
 });
