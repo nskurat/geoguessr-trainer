@@ -32,6 +32,7 @@ import { validateCountry } from '../trainer-app/src/services/country/schema';
 import type { Country } from '../trainer-app/src/types/geo';
 import { LANGS } from '../trainer-app/src/types/i18n';
 import { validateFlags } from './validate-flags';
+import { ISO_A3 } from './lib/countryIso';
 
 const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala, thailand, vietnam, indonesia, ecuador, australia, india, brazil, world];
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../trainer-app/src/data');
@@ -47,8 +48,18 @@ for (const error of validateFlags(TRAINER_COUNTRIES as { id: string; flag: strin
   console.log(`  error:   ${error}`);
   failed = true;
 }
+for (const c of TRAINER_COUNTRIES)
+  if (!ISO_A3[c.id]) {
+    console.log(`  error:   ${c.id} is missing from ISO_A3 (scripts/lib/countryIso.ts)`);
+    failed = true;
+  }
 for (const country of COUNTRIES) {
   const { errors, warnings } = validateCountry(country);
+  if (country.id === world.id) {
+    const codes = new Set(country.departments.map((d) => d.code));
+    for (const [id, iso] of Object.entries(ISO_A3))
+      if (!codes.has(iso)) errors.push(`${id} (${iso}) is not among the world's departments (run npm run build:world)`);
+  }
   // The picker shows registry names before the country loads; they must match its copy.
   const entry = REGISTRY.find((c) => c.id === country.id);
   if (!entry) errors.push('not listed in data/countries.ts');

@@ -27,7 +27,8 @@ export const RegionSchema = z.object({
 export const DepartmentSchema = z.object({
   code: nonEmpty,
   name: nonEmpty,
-  prefecture: nonEmpty,
+  /** Empty on the world page, whose "departments" are countries without a seat. */
+  prefecture: z.string(),
   lat,
   lon,
   plate: nonEmpty.optional(),
@@ -168,7 +169,7 @@ export const RiverDataSchema = z.object({
  * Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §2). A ported CC licence keeps
  * Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports.
  */
-const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
+export const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
 
 export const CuePhotoSchema = z
   .object({

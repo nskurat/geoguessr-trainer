@@ -102,7 +102,7 @@ const ENGLISH: Record<string, string> = {
   australia: 'Australia',
   india: 'India',
 };
-const countries: Record<string, { d: string; x: number; y: number }> = {};
+const countries: Record<string, { d: string; x: number; y: number; lat: number; lon: number }> = {};
 for (const [id, iso] of Object.entries(ISO_A3)) {
   const own = world.features.filter((f) => isoOf(f.properties) === iso);
   if (!own.length) throw new Error(`${id}: ${iso} not in Natural Earth admin-0`);
@@ -112,7 +112,7 @@ for (const [id, iso] of Object.entries(ISO_A3)) {
     .filter((p) => !keep || p[0].some(([lon, lat]) => lon >= keep.lon[0] && lon <= keep.lon[1] && lat >= keep.lat[0] && lat <= keep.lat[1]));
   const props = own[0].properties ?? {};
   const [x, y] = project([Number(props.LABEL_X), Number(props.LABEL_Y)]);
-  countries[id] = { d: pathOf(polys, 0), x: r1(x), y: r1(y) };
+  countries[id] = { d: pathOf(polys, 0), x: r1(x), y: r1(y), lat: r1(Number(props.LABEL_Y)), lon: r1(Number(props.LABEL_X)) };
 }
 const others = world.features.filter((f) => !ours.has(isoOf(f.properties)) && isoOf(f.properties) !== 'ATA');
 
@@ -124,7 +124,7 @@ const out = {
     others.flatMap((f) => polygonsOf(f.geometry)),
     MIN_AREA,
   ),
-  countries,
+  countries: Object.fromEntries(Object.entries(countries).map(([id, c]) => [id, { d: c.d, x: c.x, y: c.y }])),
 };
 const json = JSON.stringify(out, null, 1) + '\n';
 writeFileSync(join(ROOT, 'trainer-app', 'src', 'data', 'world.json'), json);
@@ -135,6 +135,7 @@ const outline = {
   viewBox: out.viewBox,
   background: out.land,
   locations: Object.entries(countries).map(([id, c]) => ({ id: ISO_A3[id], name: ENGLISH[id], path: c.d })),
+  units: Object.entries(countries).map(([id, c]) => ({ code: ISO_A3[id], name: ENGLISH[id], lat: c.lat, lon: c.lon })),
   pins: Object.fromEntries(Object.entries(countries).map(([id, c]) => [ISO_A3[id], [c.x, c.y]])),
 };
 writeFileSync(join(ROOT, 'trainer-app', 'src', 'data', 'world', 'outline.json'), JSON.stringify(outline, null, 1) + '\n');

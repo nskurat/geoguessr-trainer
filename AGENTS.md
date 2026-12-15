@@ -34,6 +34,9 @@ From the repo root (no nested `package.json`).
 | `npm run build:locator [-- <id>]` / `build:relief -- <id>` | Picker locator map / Learn relief layer (Natural Earth) |
 | `npm run build:world` | Home page world map, `data/world.json` (Natural Earth; codes in `scripts/lib/countryIso.ts`) |
 | `npm run render:outline -- <id>` | PNG of outline, rivers and city dots (`.cache/render/<id>.png`) |
+| `npm run photo -- "<File>" […]` | Commons lookup: paste-ready `CuePhoto` JSON (or a licence/missing problem) + 500 px preview in `.cache/photos/` |
+| `npm run photos:recheck [-- <country>…]` | Every linked photo against Commons: missing, licence or author changed (prints differences) |
+| `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff |
 | `npm run test:coverage` | Coverage report |
 
