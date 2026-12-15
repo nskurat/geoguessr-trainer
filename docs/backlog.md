@@ -142,6 +142,15 @@ out of scope you notice as a short entry: what, where, why.
   soil's only photo is in Maharashtra, though Madhya Pradesh is now core. `scr`: Urdu in Ladakh is official on paper
   (Ladakh Official Languages Regulation, 2025) but may not be in force yet; the Andaman and Nicobar Islands get only
   Hindi as "also" (no evidence for Bengali or Tamil signs). The Belarusian «цукровы трыснёг» wants a native check.
+- Brazil (see `data/brazil/RESEARCH.md` §10; owner gate 2026-12-15): four follow-up PRs after "Add Brazil".
+  **Visual cues** (`vis`, PR 2): landscape, vegetation, crops, houses; each cue needs a second source beyond Plonk It
+  (§7). **Roadside cues** (PR 3, after 2): poles, insulators, pole IDs and lamps, described by power-utility area with a
+  date, as far as free Commons photos allow. **Exact area-code quiz** (PR 4, engine, spec first with `ux-expert`):
+  "47" → Santa Catarina and back, Brazil's and Vietnam's data (the Vietnam item above). **Endings** (PR 5, optional):
+  -ândia/-ópolis (Goiás, Tocantins), d'Oeste (Rondônia). Open: the CEP first-digit table against Correios, then a
+  tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps
+  it in Pernambuco; on a 390 px phone the zoom stack covers Espírito Santo and the Rio coast (as for other countries,
+  below); Nova/Novo for the prefix pattern kind.
 - Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
   whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
   zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum
@@ -184,8 +193,8 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   (`@fontsource/*`, OFL notices) to drop the Google Fonts requests; whether the allowed-licence list
   covers dev-only tools (MPL-2.0, Blue Oak).
 
-- Smoke flake (2026-12-12): `smoke -- indonesia --compare` reports "Learn snapshot differs" for the
-  `vis` set in one or two random languages, also when `main` is compared with its own snapshot taken
+- Smoke flake (2026-12-12; seen again 2026-12-15 for Australia too): `smoke -- indonesia --compare` reports
+  "Learn snapshot differs" for the `vis` set in one or two random languages, also when `main` is compared with its own snapshot taken
   minutes earlier. The visual-cues Learn view is likely captured before its thumbnails or layout settle.
 - Smoke flake (2026-12-10): in a full run, "peru/be/phone: the guide link should sit under the title"
   fails now and then and passes when Peru runs alone; the check likely measures the title before its
