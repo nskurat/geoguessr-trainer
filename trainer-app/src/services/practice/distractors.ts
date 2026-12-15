@@ -68,3 +68,20 @@ export function pickCueChoices(
   const other = shuffle(fits.filter((c) => c.category !== category).map((c) => c.id), rng);
   return shuffle([answer, ...[...same, ...other].slice(0, 3)], rng);
 }
+
+/**
+ * Four photo options for Country meta: the answer plus up to three items of the answer's
+ * category only (a bollard against a bollard) that list `focus` neither in `core` nor in `also`.
+ */
+export function pickMetaChoices(
+  answer: string,
+  focus: string,
+  cues: { id: string; category: string; core: string[]; also: string[] }[],
+  rng: Rng,
+): string[] {
+  const category = cues.find((c) => c.id === answer)?.category;
+  const fits = cues.filter(
+    (c) => c.id !== answer && c.category === category && !c.core.includes(focus) && !c.also.includes(focus),
+  );
+  return shuffle([answer, ...shuffle(fits.map((c) => c.id), rng).slice(0, 3)], rng);
+}

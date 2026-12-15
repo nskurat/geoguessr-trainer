@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { LanguagePicker } from '../components/Prefs';
 import { WorldMap } from '../components/home/WorldMap';
-import { COUNTRIES, type CountryEntry } from '../data/countries';
+import { TRAINER_COUNTRIES, WORLD, type CountryEntry } from '../data/countries';
 import { t, th } from '../i18n';
 import { byName, countryHref } from '../services/country/choose';
 import { useLanguage } from '../state/LanguageContext';
@@ -22,7 +22,7 @@ interface Props {
  * the same countries as a list below (flags, names A–Z, the last one marked) for small screens,
  * keyboards and screen readers. Pointing at a country in either one lights it in both.
  */
-export function Home({ last, countries = COUNTRIES, load = loadWorld }: Props) {
+export function Home({ last, countries = TRAINER_COUNTRIES, load = loadWorld }: Props) {
   const { lang } = useLanguage();
   const [world, setWorld] = useState<WorldMapData | null>(null);
   const [failed, setFailed] = useState(false);
@@ -70,6 +70,13 @@ export function Home({ last, countries = COUNTRIES, load = loadWorld }: Props) {
           <div className="msg">{failed ? t('home.mapFailed') : t('app.loadingMap')}</div>
         )}
       </div>
+      {WORLD && (
+        <a className="home-meta" id="homeMeta" href={href(WORLD.id)}>
+          <b>{WORLD.name[lang]}</b>
+          <span>{t('home.metaLine')}</span>
+          {WORLD.id === last && <span className="home-last">{t('home.continue')}</span>}
+        </a>
+      )}
       <h2 className="home-h2">{t('home.countries')}</h2>
       <ul className="home-list" id="homeList">
         {sorted.map((c) => (

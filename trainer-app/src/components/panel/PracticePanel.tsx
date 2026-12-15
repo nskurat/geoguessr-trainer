@@ -6,6 +6,7 @@ import {
   isDistanceQuestion,
   isGroupSet,
   isCueSet,
+  isMetaSet,
   isLandSet,
   isZoneSet,
   missed,
@@ -19,6 +20,7 @@ import { needsNextButton, rightChoice } from '../../services/trainer/practice';
 import type { Feedback } from '../../services/trainer/round';
 import { Joiner, TipsCard } from './common';
 import { CuePhoto, CuePhotos } from './Cues';
+import { MetaCompare } from './Meta';
 import { sampleAt, SignBox, SignTile } from './Signs';
 import type { MessageKey } from '../../i18n/en';
 import { ProgressFor } from './ProgressFor';
@@ -36,6 +38,7 @@ export function PracticePrompt(p: PanelProps) {
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
   if (set === 'vis') heading = kind === 'find' ? t('q.visFind') : t('q.visName');
+  if (isMetaSet(set)) heading = kind === 'find' ? t('q.metaFind') : t('q.metaName');
   if (set === 'scr') heading = kind === 'find' ? t('q.scrFind') : t('q.scrName');
   if (set === 'land') heading = kind === 'find' ? t('q.landFind') : t('q.landName');
   if (oldOnNew(settings)) heading = t('q.find');
@@ -51,7 +54,7 @@ export function PracticePrompt(p: PanelProps) {
       // The name would give the answer away: the category until it is answered (scripts: nothing,
       // as the family heading names the region).
       target = r.waiting ? cue.name : cue.samples ? '' : t(`cat.${cue.category}` as MessageKey);
-      sub = t(cue.samples ? 'sub.scrFind' : 'sub.visFind', { term: depTerm(ix) });
+      sub = isMetaSet(set) ? t('sub.metaFind') : t(cue.samples ? 'sub.scrFind' : 'sub.visFind', { term: depTerm(ix) });
       picture = cue.samples ? (
         <div className="prompt-sign">
           <SignBox key={r.seq} samples={cue.samples} start={r.sample} reveal={r.waiting} stepper={false} />
@@ -63,8 +66,21 @@ export function PracticePrompt(p: PanelProps) {
       ) : (
         <p className="look">{cue.look}</p>
       );
+      // A wrong tap: the tapped country's own item of the category beside the question's photo.
+      if (isMetaSet(set) && r.tapped && !r.waiting)
+        picture = (
+          <div className="meta-pair">
+            {picture}
+            <MetaCompare ix={ix} tapped={r.tapped} category={cue.category} />
+          </div>
+        );
     } else {
-      target = r.waiting && r.focus ? ix.departmentByCode[r.focus].name : t('target.blueTerm', { term: depTerm(ix) });
+      target =
+        r.waiting && r.focus
+          ? ix.departmentByCode[r.focus].name
+          : isMetaSet(set)
+            ? t('target.metaCountry')
+            : t('target.blueTerm', { term: depTerm(ix) });
       sub = set === 'scr'
         ? p.touchOnly ? t('sub.scrNameTouch') : t('sub.scrName')
         : p.touchOnly ? t('sub.visNameTouch') : t('sub.visName');

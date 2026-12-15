@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { t } from '../i18n';
+import type { MessageKey } from '../i18n/en';
 import type { CountryIndex } from '../services/country/countryIndex';
 import { haversineKm } from '../services/geo/projection';
 import { recordOutcome } from '../services/practice/round';
@@ -13,6 +14,7 @@ import { pickRound, type ProgressRecords } from '../services/practice/spacedRepe
 import type { Geometry, MapPoint } from '../services/trainer/geometry';
 import {
   codesShown,
+  compareItem,
   cuesIn,
   isDistanceQuestion,
   isCueSet,
@@ -89,6 +91,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     r.locked = false;
     r.waiting = false;
     r.wrong = [];
+    r.tapped = null;
     r.feedback = null;
     r.seq++;
     r.askBy =
@@ -223,7 +226,9 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       if (isCueSet(set) && ix.cueById[current].also.includes(unit)) {
         const r = cloneRound(r0);
         r.feedback = {
-          text: t(set === 'scr' ? 'fb.scrAlso' : 'fb.visAlso', { name: ix.departmentByCode[unit].name }),
+          text: t(set === 'scr' ? 'fb.scrAlso' : set === 'meta' ? 'fb.metaAlso' : 'fb.visAlso', {
+            name: ix.departmentByCode[unit].name,
+          }),
           tone: 'hint',
         };
         setRound(r);
@@ -232,6 +237,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       const r = cloneRound(r0);
       r.tries++;
       flashUnit(unit, r);
+      if (set === 'meta') r.tapped = unit;
       if (r.tries >= 3) {
         r.feedback = { text: t('fb.notThere'), tone: 'no' };
         r.pending = { action: 'reveal', ms: 660 };
@@ -239,6 +245,17 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
         return;
       }
       const d = ix.departmentByCode[unit];
+      if (set === 'meta') {
+        const category = ix.cueById[current].category;
+        r.feedback = {
+          text: compareItem(ix, unit, category)
+            ? t('fb.metaWrong', { name: d.name })
+            : t('fb.metaWrongNone', { name: d.name, category: t(`cat.${category}` as MessageKey) }),
+          tone: 'no',
+        };
+        setRound(r);
+        return;
+      }
       const ps = patternsIn(ix, unit);
       const cs = isCueSet(set) ? cuesIn(ix, unit).filter((c) => c.role === 'core') : [];
       r.feedback = {

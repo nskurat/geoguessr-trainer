@@ -6,13 +6,14 @@ import { LearnDetail } from '../components/panel/InfoCard';
 import { LearnPrompt } from '../components/panel/LearnPanel';
 import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
+import { isWorld } from '../data/countries';
 import { t } from '../i18n';
-import { scriptView, successorView, type CountryIndex } from '../services/country/countryIndex';
+import { metaView, scriptView, successorView, type CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box, type Geometry } from '../services/trainer/geometry';
 import { resolveTouch } from '../services/trainer/hitArea';
-import { cuesIn, isCueSet, isLandSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cuesIn, isCueSet, isLandSet, isMetaSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { landTap, zoneItem, zonesAt } from '../services/trainer/landscape';
 import { photoUrl } from '../services/trainer/photos';
 import { placeTip } from '../services/trainer/tipPlacement';
@@ -85,9 +86,11 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   const successorSet = settings.set === 'suc';
   // The scripts set likewise runs on the visual cues' code paths, with the scripts as cues (docs/specs/scripts.md §10).
   const scriptSet = settings.set === 'scr';
+  // Country meta (the world page) likewise, with its items as cues (docs/specs/country-meta.md §6).
+  const metaSet = isMetaSet(settings.set);
   const ix = useMemo(
-    () => (successorSet ? successorView(base) : scriptSet ? scriptView(base) : base),
-    [base, successorSet, scriptSet],
+    () => (successorSet ? successorView(base) : scriptSet ? scriptView(base) : metaSet ? metaView(base) : base),
+    [base, successorSet, scriptSet, metaSet],
   );
   const { progress, record, retried, resetSet, stats } = useProgress(storage);
 
@@ -121,8 +124,10 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   );
 
   useEffect(() => {
-    document.title = t('app.title', { country: ix.copy.countryName });
-  }, [ix]);
+    document.title = isWorld(country.id)
+      ? t('app.worldTitle', { country: ix.copy.countryName })
+      : t('app.title', { country: ix.copy.countryName });
+  }, [ix, country.id]);
 
   useEffect(() => {
     if (!tip?.hideAfter) return;
@@ -200,7 +205,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       return { unit: nearestWithin(dots, { x: p.clientX, y: p.clientY }, 22) };
     }
     const el = document.elementFromPoint(p.clientX, p.clientY);
-    let department = el?.closest<SVGPathElement>('.dep')?.dataset.code;
+    let department = el?.closest<SVGElement>('.dep, .pin')?.dataset.code;
     const m = p.pointerType === 'touch' && settings.set !== 'riv' ? svg.getScreenCTM() : null;
     if (m) {
       const screenBoxes = Object.entries(geometry.boxes).map(([code, b]) => ({
@@ -263,7 +268,16 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
           selected: cue.id === selected,
         }),
       );
-      const cues = [...all.filter((c) => c.selected), ...all.filter((c) => !c.selected)].slice(0, 3);
+      // Country meta: the items of the current category first (the selected item's, or the Category filter's).
+      const category = isMetaSet(settings.set)
+        ? (ix.cueById[selected ?? '']?.category ?? (settings.cat === 'all' ? null : settings.cat))
+        : null;
+      const inCategory = (c: TipCue) => !category || ix.cueById[c.id]?.category === category;
+      const cues = [
+        ...all.filter((c) => c.selected),
+        ...all.filter((c) => !c.selected && inCategory(c)),
+        ...all.filter((c) => !c.selected && !inCategory(c)),
+      ].slice(0, 3);
       // The first cue with a large photo, the rest as rows (sizes as in index.css, .tip.rich).
       const height = cues.length
         ? 40 + (cues[0].photo ? 196 : 0) + 40 + 52 * (cues.length - 1) + (all.length > 3 ? 22 : 0)
@@ -273,6 +287,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
         text: ix.departmentByCode[u].name,
         cues,
         more: all.length - cues.length,
+        otherCategories: isMetaSet(settings.set) || undefined,
         placed: true,
         left: at.left,
         top: at.top,
@@ -326,6 +341,18 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     practice.click(u, toSvg(p), 'neutral' in target && target.neutral);
   };
 
+  /** A pin activated with the keyboard (Country meta): as a tap on that country. */
+  const onPick = (code: string) => {
+    if (!geometry?.boxes[code]) return;
+    if (settings.mode === 'learn') {
+      setPicked(code);
+      setRevealAsked((n) => n + 1);
+      return;
+    }
+    const b = geometry.boxes[code];
+    practice.click(code, { x: b.cx, y: b.cy });
+  };
+
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'SELECT') return;
@@ -366,8 +393,9 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
         mapView.show(fitDepartments(geometry.boxes, [u], full));
       // A visual cue: frame where it is seen, so a local cue's ring is in view.
       const cue = ix.cueById[u];
-      if (cue && geometry) mapView.show(fitDepartments(geometry.boxes, [...cue.core, ...cue.also], full));
+      if (cue && geometry && !isMetaSet(settings.set)) mapView.show(fitDepartments(geometry.boxes, [...cue.core, ...cue.also], full));
     },
+    onCategory: (c) => changed({ cat: c }, false),
     onPractise: () => changed({ mode: 'practice' }, false),
     onResetProgress: () => {
       const records = resetSet(settings.set);
@@ -414,6 +442,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
             setHovered(null);
           }}
           onTap={onTap}
+          onPick={onPick}
           onZoom={(factor, p) => mapView.zoomAt(factor, toSvg(p))}
           onPan={(dx, dy) => {
             mapView.pan(dx, dy);
@@ -436,7 +465,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       </div>
       <p className="hint credits" id="credits" dangerouslySetInnerHTML={{ __html: ix.copy.credits }} />
       {country.relief && <p className="hint credits">{t('credits.relief')}</p>}
-      {(country.sets.includes('vis') || country.sets.includes('land')) && <p className="hint credits">{t('credits.photos')}</p>}
+      {(country.sets.includes('vis') || country.sets.includes('land') || country.sets.includes('meta')) && <p className="hint credits">{t('credits.photos')}</p>}
     </>
   );
 }

@@ -1497,3 +1497,181 @@ button.cue-photo {
     font-size: 24px;
   }
 }
+
+/* Country meta: panel (docs/specs/country-meta.md §4–5): the Learn grid, the item card, the wrong-tap comparison. */
+.meta-cats {
+  margin-top: 12px;
+}
+.meta-cats .seg {
+  flex-wrap: wrap;
+}
+.meta-cats select {
+  display: none;
+  width: 100%;
+}
+@media (max-width: 390px) {
+  .meta-cats.wide .seg {
+    display: none;
+  }
+  .meta-cats.wide select {
+    display: block;
+  }
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.meta-tile,
+.meta-other {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.meta-tile[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+@media (hover: hover) {
+  .meta-tile:hover,
+  .meta-other:hover {
+    border-color: var(--hl);
+  }
+}
+.meta-tile .cue-photo {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+}
+.meta-cap {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--mute);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.meta-others {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+.meta-other .cue-photo.thumb {
+  width: 100%;
+}
+.meta-frame {
+  position: relative;
+}
+.sign-design {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  pointer-events: none;
+}
+.meta-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.meta-pair .prompt-photo,
+.meta-pair .meta-compare {
+  float: none;
+  flex: 1 1 140px;
+  width: auto;
+  min-width: 140px;
+  margin: 0;
+}
+.meta-compare .cue-photo {
+  margin-top: 6px;
+}
+.meta-compare .meta-cap {
+  margin-top: 4px;
+  color: var(--ink);
+}
+.meta-pair + .fb {
+  margin-top: 8px;
+}
+
+/* Country meta: map and home (docs/specs/country-meta.md §4, §6.1) */
+.bg-land {
+  fill: var(--mute);
+  opacity: 0.18;
+  stroke: none;
+  pointer-events: none;
+}
+.pin {
+  cursor: pointer;
+  outline: none;
+}
+.pin-hit {
+  fill: transparent;
+}
+.pin-dot {
+  fill: var(--blue);
+  stroke: var(--card);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: fill 0.15s;
+}
+.pin.on .pin-dot {
+  fill: var(--hl);
+  stroke: var(--ink);
+}
+.pin:focus-visible .pin-hit {
+  stroke: var(--ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.home-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.home-meta b {
+  font-weight: 800;
+}
+.home-meta span {
+  flex: 1 1 240px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.home-meta .home-last {
+  flex: 0 0 auto;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+.home-meta:hover,
+.home-meta:focus-visible {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+  outline: none;
+}

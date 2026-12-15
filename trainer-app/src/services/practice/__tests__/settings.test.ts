@@ -5,6 +5,20 @@ const valid = { regionKeys: ['BRE', 'IDF'], riverIds: ['r0', 'r1'] };
 // Without a relief layer `landRelief` is off whatever the default says.
 const DEFAULTS = { ...DEFAULT_SETTINGS, landRelief: false };
 
+describe('meta settings', () => {
+  it('normalizes cat', () => {
+    expect(normalizeSettings({ cat: 'poles' }, valid).cat).toBe('poles');
+    expect(normalizeSettings({ cat: 'nope' }, valid).cat).toBe('all');
+  });
+
+  it('lets meta ask find and name only', () => {
+    const s = { ...DEFAULTS, set: 'meta' as const };
+    expect(fitKindToSet({ ...s, kind: 'name' }).kind).toBe('name');
+    expect(fitKindToSet({ ...s, kind: 'dot' }).kind).toBe('find');
+    expect(fitKindToSet({ ...s, kind: 'town' }).kind).toBe('find');
+  });
+});
+
 describe('normalizeSettings', () => {
   it('returns the defaults for garbage, null and non-objects', () => {
     for (const raw of [null, undefined, 'x', 42, true, [], {}]) {
@@ -27,6 +41,7 @@ describe('normalizeSettings', () => {
       river: 'r1',
       size: 'all',
       phoneFilter: 'all',
+      cat: 'poles',
       relief: false,
       landRelief: false,
     };

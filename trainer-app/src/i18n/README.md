@@ -148,6 +148,10 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | caatinga; carnaúba palm | каатынга (ru каатинга); пальма карнаўба (ru пальма карнауба) | not in skarnik.by: transliterated after the Russian forms (ці → ты, у → ў after a vowel) |
 | power company; crossbar (pole) | энергакампанія (ru энергокомпания); перакладзіна (ru траверса) | own wording, not looked up |
 | Brazilian state and town names (São Paulo, Fernando de Noronha), road numbers (BR-101) | kept in Portuguese with accents, undeclined, like place names | as for other countries |
+| Country meta (world page set) | «Мета краін» (ru «Мета стран») | owner decision (spec country-meta §9.2, 2026-12-13): GeoGuessr players say "meta" in every language |
+| utility pole; guardrail; road lines (category); barriers (category) | слуп; агароджа (ru отбойник for a guardrail, «Ограждения» for the category); «Разметка» (ru «Разметка»); «Агароджы» | own wording, not looked up; «Слупкі» / «Слупы» keep the bollard and the pole apart as in Australia's copy |
+| sign design (an official diagram, not a photo) | «Малюнак знака» (ru «Рисунок знака») | own wording, not looked up |
+| standard in (a design used across a country) | «Стандарт у» (ru «Стандарт в»), followed by country chips | own wording; chips avoid declining country names |
 
 ## The language switch (UX)
 

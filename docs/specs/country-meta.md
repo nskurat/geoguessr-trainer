@@ -134,6 +134,25 @@ Items are the H items (`meta|<id>`). Practice needs at least 4.
   outline. It also warns for a trainer country with fewer than 2 H items.
 - Storage: `geotrainer_world_*`, progress keys `meta|<id>`. No new colour token.
 
+### 6.1 Build details (decided while planning, 2026-12-15)
+
+1. **One `cat` setting** serves Learn's category control and Practice's Category select. Learn's
+   control lists only categories with items (no "All"); with `cat` = all, Learn shows the selected
+   item's category, else the first. *Rejected:* two settings, which would drift apart.
+2. **Picking a tile doesn't zoom the map:** the world stays framed, so the comparison across
+   continents stays in view (the pins keep small countries findable).
+3. **Country names are translated** on the world page: `DataText.departments[code]` holds them,
+   as for any exonym (AGENTS.md: place names never, country names yes).
+4. **Title:** "<Country meta> on the world map" (`app.worldH1`), no plate, no guide link.
+5. **Sign diagrams** carry `diagram: true` on the photo and show the "Sign design" caption.
+6. **Wrong `find` tap:** "Not there: that's X. Compare:" with X's first core item of the
+   category beside the prompt photo; none listed: "Nothing is listed for it in <category>".
+7. **Hover tip:** the country's items in the current category first (up to 3), then
+   "+N in other categories".
+8. **Map:** the outline carries the other land as `background` (muted, not hit) and a pin per
+   country (`pins`); the pins are the keyboard stops, in name order, and Enter acts as a tap.
+9. The world page counts as "last opened": the home card shows "Continue" on it.
+
 ## 7. Rules a later change must keep
 
 - The reshoot test and the NMPZ test (§2). No recording meta, whatever a guide says is

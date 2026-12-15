@@ -11,7 +11,9 @@ export interface CountryGuide {
 export interface CountryEntry {
   id: string;
   name: Record<Lang, string>;
-  flag: string;
+  flag?: string;
+  /** The world page (Country meta), listed apart from the trainer's countries. */
+  kind?: 'world';
   /** Linked beside the title, opened in a new tab. */
   guide?: CountryGuide;
   load: () => Promise<Country>;
@@ -25,6 +27,12 @@ const plonkit = (page: string): CountryGuide => ({ name: 'Plonkit', url: `https:
  * (`npm run validate:data` checks they match).
  */
 export const COUNTRIES: CountryEntry[] = [
+  {
+    id: 'world',
+    kind: 'world',
+    name: { en: 'Country meta', be: 'Мета краін', ru: 'Мета стран' },
+    load: () => import('./world/index').then((m) => m.world),
+  },
   {
     id: 'france',
     name: { en: 'France', be: 'Францыя', ru: 'Франция' },
@@ -110,3 +118,9 @@ export const COUNTRIES: CountryEntry[] = [
     load: () => import('./brazil').then((m) => m.brazil),
   },
 ];
+
+export const TRAINER_COUNTRIES = COUNTRIES.filter((c) => c.kind !== 'world');
+export const WORLD = COUNTRIES.find((c) => c.kind === 'world');
+
+/** Whether a registry id is the world page (Country meta), not a trainer country. */
+export const isWorld = (id: string) => WORLD?.id === id;

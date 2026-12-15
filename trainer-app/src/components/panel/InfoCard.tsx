@@ -1,9 +1,10 @@
 import { t, termFor } from '../../i18n';
-import { codesShown, isCueSet, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
+import { codesShown, isCueSet, isMetaSet, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
 import { zoneIdOf } from '../../services/trainer/landscape';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
 import { CueCard, CueList, CuePhotos, CuesHere } from './Cues';
+import { MetaCard, MetaHere, MetaLearn } from './Meta';
 import type { PanelProps } from './types';
 
 /** "Region <b>Bretagne</b>" in a card; nothing when the country has no regions. */
@@ -59,6 +60,10 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         )}
       </>,
     );
+  }
+  if (isMetaSet(settings.set)) {
+    if (d) return <MetaHere ix={ix} code={d.code} onSelect={onSelect} />;
+    if (ix.cueById[u]) return <MetaCard ix={ix} cue={ix.cueById[u]} onSelect={onSelect} />;
   }
   if (isCueSet(settings.set)) {
     if (d) return <CuesHere ix={ix} code={d.code} onSelect={onSelect} />;
@@ -215,6 +220,8 @@ export function LearnList(p: PanelProps) {
         ))}
       </div>
     );
+  if (isMetaSet(settings.set))
+    return <MetaLearn ix={ix} settings={settings} selected={selected} onSelect={p.onSelect} onCategory={p.onCategory} />;
   if (isCueSet(settings.set)) return <CueList ix={ix} selected={selected} onSelect={p.onSelect} />;
   if (settings.set === 'land') {
     const picked = selected ? zoneIdOf(selected) : undefined;

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { france } from '../../../data/france';
 import type { Country } from '../../../types/geo';
-import { indexCountry } from '../countryIndex';
+import { world } from '../../../data/world/index';
+import { indexCountry, metaView } from '../countryIndex';
 import { landIx } from '../../trainer/__tests__/fixtures';
 
 function fixture(): Country {
@@ -249,5 +250,23 @@ describe('indexCountry landscape', () => {
     expect(plain.landZones).toEqual([]);
     expect(plain.landExamples).toEqual([]);
     expect(plain.landZoneById).toEqual({});
+  });
+});
+
+describe('metaView', () => {
+  it('serves the meta items as cues and translates the departments', () => {
+    const c: Country = structuredClone(world);
+    c.meta = [
+      { id: 'a', category: 'poles', name: 'A', look: 'l', alt: 'x', core: ['FRA'], also: [], confidence: 'H', photos: [] },
+    ];
+    c.copy.be.data!.meta = { a: { name: 'А', look: 'л', alt: 'х' } };
+    const ix = indexCountry(c, 'be');
+    const view = metaView(ix);
+    expect(view.cues.map((m) => m.id)).toEqual(['a']);
+    expect(view.cueById.a.name).toBe('А');
+    expect(view.cues[0].category).toBe('poles');
+    expect(metaView(ix)).toBe(view);
+    expect(ix.departmentByCode.FRA.name).toBe('Францыя');
+    expect(indexCountry(c, 'en').departmentByCode.FRA.name).toBe('France');
   });
 });

@@ -1,4 +1,5 @@
 import { memo, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { isWorld } from '../../data/countries';
 import { t } from '../../i18n';
 import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
@@ -44,6 +45,8 @@ export interface Tip {
   cues?: TipCue[];
   /** Cues not listed in a rich tip. */
   more?: number;
+  /** `more` counts items in other categories (Country meta). */
+  otherCategories?: boolean;
   /** `left`/`top` are the tip's top-left corner (`placeTip`), not the pointer. */
   placed?: boolean;
 }
@@ -75,6 +78,8 @@ interface Props {
   onTap: (p: ScreenPoint) => void;
   onZoom: (factor: number, p: ScreenPoint) => void;
   onPan: (dx: number, dy: number) => void;
+  /** Country meta: a pin was activated with the keyboard. */
+  onPick?: (code: string) => void;
   onReset: () => void;
   /** The relief layer and its button; absent when the country has none or outside Learn. */
   relief?: { on: boolean; onToggle: () => void };
@@ -103,7 +108,7 @@ export function MapView(props: Props) {
   const { set } = settings;
   /** Answers and hover are whole groups (regions, or successors except "Old on new map"). */
   const wholeGroups = groupAnswers(settings);
-  useLanguage();
+  const { lang } = useLanguage();
   const landRef = useRef<SVGGElement>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -178,6 +183,25 @@ export function MapView(props: Props) {
   };
 
   const layers = layersShown(state);
+  // Country meta: a focusable pin per country, in name order, lit when the country is filled.
+  const pinCoords = ix.country.outline.pins;
+  const pins = useMemo(() => {
+    if (!pinCoords || !geometry) return [];
+    const collator = new Intl.Collator(lang);
+    return Object.keys(pinCoords)
+      .filter((code) => geometry.placed.has(code) && ix.departmentByCode[code])
+      .map((code) => {
+        const s = departmentStyle(state, code);
+        return {
+          code,
+          name: ix.departmentByCode[code].name,
+          x: pinCoords[code][0],
+          y: pinCoords[code][1],
+          on: !s.out && s.fill !== 'var(--land)',
+        };
+      })
+      .sort((a, b) => collator.compare(a.name, b.name));
+  }, [pinCoords, geometry, ix, state, lang]);
   /** The anchor of the cue shown: in Learn the selected cue, in Practice the answered one. */
   const anchor = anchorShown(state);
   const flashPaths = useMemo(() => {
@@ -356,7 +380,7 @@ export function MapView(props: Props) {
         ref={svgRef}
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
         preserveAspectRatio="xMidYMid meet"
-        aria-label={t('map.label', { country: ix.copy.countryName })}
+        aria-label={isWorld(ix.country.id) ? t('map.worldLabel') : t('map.label', { country: ix.copy.countryName })}
         className={dragging ? 'drag' : undefined}
         data-relief={props.relief?.on ? '' : undefined}
         data-set={set}
@@ -409,6 +433,7 @@ export function MapView(props: Props) {
             </pattern>
           ))}
         </defs>
+        {ix.country.outline.background && <path id="bg" className="bg-land" d={ix.country.outline.background} />}
         <g id="land" ref={landRef}>
           {groups.map((g, i) => (
             <g
@@ -617,6 +642,29 @@ export function MapView(props: Props) {
             />
           )}
         </g>
+        {pins.length > 0 && (
+          <g id="pins">
+            {pins.map((p) => (
+              <g
+                key={p.code}
+                className={p.on ? 'pin on' : 'pin'}
+                data-code={p.code}
+                transform={`translate(${p.x} ${p.y})`}
+                tabIndex={0}
+                role="button"
+                aria-label={p.name}
+                onKeyDown={(e) => {
+                  if (e.key !== 'Enter' && e.key !== ' ') return;
+                  e.preventDefault();
+                  props.onPick?.(p.code);
+                }}
+              >
+                <circle className="pin-hit" r={11 / z} />
+                <circle className="pin-dot" r={3.6 / z} />
+              </g>
+            ))}
+          </g>
+        )}
         <g id="fx">
           {geometry && round?.guess && round.current && <DistanceMark state={state} geometry={geometry} />}
         </g>
@@ -873,7 +921,7 @@ function RichTip({ tip }: { tip: Tip }) {
           </span>
         ))
       )}
-      {!!tip.more && <span className="tip-more">{t('info.cueMore', { count: tip.more })}</span>}
+      {!!tip.more && <span className="tip-more">{t(tip.otherCategories ? 'info.metaMore' : 'info.cueMore', { count: tip.more })}</span>}
     </>
   );
 }

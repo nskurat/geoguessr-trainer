@@ -1,12 +1,14 @@
 import { t } from '../i18n';
+import type { MessageKey } from '../i18n/en';
 import type { CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
-import { areaFilterShown, codesShown, kindLabel } from '../services/trainer/items';
+import { metaView } from '../services/country/countryIndex';
+import { areaFilterShown, codesShown, kindLabel, metaCategories } from '../services/trainer/items';
 import type { Mode, QuestionKind } from '../types/trainer';
 import { Segmented } from './Segmented';
 
 /** Settings the selects change; `labels` only redraws, the others restart (and maybe re-zoom). */
-export type FilterKey = 'scope' | 'river' | 'size' | 'phoneFilter' | 'ask' | 'labels';
+export type FilterKey = 'scope' | 'river' | 'size' | 'phoneFilter' | 'ask' | 'labels' | 'cat';
 
 interface Props {
   ix: CountryIndex;
@@ -68,6 +70,13 @@ export function ControlBar({ ix, settings, onMode, onKind, onFilter }: Props) {
         {select('rsel', 'river', settings.river, [
           ['all', t('ctl.allRivers')],
           ...ix.rivers.map((r): [string, string] => [r.id, r.name]),
+        ])}
+      </label>
+      <label className="l" id="catL" style={hidden(set === 'meta' && practice)}>
+        <span>{t('ctl.category')}</span>
+        {select('cat', 'cat', settings.cat, [
+          ['all', t('ctl.all')],
+          ...metaCategories(metaView(ix)).map((c): [string, string] => [c, t(`cat.${c}` as MessageKey)]),
         ])}
       </label>
       <label className="l" id="sizeL" style={hidden(practice)}>

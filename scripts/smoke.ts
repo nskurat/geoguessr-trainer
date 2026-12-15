@@ -32,7 +32,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { extname, join, normalize, resolve } from 'node:path';
 import { chromium, devices, type Browser, type Page } from 'playwright';
-import { COUNTRIES } from '../trainer-app/src/data/countries';
+import { COUNTRIES, TRAINER_COUNTRIES, WORLD } from '../trainer-app/src/data/countries';
 import type { Country } from '../trainer-app/src/types/geo';
 import type { StudySet } from '../trainer-app/src/types/trainer';
 import { LANGS } from '../trainer-app/src/types/i18n';
@@ -49,6 +49,7 @@ const KINDS: Record<StudySet, string[]> = {
   nom: ['find', 'name', 'town'],
   vis: ['find', 'name'],
   scr: ['find', 'name'],
+  meta: ['find', 'name'],
   land: ['find', 'name'],
 };
 const MIME: Record<string, string> = {
@@ -116,6 +117,7 @@ const SNAPSHOT_SCRIPT = `(() => {
       .trim(),
     labels: texts('#labD text, #labR text, #rvl text, #zl text, #lp text'),
     dots: [...document.querySelectorAll('#cty g, #tw g')].filter(visible).length,
+    ...(document.querySelector('#metaGrid') ? { metaTiles: document.querySelectorAll('#metaGrid .meta-tile').length } : {}),
   };
 })()`;
 
@@ -210,14 +212,23 @@ async function checkHome(browser: Browser, siteUrl: string, errors: string[], sh
     page.on('pageerror', (e) => errors.push(`${label}: ${e.message}`));
     await page.goto(`${siteUrl}?lang=${lang}`);
     await page.waitForSelector('#world');
-    for (const c of COUNTRIES) {
+    for (const c of TRAINER_COUNTRIES) {
       const name = await page.locator(`#wm-${c.id}`).getAttribute('aria-label');
       if (name !== c.name[lang]) errors.push(`${label}: map link for ${c.id} is named ${name}`);
       if (!(await page.locator(`#homeList a[href*="country=${c.id}"]`).count())) errors.push(`${label}: no list card for ${c.id}`);
     }
+    // The world page's card: its name, the line under it, and the link to `?country=world`.
+    const meta = page.locator('#homeMeta');
+    if (WORLD) {
+      if (!(await meta.count())) errors.push(`${label}: no #homeMeta card`);
+      else {
+        if (!((await meta.textContent()) ?? '').includes(WORLD.name[lang])) errors.push(`${label}: #homeMeta is not named ${WORLD.name[lang]}`);
+        if (!((await meta.getAttribute('href')) ?? '').includes(`country=${WORLD.id}`)) errors.push(`${label}: #homeMeta does not open ${WORLD.id}`);
+      }
+    }
     if (shotsDir) await page.screenshot({ path: join(shotsDir, `home-${lang}.png`) });
     if (lang === LANGS[0]) {
-      const target = COUNTRIES[0];
+      const target = TRAINER_COUNTRIES[0];
       await page.locator(`#wm-${target.id} .wm-hit`).click();
       await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
       if (!page.url().includes(`country=${target.id}`)) errors.push(`${label}: the map click did not open ${target.id}`);
@@ -274,14 +285,15 @@ async function main(): Promise<void> {
             await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
             await page.waitForTimeout(300);
             const flagImage = page.locator('.plate .country-flag');
-            const flagOk = await flagImage.evaluate(async (element, expected: string) => {
+            // The world page has no plate and no flag.
+            const flagOk = entry.kind === 'world' ? !(await flagImage.count()) : await flagImage.evaluate(async (element, expected: string) => {
               const img = element as HTMLImageElement;
               const response = await fetch(img.src);
               const actual = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');
               const source = new DOMParser().parseFromString(expected, 'image/svg+xml').documentElement.outerHTML.replace(/>\s+</g, '><');
               return img.complete && img.naturalWidth > 0 && response.ok && actual === source &&
                 img.alt === '' && img.getAttribute('aria-hidden') === 'true';
-            }, readFileSync(new URL(entry.flag), 'utf8'), { timeout: 5000 }).catch(() => false);
+            }, readFileSync(new URL(entry.flag ?? ''), 'utf8'), { timeout: 5000 }).catch(() => false);
             if (!flagOk) errors.push(`${country.id}/${lang}/${set}/${view}: missing or incorrect flag`);
             const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
             const width = page.viewportSize()?.width ?? 0;
@@ -297,7 +309,7 @@ async function main(): Promise<void> {
               snapshot[`${country.id}/${lang}/${set}`] = await page.evaluate(SNAPSHOT_SCRIPT);
             }
             if (flag('--shots')) await page.screenshot({ path: join(shotsDir, `${set}-${lang}-${view}.png`) });
-            if (view === 'desktop') {
+            if (view === 'desktop' && entry.kind !== 'world') {
               await checkLocator(page, country, lang, `${country.id}/${lang}/${set}/${view}`, errors);
               if (set === 'scr' && lang === LANGS[0]) await checkGlyphs(page, country, `${country.id}/scr/glyphs`, errors);
               if (country.relief && set === country.sets[0])
@@ -308,7 +320,7 @@ async function main(): Promise<void> {
         }
 
         // The header on a phone: the locator map fits beside the flag.
-        {
+        if (entry.kind !== 'world') {
           const context = await browser.newContext({ ...devices['iPhone 13'] });
           const page = await context.newPage();
           page.on('pageerror', (e) => errors.push(`${country.id}/${lang}/phone header: ${e.message}`));

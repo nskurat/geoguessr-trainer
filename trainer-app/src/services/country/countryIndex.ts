@@ -71,6 +71,8 @@ export interface CountryIndex {
   cueById: Record<string, Cue>;
   /** The Scripts set's items as cues (samples, no photos), localized; empty without. */
   scripts: Cue[];
+  /** The Country meta set's items as cues, localized; empty without. */
+  meta: Cue[];
   /** The `land` set's zones and example places; empty without `Country.landscape`. */
   landZones: LandZone[];
   landZoneById: Record<string, LandZone>;
@@ -94,6 +96,7 @@ export function localizeData(
   rivers: River[];
   cues: Cue[];
   scripts: Cue[];
+  meta: Cue[];
   landZones: LandZone[];
   landExamples: LandExample[];
 } {
@@ -134,6 +137,10 @@ export function localizeData(
         samples,
       };
     }),
+    meta: (country.meta ?? []).map((m) => {
+      const tr = text.meta?.[m.id];
+      return tr ? { ...m, name: tr.name, look: tr.look, alt: tr.alt } : m;
+    }),
     landZones: (country.landscape?.zones ?? []).map((z) => {
       const tr = text.landZones?.[z.id];
       return tr ? { ...z, name: tr.name, cues: tr.cues, exceptions: tr.exceptions, alt: tr.alt } : z;
@@ -150,7 +157,7 @@ export function localizeData(
  * something that does not exist.
  */
 export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): CountryIndex {
-  const { zones, namePatterns, rivers, cues, scripts, landZones, landExamples } = localizeData(country, lang);
+  const { zones, namePatterns, rivers, cues, scripts, meta, landZones, landExamples } = localizeData(country, lang);
   const regions = country.regions ?? [];
   const regionOf: Record<string, string> = {};
   for (const r of regions) for (const code of r.codes) regionOf[code] = r.key;
@@ -158,11 +165,13 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
   const successorOf: Record<string, string> = {};
   for (const r of successors) for (const code of r.codes) successorOf[code] = r.key;
 
+  const names = country.copy[lang].data?.departments ?? {};
   const departments = country.departments.map((d): IndexedDepartment => {
-    if (!regions.length) return { ...d };
+    const named = names[d.code] ? { ...d, name: names[d.code] } : { ...d };
+    if (!regions.length) return named;
     const region = regionOf[d.code];
     if (!region) throw new Error(`${country.id}: department ${d.code} is in no region`);
-    return { ...d, region };
+    return { ...named, region };
   });
   const departmentByCode = byKey(departments, (d) => d.code);
 
@@ -220,6 +229,7 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     cues,
     cueById: byKey(cues, (c) => c.id),
     scripts,
+    meta,
     landZones,
     landZoneById: byKey(landZones, (z) => z.id),
     landExamples,
@@ -229,6 +239,7 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
 
 const views = new WeakMap<CountryIndex, CountryIndex>();
 const scriptViews = new WeakMap<CountryIndex, CountryIndex>();
+const metaViews = new WeakMap<CountryIndex, CountryIndex>();
 
 /**
  * The index with the scripts as its cues, for the `scr` set (docs/specs/scripts.md §10): the `vis`
@@ -240,6 +251,15 @@ export function scriptView(ix: CountryIndex): CountryIndex {
   if (cached) return cached;
   const view: CountryIndex = { ...ix, cues: ix.scripts, cueById: byKey(ix.scripts, (c) => c.id) };
   scriptViews.set(ix, view);
+  return view;
+}
+
+/** The index with the Country meta items as its cues, for the `meta` set (docs/specs/country-meta.md §6). Memoized per index. */
+export function metaView(ix: CountryIndex): CountryIndex {
+  const cached = metaViews.get(ix);
+  if (cached) return cached;
+  const view: CountryIndex = { ...ix, cues: ix.meta, cueById: byKey(ix.meta, (c) => c.id) };
+  metaViews.set(ix, view);
   return view;
 }
 

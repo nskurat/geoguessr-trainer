@@ -89,6 +89,19 @@ const world = await loadNE('110m', 'admin_0_countries');
 const isoOf = (props: Record<string, unknown> | null) => String(props?.ISO_A3 === '-99' ? props?.ADM0_A3 : props?.ISO_A3);
 const ours = new Map(Object.entries(ISO_A3).map(([id, iso]) => [iso, id]));
 
+const ENGLISH: Record<string, string> = {
+  france: 'France',
+  germany: 'Germany',
+  poland: 'Poland',
+  peru: 'Peru',
+  ecuador: 'Ecuador',
+  guatemala: 'Guatemala',
+  thailand: 'Thailand',
+  vietnam: 'Vietnam',
+  indonesia: 'Indonesia',
+  australia: 'Australia',
+  india: 'India',
+};
 const countries: Record<string, { d: string; x: number; y: number }> = {};
 for (const [id, iso] of Object.entries(ISO_A3)) {
   const own = world.features.filter((f) => isoOf(f.properties) === iso);
@@ -115,4 +128,14 @@ const out = {
 };
 const json = JSON.stringify(out, null, 1) + '\n';
 writeFileSync(join(ROOT, 'trainer-app', 'src', 'data', 'world.json'), json);
+
+// The world page's outline (data/world/outline.json): same frame; trainer countries are the units.
+const outline = {
+  source: out.source,
+  viewBox: out.viewBox,
+  background: out.land,
+  locations: Object.entries(countries).map(([id, c]) => ({ id: ISO_A3[id], name: ENGLISH[id], path: c.d })),
+  pins: Object.fromEntries(Object.entries(countries).map(([id, c]) => [ISO_A3[id], [c.x, c.y]])),
+};
+writeFileSync(join(ROOT, 'trainer-app', 'src', 'data', 'world', 'outline.json'), JSON.stringify(outline, null, 1) + '\n');
 console.log(`world.json: ${(json.length / 1024).toFixed(1)} KB, ${(gzipSync(json).length / 1024).toFixed(1)} KB gzip`);
