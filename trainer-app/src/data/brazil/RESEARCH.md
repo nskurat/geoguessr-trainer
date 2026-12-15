@@ -1,6 +1,6 @@
 # Brazil: country brief and data notes
 
-**Status: approved** (owner, 2026-12-15; §9). Stage 1 spec, `geoguessr-pro` fresh review done 2026-12-15 (fixes
+**Status: PR 1 built** (2026-12-15, §11); approved by the owner 2026-12-15 (§9); PRs 2–5 to come (§10). Stage 1 spec, `geoguessr-pro` fresh review done 2026-12-15 (fixes
 applied).
 
 Confidence: **H** means a primary dataset, or two independent published sources that agree. **M** means one
@@ -151,6 +151,38 @@ PR 4 gives more per effort than 2 and 3: start its spec right after PR 1 merges.
 and can run in parallel after 1 merges; 4's spec can be written during 2. PR 3 follows 2 because both write
 `cues.json` and the `vis` copy keys. Country meta items for Brazil (black sign backs, yellow-on-black chevrons,
 ladder poles) come with the world page, not in this split.
+
+## 11. Built in PR 1 (2026-12-15)
+
+- **Outline:** Natural Earth 1:10m admin-1, 27 units, `dropEastOf: -33` (Fernando de Noronha gone; checked on the
+  render), `minTriangleArea: 0.03` (159 → 114 KB). Checks: the 27 capitals (Vitória, Belém and Florianópolis moved
+  inland or to the island's north), Timon, Petrolina, Foz do Iguaçu, Uruguaiana, União da Vitória, Luziânia,
+  Tabatinga, and Juazeiro 10 km south of the São Francisco. Porto União and Juazeiro's centre are too close to their
+  borders for this outline and are not checked.
+- **Departments:** 27, codes = UF, capitals from GeoNames.
+- **Cities:** 87, from GeoNames (CC BY 4.0), 18 tier 1 (the big capitals spread over the country: São Paulo, Rio de
+  Janeiro, Belo Horizonte, Brasília, Goiânia, Salvador, Recife, Fortaleza, São Luís, Belém, Manaus, Porto Velho,
+  Cuiabá, Campo Grande, Curitiba, Florianópolis, Porto Alegre, Palmas). Tier 2: the other nine capitals and 60 towns
+  weighted to coverage, with the Amazon towns on covered roads (Humaitá, Itaituba, Santarém, Parintins, Tabatinga,
+  Cruzeiro do Sul). Every town falls in its state on the NE outline, except five coastal capitals (Belém,
+  Florianópolis, Ilhéus, São Luís, Vitória) whose GeoNames points sit just off the simplified coast.
+- **Regions:** the five IBGE regions, Area filter only.
+- **Phone:** nine zones by the first DDD digit, each state's codes as `localPrefixes` (Goiás lists 61). The "Near zone
+  borders" filter is hidden (`borderDepartements: []`): 21 of the 27 states touch another zone, so it would drill
+  almost everything.
+- **Flag:** [flag-icons 7.6.0, 4x3/br.svg](https://github.com/lipis/flag-icons/blob/v7.6.0/flags/4x3/br.svg) (MIT,
+  notice in `../FLAGS-LICENSE.md`), unchanged, 7.1 KB (smaller than Ecuador's 28 KB). Checked 2026-12-15.
+- **Locator:** the South America frame. **Relief:** `build:relief -- brazil`, 1145 × 1200, 84 KB.
+- **Tips:** `dep` codes on roads and signs, landscape and crops, poles, endings, plates, the Area filter, Fernando de
+  Noronha; `city` coverage roads, the BR numbering rule (Wikipedia "Brazilian Highway System" rev 1388429703 with its
+  DNIT sources), border rivers; `tel` zones, the exceptions of §3, nationwide and toll-free numbers, vehicles, and a
+  one-line CEP warning (its table is not checked against Correios, so it is left out). Rio Negro's 48 is left out.
+- **Belarusian:** terms in `src/i18n/README.md`; «каатынга» and «карнаўба» are not in the dictionaries.
+- **QA (2026-12-15):** typecheck, lint, 466 tests, `validate:data` 0 errors, build, `smoke --compare` against `main`
+  (only the known `vis` Learn flake in Indonesia and Australia, in different languages per run), `smoke brazil
+  --shots` looked at (States, Cities, Area codes, Relief, phone and dark). Zone 5's hue was moved off zone 4's pink
+  and the phone hint now explains the second-digit labels. Not checked: taps on the Federal District and the small
+  north-eastern states on a real phone; Google Maps' lack of region labels (§3).
 
 ## Summary
 

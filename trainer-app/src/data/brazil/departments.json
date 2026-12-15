@@ -1,0 +1,191 @@
+[
+  {
+    "code": "AC",
+    "name": "Acre",
+    "prefecture": "Rio Branco",
+    "lat": -9.975,
+    "lon": -67.81
+  },
+  {
+    "code": "AL",
+    "name": "Alagoas",
+    "prefecture": "Maceió",
+    "lat": -9.666,
+    "lon": -35.735
+  },
+  {
+    "code": "AP",
+    "name": "Amapá",
+    "prefecture": "Macapá",
+    "lat": 0.039,
+    "lon": -51.066
+  },
+  {
+    "code": "AM",
+    "name": "Amazonas",
+    "prefecture": "Manaus",
+    "lat": -3.102,
+    "lon": -60.025
+  },
+  {
+    "code": "BA",
+    "name": "Bahia",
+    "prefecture": "Salvador",
+    "lat": -12.976,
+    "lon": -38.491
+  },
+  {
+    "code": "CE",
+    "name": "Ceará",
+    "prefecture": "Fortaleza",
+    "lat": -3.717,
+    "lon": -38.543
+  },
+  {
+    "code": "DF",
+    "name": "Distrito Federal",
+    "prefecture": "Brasília",
+    "lat": -15.78,
+    "lon": -47.93
+  },
+  {
+    "code": "ES",
+    "name": "Espírito Santo",
+    "prefecture": "Vitória",
+    "lat": -20.319,
+    "lon": -40.338
+  },
+  {
+    "code": "GO",
+    "name": "Goiás",
+    "prefecture": "Goiânia",
+    "lat": -16.679,
+    "lon": -49.254
+  },
+  {
+    "code": "MA",
+    "name": "Maranhão",
+    "prefecture": "São Luís",
+    "lat": -2.53,
+    "lon": -44.303
+  },
+  {
+    "code": "MT",
+    "name": "Mato Grosso",
+    "prefecture": "Cuiabá",
+    "lat": -15.596,
+    "lon": -56.097
+  },
+  {
+    "code": "MS",
+    "name": "Mato Grosso do Sul",
+    "prefecture": "Campo Grande",
+    "lat": -20.443,
+    "lon": -54.646
+  },
+  {
+    "code": "MG",
+    "name": "Minas Gerais",
+    "prefecture": "Belo Horizonte",
+    "lat": -19.921,
+    "lon": -43.938
+  },
+  {
+    "code": "PA",
+    "name": "Pará",
+    "prefecture": "Belém",
+    "lat": -1.456,
+    "lon": -48.504
+  },
+  {
+    "code": "PB",
+    "name": "Paraíba",
+    "prefecture": "João Pessoa",
+    "lat": -7.115,
+    "lon": -34.863
+  },
+  {
+    "code": "PR",
+    "name": "Paraná",
+    "prefecture": "Curitiba",
+    "lat": -25.428,
+    "lon": -49.273
+  },
+  {
+    "code": "PE",
+    "name": "Pernambuco",
+    "prefecture": "Recife",
+    "lat": -8.054,
+    "lon": -34.881
+  },
+  {
+    "code": "PI",
+    "name": "Piauí",
+    "prefecture": "Teresina",
+    "lat": -5.089,
+    "lon": -42.802
+  },
+  {
+    "code": "RJ",
+    "name": "Rio de Janeiro",
+    "prefecture": "Rio de Janeiro",
+    "lat": -22.906,
+    "lon": -43.182
+  },
+  {
+    "code": "RN",
+    "name": "Rio Grande do Norte",
+    "prefecture": "Natal",
+    "lat": -5.795,
+    "lon": -35.209
+  },
+  {
+    "code": "RS",
+    "name": "Rio Grande do Sul",
+    "prefecture": "Porto Alegre",
+    "lat": -30.033,
+    "lon": -51.23
+  },
+  {
+    "code": "RO",
+    "name": "Rondônia",
+    "prefecture": "Porto Velho",
+    "lat": -8.762,
+    "lon": -63.904
+  },
+  {
+    "code": "RR",
+    "name": "Roraima",
+    "prefecture": "Boa Vista",
+    "lat": 2.82,
+    "lon": -60.673
+  },
+  {
+    "code": "SC",
+    "name": "Santa Catarina",
+    "prefecture": "Florianópolis",
+    "lat": -27.597,
+    "lon": -48.549
+  },
+  {
+    "code": "SP",
+    "name": "São Paulo",
+    "prefecture": "São Paulo",
+    "lat": -23.547,
+    "lon": -46.636
+  },
+  {
+    "code": "SE",
+    "name": "Sergipe",
+    "prefecture": "Aracaju",
+    "lat": -10.911,
+    "lon": -37.072
+  },
+  {
+    "code": "TO",
+    "name": "Tocantins",
+    "prefecture": "Palmas",
+    "lat": -10.167,
+    "lon": -48.328
+  }
+]

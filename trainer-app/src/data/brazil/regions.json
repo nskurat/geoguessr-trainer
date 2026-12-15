@@ -1,0 +1,69 @@
+[
+  {
+    "key": "n",
+    "name": "Norte",
+    "capital": "Manaus",
+    "hue": 140,
+    "codes": [
+      "AC",
+      "AM",
+      "AP",
+      "PA",
+      "RO",
+      "RR",
+      "TO"
+    ]
+  },
+  {
+    "key": "ne",
+    "name": "Nordeste",
+    "capital": "Salvador",
+    "hue": 30,
+    "codes": [
+      "AL",
+      "BA",
+      "CE",
+      "MA",
+      "PB",
+      "PE",
+      "PI",
+      "RN",
+      "SE"
+    ]
+  },
+  {
+    "key": "co",
+    "name": "Centro-Oeste",
+    "capital": "Brasília",
+    "hue": 270,
+    "codes": [
+      "DF",
+      "GO",
+      "MS",
+      "MT"
+    ]
+  },
+  {
+    "key": "se",
+    "name": "Sudeste",
+    "capital": "São Paulo",
+    "hue": 200,
+    "codes": [
+      "ES",
+      "MG",
+      "RJ",
+      "SP"
+    ]
+  },
+  {
+    "key": "s",
+    "name": "Sul",
+    "capital": "Curitiba",
+    "hue": 330,
+    "codes": [
+      "PR",
+      "RS",
+      "SC"
+    ]
+  }
+]
