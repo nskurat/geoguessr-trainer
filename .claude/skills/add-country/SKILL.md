@@ -71,6 +71,10 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
 - NE admin-1 names can be wrong (Vietnam's VN-39 is "Đông Nam Bộ" for Đồng Nai): `nameOverrides`,
   keyed by the NE name.
 - A wrong unit indistinguishable on Street View: `merge` (Peru's Callao into Lima).
+- NE can attach a remote island to the wrong unit (Brazil's Fernando de Noronha sits in RN, not
+  PE): point-test offshore islands with coverage too. No option moves one polygon to another
+  unit: drop it (`dropEastOf` keeps a polygon if any point lies at or west of the value) with a
+  tip line, or use a `unitSource`; an owner decision.
 - Wrong or missing units: NE admin-1 can be off by 10+ km (Vietnam's Cần Thơ) or miss a unit
   created since. Test every unit capital by point-in-polygon (the build's `checks` cover a
   dozen). If NE is wrong, use `unitSource` (a pinned snapshot; check licence and year) and
