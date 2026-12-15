@@ -89,6 +89,9 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
   lines can bundle rivers or run mouth → source: check each on the render, use `mouth` / `from`
   / `to`, `ne: [...]` aliases, `extraRiverLayers`, and hand-drawn `course` points where NE stops.
 - Tiny units must stay clickable; log the hard ones in the backlog.
+- `checks` points need to be ~10 km inside their unit: twin towns across a border (Porto União and
+  União da Vitória, Juazeiro and Petrolina) fail at the simplified outline's resolution, and so do
+  coastal city centres. Move the point, with a comment, rather than loosen the outline.
 
 ## 3. Data files in `data/<id>/`
 
@@ -103,7 +106,9 @@ Shapes in `types/geo.ts`:
   in a dense cluster (QA has cut 22 to 17 twice). Check the full view for overlaps.
   Include all unit capitals and prefer towns on covered roads.
 - Only for enabled sets:
-  - `phone.json`;
+  - `phone.json`: zone hues by adjacency, checked on the Learn render in light and dark;
+    `borderDepartements: []` when most units touch another zone (the filter would drill almost
+    everything);
   - `placeNames.json`: 4–8 example towns and 2–5 `extra` towns per pattern;
   - `rivers.json`: towns from source to mouth; `lengthIsTotal` only for rivers that leave the country.
 
@@ -139,8 +144,10 @@ and `scripts/validate-content.ts`.
 
 `copy.<lang>.ts` holds the country name, area, subtitle and set labels.
 - **Terms:** `Term.counted` for Belarusian and Russian.
-- **Tips:** 2–3 actionable sentences per enabled set, quoting control labels exactly as `i18n` has them.
-- **Phone hint, credits** (a licence requirement) and the `data` translations by id.
+- **Tips:** 2–3 actionable sentences per enabled set, quoting control labels exactly as `i18n` has them
+  (look each one up in `i18n/<lang>.ts`, e.g. `ctl.area`; never translate a label yourself).
+- **Phone hint, credits** (a licence requirement) and the `data` translations by id. The phone hint
+  says what Learn's small `localPrefixes` labels show: only the digits after the zone, not whole codes.
 - **Belarusian:**
   - use the official orthography with real і/ў and ’;
   - check non-obvious terms on skarnik.by / slounik.org / verbum.by and record them in
