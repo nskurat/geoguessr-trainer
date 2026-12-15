@@ -1,6 +1,6 @@
 ---
 name: add-country
-description: End-to-end pipeline for adding a country to this GeoGuessr map trainer — country brief with the geoguessr-pro lens, outline, sourced data files, interface copy in every language, validation, browser checks with the ux-expert routine, and a PR that reports decisions and doubts. Use when an issue or request says "add <country>" (in any language), or when extending an existing country with a new study set.
+description: End-to-end pipeline for adding a country to this GeoGuessr map trainer — brief with the geoguessr-pro lens, outline, sourced data, copy in every language, country meta, validation, browser checks, and a PR that reports decisions and doubts. Use when a request or issue says "add <country>" (in any language), or to add a study set to an existing country.
 ---
 
 # Add a country
@@ -24,7 +24,7 @@ review; then §7.
 ## 1. Brief and study sets — gate
 
 Write `data/<id>/RESEARCH.md` first: coverage, regional signals ranked for Street View, and a
-table of the sets (`reg`, `dep`, `suc`, `city`, `riv`, `tel`, `nom`) with enable/skip and
+table of the sets (every `StudySet` in `types/trainer.ts`) with enable/skip and
 why, applying `geoguessr-pro`'s principles. Record there: the rivers test's answer, whether codes
 follow the map's units, the grouping decision (none / Area filter only / `reg` set / both), and
 the guess map: whether Google Maps draws the same units as the panoramas show (a reform means

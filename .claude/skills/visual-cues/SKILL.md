@@ -1,6 +1,6 @@
 ---
 name: visual-cues
-description: Add or extend a `vis` set (regional visual cues with linked Wikimedia Commons photos) for a country in this GeoGuessr map trainer — the visual cues test, a cue brief, finding and licence-checking Commons photos through the API, cues.json and its translations, wiring, validation and the photo-specific QA. Use when asked to add visual cues, landscape or house-style cues, photos, or a `vis` set to a country, or to recheck or replace cue photos.
+description: Add or extend a `vis` set (regional visual cues with linked Wikimedia Commons photos) for a country — the visual cues test, the cue brief, Commons photos and licences, cues.json and translations, wiring, validation and photo QA. Use for visual, landscape, house or roof cues, cue photos, or a `vis` set, and to recheck or replace cue photos.
 ---
 
 # Visual cues for a country

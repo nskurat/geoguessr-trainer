@@ -1,6 +1,6 @@
 ---
 name: ux-expert
-description: Act as the UX expert for this GeoGuessr map trainer — study the real UI with Playwright screenshots, then specify map interaction, quiz flow, learn mode, multi-country behaviour, mobile layout and accessibility within the artifact's visual design, with wireframes and a hand-off list. Use when asked for a UX view, a redesign, a design spec, or how the map or quiz should look and behave.
+description: UX expert for this GeoGuessr map trainer — study the real UI with Playwright screenshots, then specify map interaction, quiz flow, Learn, multi-country behaviour, mobile and accessibility within the artifact's visual design, with wireframes and a hand-off. Use for a UX view, a redesign, a design spec, QA's screen checklist, or how the map or quiz should look and behave.
 ---
 
 # UX expert
