@@ -538,6 +538,59 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Port Blair', lat: 11.62, lon: 92.73, id: 'AN' },
     ],
   },
+  brazil: {
+    adm0: 'BRA',
+    isoPrefix: 'BR-',
+    // All 27 units (26 states and the Federal District); no reform since 1988 (data/brazil/RESEARCH.md §1, §4).
+    expectedUnits: 27,
+    // NE puts Fernando de Noronha (32.4° W) in Rio Grande do Norte; it belongs to Pernambuco. It is dropped,
+    // with a tip line (owner, 2026-12-15; RESEARCH.md §4, §9). The mainland's east tip is about 34.8° W.
+    dropEastOf: -33,
+    // Natural Earth's long coast and borders give 159 KB at the default; 0.03 brings it near the others.
+    minTriangleArea: 0.03,
+    // No river set (RESEARCH.md §3).
+    rivers: [],
+    checks: [
+      { name: 'Rio Branco', lat: -9.97, lon: -67.81, id: 'AC' },
+      { name: 'Maceió', lat: -9.67, lon: -35.74, id: 'AL' },
+      { name: 'Macapá', lat: 0.03, lon: -51.07, id: 'AP' },
+      { name: 'Manaus', lat: -3.12, lon: -60.02, id: 'AM' },
+      { name: 'Salvador', lat: -12.97, lon: -38.5, id: 'BA' },
+      { name: 'Fortaleza', lat: -3.73, lon: -38.53, id: 'CE' },
+      { name: 'Brasília', lat: -15.79, lon: -47.88, id: 'DF' },
+      { name: 'Goiânia', lat: -16.68, lon: -49.25, id: 'GO' },
+      { name: 'São Luís', lat: -2.53, lon: -44.3, id: 'MA' },
+      { name: 'Cuiabá', lat: -15.6, lon: -56.1, id: 'MT' },
+      { name: 'Campo Grande', lat: -20.47, lon: -54.62, id: 'MS' },
+      { name: 'Belo Horizonte', lat: -19.92, lon: -43.94, id: 'MG' },
+      { name: 'João Pessoa', lat: -7.12, lon: -34.86, id: 'PB' },
+      { name: 'Curitiba', lat: -25.43, lon: -49.27, id: 'PR' },
+      { name: 'Recife', lat: -8.05, lon: -34.88, id: 'PE' },
+      { name: 'Teresina', lat: -5.09, lon: -42.8, id: 'PI' },
+      { name: 'Rio de Janeiro', lat: -22.91, lon: -43.17, id: 'RJ' },
+      { name: 'Natal', lat: -5.79, lon: -35.21, id: 'RN' },
+      { name: 'Porto Alegre', lat: -30.03, lon: -51.23, id: 'RS' },
+      { name: 'Porto Velho', lat: -8.76, lon: -63.9, id: 'RO' },
+      { name: 'Boa Vista', lat: 2.82, lon: -60.67, id: 'RR' },
+      { name: 'São Paulo', lat: -23.55, lon: -46.63, id: 'SP' },
+      { name: 'Aracaju', lat: -10.91, lon: -37.07, id: 'SE' },
+      { name: 'Palmas', lat: -10.18, lon: -48.33, id: 'TO' },
+      { name: 'Timon', lat: -5.09, lon: -42.84, id: 'MA' },
+      { name: 'Petrolina', lat: -9.39, lon: -40.5, id: 'PE' },
+      // Juazeiro faces Petrolina across the São Francisco (the BA–PE border): a point 10 km south.
+      { name: 'Juazeiro (south)', lat: -9.5, lon: -40.5, id: 'BA' },
+      { name: 'Foz do Iguaçu', lat: -25.55, lon: -54.59, id: 'PR' },
+      { name: 'Uruguaiana', lat: -29.75, lon: -57.09, id: 'RS' },
+      // Porto União (SC) and União da Vitória (PR) are twin towns across the border: too close for this outline.
+      { name: 'União da Vitória', lat: -26.23, lon: -51.09, id: 'PR' },
+      { name: 'Luziânia', lat: -16.25, lon: -47.95, id: 'GO' },
+      { name: 'Tabatinga', lat: -4.25, lon: -69.94, id: 'AM' },
+      // NE's simplified coast leaves Vitória, Belém and Florianópolis city centres offshore: points a few km inland.
+      { name: 'Vitória (inland)', lat: -20.3, lon: -40.4, id: 'ES' },
+      { name: 'Belém (east)', lat: -1.43, lon: -48.45, id: 'PA' },
+      { name: 'Florianópolis (island north)', lat: -27.5, lon: -48.5, id: 'SC' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
