@@ -166,6 +166,15 @@ describe('Meta: practice prompt', () => {
     expect(empty.container.querySelector('.meta-compare')).toBeNull();
   });
 
+  it('opens the compare photo full size, as the prompt photo', () => {
+    const v = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, null, round({ current: 'b1', tapped: '56' }))} />);
+    const enlarge = v.container.querySelector<HTMLButtonElement>('.meta-compare button[aria-label="Enlarge the photo"]');
+    expect(enlarge).not.toBeNull();
+    expect(v.container.querySelector('.meta-compare .photo-dialog')).toBeNull();
+    fireEvent.click(enlarge!);
+    expect(v.container.querySelector('.meta-compare .photo-dialog')).not.toBeNull();
+  });
+
   it('names the prompt photo’s author only once answered (a name can tell the country)', () => {
     const credit = (waiting: boolean) => {
       const v = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, null, round({ current: 'b1', waiting }))} />);
