@@ -1,0 +1,167 @@
+# Brazil: country brief and data notes
+
+**Status: approved** (owner, 2026-12-15; §9). Stage 1 spec, `geoguessr-pro` fresh review done 2026-12-15 (fixes
+applied).
+
+Confidence: **H** means a primary dataset, or two independent published sources that agree. **M** means one
+secondary source (usually Plonk It). **L** means memory or community meta that has not been checked.
+
+Sources reached on 2026-12-15:
+- Plonk It's Brazil guide, read in a browser (facts only, nothing copied: `docs/licensing.md`).
+- en Wikipedia: "List of dialling codes in Brazil" (revision 1352362105, 2026-05-03), "Regions of Brazil"
+  (1382122354, 2026-10-26) and "Vehicle registration plates of Brazil" (1361898556, 2026-06-30).
+- GeoNames `BR.zip` (CC BY 4.0, downloaded 2026-12-15): 60,494 populated places (PPL, PPLA*, PPLC).
+- Natural Earth 1:10m admin-1 (public domain), from the repo's `.cache/natural-earth`.
+
+## 1. Coverage
+
+- Dense coverage across the eastern half, sparse in the Amazon: a few trunk roads (BR-319 Manaus–Porto Velho,
+  BR-163 in Pará, BR-364 in Acre), the state capitals, and boat or trekker coverage on the Madeira. (M, Plonk It)
+  Every state has some coverage, Roraima, Amapá and Acre included (M). City tiers are weighted to the east.
+- Fernando de Noronha (Pernambuco, about 340 km offshore) has official buggy and boat coverage (M).
+- Red soil is common but not nationwide: strongest in PR, SP, MS and the cerrado, pale or sandy on the North-East
+  coast and in much of the Amazon (M, Plonk It; reviewer) — a coarse `vis` cue, not a country-wide rule.
+- Nationwide clues confirm the country but not the state: ladder poles, black sign backs,
+  yellow-on-black chevrons, blue km markers, Fortlev water tanks (M, Plonk It). They are Country meta material
+  (`docs/specs/country-meta.md`), not a set here.
+- No reform: the 27 units (26 states and the Federal District) have not changed since Tocantins (1988). No `suc`.
+
+**Guess map.** Google Maps draws the 27 units with Portuguese names, and shows the two-letter state codes
+(SP, MG, BA…) once the map is zoomed out a little, the in-game minimap included (M, Plonk It). The panorama shows
+the same codes: on state highway numbers (SP-280, MG-050), km markers and signs. So the codes are on both maps,
+and drilling them is the bridge between the two. Nothing differs between the clue and the guess side.
+
+## 2. Regional signals, ranked
+
+| # | Signal | Narrows to | In the trainer | Conf. |
+|---|---|---|---|---|
+| 1 | **Area codes (DDD)** in parentheses on shop signs, vans and billboards; mobiles carry them too, so they are everywhere. The first digit groups whole states (1 SP; 2 RJ, ES; 3 MG; 4 PR, SC; 5 RS; 6 DF, GO, TO, MT, MS, AC, RO; 7 BA, SE; 8 PE, AL, PB, RN, CE, PI; 9 PA, AM, RR, AP, MA), and almost every two-digit code lies in one state (exceptions in §3) | State; the code alone, a part of a state | `tel` (§3); the exact-code quiz is an engine follow-up (§8) | H (Wikipedia list; Plonk It agrees on the grouping) |
+| 2 | **State codes** on state highway numbers, km markers, "Cidade - UF" or "Cidade/UF" on shop signs and truck doors | State | `dep` with codes shown | H (codes: ISO 3166-2:BR); M (where they show) |
+| 3 | **Landscape and vegetation**: caatinga (dry North-East), Amazon forest, Acre's grass hills, Roraima's savanna under far mountains, Paraná pines (South), carnaúba palms (CE, PI, RN), açaí (around Belém), babassu (Amazon), moriche (RR, AM, TO, GO), macaw palms (MS, north TO, Belo Horizonte), RS pampa and coastal wetland, ES rock domes | One to a few states | `vis` (stage 2) | M (Plonk It) |
+| 4 | **Crops**: sugarcane (SP above all), coffee (MG, ES, north-east SP), soy (MT, PR, GO), eucalyptus (everywhere, big stands in Amapá) | A few states | `vis` (stage 2), only the sharp ones | M |
+| 5 | **Poles, insulators, pole IDs, lamps**: many state-specific (Ceará's asymmetric concrete crossbar, Pernambuco's brown mushroom insulators, Bahia's white ones, Rio's pencil poles and curved lamp arms, Maranhão's beige plates, Goiás's yellow IDs starting with a number, Bahia and Pernambuco's starting with a letter, Paraná's black IDs, SC/RS dark brown insulators) | State | `vis` with the `roadside` category (stage 3) | M (Plonk It, from community pole docs) |
+| 6 | **Architecture and road surface**: German-style houses (SC), stilt houses (Acre), cobblestones (North-East, RS), hexagonal concrete tiles (SC, MG), red-brick roads (Acre) | Part of the country | `vis` (stage 2) where photos exist; else the `dep` tip | M |
+| 7 | **Postcodes (CEP)** on street signs: the first digit runs anticlockwise from São Paulo to Rio Grande do Sul | One or a few states | Tip line (stage 1) that opens with "not the phone digit" (the two maps disagree on 4, 6, 7 and 8) and gives the table (0–1 SP, 2 RJ ES, 3 MG, 4 BA SE, 5 PE AL PB RN, 6 CE PI MA and the North, 7 DF GO TO MT MS RO, 8 PR SC, 9 RS) once checked against Correios; else one warning line | M (Plonk It: order); table M (reviewer), unchecked against Correios |
+| 8 | **Place names**: -ândia and -ópolis cluster in Goiás and Tocantins (about 20× their national share), "d'Oeste" in Rondônia, "do Sul" in Rio Grande do Sul, Nova/Novo in the frontier states | State or group | Tip line; `nom` optional later (§3) | H for the counts (GeoNames); M for how often they show |
+| 9 | **Border rivers**: Paraná (SP and PR against MS), Uruguai (SC–RS), Paranaíba and Grande (MG against GO, MS, SP), Parnaíba (MA–PI), São Francisco (BA–PE, AL–SE), Araguaia (GO–MT, MT–TO, TO–PA) | Border | Tip line (§3) | H (geography) |
+| 10 | **Plates**: white with a blue Mercosur band since 2018, red characters for commercial vehicles (white on red was the old system); the old grey plates named the town and state on a band, and their letter series were allocated per state. Blurred, and the old ones are fading out | State on old plates | Nothing; one "nothing to drill" tip line | H (format, Wikipedia); L (early Mercosur plates had a state and town strip, removed in 2019: unverified) |
+| 11 | **Federal highway numbers**: BR-0xx radiate from Brasília, BR-1xx run north–south numbered east to west (BR-101 on the coast), BR-2xx east–west numbered north to south (BR-230 Transamazônica … BR-290 in RS), BR-3xx diagonal, BR-4xx links | A band of the country | Tip line in `city` (the road-number rule, `docs/specs/roads.md`) | M (reviewer); check against DNIT or Wikipedia before it goes in |
+
+## 3. Study-set decisions (proposed)
+
+| Set | Decision | Why |
+|---|---|---|
+| `dep` | **Enabled**: 27 units, labelled "States", term "State"; `departmentCodes: 'shown'` | Players read the codes on signs and see them on Google Maps (§1). The card also lists the state's DDD codes |
+| `reg` | **Area filter only**, no study set: the five official IBGE regions (Norte, Nordeste, Centro-Oeste, Sudeste, Sul) (owner, 2026-12-15) | Nothing on either map shows them: Google Maps draws no region borders or names, and road signs do not name them (M, to confirm on Google Maps at QA); IBGE's division is statistical, with no administration or political effect of its own (H, Wikipedia "Regions of Brazil"). The France case does not apply (its régions are administrations with signs). A set was proposed (guides group clues by them) and rejected by the owner: a set is for something visible. 27 units still need a filter, and these names are the ones guides use, so they are the filter |
+| `city` | **Enabled**: about 85 places, all 27 capitals, about 18 tier 1, weighted to coverage | Trunk roads between towns carry most rounds; the Amazon gets its capitals and the few towns on covered roads (Humaitá, Itaituba, Tabatinga) |
+| `tel` | **Enabled**: nine zones by the first DDD digit, each state's two-digit codes shown on its card and in Learn (`localPrefixes`, join `''`) | The engine's zone model fits exactly: every zone is a union of whole states (H). The exceptions go in the tip, exactly as the Wikipedia list has them: 61 also serves the Goiás towns around Brasília (Formosa, Luziânia, Valparaíso); Porto União (SC) uses Paraná's 42, Rio Negro (PR) 48 and Barracão (PR) 49 (Rio Negro to be checked with Anatel); two Minas Gerais border villages use Rio's 24. Only Barão de Grajaú and Alto Parnaíba (MA), whose landlines use Piauí's 89, cross a zone, so the zones stay unions of whole states (H). Timon now uses 99 and is no exception. The tip also warns: 4004-, 4003-, 3003- and 4020- numbers are nationwide with no DDD, 0800 is toll-free, and mobiles keep their home DDD, so trust fixed shop signs over vans and trucks. Quizzing the exact code ("47 → Santa Catarina") needs an engine change: stage 4 |
+| `nom` | **Not now**; tip line, optional stage 5 | The strongest patterns (-ândia/-ópolis in Goiás and Tocantins, "d'Oeste" in Rondônia) are real but cover few states, and those states' DDDs already pin them. Nova/Novo is a prefix, which the engine cannot drill yet (backlog: prefix kind) |
+| `riv` | **Skipped**; one tip line | Fails the rivers test: town names do not carry the rivers ("do Sul" is not a river), and the Amazon rivers are boat coverage. The border rivers in §2 make one tip |
+| `vis` | **Build**, in two stages: landscape, vegetation, crops and houses (stage 2); poles and other roadside cues (stage 3) | Passes the visual cues test (§7) |
+
+## 4. Outline
+
+Natural Earth 1:10m admin-1 has all **27** units with ISO 3166-2 codes (BR-AC … BR-TO). `npm run build:outline
+-- brazil` can use it with no `unitSource`.
+
+Point-in-polygon test (2026-12-15): 33 of 36 points land in the right unit (all 27 capitals, plus Timon, Petrolina,
+Juazeiro, Foz do Iguaçu, Uruguaiana, Porto União, União da Vitória, Luziânia and Tabatinga). The three misses sit
+just outside the simplified coast: Vitória, Belém and Florianópolis (an island city). Points a few km inland or on
+the island's north land in ES, PA and SC; the build's `checks` use those.
+
+- **Fernando de Noronha is in the wrong state.** `build-outline.ts` has no option to move one polygon to another unit. NE draws it as part of Rio Grande do Norte; it belongs to
+  Pernambuco (H). Recommended: drop it with `dropEastOf: -33` (it lies at 32.4° W; the mainland's east tip is
+  about 34.8° W; Atol das Rocas goes too, with no coverage) and give it a tip line: "Fernando de Noronha belongs
+  to Pernambuco, DDD 81". The alternative, an IBGE or geoBoundaries outline that keeps it in Pernambuco, costs a
+  licence check and a 340 km-wide strip of sea. **Owner decision (§9).**
+- Trindade and Martim Vaz (ES) are not in NE's admin-1; nothing to drop.
+- No river layers (`rivers: []`): no `riv` set.
+- **Small units.** The Federal District (about 5,800 km², a few px at full view) and Sergipe, Alagoas, Paraíba and
+  Rio Grande do Norte on the north-eastern coast fall to `hitArea`: a tap there zooms in. Check on a phone at QA.
+- Brazil is about as wide as it is tall: the phone layout is fine.
+
+## 5. Data spec for stage 1
+
+- `departments.json`: 27 units, codes = ISO suffixes = what signs show. No `plate`.
+- `regions.json`: the five IBGE regions (H, Wikipedia; IBGE), partitioning `dep`; Area filter only, `reg` not in `sets`.
+- `phone.json`: zones "1"–"9" with names and descriptions; `zoneByDepartement` from §2; `localPrefixes` per state
+  from the Wikipedia list (11–19, 21 22 24, 27 28, 31–35 37 38, 41–46, 47–49, 51 53 54 55, 61, 61 62 64, 63, 65 66,
+  67, 68, 69, 71 73 74 75 77, 79, 81 87, 82, 83, 84, 85 88, 86 89, 91 93 94, 92 97, 95, 96, 98 99); Goiás lists 61
+  as well. `borderDepartements`: states that touch another zone, the Federal District among them.
+- `cities.json`: coordinates from GeoNames, cross-checked with Natural Earth populated places. Tier 1 at most two or
+  three in the dense São Paulo–Rio–Belo Horizonte triangle and on the north-eastern coast.
+- Tips in stage 1 for every deferred signal: landscape and crops, poles, CEP (with its warning), endings, border
+  rivers, plates, the BR numbering rule, Fernando de Noronha.
+
+## 6. Flag, locator, relief
+
+Flag from flag-icons (`br.svg`, MIT). Its motto band and 27 stars make it larger than most: keep it small or
+simplify, and record the version and changes here. Code `BRA` in `scripts/lib/countryIso.ts`, a frame in
+`build-locator.ts`, then `build:world` and `build:relief -- brazil`. Plonkit guide: `plonkit('brazil')`, checked to
+load on 2026-12-15.
+
+## 7. Visual cues test
+
+**Verdict: Build, conditional on a second source per cue at stage 2** (every cue is M today: Plonk It only), two
+stages.
+1. Cues seen from the road in most of their area: caatinga, Paraná pines, carnaúba palms, Acre's grass hills,
+   Roraima's savanna, the RS pampa, sugarcane in São Paulo, coffee in Minas Gerais (M each, Plonk It; a second
+   source is the community "Brazilian Vegetation" document, to read at stage 2). More than four.
+2. They split the country into more than three areas that follow state groups (North-East, South, Amazon, the
+   cerrado centre), not one gradient.
+3. They add something: they work without a readable sign, which is where `tel` and the codes fail.
+4. Free photos: likely for vegetation and landscapes on Wikimedia Commons; **uncertain for poles and insulators**
+   (India's pole cues stalled on this). Stage 3 is therefore its own PR, and it may shrink to tip lines.
+5. Poles follow the **power utility**, not the state: Energisa, Equatorial and Neoenergia run several states, some
+   states have several (SP; RJ with Light and Enel; RS with RGE and CEEE), and privatisations change ID formats
+   (M/L, reviewer). Stage 3 describes each cue by utility area with a date.
+
+## 8. Engine gaps
+
+- **Exact area-code quiz**: a code shown, the state to find ("47" → Santa Catarina), and back. The backlog already
+  asks for it for Vietnam (0214 → Lào Cai). Brazil makes it worth building: two-digit codes on nearly every sign.
+  Its own spec (ux-expert) and PR, with Brazil and Vietnam data.
+- **Prefix name patterns**: Nova/Novo joins Guatemala, Thailand, Vietnam and Indonesia in the backlog entry.
+
+## 9. Owner decisions for the gate
+
+**Decided by the owner on 2026-12-15:** all four as recommended, except the grouping, which is the Area filter only.
+
+1. **Fernando de Noronha**: dropped from the map with `dropEastOf: -33`, with a tip line (§4).
+2. **Grouping**: the five IBGE regions as the Area filter only, no `reg` set, because nothing on either map shows
+   them (§3). The owner's rule: a set needs a visible clue; otherwise filter by states or other official divisions.
+3. **Sets**: `dep` (codes shown), `city`, `tel` in stage 1; `vis` in two stages; `riv` skipped and `nom` deferred,
+   each with a tip line.
+4. **Split**: the five PRs in §10, with the exact-code quiz as an engine PR. Why a new quiz kind: `tel` today asks
+   only the zone (the first digit, France's 01–05); the finer codes in `localPrefixes` are shown on the card and
+   never asked. In France the zone already narrows to a region; in Brazil zone 6 spans seven states and the
+   two-digit code on the sign is what pins the state, so the second digit has to be quizzed.
+
+## 10. Delivery split
+
+| # | PR | Sets | Depends on | Size |
+|---|---|---|---|---|
+| 1 | Add Brazil | `dep` (27, codes shown, DDDs on cards), the five-region Area filter, `city` (~85), `tel` (9 zones); outline, flag, locator, home map, relief, copy in three languages; tips for every deferred signal | the gate | L |
+| 2 | Brazil: visual cues | `vis`: landscape, vegetation, crops, houses (~12–15 cues) | 1 | M |
+| 3 | Brazil: roadside cues | `vis` `roadside` cues: poles, insulators, pole IDs, lamps, as far as free photos allow | 2 (same `cues.json`) | M |
+| 4 | Area-code quiz | spec first (ux-expert), then the engine kind, Brazil's and Vietnam's data | 1 | M–L |
+| 5 | Brazil: endings (optional) | `nom` for -ândia/-ópolis and d'Oeste, if the owner wants it after 1–4 | 1 | S |
+
+PR 4 gives more per effort than 2 and 3: start its spec right after PR 1 merges. PR 1 is L but stays one PR: 27 units, and the filter and `tel` are cheap and settled. PRs 2 and 4 touch different files
+and can run in parallel after 1 merges; 4's spec can be written during 2. PR 3 follows 2 because both write
+`cues.json` and the `vis` copy keys. Country meta items for Brazil (black sign backs, yellow-on-black chevrons,
+ladder poles) come with the world page, not in this split.
+
+## Summary
+
+- **Units and outline.** 27 states, Natural Earth as is, except Fernando de Noronha, which it puts in the wrong
+  state (drop it, recommended).
+- **Coverage.** Dense in the east, a few roads and boats in the Amazon; cities weighted to match.
+- **The top clue is the area code**, on nearly every sign and grouped by whole states (pitfalls: nationwide 4004
+  numbers, mobiles on vehicles, the CEP digits that differ): `tel` in stage 1, an exact-code
+  quiz as an engine PR shared with Vietnam.
+- **State codes** show on roads and on Google Maps: `dep` with codes shown.
+- **Grouping.** The five IBGE regions as the Area filter only: nothing on the maps shows them.
+- **Visual cues** pass the test: vegetation and landscape first, poles second (photos uncertain).
+- **Skipped.** Rivers (a tip on border rivers); endings deferred (a tip, an optional PR).
+- **Split.** Five PRs, the first one L, the rest M or S.
