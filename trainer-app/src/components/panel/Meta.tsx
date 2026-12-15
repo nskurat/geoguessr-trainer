@@ -217,7 +217,7 @@ export function MetaCompare({ ix, tapped, category }: { ix: PanelProps['ix']; ta
     <div className="meta-compare">
       <CuePhoto photo={photo} alt={item.alt} size="card" />
       <p className="meta-cap">{`${country} · ${item.name}`}</p>
-      <PhotoCredit photo={photo} linkFile={false} />
+      <PhotoCredit photo={photo} linkFile />
     </div>
   );
 }

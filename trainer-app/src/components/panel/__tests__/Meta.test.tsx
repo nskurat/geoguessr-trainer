@@ -166,6 +166,20 @@ describe('Meta: practice prompt', () => {
     expect(empty.container.querySelector('.meta-compare')).toBeNull();
   });
 
+  it('names the prompt photo’s author only once answered (a name can tell the country)', () => {
+    const credit = (waiting: boolean) => {
+      const v = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, null, round({ current: 'b1', waiting }))} />);
+      const text = v.container.querySelector('.prompt-photo .credit')!.textContent;
+      cleanup();
+      return text;
+    };
+    const before = credit(false);
+    expect(before).not.toContain('Ann');
+    expect(before).toContain('Photo: author shown after the answer');
+    expect(before).toContain('CC BY 4.0');
+    expect(credit(true)).toContain('Photo: Ann');
+  });
+
   it('asks for a country in "name" and names it once answered', () => {
     const r = round({ current: 'b1', focus: '29', choices: ['b1', 'b2', 'b3'] });
     const q = render(<PracticePrompt {...props({ mode: 'practice', kind: 'name' }, null, r)} />);

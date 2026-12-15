@@ -235,6 +235,7 @@ export const ru: Messages = {
   'legend.anchor': 'около этого места',
   'legend.approx': 'Приблизительно: признаки не останавливаются на границах.',
   'photo.by': 'Фото: {author}',
+  'photo.byLater': 'Фото: автор — после ответа',
   'photo.commons': 'Wikimedia Commons',
   'photo.failed': 'Фото не загрузилось.',
   'photo.retry': 'Повторить',

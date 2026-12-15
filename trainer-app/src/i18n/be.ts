@@ -238,6 +238,7 @@ export const be: Messages = {
   'legend.anchor': 'каля гэтага месца',
   'legend.approx': 'Прыблізна: прыкметы не спыняюцца на межах.',
   'photo.by': 'Фота: {author}',
+  'photo.byLater': 'Фота: аўтар — пасля адказу',
   'photo.commons': 'Wikimedia Commons',
   'photo.failed': 'Фота не загрузілася.',
   'photo.retry': 'Паўтарыць',

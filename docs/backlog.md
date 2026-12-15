@@ -20,9 +20,6 @@ out of scope you notice as a short entry: what, where, why.
   source for the Java tile-roof "also" list and the Mamasa tongkonan.
 - Country meta ([spec](specs/country-meta.md)): built 2026-12-15, the world page (`?country=world`)
   with the `meta` set and 26 items ([research](../trainer-app/src/data/world/RESEARCH.md)). Open:
-  - **Owner question:** the prompt photo's credit names the photographer before the answer (a Polish
-    name on a Polish bollard gives it away; `vis` has the same, weaker). Show the author after the
-    answer, keeping licence and Commons links? Licence wording is the owner's (`docs/licensing.md`).
   - **Little listed yet:** Thailand, Indonesia, India (Plonk It items need a second source: the Thai
     Department of Highways guide-post standard, IRC:67), Brazil (only the shared yellow centre line;
     its own pass with the `country-meta` skill).

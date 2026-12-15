@@ -234,6 +234,7 @@ export const en = {
   'legend.anchor': 'around this place',
   'legend.approx': 'Approximate: cues don’t stop at borders.',
   'photo.by': 'Photo: {author}',
+  'photo.byLater': 'Photo: author shown after the answer',
   'photo.commons': 'Wikimedia Commons',
   'photo.failed': 'Photo didn’t load.',
   'photo.retry': 'Retry',

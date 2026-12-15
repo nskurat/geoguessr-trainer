@@ -158,6 +158,9 @@ Items are the H items (`meta|<id>`). Practice needs at least 4.
     (English names from Natural Earth) and `validate:data` fails on a trainer country that is
     missing there or lacks a translated name; under 2 H items with photos it warns "little listed
     yet". This is how a new country can't skip its meta (`add-country` §3).
+12. **The prompt photo's author shows after the answer** (owner, 2026-12-15), in every set: a
+    Polish name under Poland's bollard gave the country away. Before the answer the credit reads
+    "Photo: author shown after the answer · licence · Wikimedia Commons" (`docs/licensing.md`).
 
 ## 7. Rules a later change must keep
 
