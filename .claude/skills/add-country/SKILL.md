@@ -133,8 +133,13 @@ and `scripts/validate-content.ts`.
   - Display rules: `docs/specs/flags.md`.
 - **Locator and home map:** add its ISO code to `scripts/lib/countryIso.ts` and its frame to `FRAMES` in
   `scripts/build-locator.ts`, then `npm run build:locator -- <id>` and `npm run build:world`.
-- **Country meta:** once the world page exists (`docs/specs/country-meta.md`), the country's
-  bollards, poles, signs and lines that recognise it in an NMPZ view (`country-meta` skill).
+- **Country meta (required, own gate):** every trainer country is a unit of the world page's
+  `meta` set (`docs/specs/country-meta.md`). After `build:world` (which adds it to
+  `data/world/outline.json` from `countryIso.ts`): its name in every non-source
+  `data/world/copy.<lang>.ts` `data.departments`, then 3–6 items (bollards, poles, signs, lines,
+  barriers that recognise it in an NMPZ view) by the `country-meta` skill, with the owner gate on
+  the item list. `validate:data` fails on a country missing from the world page and warns
+  "little listed yet" under 2 H items with photos: neither may reach the PR unexplained.
 - **Relief:** `npm run build:relief -- <id>` loads the country from the registry.
   - Order: write `index.ts` without `relief`, register it, build, then import `relief.json` /
     `relief.webp` as the other countries do.
