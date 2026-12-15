@@ -1,6 +1,6 @@
 ---
 name: review-agent-pr
-description: Review, fix up and finish a pull request opened by another coding agent (GitHub Copilot coding agent, a Claude session, a subagent) in this repo — check out its branch, run the checks and the browser smoke test, compare other countries against main, verify facts against sources, fix small things on the branch, give batched feedback, and merge only when the user said so. Use when asked to review, collaborate with, or finish an agent's PR (e.g. "Copilot finished, check it").
+description: Review, fix up and finish a pull request opened by another coding agent (Copilot coding agent, a Claude session, a subagent) — check out its branch, run the checks and smoke test against main, verify facts and licences, fix small things, batch feedback, merge only on the user's word. Use when asked to review, collaborate with or finish an agent's PR ("Copilot finished, check it").
 ---
 
 # Review an agent's PR
@@ -45,13 +45,12 @@ plain words.
   session. End comments with the Claude Code footer; they post under the user's account.
 - **Admit your own mistakes plainly** to the user; do not post a correction the agent already
   made (it costs a session).
-- **Merge only on the user's instruction** (the owner has said: merge each PR once CI is
-  green). After merging: check the Pages deploy and the live site, unsubscribe from the PR,
+- **Merge only on the user's word** (`ai-sdlc` stage 5: "merge it if green" covers that PR).
+  After merging: check the Pages deploy and the live site, unsubscribe from the PR,
   remove the worktree.
 
 ## Working with the other roles
 
-Use `geoguessr-pro` to judge set decisions and facts, `ux-expert` for what the screenshots
-should look like, and `add-country` as the checklist the agent should have followed. When a
-review finds a mistake that could recur, add it to the relevant skill instead of only fixing it.
-This is stage 4 of the `ai-sdlc` process, applied to a PR another agent opened.
+This is `ai-sdlc` stage 4 on another agent's PR. `geoguessr-pro` judges sets and facts,
+`ux-expert` what the screenshots should look like, `add-country` is the checklist the agent
+should have followed. A mistake that could recur goes into the relevant skill, not only the fix.

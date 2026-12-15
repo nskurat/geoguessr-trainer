@@ -214,6 +214,36 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   fallback).
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
+- Browser checks in CI (owner, 2026-12-15: useful, not now). `ci.yml` never runs
+  `scripts/smoke.ts`; only agents run it in QA and PR review, which costs tokens on every change.
+  First step: fix the two smoke flakes above, then add a CI job that installs Chromium, builds and
+  runs `smoke` (one matrix job per country if it gets slow), plus a `--compare` against a `main`
+  snapshot (built in the job or kept as an artifact from `deploy.yml`). Later: pixel diffs of a fixed
+  set of views (`toHaveScreenshot`, which needs `@playwright/test`, with baselines generated in the
+  Playwright Docker image because fonts render differently on macOS and Linux), and the touch pass
+  above. After that, update `ai-sdlc`, `review-agent-pr` and `ux-expert` to rely on a green CI and
+  look only at what is new.
+- Skill steps into scripts (owner, 2026-12-15: approved, later). Repeatable steps agents now do by
+  hand from the skills, cheaper as scripts that print pass or the differences only. After each, cut
+  the matching manual steps from the skills. Judgement (wording, sets, sources, photo choice, UX)
+  stays in the skills. In priority order:
+  1. `npm run check`: typecheck, lint, test, `validate:data`, build in one command, printing one
+     pass line or the first failure (five skills list these steps).
+  2. `npm run smoke:main`: the `ai-sdlc` QA `main` snapshot (worktree, `npm ci`, build, snapshot,
+     compare, clean-up), cached per `main` commit, re-running a single country before reporting a
+     difference (the known flakes). Shared with the CI entry above.
+  3. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
+     the country, copy that names a set the country lacks, a `Term.counted` missing a CLDR plural
+     form, an enclosed unit's label without `departmentLabelOffsets`.
+  4. `npm run review:pr -- <n>`: worktree, `npm ci`, items 1 and 2, the shared-code files changed,
+     and the new sources and dependencies to licence-check.
+  5. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
+     instead of the dozen hand-picked `checks` and ad-hoc probes.
+  6. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
+  7. `npm run photos:find -- <country> <category>`: Commons category counts and top files before
+     `photo`.
+  8. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
+     loads, `validate-content.ts`, `countryIso.ts`, `FRAMES`, world copy names.
 
 ## Settled decisions
 

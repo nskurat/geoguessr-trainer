@@ -1,6 +1,6 @@
 ---
 name: implementation-spec
-description: Plan a feature with the strongest model (Opus) as a local implementation plan (from a committed spec) that cheaper models (Sonnet for code, Haiku for mechanical edits and checks) can execute task by task with little context and no re-deciding — exact interfaces, file-by-file tasks with model, inputs, done-when commands and known pitfalls; then dispatch the tasks to subagents and review the result. Use when asked to spec, plan or build a feature or a multi-file change, or when an approved design spec needs an implementation plan.
+description: Turn a committed spec into a local implementation plan (Opus) that Sonnet and Haiku execute task by task without re-deciding — exact contracts, closed file-by-file tasks with model, tests, done-when commands and pitfalls; then dispatch to subagents and review. Use when asked to plan or build a feature or multi-file change, or when an approved spec needs a plan.
 ---
 
 # Implementation spec: plan with Opus, build with Sonnet and Haiku
@@ -114,7 +114,7 @@ QA and review follow `ai-sdlc` stages 3–4. Record what stays open in `docs/bac
 **Before the PR, check the spec against what was built.** Every "Added after QA" or "Added after
 review" task and every deviation a subagent reported: if it changed behaviour, data, UX or a rule,
 the spec says so now (with the owner's date if they decided it). Then set the spec's status line
-(built, date, PR). The plan stays in `.cache/plans/`; never commit it or copy its tasks into `docs/`.
+(built, date, PR). Never copy the plan's tasks into `docs/`.
 
 ## Checklist for the plan
 

@@ -1,6 +1,6 @@
 ---
 name: ai-sdlc
-description: The team's delivery process for this repo — spec (Opus, with the ux-expert, geoguessr-pro and add-country skills), owner gate, implementation (Sonnet and Haiku), QA (Sonnet, browser and phone), review (Opus), PR and CI. Says which model does each stage, which skills are mandatory, the gates, and how to keep token spend down without losing quality. Use at the start of any feature, new country, new study content or multi-file change, and whenever deciding which model or subagent should do a piece of work.
+description: The delivery process for this repo — spec (Opus, with ux-expert, geoguessr-pro, add-country), owner gate, implementation (Sonnet, Haiku), QA (Sonnet, browser and phone), review (Opus), PR and CI; which model does each stage, the gates and the token rules. Use at the start of any feature, new country, new study content or multi-file change, and when choosing a model or subagent for a piece of work.
 ---
 
 # AI SDLC: who does what, and when

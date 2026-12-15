@@ -1,6 +1,6 @@
 ---
 name: geoguessr-pro
-description: Act as a master GeoGuessr player and coach for this map trainer — decide which regional signals (plates, area codes, rivers, place-name patterns, road and pole details, terrain, coverage and camera meta) are worth drilling for a country, map them onto the engine's study sets, and spec and review a country's data. Use when adding or reviewing a country, deciding which study sets matter, writing country tips, or checking GeoGuessr accuracy of the data.
+description: Master GeoGuessr player and coach for this trainer — decide which regional signals (plates, area codes, rivers, place-name endings, visual cues, terrain) are worth drilling for a country, map them onto study sets, and spec and review its data and tips. Use when adding or reviewing a country, choosing study sets, writing tips, or checking GeoGuessr accuracy.
 ---
 
 # GeoGuessr pro
@@ -14,10 +14,11 @@ what to drill, what to skip, why.
 
 1. Read `AGENTS.md`, `docs/backlog.md` (settled decisions) and the country's folder if it exists.
 2. Know what the engine expresses: `types/geo.ts`, `types/trainer.ts`. Sets: `reg` (optional
-   top-level groups), `dep`, `suc` (the units after a reform, with "Old on new map":
-   `docs/specs/successors.md`), `city`, `riv`, `tel`, `nom` (endings), `vis` (visual cues with
-   linked photos: `docs/specs/visual-cues.md`). Kinds: find on map, name it, place towns by distance, pick the dot.
-   A country offers only the sets in its `sets`.
+   top-level groups), `dep`, `suc` (units after a reform: `docs/specs/successors.md`), `city`,
+   `riv`, `tel`, `nom` (endings), `vis` (visual cues with linked photos:
+   `docs/specs/visual-cues.md`), `land` (landscape zones: `docs/specs/landscape.md`), `scr`
+   (scripts, India). Kinds: find on map, name it, place towns by distance, pick the dot. A
+   country offers only the sets in its `sets`.
 3. Research: Plonk It (a JavaScript app: read it in a browser with `get_page_text`, never its
    API), GeoHints, Geomastr docs, Wikipedia for codes, plates and phone systems. Read Wikipedia
    via the API wikitext (`prop=revisions&rvprop=content`, grep the table): ~1k tokens vs 10–50k

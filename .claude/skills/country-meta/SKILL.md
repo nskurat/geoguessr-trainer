@@ -1,6 +1,6 @@
 ---
 name: country-meta
-description: Research and build a trainer country's items for the world page's "Country meta" set (`meta`) in this GeoGuessr map trainer — nationwide roadside furniture that recognises the country in an NMPZ still view (bollards, utility poles and their tags and stickers, sign designs, road markings, guardrails and fences), never recording meta (car, camera, coverage). Covers the reshoot and NMPZ tests, the country brief, Commons photos and leak checks, meta.json and its translations, validation and QA. Use when asked to add country meta, bollards, poles or signs that identify a country, when adding a new country to the trainer, or to recheck meta photos.
+description: Research and build a trainer country's items for the world page's Country meta set (`meta`) — nationwide roadside furniture that names the country in an NMPZ still (bollards, poles, signs, markings, barriers), never car or camera meta. Covers the tests, the brief, Commons photos and leak checks, meta.json and translations, validation and QA. Use when adding country meta or a new country, or rechecking meta photos.
 ---
 
 # Country meta for a trainer country
