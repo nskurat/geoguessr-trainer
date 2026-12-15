@@ -209,15 +209,17 @@ export function MetaHere({ ix, code, onSelect }: { ix: PanelProps['ix']; code: s
 
 /** Practice: after a wrong tap, the tapped country's own item of the same category beside the question photo. */
 export function MetaCompare({ ix, tapped, category }: { ix: PanelProps['ix']; tapped: string; category: string }) {
+  const [open, setOpen] = useState(false);
   const item = compareItem(ix, tapped, category);
   const photo = item?.photos[0];
   if (!item || !photo) return null;
   const country = ix.departmentByCode[tapped]?.name ?? tapped;
   return (
     <div className="meta-compare">
-      <CuePhoto photo={photo} alt={item.alt} size="card" />
+      <CuePhoto photo={photo} alt={item.alt} size="card" onClick={() => setOpen(true)} />
       <p className="meta-cap">{`${country} · ${item.name}`}</p>
       <PhotoCredit photo={photo} linkFile />
+      {open && <PhotoDialog photo={photo} alt={item.alt} linkFile onClose={() => setOpen(false)} />}
     </div>
   );
 }
