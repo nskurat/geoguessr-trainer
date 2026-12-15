@@ -102,4 +102,11 @@ export const COUNTRIES: CountryEntry[] = [
     guide: plonkit('india'),
     load: () => import('./india').then((m) => m.india),
   },
+  {
+    id: 'brazil',
+    name: { en: 'Brazil', be: 'Бразілія', ru: 'Бразилия' },
+    flag: new URL('./brazil/flag.svg', import.meta.url).href,
+    guide: plonkit('brazil'),
+    load: () => import('./brazil').then((m) => m.brazil),
+  },
 ];

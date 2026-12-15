@@ -11,4 +11,5 @@ export const ISO_A3: Record<string, string> = {
   indonesia: 'IDN',
   australia: 'AUS',
   india: 'IND',
+  brazil: 'BRA',
 };

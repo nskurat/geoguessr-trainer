@@ -47,6 +47,11 @@ what to drill, what to skip, why.
 - **Unit granularity decides `tel` and plates.** If codes follow units finer than the map's
   (German Vorwahl, Kfz districts), mapping them onto coarse units teaches wrong answers: skip
   the set, keep a tip, log a backlog entry. Never force one zone per unit.
+- **The engine quizzes the zone, not the full code.** `tel` asks only zones; finer codes
+  (`localPrefixes`) are shown on cards and in Learn, never asked. If the zone is coarse and the
+  finer code is what pins the unit (Brazil: two-digit DDDs, zone 6 spans seven states), say so in
+  the brief and log the exact-code quiz as an engine gap. Explain any engine gap to the owner by
+  the country that already has the set (France's zones) and what this country needs beyond it.
 - **After a reform, both unit sets.** The clue side follows the imagery: drill the units coverage
   shows (mostly pre-reform) as `dep`. The guess side follows Google Maps, which redraws borders
   and labels soon after a reform: offer the new units as `suc` (their names, and each old unit
@@ -73,12 +78,20 @@ what to drill, what to skip, why.
   or groups with real Street View signals (Germany's Ost); never to chunk a list (Poland's NUTS-1
   were removed). Say whether it is a `reg` study set (knowing the groups helps), an Area filter
   only (shared clues, names ours: Germany, Peru, Guatemala, Thailand, Vietnam) or both (France).
+  A `reg` set needs the grouping itself to be **visible** on the panorama or the guess map
+  (named on signs, drawn or labelled on Google Maps). An official level that is only statistical,
+  met in guides but on neither map, is an Area filter only (owner, 2026-12-15: Brazil's IBGE
+  regions).
 - **Road numbers go in a tip, not a set.** A numbered road shows only at junctions, and
   other meta plus scanning pins the big roads anyway. A road-number set was built for
   Germany and dropped (`docs/specs/roads.md`, 2026-12-08). A learnable numbering rule
   (Germany's odd and even Autobahns, Thailand's first digit) is worth one tip line.
 - **Coverage-weighted.** Down-weight areas with no or trekker-only coverage.
-- **Myths are worse than gaps.** Flag commonly repeated claims that are wrong or outdated.
+- **Myths are worse than gaps.** Flag commonly repeated claims that are wrong or outdated, and
+  never create one: two numbering systems that share digits (postcodes and area codes) get a
+  "not the phone digit" warning. Standard `tel` pitfalls for the tip: nationwide numbers with no
+  regional code, toll-free prefixes, and mobiles that keep their home code on vehicles (trust
+  fixed shop signs).
 - **Tips:** short, imperative, the distinguishing cue first.
 
 Calibration:

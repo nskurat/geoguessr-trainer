@@ -101,6 +101,9 @@ context are done inline. Parallel tasks only when their files do not overlap.
 
 ### 5 · PR and CI
 
+The checkout may be shared with other sessions: run `git status` before branching or
+committing, commit only your own files, and never switch branches with someone else's
+uncommitted changes in the tree (they move with you); do branch work in a worktree instead.
 Commit in logical steps, open the PR with the body the feature's skill asks for, and turn on
 Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, data PRs
 included (owner, 2026-12-03). If auto mode blocks

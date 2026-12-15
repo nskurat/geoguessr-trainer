@@ -143,6 +143,11 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | tick mark (Telugu letters) | птушачка (ru галочка) | own wording, not looked up |
 | district (Indian area codes) | акруга (ru округ) | as for the Indonesian kabupaten |
 | Indian state, region and town names (Uttar Pradesh, North-East, Sri Vijaya Puram) | kept in English, undeclined, like place names; the group names are English for the same reason (English is official in India and on its signs) | as for other countries |
+| state (Brazil), Brazilian region (IBGE) | штат, as for Australia; рэгіён (ru регион): an official level, used here only as the Area filter | as above |
+| Paraná pine; savanna; coffee; postcode | араўкарыя (ru араукария); саванна; кава (ru кофе); паштовы індэкс (ru почтовый индекс) | skarnik.by «араукария», «саванна», «кофе», «индекс» (checked 2026-12-15) |
+| caatinga; carnaúba palm | каатынга (ru каатинга); пальма карнаўба (ru пальма карнауба) | not in skarnik.by: transliterated after the Russian forms (ці → ты, у → ў after a vowel) |
+| power company; crossbar (pole) | энергакампанія (ru энергокомпания); перакладзіна (ru траверса) | own wording, not looked up |
+| Brazilian state and town names (São Paulo, Fernando de Noronha), road numbers (BR-101) | kept in Portuguese with accents, undeclined, like place names | as for other countries |
 
 ## The language switch (UX)
 
