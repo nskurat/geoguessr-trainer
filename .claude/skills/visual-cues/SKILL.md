@@ -22,11 +22,13 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
 3. List what was left out and why (no free photo, national not regional, outside the scope).
 4. Owner gate: the cue list, the weaker photos, any new category or licence question.
 
-## 2. Photos from Wikimedia Commons
+## 2. Photos from Wikimedia Commons and Flickr
 
 - Search Commons categories and file search for each cue; prefer road-level views that look like a
   panorama over landmarks and close-ups. One or two photos per cue; every cue needs one.
-- **Use the script:** `npm run photo -- "<File>" […]` reads author and licence from the API,
+- Flickr is a second source ([photo-sources](../../../docs/specs/photo-sources.md)): find candidates in
+  both with `npm run photos:find -- "<query>"` (a numbered contact sheet in `.cache/find/`).
+- **Use the script:** `npm run photo -- "<File>" "<Flickr page>" […]` reads author and licence from the API,
   checks the licence, prints the paste-ready `photos` entry and saves a 500 px preview in
   `.cache/photos/` to look at; `npm run photos:contact -- <country> [category]` renders the
   contact sheet. The steps below are what it does, for when it can't.
