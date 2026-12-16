@@ -40,6 +40,8 @@ From the repo root (no nested `package.json`).
 | `npm run photos:find -- "<query>" [--source flickr\|wikimedia]` | Search Flickr and Commons (Openverse, allowed licences): numbered list + contact sheet in `.cache/find/` |
 | `npm run photos:recheck [-- <country>…]` | Every linked photo against Commons or Flickr: missing, licence or author changed (prints differences) |
 | `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
+| `npm run photos:summary -- <country>` | A photo PR's numbers as Markdown: items per category, photo counts, licences, hosts |
+| `npm run land -- <PR>` | On the owner's word: wait for checks, merge, update `main`, remove the worktree and branch |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff |
 | `npm run test:coverage` | Coverage report |
 
