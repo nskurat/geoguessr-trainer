@@ -50,6 +50,9 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 
 ## 2. Photos
 
+- **Read the search log first.** RESEARCH.md's "Left out" and "Photos wanted" lines record what an
+  earlier pass searched for and didn't find (queries and where). Don't repeat those searches unless
+  a new source is available (a new host, an API key, a new Commons category); add yours there.
 - **Search first with the script:** `npm run photos:find -- "<query>" [--source flickr|wikimedia]`
   searches Flickr and Commons (Openverse, allowed licences only) and writes a numbered contact
   sheet to `.cache/find/`; Read the sheet, not the pages. Flickr matches titles and tags: use
@@ -110,7 +113,9 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 ## 5. PR
 
 Body: the country (or countries), the item table (category, core, confidence), what failed which
-test, photo licence counts, the weaker photos, and owner questions. Backlog: photos still wanted,
+test, photo licence counts, the weaker photos, and owner questions. **Don't count by hand:**
+`npm run photos:summary -- world` prints the item table, photo counts, one-photo items, licence
+and host counts as Markdown. Backlog: photos still wanted,
 and M items to promote once a second source confirms them.
 
 ## Recheck

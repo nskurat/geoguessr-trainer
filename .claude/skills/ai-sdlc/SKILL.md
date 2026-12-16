@@ -106,8 +106,10 @@ committing, commit only your own files, and never switch branches with someone e
 uncommitted changes in the tree (they move with you); do branch work in a worktree instead.
 Commit in logical steps, open the PR with the body the feature's skill asks for, and turn on
 Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, data PRs
-included (owner, 2026-12-03). If auto mode blocks
-Auto-fix or the merge, do not retry or work around it: hand it to the owner.
+included (owner, 2026-12-03); then **`npm run land -- <PR>`** does the rest in one step: waits for
+the checks, merges, fast-forwards the root checkout's `main` when it is clean, removes the PR's
+worktree and deletes the branch (gh calls have timeouts: `gh pr view` once hung after a merge).
+If auto mode blocks Auto-fix or the merge, do not retry or work around it: hand it to the owner.
 
 ## Long jobs and shared checkouts
 
@@ -118,7 +120,13 @@ Auto-fix or the merge, do not retry or work around it: hand it to the owner.
   plan (step, state, where its output is), updated after every step; subagents' outputs written
   or copied there. Name that folder in the brief as the one place a "don't edit the repo"
   subagent may write.
-- Parallel research agents share the Commons API's rate limit: give them `npm run photo`.
+- Parallel research agents share the Commons API's rate limit: give them the scripts (`npm run
+  photo`, `photos:find`; they back off on 429), and say in the brief "no helper scripts of your own".
+- **Previewing a worktree:** `preview_start` reads the root checkout's `.claude/launch.json` (not
+  committed, shared). Add one entry named after the branch, `npm --prefix <worktree> run dev --
+  --port <free port> --strictPort`, and remove it when the preview stops.
+- **Before you delete or reset anything in the root checkout**, check other sessions' uncommitted
+  work there (`git status`); keep it in a named stash plus a patch in `.cache/backup/`.
 
 ## Token rules
 
