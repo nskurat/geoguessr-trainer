@@ -3,7 +3,7 @@
  * allow) and renders a numbered contact sheet, so a researcher looks at one image instead of dozens of
  * pages (docs/specs/photo-sources.md §2.4).
  *
- *   npm run photos:find -- "<query>" [--source flickr|wikimedia] [--n 24]
+ *   npm run photos:find -- "<query>" [--source flickr|wikimedia] [--n 20]
  *
  * Prints one line per candidate: number, source, licence, author, title, and the argument to pass to
  * `npm run photo` (a Flickr page or a Commons file title). Writes .cache/find/<query>.png.
@@ -20,10 +20,10 @@ const opt = (name: string) => {
   return i >= 0 ? args.splice(i, 2)[1] : undefined;
 };
 const source = opt('source');
-const n = Math.min(Number(opt('n') ?? 24), 40);
+const n = Math.min(Number(opt('n') ?? 20), 20); // Openverse caps anonymous requests at 20
 const query = args.join(' ').trim();
 if (!query || (source && !['flickr', 'wikimedia'].includes(source))) {
-  console.error('usage: npm run photos:find -- "<query>" [--source flickr|wikimedia] [--n 24]');
+  console.error('usage: npm run photos:find -- "<query>" [--source flickr|wikimedia] [--n 20]');
   process.exit(1);
 }
 
