@@ -1,6 +1,6 @@
 /*
  * The numbers a photo PR body needs, so nobody counts by hand: per category the items with their
- * confidence and photo count, items with one photo, licence and host counts.
+ * confidence and photo count, items with one photo, licence and host counts, items with an NC photo.
  *
  *   npm run photos:summary -- <country>
  *
@@ -43,3 +43,6 @@ const one = items.filter((i) => i.photos.length < 2).map((i) => i.id);
 console.log(`\n- **One photo:** ${one.join(', ') || 'none'}`);
 console.log(`- **Licences:** ${count(photos.map((p) => p.licence.replace(/ \d.*$/, '')))}`);
 console.log(`- **Hosts:** ${count(photos.map((p) => (isFlickr(p) ? 'Flickr' : 'Commons')))}`);
+// NC photos stay only while the site is non-commercial (docs/licensing.md "Linked photos").
+const nc = items.filter((i) => i.photos.some((p) => p.licence.includes('-NC'))).map((i) => i.id);
+console.log(`- **Non-commercial (NC):** ${nc.join(', ') || 'none'}`);

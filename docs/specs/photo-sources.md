@@ -24,7 +24,11 @@ travel photos from those roads, many under the same Creative Commons licences we
    - Static image URLs are stable: `https://live.staticflickr.com/<server>/<id>_<secret>_<size>.jpg`,
      cached for a year, open to any site (checked 2026-12-16).
 2. **Allowed licences are the same as for Commons:** CC BY, CC BY-SA (any version), CC0 and
-   public domain (Flickr's "Public Domain Mark"). Not NC, not ND, not "All rights reserved".
+   public domain (Flickr's "Public Domain Mark"), and since 2026-12-16 **CC BY-NC and CC BY-NC-SA**
+   (owner: the site is not monetised; `docs/licensing.md` "Linked photos"). NC matters most on Flickr,
+   where most CC photos carry it; Commons hosts none. Not ND, not "All rights reserved". `photos:find`
+   asks Openverse for NC too; `photos:summary` lists the items with an NC photo, to replace them all if
+   the site ever earns money.
 3. **Data shape.** A Flickr photo is a `CuePhoto` whose `file` is `flickr:<server>/<id>_<secret>`
    and whose `page` is the photo page (`https://www.flickr.com/photos/<owner>/<id>/`); `page` is
    required with `flickr:` and refused otherwise. Sizes: thumb `_m` (240 px), mid `_w` (400),

@@ -72,7 +72,8 @@ what to drill, what to skip, why.
      (north–south) and not the whole country (national house types, utility poles, car meta);
   3. they **add something**: the sets already offered do not pin the same areas (plates, `tel`,
      endings, the Area filter); landscape matters most where those are weak;
-  4. **free photos exist** on Wikimedia Commons for most cues (check licences before promising).
+  4. **free photos exist** on Wikimedia Commons or Flickr for most cues (CC incl. NC, never ND, Street View or
+     guide images; check before promising). Small details (insulators, pole IDs) rarely have one.
   Write the verdict as Build / Small set / Tip / Skip with the cues that decide it, as in
   `docs/specs/visual-cues.md` §7; building one follows the `visual-cues` skill.
 - **Grouping (`regions`) is optional.** Only an official level players meet (France's régions)

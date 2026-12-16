@@ -29,7 +29,7 @@ if (!query || (source && !['flickr', 'wikimedia'].includes(source))) {
 
 const params = new URLSearchParams({
   q: query,
-  license: 'by,by-sa,cc0,pdm',
+  license: 'by,by-sa,by-nc,by-nc-sa,cc0,pdm',
   source: source ?? 'flickr,wikimedia',
   page_size: String(n),
   mature: 'false',
