@@ -5,6 +5,14 @@ out of scope you notice as a short entry: what, where, why.
 
 ## Multi-country follow-ups
 
+- **Next (owner, 2026-12-16), in this order:**
+  1. **Exact area-code quiz** (Brazil PR 4): a code shown, find the state ("47" → Santa Catarina), and back.
+     Spec first with `ux-expert`, then the engine kind, with Brazil's and Vietnam's data (Brazil RESEARCH §8, §10;
+     the Vietnam item below).
+  2. **Street View links from Learn cards:** a cue may carry a link to a Street View spot where it shows clearly.
+     It is a plain outbound Google Maps link: no key, no embed and no stored imagery (Google's geo guidelines allow
+     links, `docs/licensing.md`). Learn only, because in Practice it would give the place away. A small engine spec
+     comes first. First users: Brazil's roadside cues (RESEARCH §13), then the photos-wanted lists.
 - Landscape ([spec](specs/landscape.md), roadmap): the owner's evaluation of Peru's `land` pilot (examples,
   a real phone); Guatemala's landscape groups as the second `land` country, generalizing the data then;
   forest and green-vs-dry colour (spike first, owner decision D2); a sourced "Landscape:" card line; a
@@ -167,7 +175,7 @@ out of scope you notice as a short entry: what, where, why.
   the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
   state's pole, insulator or ID clearly, NC Flickr included. Photos wanted: Ceará's crossbars, Maranhão's cast plates, the
   yellow pole numbers of Bahia, Pernambuco and Goiás, Rio's Γ poles, Acre's brick roads; lead: the Grupo CEEE Flickr
-  account (RS). Option: Street View links from Learn cards (Google allows links; needs a small engine spec). **Exact area-code quiz** (PR 4, engine, spec first with `ux-expert`):
+  account (RS). Street View links: see Next, above. **Exact area-code quiz** (PR 4, engine, spec first with `ux-expert`):
   "47" → Santa Catarina and back, Brazil's and Vietnam's data (the Vietnam item above). **Endings** (PR 5, optional):
   -ândia/-ópolis (Goiás, Tocantins), d'Oeste (Rondônia). Open: the CEP first-digit table against Correios, then a
   tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps
