@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t } from '../../i18n';
 import type { MessageKey } from '../../i18n/en';
 import { cuesIn } from '../../services/trainer/items';
-import { PHOTO_WIDTHS, photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
+import { PHOTO_WIDTHS, isFlickr, photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
 import { CUE_CATEGORIES, SCRIPT_FAMILIES, type Cue, type CuePhoto as Photo } from '../../types/geo';
 import { CARD_STYLE } from './common';
 import { SignBox, SignLine } from './Signs';
@@ -14,12 +14,13 @@ import type { PanelProps } from './types';
  */
 
 /**
- * "Photo: author · licence · Wikimedia Commons". `linkFile` false means a question is on screen: the
+ * "Photo: author · licence · Wikimedia Commons" (or "Flickr"). `linkFile` false means a question is on screen: the
  * file link (titles often name the place) and the author (a name often tells the country) wait for
  * the answer (owner, 2026-12-15).
  */
 export function PhotoCredit({ photo, linkFile }: { photo: Photo; linkFile: boolean }) {
   const link = { target: '_blank', rel: 'noopener noreferrer' };
+  const host = t(isFlickr(photo) ? 'photo.flickr' : 'photo.commons');
   return (
     <p className="credit">
       {linkFile ? t('photo.by', { author: photo.author }) : t('photo.byLater')}
@@ -33,11 +34,11 @@ export function PhotoCredit({ photo, linkFile }: { photo: Photo; linkFile: boole
       )}
       {' · '}
       {linkFile ? (
-        <a href={photoPage(photo.file)} {...link}>
-          {t('photo.commons')}
+        <a href={photoPage(photo)} {...link}>
+          {host}
         </a>
       ) : (
-        t('photo.commons')
+        host
       )}
     </p>
   );
@@ -59,7 +60,7 @@ interface PhotoProps {
 
 /**
  * One photo in a fixed frame (no layout shift): the alt text while it loads, "didn't load"
- * with Retry when it fails. Loaded from Commons without a referrer.
+ * with Retry when it fails. Loaded from Commons or Flickr without a referrer.
  */
 export function CuePhoto({ photo, alt, size, className, onClick, label, answers }: PhotoProps) {
   const [state, setState] = useState<'loading' | 'ok' | 'failed'>('loading');
@@ -72,13 +73,13 @@ export function CuePhoto({ photo, alt, size, className, onClick, label, answers 
     setAttempt(0);
   }
   const retry = attempt ? `&retry=${attempt}` : '';
-  const src = photoUrl(photo.file, size) + retry;
+  const src = photoUrl(photo, size) + retry;
   // A gallery tile is ~180 px on desktop but the full width on a phone: high-density and narrow
   // screens take the 500 px file, so the photo stays sharp (docs/specs/learn-layout.md).
   const responsive =
     size === 'mid'
       ? {
-          srcSet: `${src} ${PHOTO_WIDTHS.mid}w, ${photoUrl(photo.file, 'card')}${retry} ${PHOTO_WIDTHS.card}w`,
+          srcSet: `${src} ${PHOTO_WIDTHS.mid}w, ${photoUrl(photo, 'card')}${retry} ${PHOTO_WIDTHS.card}w`,
           sizes: '(max-width: 880px) 92vw, 200px',
         }
       : {};

@@ -129,8 +129,11 @@ export const CUE_CATEGORIES: readonly CueCategory[] = ['landscape', 'plants', 'h
 
 /** A photo on Wikimedia Commons, linked (never bundled) and credited beside the image. */
 export interface CuePhoto {
-  /** Commons file title, without "File:". */
+  /** Commons file title, without "File:"; or a Flickr photo, "flickr:<server>/<id>_<secret>"
+   *  (docs/specs/photo-sources.md). */
   file: string;
+  /** Flickr only: the photo page, https://www.flickr.com/photos/<owner>/<id>/. */
+  page?: string;
   author: string;
   /** Short licence name as on Commons: "CC BY-SA 4.0", "CC0", "Public domain", "Attribution". */
   licence: string;

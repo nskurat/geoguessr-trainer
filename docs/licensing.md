@@ -55,8 +55,9 @@ Decided in the session of 2026-12-09, when the owner asked for linked photos and
 ahead without questions; recorded here for the owner's review (`docs/specs/visual-cues.md` §6).
 
 - Pictures of places (visual cues, landscape zones) are photos, not our own drawings (owner, 2026-12-12).
-- Visual-cue and zone photos are **linked** from Wikimedia Commons (`Special:FilePath`), never copied into the
-  repository or the build, and shown unmodified (only Commons' own thumbnail scaling).
+- Visual-cue, zone and Country meta photos are **linked** from Wikimedia Commons (`Special:FilePath`) or Flickr
+  (static image URLs; owner request 2026-12-16, [photo-sources](specs/photo-sources.md)), never copied into the
+  repository or the build, and shown unmodified (only the host's own thumbnail scaling).
 - Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY and **CC BY-SA** (any version, national ports such as CC BY 3.0 AU included). Share-
   alike does not reach the repository because nothing is redistributed from it. Not allowed: NC, ND,
   GFDL-only, no clear licence, Google imagery, guide images (Plonk It, GeoHints).
@@ -66,7 +67,9 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
   after the answer"), because a name often tells the country (owner, 2026-12-15); the licence and the
   Commons credit stay visible, and the full credit appears with the answer.
 - `cues.json` records the file title, author, licence and licence URL; `validate:data` checks them.
-- Photos load from Wikimedia only when shown, without a referrer: the only third-party requests the app makes.
+- Photos load from Wikimedia or Flickr (`live.staticflickr.com`, [photo-sources](specs/photo-sources.md)) only when shown,
+  without a referrer: the only third-party requests the app makes. Flickr photos follow every rule above,
+  with the Flickr photo page in place of the Commons file page.
 - **Official road-sign diagrams** (Commons SVGs of a country's sign designs, usually public domain as
   official works) may stand for a `signs` item in Country meta, linked and credited like a photo and
   labelled "Sign design"; a road photo is preferred when one exists (owner, 2026-12-13,

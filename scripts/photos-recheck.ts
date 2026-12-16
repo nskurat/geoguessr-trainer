@@ -1,5 +1,5 @@
 /*
- * Re-checks every linked photo (cues, landscape zones, world meta) against Commons.
+ * Re-checks every linked photo (cues, landscape zones, world meta) against Commons or Flickr.
  *
  *   npm run photos:recheck [-- <country>…]
  *
@@ -8,7 +8,9 @@
  */
 import { COUNTRIES } from '../trainer-app/src/data/countries';
 import type { CuePhoto } from '../trainer-app/src/types/geo';
-import { photoInfo } from './lib/commons';
+import { isFlickr } from '../trainer-app/src/services/trainer/photos';
+import { photoInfo, type PhotoInfo } from './lib/commons';
+import { flickrInfo } from './lib/flickr';
 
 const only = process.argv.slice(2);
 const entries = COUNTRIES.filter((c) => !only.length || only.includes(c.id));
@@ -22,9 +24,13 @@ for (const entry of entries) {
     ...(country.meta ?? []),
     ...(country.landscape?.zones ?? []),
   ];
-  const files = [...new Set(items.flatMap((i) => i.photos.map((p) => p.file)))];
-  if (!files.length) continue;
-  const info = new Map((await photoInfo(files)).map((p) => [p.file, p]));
+  const photos = items.flatMap((i) => i.photos);
+  if (!photos.length) continue;
+  const commons = [...new Set(photos.filter((p) => !isFlickr(p)).map((p) => p.file))];
+  const flickr = [...new Map(photos.filter((p) => isFlickr(p) && p.page).map((p) => [p.file, p.page!])).values()];
+  const info = new Map<string, PhotoInfo>(
+    [...(await photoInfo(commons)), ...(await Promise.all(flickr.map(flickrInfo)))].map((p) => [p.file, p]),
+  );
   const lines: string[] = [];
   for (const item of items)
     for (const photo of item.photos) {

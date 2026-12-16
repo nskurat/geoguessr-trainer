@@ -23,7 +23,8 @@
     "render:outline": "tsx scripts/render-outline.ts",
     "photo": "tsx scripts/photo.ts",
     "photos:recheck": "tsx scripts/photos-recheck.ts",
-    "photos:contact": "tsx scripts/photos-contact.ts"
+    "photos:contact": "tsx scripts/photos-contact.ts",
+    "photos:find": "tsx scripts/photos-find.ts"
   },
   "dependencies": {
     "@svg-maps/france.departments": "^1.0.1",

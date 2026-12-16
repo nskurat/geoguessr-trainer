@@ -21,6 +21,7 @@ import type { Feedback } from '../../services/trainer/round';
 import { Joiner, TipsCard } from './common';
 import { CuePhoto, CuePhotos } from './Cues';
 import { MetaCompare } from './Meta';
+import { photoAt } from '../../services/trainer/photos';
 import { sampleAt, SignBox, SignTile } from './Signs';
 import type { MessageKey } from '../../i18n/en';
 import { ProgressFor } from './ProgressFor';
@@ -61,7 +62,8 @@ export function PracticePrompt(p: PanelProps) {
         </div>
       ) : cue.photos.length ? (
         <div className="prompt-photo">
-          <CuePhotos key={cue.id} photos={cue.photos.slice(0, 1)} alt={cue.alt} linkFile={r.waiting} />
+          {/* One of the item's photos, another each time it is asked (docs/specs/country-meta.md §10.1). */}
+          <CuePhotos key={cue.id} photos={[photoAt(cue.photos, r.seq)]} alt={cue.alt} linkFile={r.waiting} />
         </div>
       ) : (
         <p className="look">{cue.look}</p>
@@ -180,7 +182,7 @@ export function PracticePrompt(p: PanelProps) {
                   <SignTile sample={sampleAt(cue.samples, r.sample + i)} n={i + 1} onClick={() => p.onChoose(u)} />
                 ) : (
                   <CuePhoto
-                    photo={cue.photos[0]}
+                    photo={photoAt(cue.photos, r.seq)}
                     alt={cue.alt}
                     size="card"
                     onClick={() => p.onChoose(u)}

@@ -166,8 +166,10 @@ Items are the H items (`meta|<id>`). Practice needs at least 4.
 
 - The reshoot test and the NMPZ test (§2). No recording meta, whatever a guide says is
   "reliable".
-- National only. A design that splits a country goes to that country's `vis`.
-- Photos are linked from Commons per `docs/licensing.md` and are never our drawings. A photo
+- National, or a family (§10): a design that splits a country goes to that country's `vis`,
+  unless its variants together still tell the country apart from the other trainer countries.
+- Photos are linked from Commons or Flickr ([photo-sources](photo-sources.md), `docs/licensing.md`)
+  and are never our drawings. An H item has 2–3 photos where free photos allow (§10). A photo
   must not give the country away by text: no legible place names, no plate country codes (the EU
   strip), and no sign text in the local language for a non-sign item.
 - `look` is in our own words and says what makes the design recognisable. H needs two sources
@@ -204,3 +206,20 @@ An idea from 2026-12-13, kept for later by the owner: drills between neighbours 
 4. **Later, not now** (approved): script and language, driving side and the side of the road posts stand on,
    as fact lines on the country card; a "This country's meta" link from each trainer page to the
    world page with its country selected; look-alike groups (§8).
+
+## 10. More photos, and families of designs (owner, 2026-12-16)
+
+1. **2–3 photos per item.** One photo teaches that photo, not the design: each item aims for
+   2–3 photos from different roads, light and distances (an H item with only one is noted in
+   RESEARCH.md). Learn shows them all; Practice's "Photo → country" shows a different one each
+   time the item is asked (`seq` modulo the count), and "Country → photo" tiles rotate the same
+   way. The schema allows up to 3. *Rejected:* one photo per item (the first pass).
+2. **Families of designs.** "If a country doesn't have a dedicated style of bollards or poles,
+   it's fine to skip it or show those different ones." An item may be a **family**: a country's
+   several regional designs of one thing (Australia's state bollards, India's state pole paint),
+   one photo per main variant, when together they still name the country among the trainer's
+   countries. Its `look` says it varies and how; `core` is that country. A country with nothing
+   recognisable in a category simply has no item there. Its regional detail stays in its `vis`
+   set as well. *Replaces:* "national only" in §7 for families.
+3. **Flickr as a second source** for both ([photo-sources](photo-sources.md)).
+
