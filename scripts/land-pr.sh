@@ -14,13 +14,19 @@ t() { if command -v timeout >/dev/null; then timeout "$1" "${@:2}"; else "${@:2}
 
 branch="$(t 60 gh pr view "$pr" --json headRefName -q .headRefName)"
 echo "PR #$pr ($branch): waiting for checks…"
-# Right after a push GitHub may not list the new run yet ("no checks reported"): wait for it, up to 3 min.
-for _ in $(seq 18); do
-  t 60 gh pr checks "$pr" >/dev/null 2>&1 && break
-  t 60 gh pr checks "$pr" 2>&1 | grep -q "no checks reported" || break
-  sleep 10
+# Reads each check's state directly (`gh pr checks --watch` can report "no checks" right after a push):
+# waits until there is at least one check and none is pending, up to 30 min; merges only if all passed.
+verdict=""
+for _ in $(seq 90); do
+  states="$(t 60 gh pr view "$pr" --json statusCheckRollup -q '[.statusCheckRollup[] | (if (.conclusion // "") != "" then .conclusion else (.status // .state // "PENDING") end)] | join(" ")' || true)"
+  if [ -n "$states" ] && ! grep -qE '(^| )(PENDING|QUEUED|IN_PROGRESS|EXPECTED|WAITING|REQUESTED|COMPLETED)( |$)' <<<" $states " ; then
+    if grep -qvE '^(SUCCESS|NEUTRAL|SKIPPED)$' < <(tr ' ' '\n' <<<"$states" | grep -v '^$'); then verdict=fail; else verdict=pass; fi
+    break
+  fi
+  sleep 20
 done
-t 1800 gh pr checks "$pr" --watch --interval 30 >/dev/null || { t 60 gh pr checks "$pr"; echo "checks not green: not merging"; exit 1; }
+echo "checks: ${states:-none} -> ${verdict:-timeout}"
+[ "$verdict" = pass ] || { echo "checks not green: not merging"; exit 1; }
 t 120 gh pr merge "$pr" --merge >/dev/null 2>&1 || true
 state="$(t 60 gh pr view "$pr" --json state -q .state || echo UNKNOWN)"
 [ "$state" = MERGED ] || { echo "PR #$pr is $state: not merged"; exit 1; }
