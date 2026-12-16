@@ -19,23 +19,31 @@ out of scope you notice as a short entry: what, where, why.
   road-level photo of Bangka's white sand, a free photo of Gorontalo's corn hills themselves, a second
   source for the Java tile-roof "also" list and the Mamasa tongkonan.
 - Country meta ([spec](specs/country-meta.md)): built 2026-12-15, the world page (`?country=world`)
-  with the `meta` set and 26 items ([research](../trainer-app/src/data/world/RESEARCH.md)). Open:
-  - **Little listed yet:** Thailand, Indonesia, India (Plonk It items need a second source: the Thai
-    Department of Highways guide-post standard, IRC:67), Brazil (only the shared yellow centre line;
-    its own pass with the `country-meta` skill).
-  - **Photos wanted** (none usable on Commons, 2026-12-15): Peru's triangular bollards and
-    black-and-yellow guardrails, Ecuador's bollards and ladder poles, Guatemala's pink and green
-    poles, Thai pole holes, Indian trident pole tops, Poland's red-reflector guardrail; the
-    Indonesian, Vietnamese and Indian milestones without legible place names. No `barriers` item yet.
+  with the `meta` set; second pass 2026-12-16: 30 items, 67 photos, 2–3 per item where free photos
+  exist, families allowed (spec §10), Flickr as a second host ([photo-sources](specs/photo-sources.md);
+  [research](../trainer-app/src/data/world/RESEARCH.md)). Open:
+  - **Flickr search by place (owner decision):** Openverse matches titles and tags only, so it found
+    1 usable Flickr photo of 29. Flickr's own API searches by bounding box and licence (all CC photos
+    taken along a given road), which is how the missing poles and guardrails could be found. It needs
+    a free API key from the owner's Flickr account, kept out of the repository (an environment
+    variable for the scripts only; the app never calls the API).
+  - **Little listed yet:** Thailand, Indonesia, India (second sources: the Thai Department of
+    Highways guide-post standard; IRC:2-1968 / IRC:79-2019 for India's signposts, scanned PDFs),
+    Brazil (`br-km-sign` and two shared items; its poles and kerbs need photos).
+  - **Photos wanted:** Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
+    and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Indian trident
+    pole tops, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
+    family; one-photo items: `de-town-sign`, `th-signpost`, `vn-bollard`, `id-bollard`,
+    `in-milestone`, `au-bollard`.
   - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
     `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-signpost`, `in-milestone`,
-    `au-chevron`.
+    `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`.
   - **UX (QA 2026-12-15):** at 390 px the world map fills about half its frame and the European pins
     sit 6–8 px apart, so the first tap zooms (by design) with no hint; the Learn category buttons wrap
     to two rows in be and ru at 1280 px; the hover tip (about 300 × 400 px) covers the map east of the
     country.
-  - Parked (spec §8): look-alike groups of neighbours. Later (§9): plates, script and driving side.
-  Australia's state bollards stay in `vis`.
+  - Later: Mapillary and Panoramax as photo sources (photo-sources §2.6). Parked (spec §8):
+    look-alike groups of neighbours. Later (§9): plates, script and driving side.
 - Relief layer: built (map Relief button, Learn only, every country; owner approved
   2026-12-02; [spec](specs/landscape.md)). Mobile QA 2026-12-02 (Playwright WebKit and
   Chromium, iPhone 13 / SE, Pixel 7): blend and clip render in WebKit; relief adds about 0–20% main-

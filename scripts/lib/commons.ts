@@ -51,12 +51,14 @@ export function previewUrl(file: string, width: number): string {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** fetch with the scripts' User-Agent; on HTTP 429 waits 5 s and tries again, three tries in all. */
+/** fetch with the scripts' User-Agent; on HTTP 429 or 503 waits (Retry-After, else 5, 10, 20, 40 s) and tries
+ *  again, five tries in all: parallel research agents share one rate limit. */
 export async function commonsFetch(url: string): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
-    if (res.status !== 429 || attempt >= 3) return res;
-    await sleep(5000);
+    if ((res.status !== 429 && res.status !== 503) || attempt >= 5) return res;
+    const after = Number(res.headers.get('retry-after'));
+    await sleep((after > 0 && after < 120 ? after : 5 * 2 ** (attempt - 1)) * 1000);
   }
 }
 

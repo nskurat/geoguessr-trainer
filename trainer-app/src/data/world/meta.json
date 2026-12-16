@@ -22,6 +22,40 @@
         "author": "Roulex 45",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Balise J1 sur glissière.JPG",
+        "author": "Roulex 45",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "fr-pole-ladder",
+    "category": "poles",
+    "name": "Ladder (waffle) concrete pole",
+    "look": "A tall grey concrete pole, square or slightly tapered, with a column of rectangular recesses down its length like the rungs of a ladder; the head often carries a diamond-shaped crossarm with the wires on it. Spain uses the same pole, and Ecuador has a few.",
+    "alt": "A tall grey concrete utility pole with a regular column of rectangular recesses along it, standing in a field beside a road.",
+    "core": [
+      "FRA"
+    ],
+    "also": [
+      "ECU"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "flickr:65535/52122414030_a737da9776",
+        "page": "https://www.flickr.com/photos/jeanlouis_zimmermann/52122414030/",
+        "author": "Jean-Louis ZIMMERMANN",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "file": "Power line sky.jpg",
+        "author": "Martin d'Allens",
+        "licence": "Public domain"
       }
     ]
   },
@@ -48,6 +82,12 @@
         "author": "Roulex 45",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "A40 balises J4.jpg",
+        "author": "Marc Mongenet",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -65,6 +105,18 @@
     "photos": [
       {
         "file": "Route de la Limagne (D 1093, Randan), fin VL 70 2024-09-15.JPG",
+        "author": "Tabl-trai",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "D28 St-Sulpice 1.jpg",
+        "author": "Chabe01",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Montée de la D 1093 à hauteur du PR 7 vers Vichy (Randan) 2024-09-15.JPG",
         "author": "Tabl-trai",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -94,6 +146,12 @@
         "author": "NutzerAusBerlin",
         "licence": "CC0",
         "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "file": "Brachbornsberg.JPG",
+        "author": "Jwaller",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -114,80 +172,6 @@
         "author": "Augiasstallputzer",
         "licence": "Public domain",
         "diagram": true
-      }
-    ]
-  },
-  {
-    "id": "pl-bollard",
-    "category": "bollards",
-    "name": "Red-banded white post",
-    "look": "A white post with a red band wrapped all the way round near the top, holding a red reflector on the front and a white one on the back; small black road and kilometre numbers often sit below. A thinner, curved version stands on guardrails.",
-    "alt": "A white roadside post with a red band and a red reflector beside a two-lane road",
-    "core": [
-      "POL"
-    ],
-    "also": [],
-    "confidence": "H",
-    "photos": [
-      {
-        "file": "Dk9 o2.jpg",
-        "author": "Yayek",
-        "licence": "CC BY 2.5",
-        "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
-      },
-      {
-        "file": "Dw133 2.jpg",
-        "author": "Adm02",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      }
-    ]
-  },
-  {
-    "id": "pl-pole",
-    "category": "poles",
-    "name": "Holey concrete pole",
-    "look": "A thin grey concrete pole with a row of see-through holes along its length, usually stopping short of the ground; two are often joined side by side or set as an A-frame. Bulkier holey poles exist in neighbouring countries outside the trainer.",
-    "alt": "A slim concrete utility pole with holes beside a suburban road",
-    "core": [
-      "POL"
-    ],
-    "also": [],
-    "confidence": "M",
-    "photos": [
-      {
-        "file": "Roadside concrete pole.jpg",
-        "author": "HighVoltage 5576",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
-        "file": "Utility poles and road.jpg",
-        "author": "HighVoltage 5576",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      }
-    ]
-  },
-  {
-    "id": "pl-warning-sign",
-    "category": "signs",
-    "name": "Yellow warning triangle",
-    "look": "Warning triangles have a yellow field, a thin red border and black symbols. The other European trainer countries use white triangles; Vietnam's yellow triangles have a much wider red border.",
-    "alt": "A yellow triangular warning sign for bends beside a rural road",
-    "core": [
-      "POL"
-    ],
-    "also": [
-      "VNM"
-    ],
-    "confidence": "H",
-    "photos": [
-      {
-        "file": "POL DK75 Mochnaczka w kierunku Tylicza.JPG",
-        "author": "Krzysztof Lasoń",
-        "licence": "CC BY-SA 3.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -215,6 +199,110 @@
         "author": "Grzegorz W. Tężycki",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Rechtsweisende Richtungstafel in Kurven.JPG",
+        "author": "4028mdk09",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-bollard",
+    "category": "bollards",
+    "name": "Red-banded white post",
+    "look": "A white post with a red band wrapped all the way round near the top, holding a red reflector on the front and a white one on the back; small black road and kilometre numbers often sit below. A thinner, curved version stands on guardrails.",
+    "alt": "A white roadside post with a red band and a red reflector beside a two-lane road",
+    "core": [
+      "POL"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Dk9 o2.jpg",
+        "author": "Yayek",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "file": "Dw133 2.jpg",
+        "author": "Adm02",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Podlaskie - Sokółka - DK19 Geniusze;Maślanka 20110918 02.JPG",
+        "author": "Krzysztzof Kundzicz",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-pole",
+    "category": "poles",
+    "name": "Holey concrete pole",
+    "look": "A thin grey concrete pole with a row of see-through holes along its length, usually stopping short of the ground; two are often joined side by side or set as an A-frame. Bulkier holey poles exist in neighbouring countries outside the trainer.",
+    "alt": "A slim concrete utility pole with holes beside a suburban road",
+    "core": [
+      "POL"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Roadside concrete pole.jpg",
+        "author": "HighVoltage 5576",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Utility poles and road.jpg",
+        "author": "HighVoltage 5576",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Grabów Szlachecki ~20ptejxq.jpg",
+        "author": "Grzegorz W. Tężycki",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "pl-warning-sign",
+    "category": "signs",
+    "name": "Yellow warning triangle",
+    "look": "Warning triangles have a yellow field, a thin red border and black symbols. The other European trainer countries use white triangles; Vietnam's yellow triangles have a much wider red border.",
+    "alt": "A yellow triangular warning sign for bends beside a rural road",
+    "core": [
+      "POL"
+    ],
+    "also": [
+      "VNM"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "POL DK75 Mochnaczka w kierunku Tylicza.JPG",
+        "author": "Krzysztof Lasoń",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "- panoramio (3454).jpg",
+        "author": "fots2",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Krzeszów, znak drogowy A-24 (2025.03.19.).jpg",
+        "author": "Aw58",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
       }
     ]
   },
@@ -237,6 +325,12 @@
         "author": "Miko101",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "file": "Droga krajowa nr 92.jpg",
+        "author": "Miko101",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     ]
   },
@@ -263,6 +357,12 @@
         "author": "Lesly Condor Iturrizaga",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Untitled - panoramio - Tours Centro Peru (17).jpg",
+        "author": "Tours Centro Peru",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     ]
   },
@@ -274,7 +374,8 @@
     "alt": "A red octagonal stop sign with a white word",
     "core": [
       "PER",
-      "ECU"
+      "ECU",
+      "BRA"
     ],
     "also": [],
     "confidence": "M",
@@ -284,6 +385,12 @@
         "author": "Government of the Republic of Peru – Ministry of Transport and Communications",
         "licence": "Public domain",
         "diagram": true
+      },
+      {
+        "file": "Construction, Metro de Quito, Parque La Carolina, (PARE) stop sign.jpg",
+        "author": "David Adam Kess",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -317,6 +424,12 @@
         "author": "PsamatheM",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Ama la Vida - Flickr - 20131116 162101 (11192394404).jpg",
+        "author": "amalavida.tv from Ecuador",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     ]
   },
@@ -346,6 +459,32 @@
         "author": "Angel Vázquez",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Suscal E40 southeast of the town seen to the northwest.jpg",
+        "author": "Ymblanter",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "gt-pole-paint",
+    "category": "poles",
+    "name": "Painted utility poles: green, pink or both",
+    "look": "Utility poles are painted along their whole height in solid green or pink, sometimes both colours on one pole, and the green ones often carry a small white plate at eye level. The shade differs by region, but the paint itself is the cue. Other trainer countries leave poles bare grey concrete or wood; Peru paints only the foot, in black or black and yellow.",
+    "alt": "A roadside utility pole painted green, with a small white plate, beside an asphalt road with a yellow centre line",
+    "core": [
+      "GTM"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Brito, Guatemala - panoramio.jpg",
+        "author": "mardoqueo sagastume",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       }
     ]
   },
@@ -372,6 +511,44 @@
         "author": "Secretariat for Central American Economic Integration",
         "licence": "Public domain",
         "diagram": true
+      },
+      {
+        "file": "Alto - doble via! Antigua Guatemala 2009.jpg",
+        "author": "Roger Price from Hong Kong, Hong Kong",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "br-km-sign",
+    "category": "signs",
+    "name": "Blue kilometre sign with route code",
+    "look": "A small upright blue rectangle on a post at the roadside: the route code on top (BR- and a number for federal roads, two letters for a state road), then km and the kilometre in white. Peru's kilometre posts are black-and-white concrete and Ecuador's are green with the highway shield, so a blue plate points to Brazil.",
+    "alt": "A blue rectangular sign on a post beside a road, showing a route code and a kilometre number",
+    "core": [
+      "BRA"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Rodovia BR-485 km 7.jpg",
+        "author": "Py4nf",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "file": "Km68.jpg",
+        "author": "Yokonomo",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Mg184 alterosa areado.JPG",
+        "author": "Py4nf",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -392,6 +569,12 @@
       {
         "file": "Mountain Road in Ko Pha Ngan 2.jpg",
         "author": "Christophe95",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Main road in Ko Lanta (2).jpg",
+        "author": "Krzysztof Golik",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
@@ -480,6 +663,44 @@
       {
         "file": "Vietnam road.jpg",
         "author": "Shyamal",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Kha Son PB 3.jpg",
+        "author": "Richard613",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "TT Huong Son PB 3.jpg",
+        "author": "Richard613",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "vn-red-white-barrier",
+    "category": "barriers",
+    "name": "Red-and-white painted barrier",
+    "look": "Concrete barriers and bridge parapets painted in big red and white blocks or diagonal stripes, with a flat brick-red rather than a traffic red, common on bridges and mountain bends. It varies: on some roads only the post tops or rail ends are painted.",
+    "alt": "A road beside a parapet and posts painted in red and white blocks",
+    "core": [
+      "VNM"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Ben Dam Road - Mui Ca Map.jpg",
+        "author": "Terminalwlyonline",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "file": "Cau May, PB 1.jpg",
+        "author": "Richard613",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
@@ -588,6 +809,12 @@
         "author": "FotoSleuth",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "DSC 7830 (25027746341).jpg",
+        "author": "Tom Reynolds from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
   },
@@ -608,6 +835,12 @@
         "author": "Bidgee",
         "licence": "CC BY-SA 3.0 au",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+      },
+      {
+        "file": "DSC 0051 (1518943342).jpg",
+        "author": "Tom Reynolds from Melbourne, Australia",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
   }

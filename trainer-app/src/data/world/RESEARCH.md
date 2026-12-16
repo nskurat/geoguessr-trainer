@@ -299,3 +299,203 @@ Weaker photos:
 - au-bollard photo 1 is taken through a windscreen (dashboard at the bottom; a private car, not recording meta) and the post is small; photo 2 is public domain with an unknown author and carries the English text "EMERGENCY … 83 KM AHEAD" on a sign beside the post (not a place name). Replace photo 2 if the lead reads §7 strictly.
 - au-chevron: only black-on-yellow ones in the photo; white-on-black ones found only on a WA yellow post (Mundaring), which would mislead.
 - au-speed-sign: the boards read "70 AHEAD" (speed-limit-ahead variant); the design is the same.
+
+## Second pass (2026-12-16): 2–3 photos per item, families, Flickr
+
+Owner, 2026-12-16 (spec §10): 2–3 photos per item, families of regional designs allowed, a country
+with nothing recognisable in a category skipped; Flickr allowed ([photo-sources](../../../../docs/specs/photo-sources.md)).
+Three batches as before; the lead's reconciliation:
+
+- **Result:** 26 → 30 items, 38 → 67 photos. 16 items have 3 photos. New: `fr-pole-ladder` (poles, M),
+  `gt-pole-paint` (poles, family, M), `br-km-sign` (signs, M; Brazil's first own item),
+  `vn-red-white-barrier` (barriers, M; the first barrier item). No promotions: no second source was
+  read for any M item (leads: IRC:2-1968 / IRC:79-2019 for `in-signpost`, scanned PDFs not read).
+- **Lead's changes:** `pe-pare-sign` core gains BRA (Wikipedia "Stop sign" lists Brazil's "PARE");
+  `pl-double-line` drops the DK19 photo it shared with `pl-bollard` (one photo, one item).
+- **Flickr found little:** 1 of 29 new photos. Openverse matches titles and tags, and travel photos
+  are rarely tagged "pole" or "bollard"; the finds came from Commons categories on contact sheets.
+  Flickr's own search by place (bounding box, licence filter) needs an API key: see the backlog.
+- **Still one photo:** `de-town-sign` (every road photo shows a place name), `gt-pole-paint`,
+  `th-signpost`, `vn-bollard`, `id-bollard`, `in-milestone` (sharp ones show place names), `au-bollard`.
+- **Weaker photos:** `au-speed-sign` #2 (from inside a car, sign small), `gt-alto-sign` #3 (a town
+  corner), `th-bollard` #2 (posts small), `vn-red-white-barrier` #1 (a close parapet).
+- **Not built (no free photo):** Peru's triangular bollards and black-and-yellow guardrails,
+  Ecuador's bollards and ladder poles, Guatemala's pink poles, Thai pole holes, Indian trident pole
+  tops, Poland's red-reflector guardrail, Brazil's ladder poles and white kerbs, Australia's state
+  bollard family.
+
+## Second pass, batch: Europe
+
+### France (2026-12-16, second pass)
+
+Sources read: https://www.plonkit.net/france (ladder poles: "common in France... also common in Spain"; Ecuador's page, https://www.plonkit.net/ecuador, calls ladder poles "sometimes" seen there); https://en.wikipedia.org/wiki/Utility_pole (nothing on ladder poles). Commons has no "Concrete utility poles in France" category.
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| fr-bollard | bollards | FRA / – | H | unchanged | 2 + Balise J1 sur glissière.JPG |
+| fr-chevron | signs | FRA / – | H | unchanged | 2 + A40 balises J4.jpg |
+| fr-edge-dashes | markings | FRA / – | M | unchanged (Plonk It only for "how common") | 1 + D28 St-Sulpice 1.jpg, Montée de la D 1093 ... Randan.JPG |
+| fr-pole-ladder (new) | poles | FRA / ECU | M | Plonk It France and Ecuador | Flickr Zimmermann 52122414030 (road view), Power line sky.jpg (close-up) |
+
+Left out:
+- Blue plates on poles -> NMPZ (small); Commons close-ups carry French text.
+- Diamond pole top and arrowhead tops -> part of the ladder-pole look; no separate photo.
+- A-type guardrail, J6 trapezoid delineator, yellow D-number plates, flat signposts -> as in the first pass (recognisable / frequent / photo).
+- Barriers: France has no design of its own in the category (A-type is common Europe-wide), so no barriers item.
+
+Weaker photos:
+- fr-pole-ladder has 2 photos only; Route solaire de Tourouvre 1.jpg (CC0) shows a ladder-type pole at road level but the recesses are not visible at panorama size, so it was not kept.
+- Ladder poles are not exclusive to France (Spain; Ecuador "sometimes"): Spain is not a trainer country, Ecuador is listed in `also`. Photo 1 is Vaucluse.
+
+### Germany (2026-12-16, second pass)
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| de-bollard | bollards | DEU / – | H | unchanged | 2 + Brachbornsberg.JPG |
+| de-town-sign | signs | DEU / – | H | unchanged | 1 (Ort.svg), no addition |
+
+Left out:
+- Guardrail (B-type), pole tops, sign backs, bollard regional variants (green caps, black disks, orange plates, Bavarian wood) -> as in the first pass (recognisable / national); Plonk It Germany has no nationwide barrier or pole tip.
+- Wildlife-warning reflectors on posts (Commons "Wildwarn reflectors in Germany") -> no Plonk It or standard source read; also in neighbouring countries.
+- White-red-white bollard variants -> national (regional paint, eastern states per Plonk It).
+
+Weaker photos / photo: none found:
+- de-town-sign: every road photo of a Zeichen 310 plate shows a legible place name (checked Kitschendorf, Donstorf, Brandhorst, Ohlenbüttel and others). Rule §7 keeps Ort.svg as the only photo. If the lead allows a distant sign whose name is small, "Brandhorst, Ortstafel (Ortsschild).jpg" is the best road view but its name is legible at 500 px.
+- de-bollard photo 3: the post is small in the frame.
+- German chevrons (Zeichen 625, red-orange on white) added as a photo of pl-chevron: "Rechtsweisende Richtungstafel in Kurven.JPG".
+
+### Poland (2026-12-16, second pass)
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| pl-bollard | bollards | POL / – | H | unchanged | 2 + Podlaskie - Sokółka - DK19 ... 02.JPG |
+| pl-pole | poles | POL / (THA, VNM share holey poles) | M | Plonk It Poland only; no second source found (en.wikipedia Utility_pole has nothing; pl.wikipedia fetch failed) | 2 + Grabów Szlachecki ~20ptejxq.jpg |
+| pl-warning-sign | signs | POL / VNM | H | unchanged | 1 + - panoramio (3454).jpg, Krzeszów A-24.jpg |
+| pl-chevron | signs | POL, DEU / – | H | unchanged | 2 + Rechtsweisende Richtungstafel in Kurven.JPG (Germany) |
+| pl-double-line | markings | POL / AUS | M | unchanged | 1 + DK19 Geniusze (same file as the bollard patch), Droga krajowa nr 92.jpg |
+
+Left out:
+- Red-reflector B-type guardrail -> photo: Commons "Guardrails in Poland" (8 files) is ceremony fences; Openverse/Flickr searches (bariera, barierki, guardrail Poland) gave nothing; the A2/A4 motorway shots in "Delineators in Poland" show the guardrail too small. Plonk It is the only source.
+- Coloured pole markings, lamp mounting -> national, as in the first pass.
+
+Weaker photos:
+- pl-pole: still M. Thai and Vietnamese holey poles are similar (Plonk It: Thai poles are square with small holes; Vietnam has holey poles); Polish ones are thin with a long column of slots. Consider adding THA, VNM to `also`.
+- pl-double-line photo "DK19": shows a red-banded bollard and a small road sign; fine, same country.
+- Domaradz-Zawodzie z drogi 19.jpg (A-frame pole in a meadow) rejected: pole small and hard to read.
+
+## Second pass, batch: Americas
+
+Sources actually read: Plonk It https://www.plonkit.net/peru, /ecuador, /guatemala, /brazil; Wikipedia
+https://en.wikipedia.org/wiki/Stop_sign (Brazil, Ecuador, Peru write "pare"; Mexico and Central America "alto");
+https://en.wikipedia.org/wiki/Road_signs_in_Brazil and https://pt.wikipedia.org/wiki/Marco_quilom%C3%A9trico (read, nothing
+on the blue kilometre plate). Photo tooling note: Openverse/Flickr search matched titles only and found no pole, bollard or
+guardrail photo; the finds came from Commons categories (Roads in Guatemala/Ecuador/Brazil, Road signs in Peru/Ecuador, Road
+kilometer signs in Brazil) scanned on contact sheets.
+
+### Peru
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| pe-signpost | signs | PER / - | H | PK-PE; MTC §2.1.5 | Carretera a Canta.jpg; Señal de tránsito inclinada.jpg; + Untitled - panoramio - Tours Centro Peru (17).jpg |
+| pe-pare-sign | signs | PER, ECU (+BRA, see note) / - | M | WP Stop sign; MTC R-1 | PE road sign R-1.svg (diagram); + Construction, Metro de Quito ... (PARE) stop sign.jpg |
+| pe-yellow-centre-line | markings | PER ECU GTM BRA THA / VNM IDN | H | unchanged | Road to Patulul.jpg; 14-Pan-American Highway (Peru)-nX-7.jpg; + Ama la Vida - Flickr - 20131116 162101 (11192394404).jpg |
+
+Left out:
+- Triangular red/yellow concrete bollards (PK-PE): **photo** - no Commons photo; Flickr search returned none; none visible in ~110 Peru road thumbnails.
+- Black-and-yellow guardrail stripes (PK-PE): **photo** - only `Puente Callacame.jpg` (legible bridge name); one source.
+- Painted pole bottoms (black or black-and-yellow): **photo / national** - `Old steel poles.jpg`, `Improved utility pole4.jpg` hint at it but are close-ups of single poles, not road views; one source.
+- Black-and-white concrete km posts (PK-PE): **recognisable by text** (route code on the post), as in the first pass.
+
+### Ecuador
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| ec-chevrons | signs | ECU / PER, GTM | H | unchanged | 41 señalizacion saracay piñas ... .jpg; Loja, Ecuador - panoramio (17).jpg; + Suscal E40 southeast of the town seen to the northwest.jpg |
+| pe-pare-sign | signs | see Peru | M | | |
+| pe-yellow-centre-line | markings | see Peru | H | | + Ecuador photo above |
+
+Left out:
+- Round white bollard with two red bands / flat black bollard with red reflectors (PK-EC): **photo** - none in `Roads in Ecuador` (114 files scanned), `Road signs in Ecuador`, `Utility poles in Ecuador`; only a possible red-white post at the edge of `41 señalizacion saracay piñas`.
+- Ladder poles with many notches (PK-EC): **photo** - not visible at panorama size in any scanned road photo; one source.
+- Double guardrails, black-and-yellow guardrails in Guayas (PK-EC): **photo / national** (Guayas only); `Nieve en Papallacta` frames show single rails.
+- Green km posts with the highway shield: **recognisable by text** ("ECUADOR" on the shield).
+
+### Guatemala
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| gt-alto-sign | signs | GTM / - | H | unchanged | Zona 2 San Pedro ... (1).jpg; SIECA R-1-1.svg (diagram); + Alto - doble via! Antigua Guatemala 2009.jpg |
+| gt-pole-paint (new, family) | poles | GTM / - | M | PK-GT ("very commonly pink, green or both"; green poles with white plates in the south-east) | + Brito, Guatemala - panoramio.jpg |
+
+Left out:
+- Pink and pink-green poles as photos: **photo** - no pink pole found (Utility poles in Guatemala 86 files, Roads in Guatemala 100+ files, five Flickr query sets). `Unnamed Road, Guatemala - panoramio (15).jpg` shows a pole painted white above orange-red (CC BY 3.0), unconfirmed as the pink/green scheme, so not used.
+- White bollards with two black stripes on road 1 (PK-GT): **national** (one road).
+- "Electricista" stickers: **national** (Guatemala City).
+
+### Brazil (first items)
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| br-km-sign (new) | signs | BRA / - | M | PK-BR ("Blue road markers with the road number and kilometre") | + Rodovia BR-485 km 7.jpg; + Km68.jpg; + Mg184 alterosa areado.JPG |
+| pe-yellow-centre-line | markings | BRA in core already | H | | Brazil spare: Lagoa a margem da SP-333 ... - panoramio.jpg |
+| pe-pare-sign | signs | add BRA to core | M | WP Stop sign | |
+
+Left out:
+- Ladder poles (rectangular, ladder-like bottom; Paraguay shares) (PK-BR): **photo** - Commons `Utility poles in Brazil` (45 files + state subcats) holds none; road-view candidates are too small to show the notches.
+- Yellow-on-black chevrons (PK-BR): **photo** - none in `Warning road signs in Brazil` / `Curve warning road signs in Brazil`.
+- White painted kerbs (PK-BR): **photo** - the two clean road views (`Goiás - BR-080 (pavimento) (8102622878).jpg`, `Paraná (6276590838).jpg`) both show Portuguese sign text ("3ª faixa"), forbidden on a non-sign item; one source.
+- Black sign backs (PK-BR, also Paraguay): **NMPZ** - seen from the back only.
+- Double yellow centre line: **recognisable** - Brazil already in the shared yellow-centre-line item.
+- Regional pole designs (insulators, IDs by state, round poles in the south, wooden poles): **national** (state-level; belong to a Brazil vis set).
+- Railway-crossing "PARE OLHE ESCUTE" (yellow on black): **frequent** - rare.
+
+### Weaker photos
+- pe-pare-sign Quito: PARE sign cropped at top, little road context.
+- gt-alto-sign Antigua: a colonial town corner, not a road view.
+- br-km-sign `Km68.jpg`: close-up, shows no route code.
+- gt-pole-paint: a single photo, green only (no pink).
+
+## Second pass, batch: Asia
+
+### Thailand (2026-12-16, second pass)
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| th-bollard | bollards | THA / IDN | M | https://www.plonkit.net/thailand | Mountain Road in Ko Pha Ngan 2.jpg; + Main road in Ko Lanta (2).jpg |
+| th-signpost | signs | THA / - | M | https://www.plonkit.net/thailand | Ko Pha Ngan, April, 2018-1.jpg (1) |
+
+Left out: square holey poles (photo: ~42 files of Category:Utility poles in Thailand checked at thumbnail size, holes not visible; Flickr via Openverse returned only noise); street-light poles with striped bases (urban, no photo).
+Weaker photos: th-signpost has 1 photo; no Department of Highways standard found online (the Wikipedia "Road signs in Thailand" raw text has chevron and kilometre-sign galleries, nothing on posts), so both stay M.
+
+### Vietnam (2026-12-16, second pass)
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| vn-bollard | bollards | VNM / - | H | https://www.plonkit.net/vietnam ; QCVN 41:2024 Dieu 57 via https://hethongphapluat.com/quy-chuan-ky-thuat-quoc-gia-qcvn-41-2024-bgtvt-ve-bao-hieu-duong-bo.html (search summary: 70 cm, white, top 10 cm red) | Ninh Binh - rural road near Mua Cave Feb 2024.jpg (1 only) |
+| vn-warning-sign | signs | VNM / POL | H | as before | 2, unchanged |
+| vn-yellow-dashes | markings | VNM / - | M | https://www.plonkit.net/vietnam | Vietnam road.jpg; + Kha Son PB 3.jpg; + TT Huong Son PB 3.jpg |
+| vn-red-white-barrier (NEW) | barriers | VNM / - | M | https://www.plonkit.net/vietnam ("Red and white striped concrete safety barriers are somewhat common on mountain roads") | + Ben Dam Road - Mui Ca Map.jpg; + Cau May, PB 1.jpg |
+
+Left out: red/yellow guardrail reflectors (too small, NMPZ); holey poles, trapezoid pole tops (Category:Utility poles in Vietnam, 30 files, nothing clear; a regional family is possible but no photo); waystones (place names).
+Weaker photos: vn-bollard still 1 photo (about 136 files of Category:Roads in Vietnam scanned, no second clear post). vn-red-white-barrier: Plonk It says "mountain roads, somewhat common", so frequency is doubtful; the Cau May photo is a close bridge parapet, not a road view; Ben Dam Road is a coast road (Vung Tau).
+
+### Indonesia (2026-12-16, second pass)
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| id-bollard | bollards | IDN / - | M | https://www.plonkit.net/indonesia | Marka Jalan Patok Pembatas Jalan Raya.jpg (1 only) |
+
+Left out: pole tops, painted fences (Sulawesi), Central Sulawesi tri-colour bollard (all regional per Plonk It; Category:Utility poles in Indonesia has 15 files); no family photos found. Photo: none found; 112 files of Category:Roads in Indonesia scanned. Standard: Permenhub not located.
+
+### India (2026-12-16, second pass)
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| in-signpost | signs | IND / - | M | https://www.plonkit.net/india ; second source lead (not read in full): IRC:2-1968 route marker signs (scribd 146721780) and IRC:79-2019 delineators (law.resource.org irc.gov.in.079.2019.pdf) reportedly call for alternate black and white bands, lowest black; not promoted | 2, unchanged |
+| in-milestone | signs | IND / - | M | https://en.wikipedia.org/wiki/Highway_location_marker | Govindpur, Odisha (1 only) |
+
+Left out: poles (trident top; 48 files of Category:Utility poles in India, none shows tops at road level; states vary); kerb paint (no source).
+Weaker photos: in-milestone: milestones are colour-coded by road class (yellow top, green, orange, blue on expressway; seen in Category:Milestones in India, 49 files) so it is really a family, but every sharp photo has a legible place name (Srinagar, Palwal, Mathura, Jajpur), so none added.
+
+### Australia (2026-12-16, second pass)
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| au-bollard | bollards | AUS / - | H | https://www.plonkit.net/australia ; Main Roads WA Design of Guide Posts (AS 1742.2) | 1, unchanged |
+| au-chevron | signs | AUS / - | M | https://www.plonkit.net/australia | Old Pacific Highway, Cowan; + DSC 7830 (25027746341).jpg |
+| au-speed-sign | signs | AUS / - | H | https://www.plonkit.net/australia ; en.wikipedia Road_signs_in_Australia | Barton Highway; + DSC 0051 (1518943342).jpg |
+
+Left out: state bollard family, state pole family (Stobie SA, NT rusty holey poles, QLD/VIC pole tops) and guardrail end (NSW): not attempted for photos beyond the first sheets (Category:Roads in Australia 109 files, Road signs in Australia 46); Category:Stobie poles (70 files) not viewed.
+Weaker photos: au-speed-sign photo 2 is shot from a car; au-chevron photo 2 is alpine. au-bollard stays at 1 photo.
+
