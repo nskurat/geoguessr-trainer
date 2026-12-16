@@ -275,6 +275,26 @@ yellow IDs, Goiás's numeric IDs, São Paulo's square IDs, Rio's pencil and Γ p
 Acre's brick roads), dated, with "follows the power company". Keep the photo hunt in the backlog. An alternative is a
 small Learn-only set of 4–6 cues found by browsing street photos, which takes several hours with an uncertain yield.
 
+**Built (2026-12-16).** Two steps:
+1. **The owner allowed linked NC photos** (CC BY-NC and BY-NC-SA, PR #84) to widen Flickr.
+2. **A second photo pass on Flickr including NC.** It found no clear photo of any cue above:
+   - City and cue words (Fortaleza, São Luís, Salvador, Rio, Florianópolis, Rio Branco; tijolo, bloquete, isolador)
+     return events, people and buildings.
+   - The utilities' own Flickr accounts are the one lead. **Grupo CEEE** (Rio Grande do Sul, CC BY-NC / BY-NC-SA)
+     posts its network: round concrete poles and dark insulators, but at a size where the RS insulator can't be
+     told from others, and most frames show CEEE trucks or signs that give the state away. Searches for the other
+     utilities (Coelba, Celpe, Cemig, Copel, Celesc, Enel, Equatorial, CPFL, Energisa) found no network photos.
+     Openverse timed out on some.
+
+**Result:**
+- No `roadside` cards.
+- The `vis` tip now carries the six strongest cues: Ceará's crossbars, Maranhão's cast plates, the yellow pole
+  numbers of Bahia, Pernambuco and Goiás, Rio's cone-topped and Γ poles, the southern dark insulators, and Acre's
+  brick roads. It is dated and says that poles follow the power company.
+- The `dep` tip points there.
+- São Paulo's and Paraná's pole tags and the wooden poles were cut to keep the tip at India's length (ru 1136
+  characters).
+
 ## Summary
 
 - **Units and outline.** 27 states, Natural Earth as is, except Fernando de Noronha, which it puts in the wrong
