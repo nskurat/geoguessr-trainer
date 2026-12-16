@@ -14,6 +14,12 @@ t() { if command -v timeout >/dev/null; then timeout "$1" "${@:2}"; else "${@:2}
 
 branch="$(t 60 gh pr view "$pr" --json headRefName -q .headRefName)"
 echo "PR #$pr ($branch): waiting for checks…"
+# Right after a push GitHub may not list the new run yet ("no checks reported"): wait for it, up to 3 min.
+for _ in $(seq 18); do
+  t 60 gh pr checks "$pr" >/dev/null 2>&1 && break
+  t 60 gh pr checks "$pr" 2>&1 | grep -q "no checks reported" || break
+  sleep 10
+done
 t 1800 gh pr checks "$pr" --watch --interval 30 >/dev/null || { t 60 gh pr checks "$pr"; echo "checks not green: not merging"; exit 1; }
 t 120 gh pr merge "$pr" --merge >/dev/null 2>&1 || true
 state="$(t 60 gh pr view "$pr" --json state -q .state || echo UNKNOWN)"
