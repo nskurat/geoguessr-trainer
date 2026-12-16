@@ -704,6 +704,48 @@ h1 .country {
   flex-direction: column;
   gap: 14px;
 }
+/* Photo answers ("… → photo") get the map's width, under a shorter map, so what is in them can be
+   seen: four in a row on a wide screen (docs/specs/visual-cues.md §4). */
+.app.tiled {
+  grid-template-areas: "map prompt" "choices more";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+}
+.app.tiled .mapbox {
+  height: clamp(320px, calc(100vh - 470px), 640px);
+}
+#choices {
+  grid-area: choices;
+  min-width: 0;
+}
+#choices .choices.tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 0;
+}
+#choices .choices .tile .cue-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+}
+/* An official sign diagram shows whole, on white, not cropped to a patch of its colour. */
+.tile .cue-photo.diagram {
+  background: #fff;
+}
+.tile .cue-photo.diagram img {
+  object-fit: contain;
+  padding: 8%;
+  box-sizing: border-box;
+}
+#choices .tile-n {
+  top: 7px;
+  left: 7px;
+  font-size: 14px;
+  padding: 2px 7px;
+}
+#choices .tile-cap {
+  font-size: 13px;
+  margin-top: 5px;
+}
 .k {
   font-size: 13px;
   color: var(--mute);
@@ -903,6 +945,20 @@ kbd {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas: "prompt" "map" "more";
+  }
+  /* The photos stay right under the question, at the full width, two by two. */
+  .app.tiled {
+    grid-template-areas: "prompt" "choices" "map" "more";
+  }
+  .app.tiled .mapbox {
+    height: 64vh;
+  }
+  #choices .choices.tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #choices .choices .tile .cue-photo {
+    aspect-ratio: 16 / 10;
   }
   /* Learning is about the map: show it first, then what was picked, then the list and tips. */
   .app.learning {

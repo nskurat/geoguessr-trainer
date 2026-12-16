@@ -101,7 +101,7 @@ Items are the H items (`meta|<id>`). Practice needs at least 4.
 | Kind | Prompt | Answer |
 |---|---|---|
 | `find` "Photo → country" | The category, the photo, "Which country?" | A core country is right; an "also" country is neutral, as in `vis`. **Wrong:** the clicked country flashes, and the feedback shows *its* item in the same category beside the prompt's photo ("Poland's bollard looks like this"), or "No bollard listed for X". Comparing the two is the lesson. Three misses reveal. |
-| `name` "Country → photo" | One country lit and ringed, "Which bollard is this country's?", 4 same-category tiles (keys 1–4) | Distractors: §3.4. Captions after the answer. |
+| `name` "Country → photo" | One country lit and ringed, "Which bollard is this country's?", 4 same-category tiles (keys 1–4), in a row under the map ([visual-cues](visual-cues.md) §4) | Distractors: §3.4. Captions after the answer. |
 
 - **The prompt photo is the road view:** each item's first photo shows the object from the road,
   in context, as a panorama frame would. A close-up, when there is one, is the second photo,
