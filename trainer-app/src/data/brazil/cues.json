@@ -1,0 +1,408 @@
+[
+  {
+    "id": "amazon-forest",
+    "category": "landscape",
+    "name": "Forest walls",
+    "look": "Dense, tall rainforest right up to both edges of the road, often with red-dirt or patched asphalt and no farmland in sight. The Amazon states, on the few covered roads such as BR-319 between Porto Velho and Manaus.",
+    "alt": "A straight road between two walls of dense, tall forest",
+    "core": [
+      "AM",
+      "PA",
+      "AC",
+      "RO",
+      "RR",
+      "AP"
+    ],
+    "also": [
+      "MT",
+      "MA",
+      "TO"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "BR-319 The road ahead.jpg",
+        "author": "Ben Sutherland from Crystal Palace, London, UK",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "Amazonas BR-319b.jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "caatinga",
+    "category": "landscape",
+    "name": "Caatinga",
+    "look": "Dry, thorny scrub of low grey trees and bushes, leafless and pale in the dry season and green after the rains, with cacti among them. The interior of the North-East, the sertão.",
+    "alt": "Low, dense green scrub stretching to distant hills",
+    "core": [
+      "CE",
+      "RN",
+      "PB",
+      "PE",
+      "PI",
+      "BA"
+    ],
+    "also": [
+      "AL",
+      "SE",
+      "MG"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Caatinga hiperxerófila, Pau dos Ferros (RN).jpg",
+        "author": "Marcos Elias de Oliveira Júnior",
+        "licence": "CC0"
+      }
+    ]
+  },
+  {
+    "id": "cerrado",
+    "category": "landscape",
+    "name": "Cerrado",
+    "look": "Open savanna of tall, often golden grass with scattered short trees with crooked trunks and thick bark. The central plateau: Goiás, the Distrito Federal and Tocantins, reaching into the neighbouring states.",
+    "alt": "Golden grassland with scattered short, crooked trees",
+    "core": [
+      "GO",
+      "DF",
+      "TO"
+    ],
+    "also": [
+      "MT",
+      "MS",
+      "MG",
+      "BA",
+      "MA",
+      "PI"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Cerrado - Campo Sujo.JPG",
+        "author": "Andreza Oliveira Borges",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Território Quilombola Kalunga (55604826612).jpg",
+        "author": "Otávio Nogueira",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "acre-hills",
+    "category": "landscape",
+    "name": "Grassy hills",
+    "look": "Cleared, rolling pasture with the road riding straight up and down short, steep hills, forest left only in patches. Acre, along BR-364.",
+    "alt": "A road rising and falling over grassy hills with patches of trees",
+    "core": [
+      "AC"
+    ],
+    "also": [
+      "RO"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Acre - BR-364 (geometria) (8102615464).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "lavrado",
+    "category": "landscape",
+    "name": "Northern savanna",
+    "look": "Flat, open grassland with very few trees, and blue mountains on the horizon. The lavrado of north-eastern Roraima, around Boa Vista and towards Guyana and Venezuela: no other Amazon state looks like this.",
+    "alt": "A track across flat, open grassland with mountains on the horizon",
+    "core": [
+      "RR"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Trilha no lavrado roraimense.jpg",
+        "author": "Valdemir Beltrami",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Roraima - BR-401 (geometria) (8102634210).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "pampa",
+    "category": "landscape",
+    "name": "Pampa",
+    "look": "Gently rolling grassland for cattle, wide skies, few trees except small clumps and planted rows. The south and west of Rio Grande do Sul, the Brazilian end of the pampas.",
+    "alt": "A road across gently rolling grassland with a few clumps of trees",
+    "core": [
+      "RS"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "BR-290 km 277.jpg",
+        "author": "Dario Alpern",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "rock-domes",
+    "category": "landscape",
+    "name": "Granite domes",
+    "look": "Bare grey granite domes and sugarloaf peaks rising steeply out of green hills. Inland Espírito Santo above all, also nearby Minas Gerais and Rio de Janeiro.",
+    "alt": "Steep bare rock domes rising above green hills",
+    "core": [
+      "ES"
+    ],
+    "also": [
+      "MG",
+      "RJ"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Pancas.JPG",
+        "author": "Klebercassarotti",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Interior do espirito santo 03.JPG",
+        "author": "Klebercassarotti",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "araucaria",
+    "category": "plants",
+    "name": "Paraná pines",
+    "look": "Tall pines with a bare trunk and a flat, candelabra-like crown of upturned branches, standing alone in fields or in groves. The southern highlands: Paraná, Santa Catarina and Rio Grande do Sul, a few in the hills of São Paulo and Minas Gerais.",
+    "alt": "A road with tall pines whose branches form flat, upturned crowns",
+    "core": [
+      "PR",
+      "SC",
+      "RS"
+    ],
+    "also": [
+      "SP",
+      "MG"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Guarapuava - State of Paraná, Brazil - panoramio - LUIS BELO (5).jpg",
+        "author": "LUIS BELO",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Araucaria angustifolia pinhal.jpg",
+        "author": "Luizabella",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "carnauba",
+    "category": "plants",
+    "name": "Carnaúba palms",
+    "look": "Fan palms with round, stiff, grey-green crowns on slim trunks, in groves on dry, flat ground and river plains. Ceará, Piauí and Rio Grande do Norte.",
+    "alt": "A group of fan palms with round crowns on dry, flat ground",
+    "core": [
+      "CE",
+      "PI",
+      "RN"
+    ],
+    "also": [
+      "MA",
+      "BA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Carnaúba-FLONA de Açu-Maria Eduarda Galvão(001).jpeg",
+        "author": "Maria Eduarda Galvão",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "babassu",
+    "category": "plants",
+    "name": "Babassu palms",
+    "look": "Big palms with long, upright, feather-shaped leaves like a shuttlecock, left standing by the hundred in cattle pastures. Maranhão and Piauí, also northern Tocantins.",
+    "alt": "Many tall feather-leaved palms standing in a green pasture",
+    "core": [
+      "MA",
+      "PI"
+    ],
+    "also": [
+      "TO"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Attalea speciosa landscape.JPG",
+        "author": "Marcelo Cavallari",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "acai",
+    "category": "plants",
+    "name": "Açaí palms",
+    "look": "Clumps of very thin, tall palms with small feathery crowns, crowded along rivers and around houses. Pará above all, and Amapá.",
+    "alt": "A riverbank crowded with clumps of thin, tall palms",
+    "core": [
+      "PA",
+      "AP"
+    ],
+    "also": [
+      "AM",
+      "MA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Acapalms.jpg",
+        "author": "Frank Krämer",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "sugarcane",
+    "category": "plants",
+    "name": "Sugarcane",
+    "look": "Endless fields of dense, tall grass-like cane, often right up to the road, with trucks hauling it to mills. São Paulo state above all; also the neighbouring states and the North-East coast.",
+    "alt": "A wide field of dense green cane under a pale sky",
+    "core": [
+      "SP"
+    ],
+    "also": [
+      "MG",
+      "GO",
+      "PR",
+      "MS",
+      "AL",
+      "PE"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Faz S Sofia canavial 090607 REFON.JPG",
+        "author": "José Reynaldo da Fonseca",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  },
+  {
+    "id": "coffee",
+    "category": "plants",
+    "name": "Coffee",
+    "look": "Neat rows of rounded dark-green bushes about two metres high, running over the hills. Southern and central Minas Gerais above all, also Espírito Santo and north-eastern São Paulo.",
+    "alt": "Rows of dark-green bushes covering rolling hills",
+    "core": [
+      "MG"
+    ],
+    "also": [
+      "ES",
+      "SP"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Município de Três Pontas (setembro de 2013).JPG",
+        "author": "WOtP",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Cultivo de café às margens da BR-262 em Iúna ES.JPG",
+        "author": "HVL",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "soy",
+    "category": "plants",
+    "name": "Soy plains",
+    "look": "Dead-flat fields of low green crop or bare red earth to the horizon, with a thin line of trees far away. Mato Grosso is the biggest grower, but Goiás, Mato Grosso do Sul and Paraná look much the same.",
+    "alt": "A flat field of low green crop stretching to a distant line of trees",
+    "core": [
+      "MT"
+    ],
+    "also": [
+      "GO",
+      "MS",
+      "PR"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "SojaBrasnorte.jpg",
+        "author": "Marcelo Camargo/Agência Brasil",
+        "licence": "CC BY 3.0 br",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+      },
+      {
+        "file": "Paisagem típica da região - panoramio.jpg",
+        "author": "Alceu Mauro Denes",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "german-houses",
+    "category": "houses",
+    "name": "Half-timbered houses",
+    "look": "Houses with a dark timber frame filled with red brick and a steep roof, as in northern Germany, in green valleys with neat gardens. The Itajaí valley of Santa Catarina above all, also German-settled towns in Rio Grande do Sul and Paraná.",
+    "alt": "A brick house with a dark timber frame and a steep roof",
+    "core": [
+      "SC"
+    ],
+    "also": [
+      "RS",
+      "PR"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Casa Enxaimel Testo Alto.jpg",
+        "author": "Silvio Klotz",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

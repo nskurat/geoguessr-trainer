@@ -1,8 +1,9 @@
-import type { City, Country, Department, PhoneData, Region, Relief } from '../../types/geo';
+import type { City, Country, Cue, Department, PhoneData, Region, Relief } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
+import cues from './cues.json';
 import departments from './departments.json';
 import locator from './locator.json';
 import outline from './outline.json';
@@ -16,12 +17,13 @@ import relief from './relief.json';
  * `npm run build:outline -- brazil`; Fernando de Noronha, which NE puts in the wrong state, is not drawn
  * (§4). Town coordinates: GeoNames (CC BY 4.0). The five IBGE regions are an Area filter only (§3).
  * Area codes: nine zones by the first DDD digit, each state's codes as local prefixes (§3, §5).
- * No rivers, name patterns or visual cues yet (§3, §10). `npm run validate:data` checks this data.
+ * Visual cues (`cues.json`, §12): landscape, palms, crops and German-style houses, with linked photos.
+ * No rivers or name patterns (§3). `npm run validate:data` checks this data.
  */
 export const brazil: Country = {
   id: 'brazil',
   name: 'Brazil',
-  sets: ['dep', 'city', 'tel'],
+  sets: ['dep', 'city', 'tel', 'vis'],
   departmentCodes: 'shown',
   projectionRefLat: outline.refLat,
   outline: { viewBox: outline.viewBox, locations: outline.locations, affine: outline.affine },
@@ -31,6 +33,7 @@ export const brazil: Country = {
   phone: phone as PhoneData,
   namePatterns: [],
   rivers: { rivers: [], towns: [] },
+  cues: cues as Cue[],
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
   copy: { en: copyEn, be: copyBe, ru: copyRu },
