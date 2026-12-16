@@ -30,7 +30,7 @@ out of scope you notice as a short entry: what, where, why.
   - **Little listed yet:** Thailand, Indonesia, India (second sources: the Thai Department of
     Highways guide-post standard; IRC:2-1968 / IRC:79-2019 for India's signposts, scanned PDFs),
     Brazil (`br-km-sign` and two shared items; its poles and kerbs need photos).
-  - **Photos wanted:** Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
+  - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
     and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Indian trident
     pole tops, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
     family; one-photo items: `de-town-sign`, `th-signpost`, `vn-bollard`, `id-bollard`,

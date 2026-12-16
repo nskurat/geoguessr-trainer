@@ -530,7 +530,7 @@ describe('validateCountry: visual cues', () => {
   it('rejects photo licences outside the policy and CC licences without a link', async () => {
     const c = await withCues();
     c.cues![0].photos = [
-      { file: 'A.jpg', author: 'X', licence: 'CC BY-NC 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-nc/4.0' },
+      { file: 'A.jpg', author: 'X', licence: 'CC BY-NC-ND 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0' },
       { file: 'B.jpg', author: 'X', licence: 'CC BY 4.0' },
     ];
     c.cues![1].photos = [{ file: 'File:C.jpg', author: 'X', licence: 'CC0' }];

@@ -167,10 +167,10 @@ export const RiverDataSchema = z.object({
 });
 
 /**
- * Licences allowed for a linked Commons photo (docs/specs/visual-cues.md §2). A ported CC licence keeps
- * Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports.
+ * Licences allowed for a linked photo (docs/licensing.md "Linked photos"): CC BY, BY-SA, BY-NC and BY-NC-SA,
+ * never ND. A ported CC licence keeps Commons' jurisdiction suffix ("CC BY 3.0 au"); 4.0 has no ports.
  */
-export const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
+export const PHOTO_LICENCE = /^(CC0|Public domain|Attribution|CC BY(-NC)?(-SA)?( 4\.0|( 1\.0| 2\.0| 2\.5| 3\.0)( [a-z]{2})?)?)$/;
 
 export const CuePhotoSchema = z
   .object({
@@ -184,7 +184,7 @@ export const CuePhotoSchema = z
     /** Flickr only (docs/specs/photo-sources.md). */
     page: z.string().regex(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/$/).optional(),
     author: nonEmpty,
-    licence: z.string().regex(PHOTO_LICENCE, 'licence must be CC0, Public domain, Attribution, CC BY or CC BY-SA'),
+    licence: z.string().regex(PHOTO_LICENCE, 'licence must be CC0, Public domain, Attribution, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA'),
     licenceUrl: z.url().optional(),
     diagram: z.boolean().optional(),
   })

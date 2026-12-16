@@ -115,7 +115,7 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 Body: the country (or countries), the item table (category, core, confidence), what failed which
 test, photo licence counts, the weaker photos, and owner questions. **Don't count by hand:**
 `npm run photos:summary -- world` prints the item table, photo counts, one-photo items, licence
-and host counts as Markdown. Backlog: photos still wanted,
+and host counts, and the items with an NC photo, as Markdown. Backlog: photos still wanted,
 and M items to promote once a second source confirms them.
 
 ## Recheck

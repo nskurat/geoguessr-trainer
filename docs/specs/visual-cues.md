@@ -14,7 +14,8 @@ To add a `vis` set to a country, use the `visual-cues` skill.
   [Country meta](country-meta.md) (approved 2026-12-13), on the world page.
 - Photos are **linked** from Wikimedia Commons, never bundled (this replaced the earlier rule of our
   own drawings only; Peru's zone drawings were replaced too, 2026-12-12: no drawings for visuals);
-  linked, unmodified CC BY-SA is allowed with credit (`docs/licensing.md`).
+  linked, unmodified CC BY-SA is allowed with credit, and so are CC BY-NC and BY-NC-SA while the site stays
+  non-commercial (owner, 2026-12-16; `docs/licensing.md`).
 - Few cues with one or two photos each: guides exist for depth. Cue text in our own words; M cues are
   Learn-only; place names never translated.
 - Cues attach to **provinces**: `core` (typical) and `also` (seen too), plus an optional **anchor**
@@ -53,7 +54,8 @@ interface Cue {
   serves fixed widths only; 640 returns 400). File page: `https://commons.wikimedia.org/wiki/File:<file>`.
 - `validate:data`: unique ids, known codes, core non-empty, core ∩ also empty, the set offered only
   with cues, every cue translated, every photo with author and licence from the allowed list
-  (CC0, Public domain, CC BY x, CC BY-SA x, Attribution), a licence URL for every CC licence, and
+  (CC0, Public domain, CC BY x, CC BY-SA x, CC BY-NC x, CC BY-NC-SA x, Attribution; never ND), a licence URL
+  for every CC licence, and
   no `File:` prefix or URL in `file`.
 - Footer credit line in every language: "Photos: Wikimedia Commons, credited beside each photo."
 
@@ -115,7 +117,8 @@ branches in `InfoCard` and `PracticePanel`. No new storage key or colour token.
 
 1. **CC BY-SA linked photos are allowed** (6 of 17 files), credited beside the photo
    (`docs/licensing.md`, "Linked photos"). Without them Sumba, dry Nusa Tenggara, lontar and Bangka
-   would lose their only photo.
+   would lose their only photo. Linked **NC** photos were allowed later (owner, 2026-12-16), on condition
+   that the site stays non-commercial.
 2. **"Also" is a neutral tap**, not half credit (no new progress outcome).
 3. **Third-party requests:** photos load from Wikimedia servers only when shown, without a referrer.
    The app had no third-party requests before.

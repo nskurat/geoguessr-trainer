@@ -21,7 +21,8 @@ the owner on the issue or PR.
 
 - **Google Street View and Google Maps** imagery and data, including screenshots and traced
   shapes. Same for other commercial maps (Apple, Bing, Yandex, Mapy.cz).
-- **NC** (non-commercial) or **ND** (no derivatives) licences of any kind.
+- **NC** (non-commercial) content bundled in the repo, and **ND** (no derivatives) licences of any
+  kind. Linked NC photos are allowed (below).
 - Anything **without a clear licence**: images from guides (plonkit, geohints), blogs, search
   results, Reddit, YouTube stills. "Found on the web" is not a licence.
 - **Share-alike** content bundled in the repo: CC BY-SA (most Wikipedia text, many Wikimedia
@@ -58,9 +59,17 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
 - Visual-cue, zone and Country meta photos are **linked** from Wikimedia Commons (`Special:FilePath`) or Flickr
   (static image URLs; owner request 2026-12-16, [photo-sources](specs/photo-sources.md)), never copied into the
   repository or the build, and shown unmodified (only the host's own thumbnail scaling).
-- Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY and **CC BY-SA** (any version, national ports such as CC BY 3.0 AU included). Share-
-  alike does not reach the repository because nothing is redistributed from it. Not allowed: NC, ND,
-  GFDL-only, no clear licence, Google imagery, guide images (Plonk It, GeoHints).
+- Allowed: public domain, CC0, Commons' `{{Attribution}}`, CC BY, **CC BY-SA**, **CC BY-NC** and **CC BY-NC-SA**
+  (any version, national ports such as CC BY 3.0 AU included). Share-alike does not reach the repository because
+  nothing is redistributed from it. Not allowed: ND, GFDL-only, no clear licence, Google imagery, guide images
+  (Plonk It, GeoHints).
+- **Non-commercial photos** (owner, 2026-12-16): the site is not monetised and the owner has no plan to, so linked
+  NC photos are allowed. The condition is the site itself: no ads, paid tiers, sponsorship or other income. If that
+  ever changes, every NC photo is replaced or dropped first; `npm run photos:summary -- <country>` lists the items
+  with one. The MIT code licence is unchanged: NC photos are only linked, never bundled.
+- **Guide images stay out under NC too.** Plonk It and GeoHints publish CC BY-NC-SA, but their roadside pictures are
+  Street View crops, and Google's geo guidelines bar Street View screenshots for any purpose, non-commercial
+  included (read 2026-12-16). A guide's licence cannot grant rights to Google's imagery.
 - Credit beside every photo: author, licence (linked) and Wikimedia Commons (the file page, linked once
   the answer is shown); a footer line in every language says photos come from Commons. While a
   Practice question is on screen, the prompt photo's author waits for the answer too ("author shown
@@ -102,9 +111,10 @@ towns" list, explanatory notes, or the table's prose.
 
 ## Wikimedia Commons
 
-Commons hosts files under many licences; Commons itself is not a licence. Check each file's
-page: CC0 / public domain / CC BY are allowed; CC BY-SA, GFDL and "fair use" are not without
-owner approval. Record the file page URL, author, licence and any changes you made.
+Commons hosts files under many licences; Commons itself is not a licence. For a file **bundled** in the
+repository, check its page: CC0 / public domain / CC BY are allowed; CC BY-SA, GFDL and "fair use" are not
+without owner approval. Record the file page URL, author, licence and any changes you made. Linked photos follow
+"Linked photos (visual cues)".
 
 ## Recording and checking
 

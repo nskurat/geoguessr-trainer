@@ -43,12 +43,20 @@ describe('photo schema: Flickr', () => {
     expect(CuePhotoSchema.safeParse(flickr).success).toBe(true);
   });
 
-  it('refuses a Flickr photo without a page, a page on a Commons photo, a page of another id, and NC', () => {
+  it('accepts non-commercial licences, which link like any CC licence', () => {
+    const nc = { licenceUrl: 'https://creativecommons.org/licenses/by-nc/2.0/' };
+    expect(CuePhotoSchema.safeParse({ ...flickr, ...nc, licence: 'CC BY-NC 2.0' }).success).toBe(true);
+    expect(CuePhotoSchema.safeParse({ ...flickr, ...nc, licence: 'CC BY-NC-SA 4.0' }).success).toBe(true);
+    expect(CuePhotoSchema.safeParse({ ...flickr, licence: 'CC BY-NC 2.0', licenceUrl: undefined }).success).toBe(false);
+  });
+
+  it('refuses a Flickr photo without a page, a page on a Commons photo, a page of another id, and ND', () => {
     const { page: _page, ...noPage } = flickr;
     expect(CuePhotoSchema.safeParse(noPage).success).toBe(false);
     expect(CuePhotoSchema.safeParse({ ...flickr, file: 'Kaolin Lake 1.jpg' }).success).toBe(false);
     expect(CuePhotoSchema.safeParse({ ...flickr, page: 'https://www.flickr.com/photos/x/123/' }).success).toBe(false);
-    expect(CuePhotoSchema.safeParse({ ...flickr, licence: 'CC BY-NC 2.0' }).success).toBe(false);
+    expect(CuePhotoSchema.safeParse({ ...flickr, licence: 'CC BY-NC-ND 2.0' }).success).toBe(false);
+    expect(CuePhotoSchema.safeParse({ ...flickr, licence: 'CC BY-ND 2.0' }).success).toBe(false);
     expect(CuePhotoSchema.safeParse({ ...flickr, file: 'flickr:https://x' }).success).toBe(false);
   });
 });

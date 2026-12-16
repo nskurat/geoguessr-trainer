@@ -26,7 +26,7 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
 
 - Search Commons categories and file search for each cue; prefer road-level views that look like a
   panorama over landmarks and close-ups. One or two photos per cue; every cue needs one.
-- Flickr is a second source ([photo-sources](../../../docs/specs/photo-sources.md)): find candidates in
+- Flickr is a second source, and the larger one since NC is allowed (most Flickr CC photos are NC) ([photo-sources](../../../docs/specs/photo-sources.md)): find candidates in
   both with `npm run photos:find -- "<query>"` (a numbered contact sheet in `.cache/find/`).
 - **Use the script:** `npm run photo -- "<File>" "<Flickr page>" […]` reads author and licence from the API,
   checks the licence, prints the paste-ready `photos` entry and saves a 500 px preview in
@@ -37,8 +37,10 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
   - `extmetadata.LicenseShortName` → `licence`; `LicenseUrl` → `licenceUrl` (absent for public
     domain; for `{{Attribution}}` record the template page).
   - `Artist` is HTML: strip tags and talk links ("Ezagren (bicara / talk)" → "Ezagren").
-  - Allowed: PD, CC0, Attribution, CC BY x, CC BY-SA x, national ports (CC BY 3.0 AU). Never NC, ND,
-    GFDL-only, unclear, Google imagery or guide images (`docs/licensing.md`).
+  - Allowed: PD, CC0, Attribution, CC BY x, CC BY-SA x, CC BY-NC x, CC BY-NC-SA x, national ports
+    (CC BY 3.0 AU). NC is allowed only because the site is not monetised: prefer a free photo when two are
+    equally good, and list NC photos in the PR (`photos:summary`). Never ND, GFDL-only, unclear, Google imagery
+    or guide images: Plonk It's CC BY-NC-SA does not cover its Street View crops (`docs/licensing.md`).
 - **Look at every photo** (`Special:FilePath/<file>?width=500` into the scratchpad, then Read it):
   the cue must be visible and the photo must not show a sign or name that gives the place away.
   Commons serves fixed widths only (120 / 500 / 960; 640 returns 400).
