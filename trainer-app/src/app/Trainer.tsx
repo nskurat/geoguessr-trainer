@@ -4,7 +4,7 @@ import { Header } from '../components/Header';
 import { MapView, type ScreenPoint, type Tip, type TipCue } from '../components/map/MapView';
 import { LearnDetail } from '../components/panel/InfoCard';
 import { LearnPrompt } from '../components/panel/LearnPanel';
-import { PracticeMore, PracticePrompt } from '../components/panel/PracticePanel';
+import { PracticeMore, PracticePrompt, TileChoices, tilesBelowMap } from '../components/panel/PracticePanel';
 import type { PanelProps } from '../components/panel/types';
 import { isWorld } from '../data/countries';
 import { t } from '../i18n';
@@ -408,6 +408,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     onNewRound: () => practice.start(),
   };
   const learn = settings.mode === 'learn';
+  const below = !learn && !!geometry && !!round && tilesBelowMap({ ix, settings, round });
   const land = settings.set === 'land';
   const reliefButton = land
     ? { on: settings.landRelief, onToggle: () => update({ landRelief: !settings.landRelief }) }
@@ -423,7 +424,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
         onKind={(kind) => changed({ kind }, settings.set === 'riv')}
         onFilter={onFilter}
       />
-      <div className={learn ? 'app learning' : 'app'}>
+      <div className={learn ? 'app learning' : below ? 'app tiled' : 'app'}>
         <MapView
           state={mapState}
           groups={groups}
@@ -460,6 +461,11 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
             <PracticePrompt {...panel} />
           ) : null}
         </div>
+        {below && (
+          <div id="choices">
+            <TileChoices {...panel} />
+          </div>
+        )}
         {!learn && <div id="more">{geometry && round && <PracticeMore {...panel} />}</div>}
         {learn && <div id="detail">{geometry && <LearnDetail {...panel} />}</div>}
       </div>

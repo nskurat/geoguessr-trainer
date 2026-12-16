@@ -83,12 +83,14 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
 - **Visual cues** (`docs/specs/visual-cues.md` §3–4): core units filled, "also" units hatched, an
   anchor ring; a 4:3 photo frame with the credit under it and a 960 px enlarge dialog; the hover tip
   shows photos (mouse only); an "also" tap in Practice is neutral. Photos load lazily, without a
-  referrer; a failed photo shows its neutral alt text and Retry.
+  referrer; a failed photo shows its neutral alt text and Retry. Photos the player must *read*
+  (answer tiles) never go in the 340 px column: they take the map's width in a row under it
+  (§4). Judge any photo by its rendered width in a screenshot, not by the layout's intent.
 - **Relief and landscape** (`docs/specs/landscape.md`): the map's Relief button, Learn only, on every
   set; Peru's `land` zones over the relief in Learn, no overlay before the answer in Practice, and a
   tap near a zone border is neutral.
 
-Approved, not built: Country meta (`docs/specs/country-meta.md` §4–5), a world page whose units
+Country meta (`docs/specs/country-meta.md` §4–5, built 2026-12-15): a world page whose units
 are the trainer's countries, a same-category photo grid to compare, and wrong-answer feedback that shows the clicked country's version beside the prompt's.
 
 ## What to design for

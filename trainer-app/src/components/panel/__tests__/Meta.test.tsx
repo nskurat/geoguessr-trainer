@@ -8,7 +8,7 @@ import type { Cue, MetaCategory } from '../../../types/geo';
 import { ControlBar } from '../../ControlBar';
 import { LearnDetail } from '../InfoCard';
 import { LearnPrompt } from '../LearnPanel';
-import { PracticePrompt } from '../PracticePanel';
+import { PracticePrompt, TileChoices, tilesBelowMap } from '../PracticePanel';
 import type { PanelProps } from '../types';
 
 const photo = { file: 'A.jpg', author: 'Ann', licence: 'CC BY 4.0', licenceUrl: 'https://example.org' };
@@ -193,7 +193,14 @@ describe('Meta: practice prompt', () => {
     const r = round({ current: 'b1', focus: '29', choices: ['b1', 'b2', 'b3'] });
     const q = render(<PracticePrompt {...props({ mode: 'practice', kind: 'name' }, null, r)} />);
     expect(q.container.querySelector('.target')!.textContent).toContain('The country ringed in blue');
-    expect(q.container.querySelectorAll('.tile')).toHaveLength(3);
+    // The photos are not in the prompt: they get their own row under the map.
+    expect(q.container.querySelectorAll('.tile')).toHaveLength(0);
+    const p = props({ mode: 'practice', kind: 'name' }, null, r);
+    expect(tilesBelowMap(p)).toBe(true);
+    expect(tilesBelowMap({ ...p, settings: { ...p.settings, kind: 'find' } })).toBe(false);
+    cleanup();
+    const tiles = render(<TileChoices {...p} />);
+    expect([...tiles.container.querySelectorAll<HTMLElement>('.tile')].map((e) => e.dataset.u)).toEqual(['b1', 'b2', 'b3']);
     cleanup();
     const a = render(<PracticePrompt {...props({ mode: 'practice', kind: 'name' }, null, { ...r, waiting: true })} />);
     expect(a.container.querySelector('.target')!.textContent).toContain(name('29'));
