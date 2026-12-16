@@ -169,34 +169,7 @@ export function PracticePrompt(p: PanelProps) {
         {target}
         {sub && <small>{sub}</small>}
       </p>
-      {isCueSet(set) && kind === 'name' && r.choices && (
-        <div className="choices tiles">
-          {r.choices.map((u, i) => {
-            const cue = ix.cueById[u];
-            const cls = r.waiting && u === right ? 'ok' : r.wrong.includes(u) ? 'no' : '';
-            return (
-              <div key={u} className={'tile ' + cls} data-u={u}>
-                {cue.samples ? (
-                  <SignTile sample={sampleAt(cue.samples, r.sample + i)} n={i + 1} onClick={() => p.onChoose(u)} />
-                ) : (
-                  <CuePhoto
-                    photo={cue.photos[0]}
-                    alt={cue.alt}
-                    size="card"
-                    onClick={() => p.onChoose(u)}
-                    label={`${i + 1}: ${cue.alt}`}
-                    answers
-                  />
-                )}
-                <b className="tile-n" aria-hidden="true">
-                  {i + 1}
-                </b>
-                {r.waiting && <span className="tile-cap">{cue.name}</span>}
-              </div>
-            );
-          })}
-        </div>
-      )}
+      {isCueSet(set) && kind === 'name' && !tilesBelowMap(p) && <TileChoices {...p} />}
       {kind === 'name' && !isCueSet(set) && r.choices && (
         <div className="choices">
           {r.choices.map((u, i) => (
@@ -221,6 +194,55 @@ export function PracticePrompt(p: PanelProps) {
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * Photo answers (`vis` and `meta` "… → photo") sit in their own row under the map, where they are
+ * wide enough to see what is in them (docs/specs/visual-cues.md §4). Sign tiles stay in the prompt.
+ */
+export function tilesBelowMap({ ix, settings, round: r }: Pick<PanelProps, 'ix' | 'settings' | 'round'>): boolean {
+  return (
+    !!r?.choices?.length &&
+    isCueSet(settings.set) &&
+    settings.kind === 'name' &&
+    !ix.cueById[r.choices[0]]?.samples
+  );
+}
+
+/** The answer tiles of a cue set's `name` question: photos, or sign plates; keys 1–4. */
+export function TileChoices(p: PanelProps) {
+  const { ix, settings } = p;
+  const r = p.round!;
+  const right = rightChoice(ix, settings, (r.current || r.last)!);
+  return (
+    <div className="choices tiles">
+      {r.choices!.map((u, i) => {
+        const cue = ix.cueById[u];
+        const cls = r.waiting && u === right ? 'ok' : r.wrong.includes(u) ? 'no' : '';
+        return (
+          <div key={u} className={'tile ' + cls} data-u={u}>
+            {cue.samples ? (
+              <SignTile sample={sampleAt(cue.samples, r.sample + i)} n={i + 1} onClick={() => p.onChoose(u)} />
+            ) : (
+              <CuePhoto
+                photo={cue.photos[0]}
+                alt={cue.alt}
+                size="card"
+                className={cue.photos[0].diagram ? 'diagram' : undefined}
+                onClick={() => p.onChoose(u)}
+                label={`${i + 1}: ${cue.alt}`}
+                answers
+              />
+            )}
+            <b className="tile-n" aria-hidden="true">
+              {i + 1}
+            </b>
+            {r.waiting && <span className="tile-cap">{cue.name}</span>}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

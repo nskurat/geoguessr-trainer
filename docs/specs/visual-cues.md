@@ -94,6 +94,12 @@ Items are the H cues (`vis|<id>`). Practice needs at least 4.
   name the place) appear after the answer. Accepted leak: the image URL contains the title.
 - Phones (≤ 600 px): in `find` the photo sits beside the text so prompt and map fit one screen;
   tiles 2 × 2. A tap on the photo enlarges it and never answers.
+- **Photo tiles go under the map** (owner, 2026-12-16; also `meta` "Country → photo"): in the
+  340 px side column four tiles were ~150 px wide, too small to see what is in them. On a wide
+  screen they take the map's width, four in a row at 4:3, under a shorter map (it still frames the
+  ringed unit); the question stays in the side column. Up to 880 px they stay right under the
+  question, 2 × 2, as before. Sign tiles (`scr`) stay in the prompt. An official sign diagram in a
+  tile shows whole on white, not cropped.
 - No rich tips in Practice; hover outline as in `nom`.
 - `name` uses only cues with photos.
 
