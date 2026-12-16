@@ -20,6 +20,10 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
    unit), `core` / `also` units, confidence, and the second source. **H needs two sources** (Plonk It
    plus Wikipedia or an official page); Plonk It alone is M and Learn-only. Practice needs ≥ 4 H cues.
 3. List what was left out and why (no free photo, national not regional, outside the scope).
+   Read the Plonk It guide in a browser (`get_page_text`): it renders with JavaScript, so a plain fetch
+   gets an empty page. Survey photos **before** the gate for `roadside` cues: small details (insulators,
+   painted pole IDs) almost never have a free photo, and then the honest result is a dated tip, not cards
+   (Brazil §13, India). Power utilities' own Flickr accounts are the best lead for poles (Grupo CEEE).
 4. Owner gate: the cue list, the weaker photos, any new category or licence question.
 
 ## 2. Photos from Wikimedia Commons and Flickr
