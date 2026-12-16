@@ -146,6 +146,8 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | state (Brazil), Brazilian region (IBGE) | штат, as for Australia; рэгіён (ru регион): an official level, used here only as the Area filter | as above |
 | Paraná pine; savanna; coffee; postcode | араўкарыя (ru араукария); саванна; кава (ru кофе); паштовы індэкс (ru почтовый индекс) | skarnik.by «араукария», «саванна», «кофе», «индекс» (checked 2026-12-15) |
 | caatinga; carnaúba palm | каатынга (ru каатинга); пальма карнаўба (ru пальма карнауба) | not in skarnik.by: transliterated after the Russian forms (ці → ты, у → ў after a vowel) |
+| cerrado; babassu palm; açaí palm; lavrado | серада (ru серрадо); пальма бабасу (ru пальма бабассу); пальма асаі (ru пальма асаи); лаўрада (ru лаврадо), with «lavrado» in brackets | not in skarnik.by: ru after ru.wikipedia «Серрадо» and common use; be transliterated without the double consonant; native check wanted |
+| pampa; half-timbered house; granite dome | пампа (ru пампа); фахверкавы дом (ru фахверковый дом); гранітны купал (ru гранитный купол) | skarnik.by «пампа», «фахверк» not checked; own wording for the domes |
 | power company; crossbar (pole) | энергакампанія (ru энергокомпания); перакладзіна (ru траверса) | own wording, not looked up |
 | Brazilian state and town names (São Paulo, Fernando de Noronha), road numbers (BR-101) | kept in Portuguese with accents, undeclined, like place names | as for other countries |
 | Country meta (world page set) | «Мета краін» (ru «Мета стран») | owner decision (spec country-meta §9.2, 2026-12-13): GeoGuessr players say "meta" in every language |

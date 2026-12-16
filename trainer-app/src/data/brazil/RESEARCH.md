@@ -1,6 +1,6 @@
 # Brazil: country brief and data notes
 
-**Status: PR 1 built** (2026-12-15, §11); approved by the owner 2026-12-15 (§9); PRs 2–5 to come (§10). Stage 1 spec, `geoguessr-pro` fresh review done 2026-12-15 (fixes
+**Status: PR 1 built** (2026-12-15, §11), **PR 2 built** (visual cues, 2026-12-16, §12); approved by the owner 2026-12-15 (§9); PRs 3–5 to come (§10). Stage 1 spec, `geoguessr-pro` fresh review done 2026-12-15 (fixes
 applied).
 
 Confidence: **H** means a primary dataset, or two independent published sources that agree. **M** means one
@@ -183,6 +183,41 @@ ladder poles) come with the world page, not in this split.
   --shots` looked at (States, Cities, Area codes, Relief, phone and dark). Zone 5's hue was moved off zone 4's pink
   and the phone hint now explains the second-digit labels. Not checked: taps on the Federal District and the small
   north-eastern states on a real phone; Google Maps' lack of region labels (§3).
+
+## 12. Visual cues (`cues.json`, 2026-12-16)
+
+PR 2 of §10, under `docs/specs/visual-cues.md`: landscape, palms, crops and houses; poles and other roadside
+furniture are PR 3. Photos are linked from Wikimedia Commons; every author and licence was read from the Commons API
+(`npm run photo`) on 2026-12-16 and every photo viewed on a contact sheet. H needs two sources: Plonk It's Brazil guide
+plus a Wikipedia article (revision ids as read that day); Plonk It alone is M, Learn-only. 12 H cues, so Practice has
+enough.
+
+| Cue | Category | Core / also | Conf. | Second source |
+|---|---|---|---|---|
+| Forest walls | landscape | AM, PA, AC, RO, RR, AP / MT, MA, TO | H | en "Amazon rainforest" (1390585779); the photos are on BR-319 |
+| Caatinga | landscape | CE, RN, PB, PE, PI, BA / AL, SE, MG | H | en "Caatinga" (1380549619): nine North-East states and parts of Minas Gerais |
+| Cerrado | landscape | GO, DF, TO / MT, MS, MG, BA, MA, PI | H | en "Cerrado" (1382044950); its list also has SP and PR (fringes, left out) |
+| Grassy hills | landscape | AC / RO | M | Plonk It only. The photo has a small blue bridge sign naming a stream (not the state) |
+| Northern savanna | landscape | RR | H | pt "Lavrado" (73409201) and en "Guianan savanna" (1343737207); photo in Bonfim, with Guyana's mountains |
+| Pampa | landscape | RS | H | en "Pampas" (1382165698); photo near Cachoeira do Sul |
+| Granite domes | landscape | ES / MG, RJ | M | en "Pontões Capixabas Natural Monument" (1362895378) confirms the Pancas landscape but not how widespread it is |
+| Paraná pines | plants | PR, SC, RS / SP, MG | H | en "Araucaria angustifolia" (1388876170): "more typically" PR, SC, RS; also SP and MG uplands |
+| Carnaúba palms | plants | CE, PI, RN / MA, BA | H | en "Copernicia prunifera": mainly CE, PI, MA, RN, BA |
+| Babassu palms | plants | MA, PI / TO | H | en "Attalea speciosa" (1389937979): the babassu forests of Maranhão and Piauí; photo in Maranhão |
+| Açaí palms | plants | PA, AP / AM, MA | H | en "Açaí palm" (1391221210): Pará is 90% of the açaí economy |
+| Sugarcane | plants | SP / MG, GO, PR, MS, AL, PE | H | en "Ethanol fuel in Brazil" (1390582836): SP about 60%; pt "Cana-de-açúcar no Brasil" (73715557): over half; photo in Avaré |
+| Coffee | plants | MG / ES, SP | H | en "Coffee production in Brazil" (1383251726): MG 1.22 Mha, ES 0.43, SP 0.22 |
+| Soy plains | plants | MT / GO, MS, PR | M | en "Agriculture in Brazil" (1390581923): MT 27% of soy. Kept M: the same flat fields are in the neighbouring states, so it is Learn-only. Second photo in Mato Grosso do Sul |
+| Half-timbered houses | houses | SC / RS, PR | H | en "Pomerode" (1387954331) and pt "Enxaimel" (68433953): the Itajaí valley towns |
+
+Left out: **stilt houses** in Acre (no free road-level photo on Commons), **moriche and macaw palms** (spread over many
+states, weak), **eucalyptus** (planted everywhere), **red soil** (in the cerrado cue and too broad alone), **road
+surfaces** (cobblestones, hexagonal tiles, Acre's red-brick roads: roadside, PR 3).
+
+Photo notes: one photo per cue at least, two for seven cues. Licences: CC BY-SA (11), CC BY (9, one a Brazilian port), CC0 (1), public domain
+(1). Weaker photos: the açaí grove is from a boat and has no road; the carnaúba photo is a small group, not a road
+view; the coffee second photo is in Espírito Santo (also on the cue). Commons full-text search was overloaded that
+day, so photos came from category listings (the BR-xxx road categories are the best source of road-level views).
 
 ## Summary
 
