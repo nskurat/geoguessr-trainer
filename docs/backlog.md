@@ -164,7 +164,7 @@ out of scope you notice as a short entry: what, where, why.
   Hindi as "also" (no evidence for Bengali or Tamil signs). The Belarusian «цукровы трыснёг» wants a native check.
 - Brazil (see `data/brazil/RESEARCH.md` §10; owner gate 2026-12-15): four follow-up PRs after "Add Brazil".
   **Visual cues** (`vis`, PR 2): built 2026-12-16 (§12); M cues to promote with a second source: Acre's grassy hills,
-  the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3, after 2): poles, insulators, pole IDs and lamps, described by power-utility area with a
+  the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): brief in §13 (2026-12-16), no free photos found, owner gate open; was: poles, insulators, pole IDs and lamps, described by power-utility area with a
   date, as far as free Commons photos allow. **Exact area-code quiz** (PR 4, engine, spec first with `ux-expert`):
   "47" → Santa Catarina and back, Brazil's and Vietnam's data (the Vietnam item above). **Endings** (PR 5, optional):
   -ândia/-ópolis (Goiás, Tocantins), d'Oeste (Rondônia). Open: the CEP first-digit table against Correios, then a

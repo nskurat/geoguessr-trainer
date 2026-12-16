@@ -219,6 +219,62 @@ Photo notes: one photo per cue at least, two for seven cues. Licences: CC BY-SA 
 view; the coffee second photo is in Espírito Santo (also on the cue). Commons full-text search was overloaded that
 day, so photos came from category listings (the BR-xxx road categories are the best source of road-level views).
 
+## 13. Roadside cues (PR 3 brief, 2026-12-16)
+
+PR 3 of §10: `roadside` cues in the same `cues.json`. Source: Plonk It's Brazil guide (Infrastructure and
+Spotlight), read in a browser on 2026-12-16; nothing else yet, so every cue below is **M** (Learn-only) until a second
+source confirms it. Utility pages (Neoenergia Coelba and Celpe, Equatorial, Copel, Enel, CPFL, Energisa) are the
+likely second source for pole IDs. They were not read for this brief. Poles follow the utility, not the state (§7.5).
+
+**Candidates, by how much they pin a state:**
+
+| Cue | Core / also | Note |
+|---|---|---|
+| Asymmetric concrete crossbar, no support | CE / RO | RO's is metal and rare |
+| Zigzag top bar on a large pole | CE, RR | |
+| Beige number plate cast into the pole | MA / PA, PI | |
+| Black double "UFO" insulators in a trident | MA | the insulator alone is national |
+| Long yellow pole ID, black code starting with a letter | BA, PE | |
+| Long yellow pole ID, code starting with a number | GO | |
+| Square yellow pole ID (3 letters, 2 digits, line, 4 digits) | SP | |
+| Black pole ID with yellow or white text; street names painted on poles | PR / SC, RS | |
+| Small yellow or orange plate tied to the pole | RN, PE | |
+| Brown "mushroom" insulators | PE | |
+| White "mushroom" insulators | BA / DF | |
+| "Lollipop" insulators on rods | RN, PB, PE / SE | |
+| Dark brown insulators with grey bases | SC, RS | |
+| Transparent insulators | AL, SC / SE, CE, DF | |
+| Spool insulators | RJ, ES / CE | |
+| Cone-topped ("pencil") poles, Γ poles with boxes, curved lamp arms | RJ / DF, AM; PA, BA, CE, AL cities | three RJ cues |
+| Asymmetric crossbar with a support to its long side | SP / RS, RJ, MS | |
+| Wooden poles | RS, RR, AM, RJ | |
+| Electricity meters on poles | MT, AP, PA | cities (Cuiabá, Macapá) |
+| Two-part lamps; colourful lamp arms; coloured lamps by town | MG, GO; CE; RR | |
+| Concrete rubbish baskets | AC, RO | |
+| Red-brick roads | AC | |
+| Hexagonal concrete pavers; square stone roads | SC, MG; western RS and SC | pavers are national, only more common |
+| Red gravel shoulders | PI | Plonk It says use with caution |
+
+National, so not cues: ladder poles, black sign backs, yellow-on-black chevrons, blue km markers (Country meta, §10).
+
+**Photos: the blocker.** Survey on 2026-12-16:
+- Commons "Utility poles in Brazil" has 52 files plus state subcategories for MG, BA, SP, PA and RS. They are mostly
+  historical photos and buildings. None shows one of the cues above clearly, and the generic close-ups (Juiz de Fora,
+  Belo Horizonte) show only national poles.
+- "Street lights in Rio de Janeiro" has 6 files, all monuments or old prints.
+- "BR-364" has road views but no brick road.
+- Openverse (Flickr and Commons) found nothing relevant in 20 queries in Portuguese and English.
+- Commons full-text search returned HTTP 429.
+
+The cues are small details (an insulator, a painted code). In a free photo they are incidental at best, so finding one
+means browsing city street photos by hand, with an uncertain yield. India's pole cues stalled the same way (§7.4).
+
+**Recommendation:** no `roadside` cards for now. Rewrite the poles sentence of the `dep` tip into a short `roadside`
+paragraph with the strongest state-exclusive cues (Ceará's crossbars, Maranhão's cast plates, Bahia and Pernambuco's
+yellow IDs, Goiás's numeric IDs, São Paulo's square IDs, Rio's pencil and Γ poles, the southern dark insulators,
+Acre's brick roads), dated, with "follows the power company". Keep the photo hunt in the backlog. An alternative is a
+small Learn-only set of 4–6 cues found by browsing street photos, which takes several hours with an uncertain yield.
+
 ## Summary
 
 - **Units and outline.** 27 states, Natural Earth as is, except Fernando de Noronha, which it puts in the wrong
