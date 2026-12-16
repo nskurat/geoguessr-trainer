@@ -207,7 +207,7 @@ enough.
 | Açaí palms | plants | PA, AP / AM, MA | H | en "Açaí palm" (1391221210): Pará is 90% of the açaí economy |
 | Sugarcane | plants | SP / MG, GO, PR, MS, AL, PE | H | en "Ethanol fuel in Brazil" (1390582836): SP about 60%; pt "Cana-de-açúcar no Brasil" (73715557): over half; photo in Avaré |
 | Coffee | plants | MG / ES, SP | H | en "Coffee production in Brazil" (1383251726): MG 1.22 Mha, ES 0.43, SP 0.22 |
-| Soy plains | plants | MT / GO, MS, PR | M | en "Agriculture in Brazil" (1390581923): MT 27% of soy. Kept M: the same flat fields are in the neighbouring states, so it is Learn-only. Second photo in Mato Grosso do Sul |
+| Soy plains | plants | MT / GO, MS, PR | M | en "Agriculture in Brazil" (1390581923): MT 27% of soy. Kept M and Learn-only (owner, 2026-12-16): the same flat fields are in the neighbouring states. Second photo in Mato Grosso do Sul |
 | Half-timbered houses | houses | SC / RS, PR | H | en "Pomerode" (1387954331) and pt "Enxaimel" (68433953): the Itajaí valley towns |
 
 Left out: **stilt houses** in Acre (no free road-level photo on Commons), **moriche and macaw palms** (spread over many
