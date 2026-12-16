@@ -1,8 +1,7 @@
 # Photo sources: Flickr beside Wikimedia Commons
 
 **Status:** asked for by the owner, 2026-12-16 ("write the Flickr spec and add more materials");
-built the same day on branch `feat/photo-sources`. The decisions below are proposed as
-recommended; the owner approves them in the PR. Roles: the `visual-cues` and `country-meta` skills
+approved by the owner and built the same day (PR #82: §2 as recommended, the footer wording in §4). Roles: the `visual-cues` and `country-meta` skills
 find photos with it.
 
 ## 1. Why
@@ -60,6 +59,6 @@ travel photos from those roads, many under the same Creative Commons licences we
 
 ## 4. Open
 
-- Owner: approve Flickr as a second host and the footer wording ("Photos: Wikimedia Commons and
-  Flickr, linked and credited beside each photo").
+- Owner: a Flickr API key for search by place (scripts only, from an environment variable;
+  backlog), yes or no.
 - Later: Mapillary and Panoramax (§2.6).
