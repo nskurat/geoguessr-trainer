@@ -1,6 +1,6 @@
 ---
 name: country-meta
-description: Research and build a trainer country's items for the world page's Country meta set (`meta`) — nationwide roadside furniture that names the country in an NMPZ still (bollards, poles, signs, markings, barriers), never car or camera meta. Covers the tests, the brief, Commons photos and leak checks, meta.json and translations, validation and QA. Use when adding country meta or a new country, or rechecking meta photos.
+description: Research and build a trainer country's items for the world page's Country meta set (`meta`) — nationwide roadside furniture that names the country in an NMPZ still (bollards, poles, signs, markings, barriers), never car or camera meta. Covers the tests, the brief, Commons and Flickr photos and leak checks, meta.json and translations, validation and QA. Use when adding country meta or a new country, or rechecking meta photos.
 ---
 
 # Country meta for a trainer country
@@ -28,15 +28,17 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
      season, trekker, follow car or watermark, even when a guide calls it reliable. Strike
      what changes within a few years (ads, posters, chains).
    - **NMPZ:** it is visible in one still frame from the road, without moving or zooming.
-   - **National:** it is the standard, or dominant, across most of the country's coverage. A
-     regional design goes to the country's `vis` instead, or to a tip.
+   - **National, or a family:** it is the standard, or dominant, across most of the country's
+     coverage. Or it is a **family** (spec §10.2): the country's 2–3 regional designs of one thing,
+     one photo each, that together still name the country among the trainer's; `look` says how it
+     varies. A country with nothing recognisable in a category gets no item there.
    - **Recognisable:** players use it to name the country, so it is not a design that half the
      world shares (a plain white post). If another trainer country has the same design, add that
      country to `core` or `also` and make it one item.
    - **Frequent:** it is seen in most rounds there (rural bollards, poles), not a rare object.
    - **Stable:** it lasts for years. If a redesign is rolling out, keep the design coverage
      shows and say so in `look`, dated.
-   - **Photo:** a free Commons photo exists (§2).
+   - **Photo:** a free Commons or Flickr photo exists (§2).
 3. **Pick 3–6 items,** the ones a player would check first in a still frame, ranked by
    frequency × sharpness. Fewer than 2 H items with photos: the country stays on the map with
    "Little listed yet", and a backlog entry records what is missing.
@@ -48,14 +50,23 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 
 ## 2. Photos
 
+- **Read the search log first.** RESEARCH.md's "Left out" and "Photos wanted" lines record what an
+  earlier pass searched for and didn't find (queries and where). Don't repeat those searches unless
+  a new source is available (a new host, an API key, a new Commons category); add yours there.
+- **Search first with the script:** `npm run photos:find -- "<query>" [--source flickr|wikimedia]`
+  searches Flickr and Commons (Openverse, allowed licences only) and writes a numbered contact
+  sheet to `.cache/find/`; Read the sheet, not the pages. Flickr matches titles and tags: use
+  local-language words and places ("Leitpfosten", "poste de luz", "tiang listrik"). About 8
+  queries per item, then record "photo: none found" ([photo-sources](../../../docs/specs/photo-sources.md)).
 - **Commons categories that exist** (API check, 2026-12-13), by `<country>`:
   `Delineators in <country>` (all under `Delineators by country`; France's are under
   `J6 (road sign, France)`), `Utility poles in <country>`, `Crash barriers in <country>` /
   `Guardrails in <country>`, `Road markings in <country>`, `Road signs in <country>`,
   `Diagrams of road signs of <country>` (official SVGs), plus file search (`srnamespace=6`) for
   the rest. Count first: `action=query&prop=categoryinfo&titles=Category:A|Category:B`.
-- **Licence and preview: `npm run photo -- "<File>" […]`** prints the paste-ready entry (author
-  and licence from the API, licence checked against `visual-cues` §2) and saves the 500 px preview
+- **Licence and preview: `npm run photo -- "<File>" "<Flickr page>" […]`** prints the paste-ready
+  entry (author and licence from the Commons API or Flickr's oEmbed, licence checked against
+  `visual-cues` §2) and saves the 500 px preview
   in `.cache/photos/`. For official sign SVGs the licence is usually a PD template for official
   works: record it as given, and add `"diagram": true`.
 - **Look at every photo** at 500 px (the preview the script saved: Read it):
@@ -64,7 +75,9 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
   - **no text gives the country away:** no place names, no plate country strip (`PL`, `D`, `F`),
     no local-language words on a non-sign item;
   - for a sign item, the language is part of the design; a place name on it is not allowed.
-- One or two photos per item. `alt` describes the object neutrally and never names the country.
+- **2–3 photos per item** (spec §10.1): different roads, light and distances; Practice shows them in
+  turn. Fewer only when no other free photo exists (say so in RESEARCH.md). `alt` describes the
+  object neutrally and never names the country.
 - Make a contact sheet of each category across the trainer's countries, side by side:
   `npm run photos:contact -- world <category>` (in `.cache/contact/`) for the owner. If two countries' photos can't be told apart at tile size, the `look` text has to
   say how, or the item is not H.
@@ -100,7 +113,9 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 ## 5. PR
 
 Body: the country (or countries), the item table (category, core, confidence), what failed which
-test, photo licence counts, the weaker photos, and owner questions. Backlog: photos still wanted,
+test, photo licence counts, the weaker photos, and owner questions. **Don't count by hand:**
+`npm run photos:summary -- world` prints the item table, photo counts, one-photo items, licence
+and host counts as Markdown. Backlog: photos still wanted,
 and M items to promote once a second source confirms them.
 
 ## Recheck

@@ -1,29 +1,39 @@
 /*
- * Looks up Commons files for a photos entry (cues, landscape zones, world meta).
+ * Looks up photos for a photos entry (cues, landscape zones, world meta): Commons files or Flickr photo
+ * pages (docs/specs/photo-sources.md).
  *
- *   npm run photo -- "<File>" […]
+ *   npm run photo -- "<File>" "https://www.flickr.com/photos/<owner>/<id>/" […]
  *
- * Prints a ready-to-paste JSON CuePhoto per file (licenceUrl omitted for public domain / CC0), or a
- * problem line (missing file, licence not allowed), and downloads a 500 px preview to
- * .cache/photos/<name>.jpg. Exit 1 if any file has a problem. Titles are given without "File:".
+ * Prints a ready-to-paste JSON CuePhoto per photo (licenceUrl omitted for public domain / CC0), or a
+ * problem line (missing, licence not allowed), and downloads a 500 px preview to
+ * .cache/photos/<name>.jpg. Exit 1 if any photo has a problem. Commons titles are given without "File:".
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { commonsFetch, noLicenceUrl, photoInfo, previewUrl, safeName } from './lib/commons';
+import { photoUrl } from '../trainer-app/src/services/trainer/photos';
+import { commonsFetch, noLicenceUrl, photoInfo, previewUrl, safeName, type PhotoInfo } from './lib/commons';
+import { flickrInfo, isFlickrPage, type FlickrInfo } from './lib/flickr';
 import { ROOT } from './lib/naturalEarth';
 
-const files = process.argv.slice(2).map((f) => f.replace(/^File:/, '').trim()).filter(Boolean);
-if (!files.length) {
-  console.error('usage: npm run photo -- "<File>" […]');
+const args = process.argv.slice(2).map((f) => f.replace(/^File:/, '').trim()).filter(Boolean);
+if (!args.length) {
+  console.error('usage: npm run photo -- "<Commons file>" "<Flickr photo page>" […]');
   process.exit(1);
 }
 const dir = join(ROOT, '.cache', 'photos');
 mkdirSync(dir, { recursive: true });
 
+const flickr = args.filter(isFlickrPage);
+const infos: (PhotoInfo | FlickrInfo)[] = [
+  ...(await photoInfo(args.filter((a) => !isFlickrPage(a)))),
+  ...(await Promise.all(flickr.map(flickrInfo))),
+];
+
 let failed = false;
-for (const p of await photoInfo(files)) {
+for (const p of infos) {
+  const host = 'page' in p ? 'Flickr' : 'Commons';
   if (!p.exists) {
-    console.log(`PROBLEM ${p.file}: not found on Commons`);
+    console.log(`PROBLEM ${p.file}: not found on ${host}`);
     failed = true;
     continue;
   }
@@ -32,10 +42,13 @@ for (const p of await photoInfo(files)) {
     failed = true;
     continue;
   }
-  const entry: Record<string, string> = { file: p.file, author: p.author, licence: p.licence };
+  const entry: Record<string, string> = { file: p.file };
+  if ('page' in p) entry.page = p.page;
+  Object.assign(entry, { author: p.author, licence: p.licence });
   if (p.licenceUrl && !noLicenceUrl(p.licence)) entry.licenceUrl = p.licenceUrl;
   console.log(JSON.stringify(entry));
-  const res = await commonsFetch(previewUrl(p.file, 500));
+  const url = 'page' in p ? photoUrl(p, 'card') : previewUrl(p.file, 500);
+  const res = await commonsFetch(url);
   if (!res.ok) {
     console.log(`PROBLEM ${p.file}: preview download failed (HTTP ${res.status})`);
     failed = true;

@@ -1,6 +1,6 @@
 /*
- * A contact sheet of a country's photos: one row per category, each item's first photo at 330 px,
- * captioned with the item id and its core codes. Rendered with Playwright.
+ * A contact sheet of a country's photos: one row per category, every photo of each item at 330 px,
+ * captioned with the item id, the photo's number and the core codes. Commons and Flickr photos. Rendered with Playwright.
  *
  *   npm run photos:contact -- <country> [category]
  *
@@ -11,7 +11,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { COUNTRIES } from '../trainer-app/src/data/countries';
-import { previewUrl } from './lib/commons';
+import { photoUrl } from '../trainer-app/src/services/trainer/photos';
 import { ROOT } from './lib/naturalEarth';
 
 const [id, category] = process.argv.slice(2);
@@ -22,13 +22,13 @@ if (!entry) {
 }
 const country = await entry.load();
 
-interface Tile { id: string; core: string; file: string }
+interface Tile { id: string; core: string; file: string; page?: string; n: number }
 const rows = new Map<string, Tile[]>();
 const add = (cat: string, tile: Tile) => rows.set(cat, [...(rows.get(cat) ?? []), tile]);
 for (const c of [...(country.cues ?? []), ...(country.meta ?? [])])
-  if (c.photos[0]) add(c.category, { id: c.id, core: c.core.join(' '), file: c.photos[0].file });
+  c.photos.forEach((p, k) => add(c.category, { id: c.id, core: c.core.join(' '), file: p.file, page: p.page, n: k + 1 }));
 for (const z of country.landscape?.zones ?? [])
-  if (z.photos[0]) add('zones', { id: z.id, core: '', file: z.photos[0].file });
+  z.photos.forEach((p, k) => add('zones', { id: z.id, core: '', file: p.file, n: k + 1 }));
 if (category && !rows.has(category)) {
   console.error(`no category "${category}" in ${id}; has: ${[...rows.keys()].join(', ') || 'none'}`);
   process.exit(1);
@@ -51,7 +51,7 @@ figcaption{padding:2px 0;word-break:break-word}
   .map(
     ([cat, tiles]) =>
       `<h2>${esc(cat)}</h2><div class="row">${tiles
-        .map((t) => `<figure><img src="${previewUrl(t.file, 330)}"><figcaption><b>${esc(t.id)}</b> ${esc(t.core)}</figcaption></figure>`)
+        .map((t) => `<figure><img src="${photoUrl(t, 'mid')}"><figcaption><b>${esc(t.id)}</b> #${t.n} ${esc(t.core)}</figcaption></figure>`)
         .join('')}</div>`,
   )
   .join('')}`;

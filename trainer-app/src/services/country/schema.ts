@@ -4,6 +4,7 @@ import { LANGS, SOURCE_LANG } from '../../types/i18n';
 import { projectionFromAffine } from '../geo/projection';
 import { boundsCover, reliefPlane } from '../geo/relief';
 import { inScriptOf, SAMPLE_LANGS } from './scriptBlocks';
+import { FLICKR_FILE } from '../trainer/photos';
 
 /*
  * Zod schemas mirroring `types/geo.ts`, plus `validateCountry`, which adds the
@@ -176,14 +177,24 @@ export const CuePhotoSchema = z
     file: z
       .string()
       .min(1)
-      .refine((f) => !/^File:|^https?:|\//.test(f), 'file is a Commons file title, without "File:" or a URL'),
+      .refine(
+        (f) => FLICKR_FILE.test(f) || !/^File:|^https?:|^flickr:|\//.test(f),
+        'file is a Commons file title (without "File:" or a URL) or "flickr:<server>/<id>_<secret>"',
+      ),
+    /** Flickr only (docs/specs/photo-sources.md). */
+    page: z.string().regex(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/$/).optional(),
     author: nonEmpty,
     licence: z.string().regex(PHOTO_LICENCE, 'licence must be CC0, Public domain, Attribution, CC BY or CC BY-SA'),
     licenceUrl: z.url().optional(),
     diagram: z.boolean().optional(),
   })
   .strict()
-  .refine((p) => !p.licence.startsWith('CC BY') || !!p.licenceUrl, 'a CC BY licence needs licenceUrl');
+  .refine((p) => !p.licence.startsWith('CC BY') || !!p.licenceUrl, 'a CC BY licence needs licenceUrl')
+  .refine((p) => FLICKR_FILE.test(p.file) === !!p.page, 'a Flickr photo needs its page, and only a Flickr photo has one')
+  .refine(
+    (p) => !p.page || p.page.endsWith(`/${FLICKR_FILE.exec(p.file)?.[1].split('/')[1].split('_')[0]}/`),
+    'a Flickr page must be the page of the same photo id',
+  );
 
 export const CueSchema = z
   .object({
@@ -211,7 +222,7 @@ export const MetaItemSchema = z
     core: z.array(nonEmpty).min(1),
     also: z.array(nonEmpty),
     confidence: z.enum(['H', 'M']),
-    photos: z.array(CuePhotoSchema).min(1).max(2),
+    photos: z.array(CuePhotoSchema).min(1).max(3),
   })
   .strict();
 
