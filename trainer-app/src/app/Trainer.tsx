@@ -421,7 +421,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
         ix={base}
         settings={settings}
         onMode={(mode) => changed({ mode }, true)}
-        onKind={(kind) => changed({ kind }, settings.set === 'riv')}
+        onKind={(kind, exact) => changed({ kind, exact }, settings.set === 'riv')}
         onFilter={onFilter}
       />
       <div className={learn ? 'app learning' : below ? 'app tiled' : 'app'}>

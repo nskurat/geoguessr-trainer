@@ -1,14 +1,22 @@
 /* Pure parts of the practice flow. */
 import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
-import { pickChoices, pickCueChoices, pickMetaChoices, pickPatternChoices } from '../practice/distractors';
+import { pickChoices, pickCodeChoices, pickCueChoices, pickMetaChoices, pickPatternChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
-import { drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
+import { askedForCode, drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
 import { exampleIdOf } from './landscape';
 import type { PracticeRound } from './round';
 
-/** The right answer to the question on screen: the item, or its zone ("z<zone>") when naming a zone. */
-export function rightChoice(ix: CountryIndex, s: Settings, current: string): string {
+/**
+ * The right answer to the question on screen: the item, or its zone ("z<zone>") when naming a zone,
+ * or one of the department's codes ("k:<code>", picked by the question's `sample`) when naming its code.
+ */
+export function rightChoice(ix: CountryIndex, s: Settings, current: string, sample = 0): string {
+  const asked = askedForCode(current);
+  if (asked) {
+    const codes = ix.codesOfDepartment[asked];
+    return 'k:' + codes[sample % codes.length];
+  }
   if (isLandSet(s.set) && s.kind === 'name') {
     const example = exampleIdOf(current);
     return example ? 'g:' + ix.landExampleById[example].zone : current;
@@ -26,8 +34,17 @@ export function choicesFor(
   rng: Rng,
   /** Visual cues: the department shown (`cueFocus`). */
   focus?: string,
+  /** The question's `sample`: which of a department's codes is the answer. */
+  sample = 0,
 ): string[] {
   const { set } = s;
+  const asked = askedForCode(answer);
+  if (asked) {
+    const codes = Object.entries(ix.departmentsOfCode).map(([code, ds]) => ({ code, zone: ix.zoneOfDepartment[ds[0]] }));
+    const right = rightChoice(ix, s, answer, sample).slice(2);
+    const zones = ix.phoneZones.map((z) => z.zone);
+    return pickCodeChoices(right, ix.codesOfDepartment[asked], codes, zones, rng).map((c) => 'k:' + c);
+  }
   if (isLandSet(set)) return ix.landZones.map((z) => 'g:' + z.id);
   if (set === 'tel') {
     const zones = ix.phoneZones.map((z) => 'z' + z.zone);

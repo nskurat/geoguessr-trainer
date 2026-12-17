@@ -3,7 +3,7 @@ import type { MessageKey } from '../i18n/en';
 import type { CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import { metaView } from '../services/country/countryIndex';
-import { areaFilterShown, codesShown, kindLabel, metaCategories } from '../services/trainer/items';
+import { areaFilterShown, codesShown, exactQuiz, hasExactCodes, kindLabel, metaCategories } from '../services/trainer/items';
 import type { Mode, QuestionKind } from '../types/trainer';
 import { Segmented } from './Segmented';
 
@@ -14,17 +14,21 @@ interface Props {
   ix: CountryIndex;
   settings: Settings;
   onMode: (mode: Mode) => void;
-  onKind: (kind: QuestionKind) => void;
+  /** `exact`: the area-code set's exact-code question types (docs/specs/area-codes.md). */
+  onKind: (kind: QuestionKind, exact: boolean) => void;
   onFilter: (key: FilterKey, value: string) => void;
 }
 
 const hidden = (show: boolean) => (show ? undefined : { display: 'none' });
 const KINDS: QuestionKind[] = ['find', 'name', 'town', 'dot'];
+/** The area-code set's exact-code question types, as segment values. */
+type KindValue = QuestionKind | 'codeFind' | 'codeName';
 
 /** Mode, question type and the filters that apply to the current set and mode. */
 export function ControlBar({ ix, settings, onMode, onKind, onFilter }: Props) {
   const { set, mode, kind } = settings;
   const practice = mode === 'practice';
+  const exactOffered = set === 'tel' && hasExactCodes(ix);
   const select = (id: string, key: FilterKey, value: string, options: [string, string, boolean?][]) => (
     <select id={id} value={value} onChange={(e) => onFilter(key, e.target.value)}>
       {options.map(([v, label, hide]) => (
@@ -50,13 +54,19 @@ export function ControlBar({ ix, settings, onMode, onKind, onFilter }: Props) {
         id="kindSeg"
         label={t('bar.kind')}
         hidden={!practice}
-        options={KINDS.map((k) => ({
-          value: k,
-          label: kindLabel(set, k),
-          hidden: (k === 'town' && set !== 'riv' && set !== 'nom' && set !== 'suc') || (k === 'dot' && set !== 'city'),
-        }))}
-        value={kind}
-        onChange={onKind}
+        options={[
+          ...KINDS.map((k) => ({
+            value: k as KindValue,
+            label: kindLabel(set, k),
+            hidden: (k === 'town' && set !== 'riv' && set !== 'nom' && set !== 'suc') || (k === 'dot' && set !== 'city'),
+          })),
+          { value: 'codeFind', label: kindLabel(set, 'find', true), hidden: !exactOffered },
+          { value: 'codeName', label: kindLabel(set, 'name', true), hidden: !exactOffered },
+        ]}
+        value={exactQuiz(ix, settings) ? (kind === 'name' ? 'codeName' : 'codeFind') : kind}
+        onChange={(v: KindValue) =>
+          v === 'codeFind' || v === 'codeName' ? onKind(v === 'codeName' ? 'name' : 'find', true) : onKind(v, false)
+        }
       />
       <label className="l" id="scopeL" style={hidden(areaFilterShown(ix, set))}>
         <span>{t('ctl.area')}</span>
@@ -91,7 +101,7 @@ export function ControlBar({ ix, settings, onMode, onKind, onFilter }: Props) {
       <label
         className="l"
         id="telfL"
-        style={hidden(set === 'tel' && practice && kind === 'name' && ix.borderDepartments.length > 0)}
+        style={hidden(set === 'tel' && practice && kind === 'name' && !exactQuiz(ix, settings) && ix.borderDepartments.length > 0)}
       >
         <span id="telfLabel">{ix.copy.departmentTerm.many}</span>
         {select('telf', 'phoneFilter', settings.phoneFilter, [

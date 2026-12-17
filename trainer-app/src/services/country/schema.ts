@@ -591,6 +591,10 @@ export function validateCountry(country: Country): ValidationResult {
   for (const code of Object.keys(country.phone.zoneByDepartement)) {
     if (!departmentCodes.has(code)) errors.push(`phone zone given for unknown department ${code}`);
   }
+  // Exact area codes (docs/specs/area-codes.md) are built from these: no stray keys.
+  for (const code of Object.keys(country.phone.localPrefixes ?? {})) {
+    if (!departmentCodes.has(code)) errors.push(`local prefixes given for unknown department ${code}`);
+  }
   for (const code of country.phone.borderDepartements) {
     if (!departmentCodes.has(code)) errors.push(`border department ${code} does not exist`);
   }

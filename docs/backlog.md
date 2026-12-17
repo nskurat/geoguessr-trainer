@@ -6,9 +6,8 @@ out of scope you notice as a short entry: what, where, why.
 ## Multi-country follow-ups
 
 - **Next (owner, 2026-12-16), in this order:**
-  1. **Exact area-code quiz** (Brazil PR 4): a code shown, find the state ("47" → Santa Catarina), and back.
-     Spec first with `ux-expert`, then the engine kind, with Brazil's and Vietnam's data (Brazil RESEARCH §8, §10;
-     the Vietnam item below).
+  1. **Exact area-code quiz** (Brazil PR 4): built 2026-12-17 (`docs/specs/area-codes.md`): "Code → map" and
+     "Map → code" on the `tel` set for Brazil, Vietnam and France. Later: a zone filter if rounds feel too wide.
   2. **Street View links from Learn cards:** a cue may carry a link to a Street View spot where it shows clearly.
      It is a plain outbound Google Maps link: no key, no embed and no stored imagery (Google's geo guidelines allow
      links, `docs/licensing.md`). Learn only, because in Practice it would give the place away. A small engine spec
@@ -107,8 +106,8 @@ out of scope you notice as a short entry: what, where, why.
   skipped by the rivers test; Natural Earth labels the Nan "Yom" and lacks the Yom, Wang, Pa Sak and
   peninsula rivers. **Mae Sariang** is not in GeoNames as a town, so it is missing from the cities.
 - Vietnam (see `data/vietnam/RESEARCH.md` §9): **plate-code quiz** (code → province, several codes per
-  province; France's numbers would use it too) and an **exact area-code quiz** (0214 → Lào Cai) beyond
-  the zone set. **Successors** (the `suc` set, done 2026-12-05): the Name-it distractors are random new
+  province; France's numbers would use it too) and the **exact area-code quiz** (0214 → Lào Cai: built
+  2026-12-17, `docs/specs/area-codes.md`). **Successors** (the `suc` set, done 2026-12-05): the Name-it distractors are random new
   provinces; neighbours would be more confusable. The Learn tooltip names only the new province, not the
   old one under the pointer. **Name patterns** are prefixes: the third country (after Guatemala and
   Thailand) that needs a prefix pattern kind. **Visual meta**: poles by region, Red River vs Mekong houses,
@@ -175,9 +174,9 @@ out of scope you notice as a short entry: what, where, why.
   the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
   state's pole, insulator or ID clearly, NC Flickr included. Photos wanted: Ceará's crossbars, Maranhão's cast plates, the
   yellow pole numbers of Bahia, Pernambuco and Goiás, Rio's Γ poles, Acre's brick roads; lead: the Grupo CEEE Flickr
-  account (RS). Street View links: see Next, above. **Exact area-code quiz** (PR 4, engine, spec first with `ux-expert`):
-  "47" → Santa Catarina and back, Brazil's and Vietnam's data (the Vietnam item above). **Endings** (PR 5, optional):
-  -ândia/-ópolis (Goiás, Tocantins), d'Oeste (Rondônia). Open: the CEP first-digit table against Correios, then a
+  account (RS). Street View links: see Next, above. **Exact area-code quiz** (PR 4): built 2026-12-17
+  (`docs/specs/area-codes.md`; Brazil, Vietnam and France). **Endings** (PR 5): skipped (owner, 2026-12-17): the
+  states' area codes already pin them; -ândia/-ópolis and d'Oeste stay a tip line. Open: the CEP first-digit table against Correios, then a
   tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps
   it in Pernambuco; on a 390 px phone the zoom stack covers Espírito Santo and the Rio coast (as for other countries,
   below); Nova/Novo for the prefix pattern kind.

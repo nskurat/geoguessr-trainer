@@ -14,6 +14,8 @@ import {
   oldOnNew,
   pool,
   zoneOfQuestion,
+  codeOfItem,
+  exactQuiz,
   type NameStyle,
 } from '../../services/trainer/items';
 import { needsNextButton, rightChoice } from '../../services/trainer/practice';
@@ -36,7 +38,9 @@ export function PracticePrompt(p: PanelProps) {
   const { set, kind } = settings;
   const cur = (r.current || r.last)!;
   let heading = kind === 'find' || kind === 'dot' ? t('q.find') : kind === 'town' ? t('q.placeTown') : t('q.name');
+  const exact = exactQuiz(ix, settings);
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
+  if (exact) heading = kind === 'find' ? t('q.codeFind') : t('q.codeName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
   if (set === 'vis') heading = kind === 'find' ? t('q.visFind') : t('q.visName');
   if (isMetaSet(set)) heading = kind === 'find' ? t('q.metaFind') : t('q.metaName');
@@ -111,10 +115,16 @@ export function PracticePrompt(p: PanelProps) {
             ? (ix.copy.codeLabel ?? t('sub.codeNumber', { term: ix.copy.departmentTerm.one }))
             : '';
   } else if (set === 'tel') {
-    target = kind === 'find' ? zoneOfQuestion(ix, cur) : t('target.blueTerm', { term: depTerm(ix) });
+    target = kind !== 'find' ? t('target.blueTerm', { term: depTerm(ix) }) : exact ? codeOfItem(cur) : zoneOfQuestion(ix, cur);
     sub =
       kind === 'find'
-        ? t('sub.telFind', { term: depTerm(ix) })
+        ? exact
+          ? ''
+          : t('sub.telFind', { term: depTerm(ix) })
+        : exact
+          ? p.touchOnly
+            ? t('sub.pickAnswerTouch')
+            : t('sub.pickAnswer')
         : p.touchOnly
           ? t('sub.pickZoneTouch')
           : t('sub.pickZone', { count: r.choices?.length ?? 5 });
@@ -162,7 +172,7 @@ export function PracticePrompt(p: PanelProps) {
 
   // Zones named after their region (Peru) would give the answer away, so show codes only.
   const how: NameStyle = set === 'dep' ? r.askBy : set === 'tel' && ix.phoneZones.length <= 5 ? 'full' : '';
-  const right = rightChoice(ix, settings, cur);
+  const right = rightChoice(ix, settings, cur, r.sample);
   return (
     <>
       <p className="k">{heading}</p>

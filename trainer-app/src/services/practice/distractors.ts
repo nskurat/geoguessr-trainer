@@ -85,3 +85,24 @@ export function pickMetaChoices(
   );
   return shuffle([answer, ...shuffle(fits.map((c) => c.id), rng).slice(0, 3)], rng);
 }
+
+/**
+ * Four area-code options for "which code is used here?": the answer plus three codes that are not
+ * the department's (`own`), from the answer's zone first, then the zones next to it in `zones`
+ * order, then any (docs/specs/area-codes.md).
+ */
+export function pickCodeChoices(
+  answer: string,
+  own: string[],
+  codes: { code: string; zone: string }[],
+  zones: string[],
+  rng: Rng,
+): string[] {
+  const zone = codes.find((c) => c.code === answer)?.zone ?? '';
+  const at = zones.indexOf(zone);
+  const fits = codes.filter((c) => !own.includes(c.code));
+  const same = shuffle(fits.filter((c) => c.zone === zone).map((c) => c.code), rng);
+  const near = shuffle(fits.filter((c) => Math.abs(zones.indexOf(c.zone) - at) === 1).map((c) => c.code), rng);
+  const rest = shuffle(fits.filter((c) => c.zone !== zone && Math.abs(zones.indexOf(c.zone) - at) !== 1).map((c) => c.code), rng);
+  return shuffle([answer, ...[...same, ...near, ...rest].slice(0, 3)], rng);
+}

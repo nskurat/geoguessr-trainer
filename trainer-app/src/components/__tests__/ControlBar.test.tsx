@@ -25,6 +25,18 @@ describe('ControlBar', () => {
     expect(kinds.filter((b) => b.style.display !== 'none').map((b) => b.dataset.v)).toEqual(['find', 'name', 'town']);
   });
 
+  it('offers the exact-code question types on the area-code set and reports them as exact', () => {
+    const bar = renderBar(france, { set: 'tel', mode: 'practice' });
+    const kinds = [...bar.container.querySelectorAll<HTMLElement>('#kindSeg button')];
+    expect(kinds.filter((b) => b.style.display !== 'none').map((b) => b.dataset.v)).toEqual(['find', 'name', 'codeFind', 'codeName']);
+    fireEvent.click(screen.getByRole('button', { name: 'Map → code' }));
+    expect(bar.onKind).toHaveBeenCalledWith('name', true);
+    bar.unmount();
+    const peruTel = renderBar(peru, { set: 'tel', mode: 'practice' });
+    const peruKinds = [...peruTel.container.querySelectorAll<HTMLElement>('#kindSeg button')];
+    expect(peruKinds.filter((b) => b.style.display !== 'none').map((b) => b.dataset.v)).toEqual(['find', 'name']);
+  });
+
   it('shows the filters that apply', () => {
     const learnDep = renderBar(france, { set: 'dep', mode: 'learn' });
     expect(['scopeL', 'labL', 'sizeL', 'askL'].map(learnDep.shown)).toEqual([true, true, false, false]);
@@ -46,7 +58,7 @@ describe('ControlBar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Learn' }));
     expect(bar.onMode).toHaveBeenCalledWith('learn');
     fireEvent.click(screen.getByRole('button', { name: 'Name it' }));
-    expect(bar.onKind).toHaveBeenCalledWith('name');
+    expect(bar.onKind).toHaveBeenCalledWith('name', false);
     fireEvent.change(bar.container.querySelector('#size')!, { target: { value: '40' } });
     expect(bar.onFilter).toHaveBeenCalledWith('size', '40');
   });

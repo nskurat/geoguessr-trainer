@@ -57,6 +57,13 @@ export interface CountryIndex {
   /** Department code → landline prefix. */
   zoneOfDepartment: Record<string, string>;
   departmentsInZone: Record<string, string[]>;
+  /**
+   * Exact area codes as printed on signs ("47", "0214", "05 55"), per department; a department with
+   * no local prefix has its zone. Empty when the country has no local prefixes (docs/specs/area-codes.md).
+   */
+  codesOfDepartment: Record<string, string[]>;
+  /** Exact area code → the departments that use it (two or more for a shared code), in code order. */
+  departmentsOfCode: Record<string, string[]>;
   borderDepartments: string[];
   namePatterns: NamePattern[];
   patternById: Record<string, NamePattern>;
@@ -189,6 +196,21 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     ]),
   );
 
+  const local = country.phone.localPrefixes;
+  const join = country.phone.localPrefixJoin ?? ' ';
+  const codesOfDepartment: Record<string, string[]> = {};
+  const departmentsOfCode: Record<string, string[]> = {};
+  if (local) {
+    for (const d of departments) {
+      const zone = zoneOfDepartment[d.code];
+      if (!zone) continue;
+      const ps = local[d.code] ?? [];
+      codesOfDepartment[d.code] = ps.length ? ps.map((p) => zone + join + p) : [zone];
+    }
+    for (const [d, cs] of Object.entries(codesOfDepartment)) for (const c of cs) (departmentsOfCode[c] ??= []).push(d);
+  }
+  const codeOrder = Object.keys(departmentsOfCode).sort();
+
   const nameTowns = namePatterns.flatMap((p) => p.towns.map((t) => ({ ...t, pattern: p.id })));
 
   const riverTowns = country.rivers.towns.map((t) => ({
@@ -217,6 +239,8 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     phoneZoneById: byKey(zones, (z) => z.zone),
     zoneOfDepartment,
     departmentsInZone,
+    codesOfDepartment,
+    departmentsOfCode: Object.fromEntries(codeOrder.map((c) => [c, departmentsOfCode[c]])),
     borderDepartments: country.phone.borderDepartements,
     namePatterns,
     patternById: byKey(namePatterns, (p) => p.id),
