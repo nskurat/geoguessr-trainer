@@ -45,7 +45,8 @@ const KINDS: Record<StudySet, string[]> = {
   suc: ['find', 'name', 'town'],
   city: ['find', 'name', 'dot'],
   riv: ['find', 'name', 'town'],
-  tel: ['find', 'name'],
+  // codeFind / codeName: the exact-code types (kind find / name with `exact`); zone types where a country has none.
+  tel: ['find', 'name', 'codeFind', 'codeName'],
   nom: ['find', 'name', 'town'],
   vis: ['find', 'name'],
   scr: ['find', 'name'],
@@ -340,13 +341,22 @@ async function main(): Promise<void> {
             page.on('pageerror', (e) => errors.push(`${country.id}/${lang}/${set}/${kind}: ${e.message}`));
             await page.addInitScript(
               ([k, v]) => localStorage.setItem(k, v),
-              [key, JSON.stringify({ set, mode: 'practice', kind, size: '10' })] as const,
+              [
+                key,
+                JSON.stringify({
+                  set,
+                  mode: 'practice',
+                  kind: kind === 'codeFind' ? 'find' : kind === 'codeName' ? 'name' : kind,
+                  exact: kind.startsWith('code'),
+                  size: '10',
+                }),
+              ] as const,
             );
             await page.goto(url);
             await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
             const box = (await page.locator('#map').boundingBox())!;
             for (let i = 0; i < 10; i++) {
-              if (kind === 'name') await page.keyboard.press(String(1 + (i % 4)));
+              if (kind === 'name' || kind === 'codeName') await page.keyboard.press(String(1 + (i % 4)));
               else
                 await page.mouse.click(
                   box.x + box.width * (0.3 + ((i * 37) % 40) / 100),

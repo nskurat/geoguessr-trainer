@@ -1,5 +1,5 @@
 /* Colours of the map's departments and rivers, and which layers show. */
-import { groupAnswers, isCueSet, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
+import { askedForCode, groupAnswers, isCueSet, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
 import { exampleIdOf, zoneIdOf } from './landscape';
 import type { MapState } from './mapState';
 import { revealed } from './round';
@@ -71,8 +71,11 @@ function zoneFill(s: MapState, code: string, learn: boolean): string {
   }
   if (!round || !round.current) return 'var(--land)';
   if (settings.set === 'tel' && settings.kind === 'name') {
-    if (code === round.current) return 'var(--blue)';
-    return revealed(round, code) ? OUTCOME_COLORS[round.shown[code]] : 'var(--land)';
+    // "Which code is used here?" asks "q:<department>" (docs/specs/area-codes.md).
+    const asked = askedForCode(round.current);
+    const u = asked ? 'q:' + code : code;
+    if (code === (asked ?? round.current)) return 'var(--blue)';
+    return revealed(round, u) ? OUTCOME_COLORS[round.shown[u]] : 'var(--land)';
   }
   const zone = zoneOf(ix, round.current);
   if (settings.kind === 'name') return zone.includes(code) ? mix('var(--blue)', 70) : 'var(--land)';

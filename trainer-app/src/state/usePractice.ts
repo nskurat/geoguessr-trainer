@@ -29,6 +29,7 @@ import {
   shortPattern,
   zoneOf,
   zoneOfQuestion,
+  codeOfItem,
   type NameStyle,
 } from '../services/trainer/items';
 import { exampleIdOf, zoneIdOf } from '../services/trainer/landscape';
@@ -99,7 +100,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     r.focus = isCueSet(s.set) && s.kind === 'name' ? cueFocus(ix, r.current, rng) : null;
     // Scripts: which sign line each item shows in this question (docs/specs/scripts.md §2).
     r.sample = Math.floor(rng() * 1000);
-    if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng, r.focus ?? undefined);
+    if (s.kind === 'name') r.choices = choicesFor(ix, s, r.current, r.items, placed, rng, r.focus ?? undefined, r.sample);
     return r;
   };
 
@@ -131,8 +132,13 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     r.waiting = true;
     r.outcome = o;
     const zone = zoneOfQuestion(ix, current);
-    const where =
-      settings.set === 'tel'
+    const code = codeOfItem(current);
+    const where = code
+      ? t('fb.codeWhere', {
+          code,
+          names: ix.departmentsOfCode[code].map((d) => ix.departmentByCode[d].name).join(t('list.and')),
+        })
+      : settings.set === 'tel'
         ? t('fb.zoneWhere', { zone: zone!, description: ix.phoneZoneById[zone!].description })
         : isCueSet(settings.set)
           ? t('fb.cueWas', { name: ix.cueById[current].name })
@@ -260,7 +266,9 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       const cs = isCueSet(set) ? cuesIn(ix, unit).filter((c) => c.role === 'core') : [];
       r.feedback = {
         text:
-          set === 'tel'
+          set === 'tel' && codeOfItem(current)
+            ? t('fb.codeWrong', { name: d.name, codes: (ix.codesOfDepartment[unit] ?? []).join(', ') })
+            : set === 'tel'
             ? t('fb.telWrong', { name: d.name, zone: ix.zoneOfDepartment[unit] })
             : isCueSet(set)
               ? cs.length
@@ -329,7 +337,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     const r0 = round;
     if (!r0 || !r0.current || r0.waiting) return;
     const how: NameStyle = settings.set === 'dep' || settings.set === 'tel' ? 'full' : '';
-    const right = rightChoice(ix, settings, r0.current);
+    const right = rightChoice(ix, settings, r0.current, r0.sample);
     const r = cloneRound(r0);
     if (u === right) {
       const o = r.tries as Outcome;

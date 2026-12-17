@@ -10,7 +10,9 @@
  *   land zone "g:<zone>" (Learn, answer choices); find-the-zone question "g:<zone>#<n>" (n 0..2);
  *        example place "x:<example>"
  *   tel  "Z<zone>_<copy>" for find-the-zone questions (each zone asked 3 times),
- *        "z<zone>" for zone answer choices, department codes otherwise.
+ *        "z<zone>" for zone answer choices, department codes otherwise; exact codes
+ *        (docs/specs/area-codes.md): "k:<code>" for a code ("k:47", asked or offered),
+ *        "q:<department>" for a department asked for its code.
  */
 import { t } from '../../i18n';
 import { en, type MessageKey } from '../../i18n/en';
@@ -28,8 +30,12 @@ export type NameStyle = 'num' | 'name' | 'full' | '';
 /** Heading of a study set, from the country's copy. */
 export const setLabel = (ix: CountryIndex, set: StudySet) => ix.copy.setLabels[set] ?? set;
 
-/** Label of a question-type button: a set-specific one (`kind.tel.find`) or the default (`kind.find`). */
-export function kindLabel(set: StudySet, kind: QuestionKind): string {
+/**
+ * Label of a question-type button: a set-specific one (`kind.tel.find`) or the default (`kind.find`);
+ * `exact`: the area-code set's exact-code types ("Code → map", "Map → code").
+ */
+export function kindLabel(set: StudySet, kind: QuestionKind, exact = false): string {
+  if (exact && set === 'tel') return t(kind === 'name' ? 'kind.tel.codeName' : 'kind.tel.codeFind');
   const specific = `kind.${set}.${kind}`;
   return t((specific in en ? specific : `kind.${kind}`) as MessageKey);
 }
@@ -82,6 +88,19 @@ export const localPrefixes = (ix: CountryIndex, code: string) => ix.country.phon
 export const localCode = (ix: CountryIndex, zone: string, p: string) =>
   zone + (ix.country.phone.localPrefixJoin ?? ' ') + p;
 
+/** Whether the country has exact area codes to drill (local prefixes). */
+export const hasExactCodes = (ix: CountryIndex) => Object.keys(ix.departmentsOfCode).length > 0;
+
+/** Area codes practised by exact code ("47" → Santa Catarina, and back) rather than by zone. */
+export const exactQuiz = (ix: CountryIndex, s: Pick<Settings, 'set' | 'mode' | 'exact'>) =>
+  s.set === 'tel' && s.mode === 'practice' && s.exact && hasExactCodes(ix);
+
+/** The code of an exact-code item ("k:47" → "47"). */
+export const codeOfItem = (u: string): string | undefined => (u.startsWith('k:') ? u.slice(2) : undefined);
+
+/** The department of a "which code is used here?" question ("q:SC" → "SC"). */
+export const askedForCode = (u: string): string | undefined => (u.startsWith('q:') ? u.slice(2) : undefined);
+
 /** A pattern label without its parenthesised note, e.g. "-o, -acciu". */
 export const shortPattern = (label: string) => label.split(' (')[0];
 
@@ -129,6 +148,10 @@ export const hasMedia = (c: Cue) => c.photos.length > 0 || (c.samples?.length ??
 
 /** The display name of any item id. */
 export function nameOf(ix: CountryIndex, u: string, how: NameStyle = ''): string {
+  const code = codeOfItem(u);
+  if (code) return code;
+  const asked = askedForCode(u);
+  if (asked) return nameOf(ix, asked, how || 'full');
   const landZone = zoneIdOf(u);
   if (landZone) return ix.landZoneById[landZone].name;
   const landExample = exampleIdOf(u);
@@ -159,6 +182,8 @@ export const regionOf = (ix: CountryIndex, u: string) =>
 
 /** The departments a zone-set item covers: a phone zone, a pattern's area, or a town's pattern area. */
 export function zoneOf(ix: CountryIndex, u: string): string[] {
+  const code = codeOfItem(u);
+  if (code) return ix.departmentsOfCode[code] ?? [];
   const zone = zoneOfQuestion(ix, u);
   if (zone) return ix.departmentsInZone[zone];
   if (ix.patternById[u]) return ix.patternById[u].codes;
@@ -220,6 +245,12 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
   }
   if (set === 'tel') {
     if (mode === 'learn') return ix.phoneZones.map((z) => z.zone);
+    if (exactQuiz(ix, settings))
+      return kind === 'name'
+        ? placedDepartments(ix, placed).filter((d) => ix.codesOfDepartment[d.code]).map((d) => 'q:' + d.code)
+        : Object.keys(ix.departmentsOfCode)
+            .filter((c) => ix.departmentsOfCode[c].some((d) => placed.has(d)))
+            .map((c) => 'k:' + c);
     return kind === 'name'
       ? ix.departments
           .filter(

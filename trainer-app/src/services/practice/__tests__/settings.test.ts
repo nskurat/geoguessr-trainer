@@ -41,6 +41,7 @@ describe('normalizeSettings', () => {
       river: 'r1',
       size: 'all',
       phoneFilter: 'all',
+      exact: true,
       cat: 'poles',
       relief: false,
       landRelief: false,

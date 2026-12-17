@@ -1,6 +1,6 @@
 # Exact area codes: two new question types in the `tel` set
 
-**Status:** approved (owner, 2026-12-17) (Brazil PR 4; Brazil `RESEARCH.md` §8, §10; Vietnam `RESEARCH.md` §9).
+**Status:** built 2026-12-17 (approved by the owner the same day; Brazil PR 4; Brazil `RESEARCH.md` §8, §10; Vietnam `RESEARCH.md` §9).
 
 ## Why (geoguessr-pro)
 
@@ -18,7 +18,8 @@ dominate, M/L), but it costs nothing more once the engine asks it.
   and the Learn map already labels them. Rejected: a new set (a fifth button in Brazil's set row for
   the same map), a toggle on `dep` (`dep` asks states, not codes).
   - **Code → map:** "Where is <b>47</b>?"; tap the state. One question per code (Brazil 67, Vietnam 63, France 92).
-    The usual three tries, then the answer blinks and must be tapped.
+    Three tries as in "Find the zone": a wrong tap costs a try, the third miss reveals the answer, and
+    Next moves on.
   - **Map → code:** a state is highlighted; pick its code from four choices. One question per
     state; a state with several codes is asked with one of them, picked at random each time.
     Distractors are codes of other states in the same zone first (41–46 against 47), then of
@@ -45,13 +46,16 @@ dominate, M/L), but it costs nothing more once the engine asks it.
 ## Rules
 
 - The question types appear in Practice only, after "Find the zone" and "Which zone?", for every
-  country whose phone data has exact codes; a saved question type the country lacks falls back to "Find the zone".
+  country whose phone data has exact codes. They are the zone types' `find` and `name` with the
+  setting `exact` on; on a country without exact codes that setting is ignored, so a saved exact
+  type opens as its zone type.
 - Labels are short and arrow-shaped like the cue sets': en "Code → map" / "Map → code", be
   "Код → карта" / "Карта → код", ru "Код → карта" / "Карта → код". At 390 px the four buttons
   may wrap to two rows; they must not scroll sideways.
 - A code is never translated or reformatted per language.
-- `validate:data` fails if a country with exact codes has a unit with no zone; a unit with no local
-  prefix is asked by its zone, so no unit is left without a code.
+- `validate:data` already fails on a unit with no zone where `tel` is offered, and now on local
+  prefixes given for an unknown unit; a unit with no local prefix is asked by its zone, so no unit is
+  left without a code.
 - Map → code never offers a distractor that is also a code of the asked unit (a shared code is that
   unit's too).
 
