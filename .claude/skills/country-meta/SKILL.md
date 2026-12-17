@@ -58,6 +58,11 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
   sheet to `.cache/find/`; Read the sheet, not the pages. Flickr matches titles and tags: use
   local-language words and places ("Leitpfosten", "poste de luz", "tiang listrik"). About 8
   queries per item, then record "photo: none found" ([photo-sources](../../../docs/specs/photo-sources.md)).
+- **When Openverse throttles** (anonymous use: 20 a page, then a block of up to 24 h, seen
+  2026-12-17), search Commons directly: `list=search&srnamespace=6` with `intitle:"…"`, one
+  request every few seconds (a burst gets HTTP 429), then a contact sheet of
+  `Special:FilePath/<file>?width=500` thumbnails. Road-survey imports are the best road views:
+  Brazil's CNT survey ("<State> - <road> (sinalização|geometria|pavimento)", CC BY 2.0, every state).
 - **Commons categories that exist** (API check, 2026-12-13), by `<country>`:
   `Delineators in <country>` (all under `Delineators by country`; France's are under
   `J6 (road sign, France)`), `Utility poles in <country>`, `Crash barriers in <country>` /
