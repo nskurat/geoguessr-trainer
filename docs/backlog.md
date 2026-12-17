@@ -35,8 +35,9 @@ out of scope you notice as a short entry: what, where, why.
     a free API key from the owner's Flickr account, kept out of the repository (an environment
     variable for the scripts only; the app never calls the API).
   - **Little listed yet:** Thailand, Indonesia, India (second sources: the Thai Department of
-    Highways guide-post standard; IRC:2-1968 / IRC:79-2019 for India's signposts, scanned PDFs),
-    Brazil (`br-km-sign` and two shared items; its poles and kerbs need photos).
+    Highways guide-post standard; IRC:2-1968 / IRC:79-2019 for India's signposts, scanned PDFs).
+    Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
+    still need photos (the CNT road survey on Commons has none).
   - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
     and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Indian trident
     pole tops, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard

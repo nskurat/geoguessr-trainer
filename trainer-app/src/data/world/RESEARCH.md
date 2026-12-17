@@ -24,7 +24,7 @@ rename them.
 - **Brazil** joined the trainer the same day (PR #77): on the world page through `build:world`, in
   the yellow-centre-line item's core (Brazil paints yellow centre lines, as the rest of the
   Americas); its own items are a later pass with the `country-meta` skill.
-- **Little listed yet** (< 2 H items with photos): Thailand (1), Indonesia (0), India (0), Brazil (1). Their
+- **Little listed yet** (< 2 H items with photos): Thailand (1), Indonesia (0), India (0); Brazil (1) until its 2026-12-17 pass. Their
   Plonk It items are M until a second source is read (Thai Department of Highways and Indian
   IRC:67 texts were not reachable). Photo and source wants are in `docs/backlog.md`.
 
@@ -445,10 +445,27 @@ Left out:
 - Regional pole designs (insulators, IDs by state, round poles in the south, wooden poles): **national** (state-level; belong to a Brazil vis set).
 - Railway-crossing "PARE OLHE ESCUTE" (yellow on black): **frequent** - rare.
 
+### Brazil (2026-12-17, second pass)
+
+Openverse (`photos:find`) was throttled for 24 h, so this pass searched Commons directly: the
+107 road-survey photos of the CNT (Confederação Nacional do Transporte, 2012, Flickr account
+"Agência CNT de Notícias", CC BY 2.0), titled "<State> - <road> (sinalização|geometria|pavimento)",
+one to five per state, all 27 states. Read on contact sheets.
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| br-white-kerb (new) | markings | BRA / - | H (owner, 2026-12-17) | PK-BR (white kerbs); SINAPI composition 102498 (Caixa, the federal cost reference): "pintura de meio-fio com tinta branca a base de cal (caiação)"; seen in the survey in Amazonas, Ceará, Goiás, Paraíba, Rio Grande do Norte, Tocantins | Ceará - BR-226 (geometria) (8102607631).jpg; Tocantins - BR-153 (geometria).jpg; Paraíba - BR-405 (geometria) (8102627422).jpg |
+| br-km-sign | signs | BRA / - | M (unchanged) | PK-BR; Revista Oeste on the blue plate (news, not a standard); DNER-PRO 142/94 sets where the markers stand, not their design | new first two: Espírito Santo - BR-381 (sinalização) (8102608869).jpg; Pará - BR-010 (sinalização) (8102615151).jpg; kept Rodovia BR-485 km 7.jpg; dropped the close-up Km68.jpg and Mg184 alterosa areado.JPG (2–3 photos per item) |
+
+Left out, again:
+- Ladder poles: **photo** - none of the 107 survey photos shows a pole close enough to see the notches.
+- Yellow-on-black chevrons: **photo** - none in the survey (curves carry yellow diamond arrows, shared by
+  most of the Americas and Thailand: **recognisable** fails).
+- The kerb photos show no text; the km sign's route code is the sign's design ("ES-381", "BR-010").
+
 ### Weaker photos
 - pe-pare-sign Quito: PARE sign cropped at top, little road context.
 - gt-alto-sign Antigua: a colonial town corner, not a road view.
-- br-km-sign `Km68.jpg`: close-up, shows no route code.
 - gt-pole-paint: a single photo, green only (no pink).
 
 ## Second pass, batch: Asia

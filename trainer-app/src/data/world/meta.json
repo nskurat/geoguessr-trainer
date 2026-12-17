@@ -533,22 +533,54 @@
     "confidence": "M",
     "photos": [
       {
+        "file": "Espírito Santo - BR-381 (sinalização) (8102608869).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "Pará - BR-010 (sinalização) (8102615151).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
         "file": "Rodovia BR-485 km 7.jpg",
         "author": "Py4nf",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "br-white-kerb",
+    "category": "markings",
+    "name": "Whitewashed kerbs along rural highways",
+    "look": "Low concrete kerbs at the edge of the shoulder or along a cutting, painted plain white with lime, so the road is lined by a bright white band. India and Thailand paint their kerbs in black-and-white or yellow-and-black blocks; an all-white kerb beside a yellow centre line points to Brazil.",
+    "alt": "A rural highway with a yellow centre line and a low kerb painted white along its edge",
+    "core": [
+      "BRA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Ceará - BR-226 (geometria) (8102607631).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       {
-        "file": "Km68.jpg",
-        "author": "Yokonomo",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "file": "Tocantins - BR-153 (geometria).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       {
-        "file": "Mg184 alterosa areado.JPG",
-        "author": "Py4nf",
-        "licence": "CC BY-SA 3.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        "file": "Paraíba - BR-405 (geometria) (8102627422).jpg",
+        "author": "Agencia CNT de Noticias",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
   },
