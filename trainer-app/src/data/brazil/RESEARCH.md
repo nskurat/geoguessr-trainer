@@ -144,8 +144,8 @@ stages.
 | 1 | Add Brazil | `dep` (27, codes shown, DDDs on cards), the five-region Area filter, `city` (~85), `tel` (9 zones); outline, flag, locator, home map, relief, copy in three languages; tips for every deferred signal | the gate | L |
 | 2 | Brazil: visual cues | `vis`: landscape, vegetation, crops, houses (~12–15 cues) | 1 | M |
 | 3 | Brazil: roadside cues | `vis` `roadside` cues: poles, insulators, pole IDs, lamps, as far as free photos allow | 2 (same `cues.json`) | M |
-| 4 | Area-code quiz | spec first (ux-expert), then the engine kind, Brazil's and Vietnam's data | 1 | M–L |
-| 5 | Brazil: endings (optional) | `nom` for -ândia/-ópolis and d'Oeste, if the owner wants it after 1–4 | 1 | S |
+| 4 | Area-code quiz | `docs/specs/area-codes.md` (approved 2026-12-17): Code → map and Map → code on `tel`, Brazil, Vietnam and France | 1 | M–L |
+| 5 | Brazil: endings (optional) | skipped (owner, 2026-12-17): the area codes already pin these states; tip line only | — | — |
 
 PR 4 gives more per effort than 2 and 3: start its spec right after PR 1 merges. PR 1 is L but stays one PR: 27 units, and the filter and `tel` are cheap and settled. PRs 2 and 4 touch different files
 and can run in parallel after 1 merges; 4's spec can be written during 2. PR 3 follows 2 because both write
