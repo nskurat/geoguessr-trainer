@@ -3,15 +3,68 @@
 The one tracker. Delete an item when it is done; git history is the record. Add anything
 out of scope you notice as a short entry: what, where, why.
 
+## Priorities (2026-12-17)
+
+Ranked by what players gain per unit of work, then by how many countries a change serves. The
+sections below keep the details; this list only orders them. Re-rank when an item lands.
+
+**P1, now (in this order)**
+1. **Street View links from Learn cards** (owner's next, 2026-12-16): a cue may carry a plain outbound
+   Google Maps link to a spot where it shows clearly; Learn only (in Practice it gives the place away);
+   no key, no embed, no stored imagery (`docs/licensing.md`). A small engine spec first. First users:
+   Brazil's roadside cues (RESEARCH §13), then every "photos wanted" list below, which it partly answers.
+2. **The next country** (ranking below): the owner picks one; `add-country`, staged.
+3. **`npm run check`, then the two smoke flakes** (skill steps into scripts, item 1; Known issues):
+   every PR pays for these by hand today, and they unblock smoke in CI.
+
+**P2, soon (engine work that serves several countries)**
+- **Prefix pattern kind for `nom`:** five countries wait for it (Guatemala Xe-/Chi-, El/La/Los;
+  Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo).
+- **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
+  the area-code quiz just built (`docs/specs/area-codes.md`).
+- **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
+  24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
+- **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
+  Australia) and wide countries waste the box (Indonesia); size the box to the outline and move or
+  split the stack.
+- **A native Belarusian read** of tips and texts (the community's language; Interface languages below).
+- **Community request forms** (planned below): lets the community ask for countries directly.
+
+**P3, later (one country or polish)**
+- `vis` for Vietnam, Thailand and a small Ecuador set; the landscape roadmap (Guatemala as the second
+  `land` country); Indonesia's kabupaten and a no-coverage flag; inset frames for remote units
+  (Galápagos, Christmas Island, Fernando de Noronha); Germany's and Poland's finer units.
+- Accessibility pass; Preact or React (owner's call); adjacency colouring; smoke in CI and pixel diffs.
+
+**P4, data upkeep (whenever a source or photo turns up)**
+- Photos wanted and M items to promote (Country meta, `vis`), unverified tips, data gaps per country.
+
+## Next countries (geoguessr-pro, 2026-12-17)
+
+What a new country must give: many rounds on the maps players play, a big area (distance scoring
+punishes a wrong region most there), and clues the engine already drills (units, area codes that
+follow them, now with the exact-code quiz, rivers, endings, cues). Coverage shares and code facts below
+are from memory, **M** unless marked: check each in the brief (Plonk It, Wikipedia, a community-map
+country distribution) before the owner gate.
+
+| # | Country | Rounds × area | What the engine can drill | Size | Notes |
+|---|---|---|---|---|---|
+| 1 | **United States** | the largest share of world-map rounds; huge | 50 states (`dep`), area codes always inside one state (H) for `tel` and Code → map; cities; rivers (Mississippi, Missouri); state route shields and sign posts as `vis` | L, staged | the most points lost inside one country; 300+ codes: zones by first digit fail, so codes as Code → map only |
+| 2 | **Russia** | large community-map share; the largest country | 80+ federal subjects; landline codes mostly one per subject (495/499 Moscow, 812 St Petersburg); rivers pass the test (Volga, Ob, Yenisei towns); Cyrillic reads natively for the community | L, staged | coverage frozen since about 2021 but still played; check which maps include it; Crimea as Google Maps draws it is an owner decision |
+| 3 | **Japan** | very frequent; long country | 47 prefectures; area codes regional but not prefecture-aligned (tip, not `tel`); utility-pole and manhole cues by region as `vis` | M–L | high demand among players; codes need care (the granularity rule) |
+| 4 | **Mexico** | frequent; big | 32 states; LADA codes mostly inside states; plates by state (blurred); landscape (desert north, jungle south) | M | check LADA vs state borders |
+| 5 | **Canada** | frequent; huge | 13 units, area codes per province (902/782 shared by Nova Scotia and PEI, 867 by the territories: the shared-code rule covers them); French in Quebec | S–M | cheap: few units, codes ready-made for Code → map |
+| 6 | **Argentina** | frequent; huge, long | 24 provinces; area codes (2–4 digits, mostly within provinces); landscape zones as `land` (Patagonia, Andes, pampas, Chaco) | M | a second `land` country candidate |
+| 7 | **Turkey** | frequent | 81 provinces numbered 01–81 in plate order; one area code per province (Istanbul two) | M | Code → map fits exactly |
+| 8 | **Spain** | frequent | 50 provinces; landline prefixes per province (91 Madrid, 93 Barcelona); regional languages on signs (Catalan, Basque, Galician) as `scr` | M | |
+| 9 | **South Africa** | frequent; big | 9 provinces; plate suffixes by province (GP, CA…); landscape | S–M | |
+
+Skipped: China and Belarus (no general coverage); the Baltics and small European countries (few
+rounds, little area to lose). Recommendation: **United States**, then **Russia**; **Canada** is the
+cheap win to slot in between if a small PR is wanted.
+
 ## Multi-country follow-ups
 
-- **Next (owner, 2026-12-16), in this order:**
-  1. **Exact area-code quiz** (Brazil PR 4): built 2026-12-17 (`docs/specs/area-codes.md`): "Code → map" and
-     "Map → code" on the `tel` set for Brazil, Vietnam and France. Later: a zone filter if rounds feel too wide.
-  2. **Street View links from Learn cards:** a cue may carry a link to a Street View spot where it shows clearly.
-     It is a plain outbound Google Maps link: no key, no embed and no stored imagery (Google's geo guidelines allow
-     links, `docs/licensing.md`). Learn only, because in Practice it would give the place away. A small engine spec
-     comes first. First users: Brazil's roadside cues (RESEARCH §13), then the photos-wanted lists.
 - Landscape ([spec](specs/landscape.md), roadmap): the owner's evaluation of Peru's `land` pilot (examples,
   a real phone); Guatemala's landscape groups as the second `land` country, generalizing the data then;
   forest and green-vs-dry colour (spike first, owner decision D2); a sourced "Landscape:" card line; a
@@ -175,7 +228,7 @@ out of scope you notice as a short entry: what, where, why.
   the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
   state's pole, insulator or ID clearly, NC Flickr included. Photos wanted: Ceará's crossbars, Maranhão's cast plates, the
   yellow pole numbers of Bahia, Pernambuco and Goiás, Rio's Γ poles, Acre's brick roads; lead: the Grupo CEEE Flickr
-  account (RS). Street View links: see Next, above. **Exact area-code quiz** (PR 4): built 2026-12-17
+  account (RS). Street View links: Priorities P1. **Exact area-code quiz** (PR 4): built 2026-12-17
   (`docs/specs/area-codes.md`; Brazil, Vietnam and France). **Endings** (PR 5): skipped (owner, 2026-12-17): the
   states' area codes already pin them; -ândia/-ópolis and d'Oeste stay a tip line. Open: the CEP first-digit table against Correios, then a
   tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps
