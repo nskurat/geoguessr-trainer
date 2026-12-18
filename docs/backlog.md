@@ -9,10 +9,10 @@ Ranked by what players gain per unit of work, then by how many countries a chang
 sections below keep the details; this list only orders them. Re-rank when an item lands.
 
 **P1, now (in this order)**
-1. **Street View links from Learn cards** (owner's next, 2026-12-16): a cue may carry a plain outbound
-   Google Maps link to a spot where it shows clearly; Learn only (in Practice it gives the place away);
-   no key, no embed, no stored imagery (`docs/licensing.md`). A small engine spec first. First users:
-   Brazil's roadside cues (RESEARCH §13), then every "photos wanted" list below, which it partly answers.
+1. **More Street View spots** (`docs/specs/street-view-links.md`; the engine and Brazil's first six built
+   2026-12-18): existing cues of Indonesia, Peru, Australia, India and Brazil, then the "photos wanted" lists
+   below, then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
+   yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
 2. **The next country** (ranking below): the owner picks one; `add-country`, staged.
 
 **P2, soon (engine work that serves several countries)**
@@ -226,7 +226,7 @@ cheap win to slot in between if a small PR is wanted.
   the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
   state's pole, insulator or ID clearly, NC Flickr included. Photos wanted: Ceará's crossbars, Maranhão's cast plates, the
   yellow pole numbers of Bahia, Pernambuco and Goiás, Rio's Γ poles, Acre's brick roads; lead: the Grupo CEEE Flickr
-  account (RS). Street View links: Priorities P1. **Exact area-code quiz** (PR 4): built 2026-12-17
+  account (RS). Street View links: built 2026-12-18 (six `roadside` cards, §13). **Exact area-code quiz** (PR 4): built 2026-12-17
   (`docs/specs/area-codes.md`; Brazil, Vietnam and France). **Endings** (PR 5): skipped (owner, 2026-12-17): the
   states' area codes already pin them; -ândia/-ópolis and d'Oeste stay a tip line. Open: the CEP first-digit table against Correios, then a
   tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps

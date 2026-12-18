@@ -84,6 +84,11 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
   labelled "Sign design"; a road photo is preferred when one exists (owner, 2026-12-13,
   `docs/specs/country-meta.md` §9). They are the real design, not our drawing.
 
+## Street View links
+
+A plain outbound link to a Google Street View spot is allowed (owner, 2026-12-16; `docs/specs/street-view-links.md`):
+nothing of Google's is copied, embedded or loaded by the app. Choose our own spots; never copy a guide's list of them.
+
 ## Approved exceptions
 
 - **CC BY-IGO 3.0** (Creative Commons Attribution 3.0 IGO, a CC BY port for intergovernmental

@@ -143,6 +143,23 @@ export interface CuePhoto {
   diagram?: boolean;
 }
 
+/**
+ * A Google Street View panorama where a cue shows clearly: an outbound link only, in Learn only, never
+ * an image or an embed (docs/specs/street-view-links.md).
+ */
+export interface StreetViewSpot {
+  /** Google's own panorama id; `lat` and `lon` are the fallback when Google retires it. */
+  pano: string;
+  lat: number;
+  lon: number;
+  /** Compass direction of the camera, 0–359. */
+  heading: number;
+  /** Up (positive) or down from the horizon, in degrees. */
+  pitch: number;
+  /** Field of view in degrees: smaller is closer. */
+  fov: number;
+}
+
 /** A regional visual cue (a roof style, a crop, a landscape) and where it is seen. */
 export interface Cue {
   /** Stable: progress is stored as `vis|<id>`. */
@@ -161,7 +178,10 @@ export interface Cue {
   anchor?: { name: string; lat: number; lon: number };
   /** H cues are drilled; M cues are Learn-only. */
   confidence: 'H' | 'M';
+  /** May be empty only for a cue with `streetView`, which is then Learn-only (M). */
   photos: CuePhoto[];
+  /** Where to see it on Google Street View; linked from the Learn card only. */
+  streetView?: StreetViewSpot;
   /** Scripts set only: the sign lines shown instead of photos (docs/specs/scripts.md). */
   samples?: ScriptSample[];
 }

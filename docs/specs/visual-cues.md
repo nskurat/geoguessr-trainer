@@ -44,7 +44,8 @@ interface Cue {
   also: string[];      // seen there too (disjoint from core)
   anchor?: { name: string; lat: number; lon: number };
   confidence: 'H' | 'M';
-  photos: CuePhoto[];  // 0–2
+  photos: CuePhoto[];  // 1–2; 0 only with streetView, then M
+  streetView?: StreetViewSpot; // a link, Learn only: street-view-links.md
 }
 ```
 

@@ -295,6 +295,24 @@ small Learn-only set of 4–6 cues found by browsing street photos, which takes 
 - São Paulo's and Paraná's pole tags and the wooden poles were cut to keep the tip at India's length (ru 1136
   characters).
 
+**Street View links (2026-12-18, `docs/specs/street-view-links.md`).** Six `roadside` cards without a photo, all M
+(Plonk It is the only source), each linking a panorama we chose. Plonk It's links showed only the area and the look.
+Every spot was opened and looked at on 2026-12-18:
+
+| Cue | Spot | Imagery | What it shows |
+|---|---|---|---|
+| `ce-crossbars` | R. Amaro de Morais, Maranguape, CE | Mar 2026 | bare lopsided crossbar against the sky |
+| `ma-cast-plates` | R. Martins Afonso, São Luís, MA | Sep 2026 | beige two-row plate; worn, small |
+| `go-pole-numbers` | Av. T-1, Goiânia, GO | Jul 2024 | vertical black digits on faded yellow |
+| `dark-insulators` | R. Serafim Valandro, Santa Maria, RS | May 2025 | three dark insulators; the grey bases can't be made out |
+| `glass-insulators` | R. Antônio Luiz Corrêa Kuerten, Tubarão, SC | May 2025 | three greenish insulators |
+| `brick-roads` | R. Belém, Rio Branco, AC | Nov 2022 | a whole street of red brick (the street Plonk It links, our own panorama) |
+
+- Not found in about ten tries in Recife, Salvador and Feira de Santana: the yellow numbers that start with a letter. They
+  stay in the `vis` tip, with Rio's cone-topped and Γ poles (not searched).
+- Corrections to the table above while looking: neighbouring streets in Fortaleza have ordinary poles, and most streets in
+  Rio Branco, Tarauacá and Sena Madureira are asphalt, so the card says "some streets".
+
 ## Summary
 
 - **Units and outline.** 27 states, Natural Earth as is, except Fernando de Noronha, which it puts in the wrong

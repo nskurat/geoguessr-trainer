@@ -29,7 +29,8 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
 ## 2. Photos from Wikimedia Commons and Flickr
 
 - Search Commons categories and file search for each cue; prefer road-level views that look like a
-  panorama over landmarks and close-ups. One or two photos per cue; every cue needs one.
+  panorama over landmarks and close-ups. One or two photos per cue; a cue with no usable photo may have a
+  Street View spot instead (M, Learn-only; rules and the by-eye check: `docs/specs/street-view-links.md` §4).
 - Flickr is a second source, and the larger one since NC is allowed (most Flickr CC photos are NC) ([photo-sources](../../../docs/specs/photo-sources.md)): find candidates in
   both with `npm run photos:find -- "<query>"` (a numbered contact sheet in `.cache/find/`).
 - **Use the script:** `npm run photo -- "<File>" "<Flickr page>" […]` reads author and licence from the API,
@@ -82,3 +83,14 @@ once a second source confirms them.
 Files can be deleted or relicensed on Commons. Run `npm run photos:recheck [-- <country>]` (every
 photo of cues, landscape zones and the world's `meta.json`; prints only differences); a missing page or a licence outside the allowed list means a replacement
 (§2) or dropping the photo; update the checked date in RESEARCH.md.
+
+## Finding a Street View spot
+
+In a browser, open `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=<lat>,<lon>&heading=0&pitch=10&fov=90`
+on an ordinary street of the right town, then aim at the pole or house you see:
+
+- Maps treats `fov` as the **vertical** angle. With the target `dx` px right of centre in a screenshot `H` px high,
+  turn by `atan(dx / (H / 2 / tan(fov / 2)))` degrees. A 15° view is the closest.
+- Read the panorama id from the final address (`!1s<22 characters>`), pin it, and open the finished link again.
+- "Fotos 360", a person's name in the corner box, or an id starting `CIHM` is a user's photo sphere: move on.
+- Stop after about ten tries per cue and put the cue in the backlog.

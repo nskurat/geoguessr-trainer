@@ -88,6 +88,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | source, mouth | выток, вусце | skarnik: исток → выток, устье → вусце |
 | estuary | эстуарый | be.wikipedia «Эстуарый» |
 | valley | даліна | skarnik: долина → даліна |
+| See it on Street View | Паглядзець на Street View (ru Посмотреть на Street View) | own wording, not looked up |
 | coverage (Street View) | пакрыццё | slounik |
 | public domain | грамадскі набытак | be.wikipedia «Грамадскі набытак»; skarnik: общественное достояние |
 | Mediterranean, North Sea, Pacific, Atlantic, Channel | Міжземнае мора, Паўночнае мора, Ціхі акіян, Атлантычны акіян, Ла-Манш | be.wikipedia article titles |

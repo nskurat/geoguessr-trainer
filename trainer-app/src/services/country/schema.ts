@@ -5,6 +5,7 @@ import { projectionFromAffine } from '../geo/projection';
 import { boundsCover, reliefPlane } from '../geo/relief';
 import { inScriptOf, SAMPLE_LANGS } from './scriptBlocks';
 import { FLICKR_FILE } from '../trainer/photos';
+import { PANO_ID } from '../trainer/streetView';
 
 /*
  * Zod schemas mirroring `types/geo.ts`, plus `validateCountry`, which adds the
@@ -196,6 +197,18 @@ export const CuePhotoSchema = z
     'a Flickr page must be the page of the same photo id',
   );
 
+/** A Street View link (docs/specs/street-view-links.md); ranges as Google's Maps URLs allow. */
+export const StreetViewSpotSchema = z
+  .object({
+    pano: z.string().regex(PANO_ID, "pano is the 22-character id of one of Google's own panoramas, not a user's photo sphere"),
+    lat,
+    lon,
+    heading: z.number().min(0).lt(360),
+    pitch: z.number().min(-90).max(90),
+    fov: z.number().min(10).max(100),
+  })
+  .strict();
+
 export const CueSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -207,9 +220,15 @@ export const CueSchema = z
     also: z.array(nonEmpty),
     anchor: z.object({ name: nonEmpty, lat, lon }).strict().optional(),
     confidence: z.enum(['H', 'M']),
-    photos: z.array(CuePhotoSchema).min(1).max(2),
+    photos: z.array(CuePhotoSchema).max(2),
+    streetView: StreetViewSpotSchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine((c) => c.photos.length > 0 || !!c.streetView, { path: ['photos'], message: 'a cue needs a photo or a streetView spot' })
+  .refine((c) => c.photos.length > 0 || c.confidence === 'M', {
+    path: ['confidence'],
+    message: 'a cue without a photo is Learn-only (M)',
+  });
 
 /** `data/world/meta.json`: the `meta` set (docs/specs/country-meta.md §6): a cue without an anchor. */
 export const MetaItemSchema = z

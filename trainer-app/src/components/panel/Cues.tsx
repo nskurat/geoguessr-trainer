@@ -3,7 +3,8 @@ import { t } from '../../i18n';
 import type { MessageKey } from '../../i18n/en';
 import { cuesIn } from '../../services/trainer/items';
 import { PHOTO_WIDTHS, isFlickr, photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
-import { CUE_CATEGORIES, SCRIPT_FAMILIES, type Cue, type CuePhoto as Photo } from '../../types/geo';
+import { streetViewUrl } from '../../services/trainer/streetView';
+import { CUE_CATEGORIES, SCRIPT_FAMILIES, type Cue, type CuePhoto as Photo, type StreetViewSpot } from '../../types/geo';
 import { CARD_STYLE } from './common';
 import { SignBox, SignLine } from './Signs';
 import type { PanelProps } from './types';
@@ -206,6 +207,32 @@ export function CuePhotos({
   );
 }
 
+/**
+ * Learn only (in Practice it would give the place away): opens Google Street View where the cue shows
+ * (docs/specs/street-view-links.md). Without a photo it stands in the photo's place.
+ */
+function StreetViewLink({ spot, alone }: { spot: StreetViewSpot; alone: boolean }) {
+  const link = (
+    <a
+      className={alone ? 'btn pri sv-link' : 'sv-link'}
+      href={streetViewUrl(spot)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${t('info.streetView')} ${t('guide.newTab')}`}
+    >
+      {t('info.streetView')}
+      <span aria-hidden="true">{' ↗'}</span>
+    </a>
+  );
+  if (!alone) return <p className="sv-line">{link}</p>;
+  return (
+    <div className="sv-only">
+      <p>{t('info.noPhoto')}</p>
+      {link}
+    </div>
+  );
+}
+
 const categoryLabel = (c: Cue['category']) => t(`cat.${c}` as MessageKey);
 
 /** Learn: the cues under their category headings, as chips. */
@@ -274,6 +301,7 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
         ) : (
           <CuePhotos photos={cue.photos} alt={cue.alt} linkFile />
         )}
+        {cue.streetView && <StreetViewLink spot={cue.streetView} alone={!cue.photos.length} />}
       </div>
       <div className="cue-text">
         <p className="k">{categoryLabel(cue.category)}</p>
@@ -292,7 +320,7 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
             {chips(cue.also)}
           </>
         )}
-        {cue.confidence !== 'H' && <p className="hint">{t(cue.samples ? 'info.scrLearnOnly' : 'info.learnOnly')}</p>}
+        {cue.confidence !== 'H' && <p className="hint">{t(cue.samples ? 'info.scrLearnOnly' : cue.photos.length ? 'info.learnOnly' : 'info.noPhotoLearnOnly')}</p>}
         <CueLegend anchor={!!cue.anchor} />
       </div>
     </div>
@@ -316,7 +344,9 @@ export function CuesHere({ ix, code, onSelect }: { ix: PanelProps['ix']; code: s
             ) : cue.photos[0] ? (
               <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="mid" className="thumb" />
             ) : (
-              <span className="cue-photo thumb none" aria-hidden="true"></span>
+              <span className="cue-photo thumb" aria-hidden="true">
+                <span className="ph-msg">{cue.alt}</span>
+              </span>
             )}
             <span>
               <b>{cue.name}</b>
