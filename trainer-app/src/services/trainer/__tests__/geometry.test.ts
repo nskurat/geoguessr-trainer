@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { czechia } from '../../../data/czechia';
 import { france } from '../../../data/france';
 import { poland } from '../../../data/poland';
+import { indexCountry } from '../../country/countryIndex';
 import { buildGeometry, landGroups, parseViewBox, toBox, weightedCentre } from '../geometry';
 import { fakeBoxes, fr } from './fixtures';
 
@@ -46,6 +48,19 @@ describe('buildGeometry', () => {
       expect([2.1, 2.7, 3.4]).toContain(r.width);
     }
     expect(g.zoneLabels.length).toBe(fr.phoneZones.length);
+  });
+
+  it('nudges exact-code labels with their department and zone labels by the zone’s own offset', () => {
+    const cz = indexCountry(czechia, 'en');
+    const c = buildGeometry(cz, fakeBoxes(cz));
+    const dep = c.departmentLabels.find((l) => l.code === 'ST')!;
+    const prefix = c.prefixLabels.find((l) => l.code === 'ST')!;
+    expect(dep.y).toBeGreaterThan(c.boxes.ST.cy);
+    expect([prefix.x, prefix.y]).toEqual([dep.x, dep.y]);
+    const plain = { ...czechia.phone, zones: czechia.phone.zones.map((z) => ({ ...z, labelOffset: undefined })) };
+    const ixPlain = indexCountry({ ...czechia, phone: plain }, 'en');
+    const at = (g2: typeof c) => g2.zoneLabels.find((z) => z.zone === '4')!;
+    expect(at(c).x - at(buildGeometry(ixPlain, fakeBoxes(ixPlain))).x).toBeCloseTo(54);
   });
 });
 

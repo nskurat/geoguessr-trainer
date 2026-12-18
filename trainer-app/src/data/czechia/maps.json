@@ -1,0 +1,8 @@
+[
+  {"id": "czech-republic", "name": "Czech Republic", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "60ca2da133004c000105d1fd", "name": "IntersectionGuessr - Czechia", "by": "slashP", "size": "10K+", "group": "whole", "about": "junctions"},
+  {"id": "670f1c07053b5b39a3c3daff", "name": "Plonk It Czechia", "by": "Linus Sköldberg", "size": "250+", "group": "clues", "about": "guide"},
+  {"id": "6824fa42157b398f0fc2fcc1", "name": "A Learnable Czechia/Slovakia GHGuessing", "by": "OhneB", "size": "146", "group": "clues", "about": "lookAlike", "learnable": true},
+  {"id": "64296e3d073f3a44a134da0c", "name": "Czechia or Slovakia", "by": "Linus Sköldberg", "size": "50K+", "group": "topic", "about": "lookAlike"},
+  {"id": "643218118155f49edd364b4b", "name": "Czech phone codes", "size": "65", "group": "topic", "about": "areaCodes"}
+]

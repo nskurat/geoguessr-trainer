@@ -231,6 +231,12 @@ cheap win to slot in between if a small PR is wanted.
   soil's only photo is in Maharashtra, though Madhya Pradesh is now core. `scr`: Urdu in Ladakh is official on paper
   (Ladakh Official Languages Regulation, 2025) but may not be in force yet; the Andaman and Nicobar Islands get only
   Hindi as "also" (no evidence for Bengali or Tamil signs). The Belarusian «цукровы трыснёг» wants a native check.
+- Czechia (see `data/czechia/RESEARCH.md` §10; owner gate 2026-12-18): "Add Czechia" built 2026-12-18. **Visual cues** (`vis`,
+  PR 2, small): half-timbered houses, northern log houses, Moravian rows with gates, folk baroque, vineyards, street-plate
+  colours; each needs a second source beside Plonk It, and a free photo (§6). Country meta: `czsk-pole` is M (second source wanted);
+  photo wanted for `cz-direction-sign` (solid white arrow tip, the best tell against Slovakia): all found show place
+  names; a Street View spot would do once `MetaItem` supports it. On a 390 px phone the zoom stack covers Ostrava and Zlín (as for
+  other countries).
 - Brazil (see `data/brazil/RESEARCH.md` §10; owner gate 2026-12-15): four follow-up PRs after "Add Brazil".
   **Visual cues** (`vis`, PR 2): built 2026-12-16 (§12); M cues to promote with a second source: Acre's grassy hills,
   the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a

@@ -1,0 +1,1024 @@
+{
+  "rivers": [
+    {
+      "id": "r0",
+      "name": "Vltava",
+      "lengthKm": 431,
+      "flowsInto": "the Labe at Mělník",
+      "course": [],
+      "towns": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8"
+      ]
+    },
+    {
+      "id": "r1",
+      "name": "Labe",
+      "lengthKm": 1165,
+      "lengthIsTotal": true,
+      "flowsInto": "the North Sea below Hamburg",
+      "course": [
+        [
+          50.726,
+          15.609
+        ]
+      ],
+      "towns": [
+        "t9",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16",
+        "t17",
+        "t18",
+        "t19",
+        "t8",
+        "t20",
+        "t21",
+        "t22",
+        "t23"
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Morava",
+      "lengthKm": 352,
+      "lengthIsTotal": true,
+      "flowsInto": "the Danube near Bratislava",
+      "course": [],
+      "towns": [
+        "t24",
+        "t25",
+        "t26",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "Ohře",
+      "lengthKm": 305,
+      "lengthIsTotal": true,
+      "flowsInto": "the Labe at Litoměřice",
+      "course": [],
+      "towns": [
+        "t33",
+        "t34",
+        "t35",
+        "t36",
+        "t37",
+        "t38",
+        "t39",
+        "t40",
+        "t41",
+        "t42",
+        "t21"
+      ]
+    },
+    {
+      "id": "r4",
+      "name": "Berounka",
+      "lengthKm": 245,
+      "lengthIsTotal": true,
+      "flowsInto": "the Vltava in Praha",
+      "course": [
+        [
+          49.795,
+          12.634
+        ],
+        [
+          49.809,
+          12.737
+        ]
+      ],
+      "towns": [
+        "t43",
+        "t44",
+        "t45",
+        "t46",
+        "t47",
+        "t48"
+      ]
+    },
+    {
+      "id": "r5",
+      "name": "Sázava",
+      "lengthKm": 225,
+      "flowsInto": "the Vltava at Davle",
+      "course": [],
+      "towns": [
+        "t49",
+        "t50",
+        "t51",
+        "t52",
+        "t53",
+        "t54",
+        "t55",
+        "t56"
+      ]
+    },
+    {
+      "id": "r6",
+      "name": "Dyje",
+      "lengthKm": 311,
+      "lengthIsTotal": true,
+      "flowsInto": "the Morava south of Břeclav",
+      "course": [],
+      "towns": [
+        "t57",
+        "t58",
+        "t59"
+      ]
+    },
+    {
+      "id": "r7",
+      "name": "Svratka",
+      "lengthKm": 174,
+      "flowsInto": "the Dyje at the Nové Mlýny lakes",
+      "course": [],
+      "towns": [
+        "t60",
+        "t61",
+        "t62",
+        "t63",
+        "t64"
+      ]
+    },
+    {
+      "id": "r8",
+      "name": "Odra",
+      "lengthKm": 861,
+      "lengthIsTotal": true,
+      "flowsInto": "the Baltic Sea near Świnoujście",
+      "course": [],
+      "towns": [
+        "t65",
+        "t66",
+        "t67",
+        "t68",
+        "t69"
+      ]
+    },
+    {
+      "id": "r9",
+      "name": "Lužnice",
+      "lengthKm": 198,
+      "lengthIsTotal": true,
+      "flowsInto": "the Vltava near Týn nad Vltavou",
+      "course": [
+        [
+          48.769,
+          14.964
+        ],
+        [
+          48.853,
+          14.915
+        ],
+        [
+          48.89,
+          14.877
+        ]
+      ],
+      "towns": [
+        "t70",
+        "t71",
+        "t72",
+        "t73",
+        "t74",
+        "t75",
+        "t76"
+      ]
+    },
+    {
+      "id": "r10",
+      "name": "Jizera",
+      "lengthKm": 167,
+      "flowsInto": "the Labe near Brandýs nad Labem",
+      "course": [
+        [
+          50.7256,
+          15.4336
+        ],
+        [
+          50.7035,
+          15.4296
+        ],
+        [
+          50.6019,
+          15.3355
+        ],
+        [
+          50.6427,
+          15.2541
+        ],
+        [
+          50.5836,
+          15.1519
+        ],
+        [
+          50.5272,
+          14.9713
+        ],
+        [
+          50.4823,
+          14.9415
+        ],
+        [
+          50.4114,
+          14.9032
+        ],
+        [
+          50.2909,
+          14.8234
+        ],
+        [
+          50.1734,
+          14.7177
+        ]
+      ],
+      "towns": [
+        "t77",
+        "t78",
+        "t79",
+        "t80",
+        "t81",
+        "t82",
+        "t83",
+        "t84",
+        "t85"
+      ]
+    },
+    {
+      "id": "r11",
+      "name": "Orlice",
+      "lengthKm": 132,
+      "lengthIsTotal": true,
+      "flowsInto": "the Labe at Hradec Králové",
+      "course": [
+        [
+          50.094,
+          16.7
+        ],
+        [
+          50.0296,
+          16.6006
+        ],
+        [
+          50.0358,
+          16.4988
+        ],
+        [
+          49.9739,
+          16.3936
+        ],
+        [
+          50.0019,
+          16.2853
+        ],
+        [
+          50.0016,
+          16.223
+        ],
+        [
+          50.1261,
+          16.0782
+        ],
+        [
+          50.134,
+          16.069
+        ],
+        [
+          50.1335,
+          16.0748
+        ],
+        [
+          50.1326,
+          16.0863
+        ],
+        [
+          50.1227,
+          16.2132
+        ],
+        [
+          50.1074,
+          16.2613
+        ],
+        [
+          50.086,
+          16.4674
+        ],
+        [
+          50.1116,
+          16.5545
+        ],
+        [
+          50.086,
+          16.4674
+        ],
+        [
+          50.1074,
+          16.2613
+        ],
+        [
+          50.1227,
+          16.2132
+        ],
+        [
+          50.1326,
+          16.0863
+        ],
+        [
+          50.1335,
+          16.0748
+        ],
+        [
+          50.134,
+          16.069
+        ],
+        [
+          50.1514,
+          16.0777
+        ],
+        [
+          50.198,
+          15.9427
+        ],
+        [
+          50.2036,
+          15.8253
+        ]
+      ],
+      "towns": [
+        "t86",
+        "t87",
+        "t88",
+        "t89",
+        "t90",
+        "t91",
+        "t92",
+        "t93",
+        "t94",
+        "t13"
+      ]
+    },
+    {
+      "id": "r12",
+      "name": "Nisa",
+      "lengthKm": 252,
+      "lengthIsTotal": true,
+      "flowsInto": "the Odra north of Gubin, on the Polish-German border",
+      "course": [
+        [
+          50.724,
+          15.171
+        ],
+        [
+          50.767,
+          15.056
+        ],
+        [
+          50.791,
+          15.027
+        ],
+        [
+          50.853,
+          14.845
+        ],
+        [
+          50.871,
+          14.822
+        ]
+      ],
+      "towns": [
+        "t95",
+        "t96",
+        "t97",
+        "t98",
+        "t99",
+        "t100"
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "id": "t0",
+      "name": "Vyšší Brod",
+      "lat": 48.616,
+      "lon": 14.312
+    },
+    {
+      "id": "t1",
+      "name": "Český Krumlov",
+      "lat": 48.811,
+      "lon": 14.315
+    },
+    {
+      "id": "t2",
+      "name": "České Budějovice",
+      "lat": 48.974,
+      "lon": 14.474
+    },
+    {
+      "id": "t3",
+      "name": "Hluboká nad Vltavou",
+      "lat": 49.052,
+      "lon": 14.434
+    },
+    {
+      "id": "t4",
+      "name": "Týn nad Vltavou",
+      "lat": 49.223,
+      "lon": 14.421
+    },
+    {
+      "id": "t5",
+      "name": "Praha",
+      "lat": 50.088,
+      "lon": 14.421
+    },
+    {
+      "id": "t6",
+      "name": "Roztoky",
+      "lat": 50.158,
+      "lon": 14.398
+    },
+    {
+      "id": "t7",
+      "name": "Kralupy nad Vltavou",
+      "lat": 50.241,
+      "lon": 14.311
+    },
+    {
+      "id": "t8",
+      "name": "Mělník",
+      "lat": 50.35,
+      "lon": 14.474
+    },
+    {
+      "id": "t9",
+      "name": "Špindlerův Mlýn",
+      "lat": 50.726,
+      "lon": 15.609
+    },
+    {
+      "id": "t10",
+      "name": "Vrchlabí",
+      "lat": 50.627,
+      "lon": 15.609
+    },
+    {
+      "id": "t11",
+      "name": "Dvůr Králové nad Labem",
+      "lat": 50.432,
+      "lon": 15.814
+    },
+    {
+      "id": "t12",
+      "name": "Jaroměř",
+      "lat": 50.356,
+      "lon": 15.921
+    },
+    {
+      "id": "t13",
+      "name": "Hradec Králové",
+      "lat": 50.209,
+      "lon": 15.833
+    },
+    {
+      "id": "t14",
+      "name": "Pardubice",
+      "lat": 50.041,
+      "lon": 15.777
+    },
+    {
+      "id": "t15",
+      "name": "Týnec nad Labem",
+      "lat": 50.042,
+      "lon": 15.358
+    },
+    {
+      "id": "t16",
+      "name": "Kolín",
+      "lat": 50.028,
+      "lon": 15.2
+    },
+    {
+      "id": "t17",
+      "name": "Poděbrady",
+      "lat": 50.142,
+      "lon": 15.119
+    },
+    {
+      "id": "t18",
+      "name": "Nymburk",
+      "lat": 50.186,
+      "lon": 15.042
+    },
+    {
+      "id": "t19",
+      "name": "Lysá nad Labem",
+      "lat": 50.201,
+      "lon": 14.833
+    },
+    {
+      "id": "t20",
+      "name": "Roudnice nad Labem",
+      "lat": 50.425,
+      "lon": 14.262
+    },
+    {
+      "id": "t21",
+      "name": "Litoměřice",
+      "lat": 50.533,
+      "lon": 14.132
+    },
+    {
+      "id": "t22",
+      "name": "Ústí nad Labem",
+      "lat": 50.661,
+      "lon": 14.032
+    },
+    {
+      "id": "t23",
+      "name": "Děčín",
+      "lat": 50.782,
+      "lon": 14.215
+    },
+    {
+      "id": "t24",
+      "name": "Hanušovice",
+      "lat": 50.08,
+      "lon": 16.936
+    },
+    {
+      "id": "t25",
+      "name": "Ruda nad Moravou",
+      "lat": 49.981,
+      "lon": 16.878
+    },
+    {
+      "id": "t26",
+      "name": "Litovel",
+      "lat": 49.701,
+      "lon": 17.076
+    },
+    {
+      "id": "t27",
+      "name": "Olomouc",
+      "lat": 49.596,
+      "lon": 17.252
+    },
+    {
+      "id": "t28",
+      "name": "Kroměříž",
+      "lat": 49.298,
+      "lon": 17.393
+    },
+    {
+      "id": "t29",
+      "name": "Otrokovice",
+      "lat": 49.209,
+      "lon": 17.539
+    },
+    {
+      "id": "t30",
+      "name": "Uherské Hradiště",
+      "lat": 49.07,
+      "lon": 17.46
+    },
+    {
+      "id": "t31",
+      "name": "Veselí nad Moravou",
+      "lat": 48.954,
+      "lon": 17.376
+    },
+    {
+      "id": "t32",
+      "name": "Hodonín",
+      "lat": 48.849,
+      "lon": 17.132
+    },
+    {
+      "id": "t33",
+      "name": "Cheb",
+      "lat": 50.08,
+      "lon": 12.374
+    },
+    {
+      "id": "t34",
+      "name": "Kynšperk nad Ohří",
+      "lat": 50.119,
+      "lon": 12.53
+    },
+    {
+      "id": "t35",
+      "name": "Sokolov",
+      "lat": 50.181,
+      "lon": 12.64
+    },
+    {
+      "id": "t36",
+      "name": "Loket",
+      "lat": 50.186,
+      "lon": 12.754
+    },
+    {
+      "id": "t37",
+      "name": "Karlovy Vary",
+      "lat": 50.233,
+      "lon": 12.871
+    },
+    {
+      "id": "t38",
+      "name": "Klášterec nad Ohří",
+      "lat": 50.389,
+      "lon": 13.183
+    },
+    {
+      "id": "t39",
+      "name": "Kadaň",
+      "lat": 50.383,
+      "lon": 13.267
+    },
+    {
+      "id": "t40",
+      "name": "Žatec",
+      "lat": 50.327,
+      "lon": 13.546
+    },
+    {
+      "id": "t41",
+      "name": "Louny",
+      "lat": 50.357,
+      "lon": 13.797
+    },
+    {
+      "id": "t42",
+      "name": "Budyně nad Ohří",
+      "lat": 50.404,
+      "lon": 14.126
+    },
+    {
+      "id": "t43",
+      "name": "Tachov",
+      "lat": 49.795,
+      "lon": 12.634
+    },
+    {
+      "id": "t44",
+      "name": "Stříbro",
+      "lat": 49.756,
+      "lon": 12.997
+    },
+    {
+      "id": "t45",
+      "name": "Plzeň",
+      "lat": 49.747,
+      "lon": 13.378
+    },
+    {
+      "id": "t46",
+      "name": "Křivoklát",
+      "lat": 50.038,
+      "lon": 13.87
+    },
+    {
+      "id": "t47",
+      "name": "Beroun",
+      "lat": 49.964,
+      "lon": 14.072
+    },
+    {
+      "id": "t48",
+      "name": "Řevnice",
+      "lat": 49.914,
+      "lon": 14.236
+    },
+    {
+      "id": "t49",
+      "name": "Žďár nad Sázavou",
+      "lat": 49.563,
+      "lon": 15.939
+    },
+    {
+      "id": "t50",
+      "name": "Přibyslav",
+      "lat": 49.577,
+      "lon": 15.739
+    },
+    {
+      "id": "t51",
+      "name": "Havlíčkův Brod",
+      "lat": 49.607,
+      "lon": 15.579
+    },
+    {
+      "id": "t52",
+      "name": "Světlá nad Sázavou",
+      "lat": 49.668,
+      "lon": 15.404
+    },
+    {
+      "id": "t53",
+      "name": "Ledeč nad Sázavou",
+      "lat": 49.695,
+      "lon": 15.278
+    },
+    {
+      "id": "t54",
+      "name": "Zruč nad Sázavou",
+      "lat": 49.74,
+      "lon": 15.106
+    },
+    {
+      "id": "t55",
+      "name": "Sázava",
+      "lat": 49.872,
+      "lon": 14.897
+    },
+    {
+      "id": "t56",
+      "name": "Týnec nad Sázavou",
+      "lat": 49.833,
+      "lon": 14.59
+    },
+    {
+      "id": "t57",
+      "name": "Vranov nad Dyjí",
+      "lat": 48.895,
+      "lon": 15.813
+    },
+    {
+      "id": "t58",
+      "name": "Znojmo",
+      "lat": 48.855,
+      "lon": 16.049
+    },
+    {
+      "id": "t59",
+      "name": "Břeclav",
+      "lat": 48.759,
+      "lon": 16.882
+    },
+    {
+      "id": "t60",
+      "name": "Svratka",
+      "lat": 49.711,
+      "lon": 16.032
+    },
+    {
+      "id": "t61",
+      "name": "Nedvědice",
+      "lat": 49.457,
+      "lon": 16.334
+    },
+    {
+      "id": "t62",
+      "name": "Tišnov",
+      "lat": 49.349,
+      "lon": 16.424
+    },
+    {
+      "id": "t63",
+      "name": "Brno",
+      "lat": 49.195,
+      "lon": 16.608
+    },
+    {
+      "id": "t64",
+      "name": "Židlochovice",
+      "lat": 49.04,
+      "lon": 16.619
+    },
+    {
+      "id": "t65",
+      "name": "Odry",
+      "lat": 49.663,
+      "lon": 17.831
+    },
+    {
+      "id": "t66",
+      "name": "Suchdol nad Odrou",
+      "lat": 49.657,
+      "lon": 17.927
+    },
+    {
+      "id": "t67",
+      "name": "Studénka",
+      "lat": 49.723,
+      "lon": 18.079
+    },
+    {
+      "id": "t68",
+      "name": "Ostrava",
+      "lat": 49.835,
+      "lon": 18.282
+    },
+    {
+      "id": "t69",
+      "name": "Bohumín",
+      "lat": 49.904,
+      "lon": 18.358
+    },
+    {
+      "id": "t70",
+      "name": "České Velenice",
+      "lat": 48.769,
+      "lon": 14.964
+    },
+    {
+      "id": "t71",
+      "name": "Suchdol nad Lužnicí",
+      "lat": 48.89,
+      "lon": 14.877
+    },
+    {
+      "id": "t72",
+      "name": "Veselí nad Lužnicí",
+      "lat": 49.184,
+      "lon": 14.697
+    },
+    {
+      "id": "t73",
+      "name": "Soběslav",
+      "lat": 49.26,
+      "lon": 14.719
+    },
+    {
+      "id": "t74",
+      "name": "Planá nad Lužnicí",
+      "lat": 49.354,
+      "lon": 14.701
+    },
+    {
+      "id": "t75",
+      "name": "Tábor",
+      "lat": 49.414,
+      "lon": 14.658
+    },
+    {
+      "id": "t76",
+      "name": "Bechyně",
+      "lat": 49.295,
+      "lon": 14.468
+    },
+    {
+      "id": "t77",
+      "name": "Rokytnice nad Jizerou",
+      "lat": 50.726,
+      "lon": 15.434
+    },
+    {
+      "id": "t78",
+      "name": "Jablonec nad Jizerou",
+      "lat": 50.703,
+      "lon": 15.43
+    },
+    {
+      "id": "t79",
+      "name": "Semily",
+      "lat": 50.602,
+      "lon": 15.336
+    },
+    {
+      "id": "t80",
+      "name": "Železný Brod",
+      "lat": 50.643,
+      "lon": 15.254
+    },
+    {
+      "id": "t81",
+      "name": "Turnov",
+      "lat": 50.584,
+      "lon": 15.152
+    },
+    {
+      "id": "t82",
+      "name": "Mnichovo Hradiště",
+      "lat": 50.527,
+      "lon": 14.971
+    },
+    {
+      "id": "t83",
+      "name": "Bakov nad Jizerou",
+      "lat": 50.482,
+      "lon": 14.941
+    },
+    {
+      "id": "t84",
+      "name": "Mladá Boleslav",
+      "lat": 50.411,
+      "lon": 14.903
+    },
+    {
+      "id": "t85",
+      "name": "Benátky nad Jizerou",
+      "lat": 50.291,
+      "lon": 14.823
+    },
+    {
+      "id": "t86",
+      "name": "Jablonné nad Orlicí",
+      "lat": 50.03,
+      "lon": 16.601
+    },
+    {
+      "id": "t87",
+      "name": "Letohrad",
+      "lat": 50.036,
+      "lon": 16.499
+    },
+    {
+      "id": "t88",
+      "name": "Ústí nad Orlicí",
+      "lat": 49.974,
+      "lon": 16.394
+    },
+    {
+      "id": "t89",
+      "name": "Brandýs nad Orlicí",
+      "lat": 50.002,
+      "lon": 16.285
+    },
+    {
+      "id": "t90",
+      "name": "Choceň",
+      "lat": 50.002,
+      "lon": 16.223
+    },
+    {
+      "id": "t91",
+      "name": "Klášterec nad Orlicí",
+      "lat": 50.112,
+      "lon": 16.554
+    },
+    {
+      "id": "t92",
+      "name": "Žamberk",
+      "lat": 50.086,
+      "lon": 16.467
+    },
+    {
+      "id": "t93",
+      "name": "Kostelec nad Orlicí",
+      "lat": 50.123,
+      "lon": 16.213
+    },
+    {
+      "id": "t94",
+      "name": "Týniště nad Orlicí",
+      "lat": 50.151,
+      "lon": 16.078
+    },
+    {
+      "id": "t95",
+      "name": "Jablonec nad Nisou",
+      "lat": 50.724,
+      "lon": 15.171
+    },
+    {
+      "id": "t96",
+      "name": "Vratislavice nad Nisou",
+      "lat": 50.744,
+      "lon": 15.096
+    },
+    {
+      "id": "t97",
+      "name": "Liberec",
+      "lat": 50.767,
+      "lon": 15.056
+    },
+    {
+      "id": "t98",
+      "name": "Stráž nad Nisou",
+      "lat": 50.791,
+      "lon": 15.027
+    },
+    {
+      "id": "t99",
+      "name": "Chrastava",
+      "lat": 50.817,
+      "lon": 14.969
+    },
+    {
+      "id": "t100",
+      "name": "Hrádek nad Nisou",
+      "lat": 50.853,
+      "lon": 14.845
+    }
+  ]
+}

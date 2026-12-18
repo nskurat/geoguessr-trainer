@@ -15,6 +15,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COUNTRIES as REGISTRY, TRAINER_COUNTRIES } from '../trainer-app/src/data/countries';
+import { czechia } from '../trainer-app/src/data/czechia/index';
 import { france } from '../trainer-app/src/data/france/index';
 import { germany } from '../trainer-app/src/data/germany/index';
 import { guatemala } from '../trainer-app/src/data/guatemala/index';
@@ -35,7 +36,7 @@ import { LANGS } from '../trainer-app/src/types/i18n';
 import { validateFlags } from './validate-flags';
 import { ISO_A3 } from './lib/countryIso';
 
-const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala, thailand, vietnam, indonesia, ecuador, australia, india, brazil, slovakia, world];
+const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala, thailand, vietnam, indonesia, ecuador, australia, india, brazil, czechia, slovakia, world];
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../trainer-app/src/data');
 
 /** A JSON file of the country's folder, or undefined when it does not exist. */

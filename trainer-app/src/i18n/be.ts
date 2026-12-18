@@ -291,6 +291,7 @@ export const be: Messages = {
   'maps.about.regions': 'Як адрозніваць рэгіёны',
   'maps.about.advanced': 'Больш рэдкія прыкметы',
   'maps.about.latinAmerica': 'Прыкметы ўсёй Лацінскай Амерыкі',
+  'maps.about.lookAlike': 'Дзве падобныя краіны',
   'maps.about.areaCodes': 'Тэлефонныя коды',
   'maps.about.areaCodesAll': 'Усе тэлефонныя коды',
   'maps.about.rivers': 'Рэкі',

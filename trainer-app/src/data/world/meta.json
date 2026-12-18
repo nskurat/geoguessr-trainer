@@ -127,7 +127,7 @@
     "id": "de-bollard",
     "category": "bollards",
     "name": "Slanted post with a black band",
-    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. Slovakia's post has a slanted black band too, but with two orange bars on it.",
+    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. Czech and Slovak posts have the same slant and black band, but with two stacked orange reflectors.",
     "alt": "A forest road with white roadside posts with black bands on both verges",
     "core": [
       "DEU"
@@ -183,7 +183,9 @@
     "alt": "A bend lined with white boards bearing red chevrons",
     "core": [
       "POL",
-      "DEU"
+      "DEU",
+      "CZE",
+      "SVK"
     ],
     "also": [],
     "confidence": "H",
@@ -331,6 +333,72 @@
         "author": "Miko101",
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "czsk-bollard",
+    "category": "bollards",
+    "name": "Black-banded post with two orange reflectors",
+    "look": "A slim white post with a slanted top and a black band near it. On the right-hand side of the road the band holds two orange reflectors one above the other; the back has one short white one. Germany's post is the look-alike: its reflector is a single tall white one. Poland's band is red.",
+    "alt": "A rural road with white posts on the verge, each with two stacked orange reflectors near the top",
+    "core": [
+      "CZE",
+      "SVK"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Neveklov, silnice 114 II.jpg",
+        "author": "Aktron / Wikimedia Commons",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Tisem, silnice 114.jpg",
+        "author": "Aktron / Wikimedia Commons",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Hniezdne 17 Slovakia3.jpg",
+        "author": "Ing.Mgr.Jozef Kotulič",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "czsk-pole",
+    "category": "poles",
+    "name": "Round concrete pole with metal bars",
+    "look": "A plain round concrete pole, smooth and without holes, with short metal bars near the top that hold the insulators; sometimes the lower part is doubled by a second pole. Poland's poles have see-through holes and France's have ladder-like recesses.",
+    "alt": "A round concrete utility pole with short metal bars at the top beside a street",
+    "core": [
+      "CZE",
+      "SVK"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Chrastava-Andělská Hora, silnice 592, čp. 93.jpg",
+        "author": "ŠJů",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg",
+        "author": "ŠJů",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Ciconia ciconia nest Hurbanovo Javorová ul 20150703.JPG",
+        "author": "Taz666",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -877,70 +945,6 @@
     ]
   },
   {
-    "id": "czsk-bollard",
-    "category": "bollards",
-    "name": "Black band with two orange bars",
-    "look": "A white post with a slanted black band near the top holding two orange bars, one above the other, on the side facing you along the right-hand verge; the back has one small white rectangle. The same head often sits on guardrails. Germany's post has a single reflector. A newer design with one red reflector is still rare (2026).",
-    "alt": "A white roadside post with a black band and two orange bars beside a two-lane road",
-    "core": [
-      "SVK"
-    ],
-    "also": [],
-    "confidence": "H",
-    "photos": [
-      {
-        "file": "Hniezdne 17 Slovakia3.jpg",
-        "author": "Ing.Mgr.Jozef Kotulič",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
-        "file": "Cesta Slobody 21 Slovakia 4.jpg",
-        "author": "Ing.Mgr.Jozef Kotulič",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
-        "file": "D1Highway12Slovakia11.JPG",
-        "author": "Mgr.Marta Kotuličová",
-        "licence": "CC BY-SA 3.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-      }
-    ]
-  },
-  {
-    "id": "czsk-pole",
-    "category": "poles",
-    "name": "Round concrete pole, often doubled",
-    "look": "A smooth round concrete pole that tapers towards the top, without holes or steps, with short metal arms for the insulators. At corners and line ends two stand side by side as a pair. Poland's concrete poles have holes, France's are ladders.",
-    "alt": "Round grey concrete utility poles, two of them side by side, along a village street",
-    "core": [
-      "SVK"
-    ],
-    "also": [],
-    "confidence": "M",
-    "photos": [
-      {
-        "file": "Ciconia ciconia nest Gabčíkovo 20220713 1.jpg",
-        "author": "Taz",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
-        "file": "Ciconia ciconia nest Kolárovo 1g 20220710.jpg",
-        "author": "Taz",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      },
-      {
-        "file": "Ciconia ciconia nest Hurbanovo Javorová ul 20150703.JPG",
-        "author": "Taz666",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-      }
-    ]
-  },
-  {
     "id": "sk-crossing-sign",
     "category": "signs",
     "name": "Crossing sign: walker with a belt",
@@ -982,7 +986,9 @@
     "core": [
       "SVK"
     ],
-    "also": [],
+    "also": [
+      "CZE"
+    ],
     "confidence": "M",
     "photos": [
       {

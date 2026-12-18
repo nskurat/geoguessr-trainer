@@ -141,6 +141,17 @@ listed by one of these; nobody here has played the maps through. Plays are evide
 | [Plonk It Poland](https://www.geoguessr.com/maps/66f3454c2c3b4224dc564998) | Guide clues | Linus Sköldberg | 138 | 4.1k |  |
 | [Poland Area Codes - all codes](https://www.geoguessr.com/maps/66a748dbf83c5dcd8fe4da06) | Topic: area codes | IcyTown | 150 | 8.5k |  |
 
+### Czechia
+
+| Map | For | By | Locations | Plays | Notes script |
+|---|---|---|---|---|---|
+| [Czech Republic](https://www.geoguessr.com/maps/czech-republic) | Official | GeoGuessr | 10K+ | 532k |  |
+| [IntersectionGuessr - Czechia](https://www.geoguessr.com/maps/60ca2da133004c000105d1fd) | Whole country, at road junctions | slashP | 10K+ | 3.0k |  |
+| [Plonk It Czechia](https://www.geoguessr.com/maps/670f1c07053b5b39a3c3daff) | Guide clues | Linus Sköldberg | 250+ | 2.3k |  |
+| [A Learnable Czechia/Slovakia GHGuessing](https://www.geoguessr.com/maps/6824fa42157b398f0fc2fcc1) | Learnable, Czechia against Slovakia | OhneB | 146 | 5.7k | yes |
+| [Czechia or Slovakia](https://www.geoguessr.com/maps/64296e3d073f3a44a134da0c) | Topic: Czechia against Slovakia | Linus Sköldberg | 50K+ | 6.6k |  |
+| [Czech phone codes](https://www.geoguessr.com/maps/643218118155f49edd364b4b) | Topic: area codes (`tel`) | Anonymous | 65 | 248 |  |
+
 ### Guatemala
 
 | Map | For | By | Locations | Plays | Notes script |
@@ -248,6 +259,8 @@ Gaps and doubts:
   found by GeoGuessr search: *An Arbitrary Ecuador* is by xumakis, whose Ecuador document Plonk It recommends;
   the Guatemala ones date from 2022.
 - **Poland** has no learnable map of its own. The only East-vs-West and name-ending maps have under 100 plays.
+- **Czechia** has no balanced map of its own in the sources. *Czech phone codes* is small and from 2023, listed because the
+  trainer drills the same thing; it leaves Praha out. Left out: *Czech road searching* and the bike-trail signs (160 and 22 plays).
 - **Thailand's** area-code maps are tiny (21 and 76 places), so none is listed.
 - **Small but on topic:** *Useful Rivers of France*, *ALM - Ecuadorian Provinces*, *Peru Phone Codes* and
   *Australian area codes* have under 1,000 plays; they are here because the trainer drills the same thing.
