@@ -23,6 +23,8 @@
  *   --snapshot <file>    write the Learn-mode text snapshot to <file> (JSON)
  *   --compare <file>     compare against a snapshot written earlier, e.g. from a main build,
  *                        and fail on differences: proves a change left other countries alone
+ *   --snapshot-only      with --snapshot: only open Learn and record the snapshot, no checks
+ *                        (CI uses it for the base branch's build)
  *
  * Chromium: uses $PLAYWRIGHT_CHROMIUM or /opt/pw-browsers/chromium when present (Claude Code
  * cloud sessions), otherwise Playwright's own browser (`npx playwright install chromium`).
@@ -70,6 +72,7 @@ const option = (name: string) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const optionValues = new Set([option('--snapshot'), option('--compare')]);
+const snapshotOnly = flag('--snapshot-only');
 const wanted = args.filter((a) => !a.startsWith('--') && !optionValues.has(a));
 
 /** Serves dist/ under BASE, like GitHub Pages. */
@@ -110,9 +113,18 @@ function launch(): Promise<Browser> {
 const SNAPSHOT_SCRIPT = `(() => {
   const visible = (e) => getComputedStyle(e).display !== 'none' && e.style.display !== 'none';
   const texts = (sel) => [...document.querySelectorAll(sel)].filter(visible).map((e) => e.textContent.trim());
+  // A linked photo's message (its alt text while loading, "didn't load" on failure) depends on the
+  // network, not on the code: leave it out, or the snapshot differs from run to run.
+  const text = (sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return '';
+    const copy = el.cloneNode(true);
+    copy.querySelectorAll('.cue-photo .ph-msg').forEach((m) => m.remove());
+    return copy.textContent;
+  };
   return {
     prompt: ['#prompt', '#detail']
-      .map((sel) => document.querySelector(sel)?.textContent ?? '')
+      .map(text)
       .join(' ')
       .replace(/\\s+/g, ' ')
       .trim(),
@@ -127,6 +139,8 @@ const SEED_SCRIPT = `(() => { let s = 42; Math.random = () => ((s = (s * 1664525
 
 /** The plate: a labelled locator map left of the title with the flag on its corner; the guide link under the title. */
 async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[number], label: string, errors: string[]): Promise<void> {
+  // The title's height depends on its web font: measure only once the fonts are in.
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   const locator = page.locator('#locator');
   const text = (await locator.getAttribute('aria-label').catch(() => null)) ?? '';
   const { countryName, area } = country.copy[lang];
@@ -253,7 +267,7 @@ async function main(): Promise<void> {
   try {
     const homeShots = flag('--shots') ? join('.cache', 'smoke') : null;
     if (homeShots) mkdirSync(homeShots, { recursive: true });
-    await checkHome(browser, site.url, errors, homeShots);
+    if (!snapshotOnly) await checkHome(browser, site.url, errors, homeShots);
     for (const entry of countries) {
       const country = await entry.load();
       const shotsDir = join('.cache', 'smoke', country.id);
@@ -285,6 +299,11 @@ async function main(): Promise<void> {
             await page.goto(url);
             await page.waitForFunction(() => document.querySelector<HTMLElement>('#msg')?.style.display === 'none');
             await page.waitForTimeout(300);
+            if (snapshotOnly) {
+              if (view === 'desktop') snapshot[`${country.id}/${lang}/${set}`] = await page.evaluate(SNAPSHOT_SCRIPT);
+              await context.close();
+              continue;
+            }
             const flagImage = page.locator('.plate .country-flag');
             // The world page has no plate and no flag.
             const flagOk = entry.kind === 'world' ? !(await flagImage.count()) : await flagImage.evaluate(async (element, expected: string) => {
@@ -319,6 +338,8 @@ async function main(): Promise<void> {
             await context.close();
           }
         }
+
+        if (snapshotOnly) continue;
 
         // The header on a phone: the locator map fits beside the flag.
         if (entry.kind !== 'world') {
