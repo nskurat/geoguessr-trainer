@@ -127,7 +127,7 @@
     "id": "de-bollard",
     "category": "bollards",
     "name": "Slanted post with a black band",
-    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. The black band and the slant set it apart from the other trainer countries' bollards.",
+    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. The Czech post has the same slant and black band, but with two stacked orange reflectors.",
     "alt": "A forest road with white roadside posts with black bands on both verges",
     "core": [
       "DEU"
@@ -183,7 +183,8 @@
     "alt": "A bend lined with white boards bearing red chevrons",
     "core": [
       "POL",
-      "DEU"
+      "DEU",
+      "CZE"
     ],
     "also": [],
     "confidence": "H",
@@ -331,6 +332,63 @@
         "author": "Miko101",
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "czsk-bollard",
+    "category": "bollards",
+    "name": "Black-banded post with two orange reflectors",
+    "look": "A slim white post with a slanted top and a black band near it. On the right-hand side of the road the band holds two orange reflectors one above the other; the back has one short white one. Germany's post is the look-alike: its reflector is a single tall white one. Poland's band is red.",
+    "alt": "A rural road with white posts on the verge, each with two stacked orange reflectors near the top",
+    "core": [
+      "CZE"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Neveklov, silnice 114 II.jpg",
+        "author": "Aktron / Wikimedia Commons",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Tisem, silnice 114.jpg",
+        "author": "Aktron / Wikimedia Commons",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Směrový sloupek (přední část).jpg",
+        "author": "Tomáš Hanzal",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "czsk-pole",
+    "category": "poles",
+    "name": "Round concrete pole with metal bars",
+    "look": "A plain round concrete pole, smooth and without holes, with short metal bars near the top that hold the insulators; sometimes the lower part is doubled by a second pole. Poland's poles have see-through holes and France's have ladder-like recesses.",
+    "alt": "A round concrete utility pole with short metal bars at the top beside a street",
+    "core": [
+      "CZE"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Chrastava-Andělská Hora, silnice 592, čp. 93.jpg",
+        "author": "ŠJů",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg",
+        "author": "ŠJů",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },

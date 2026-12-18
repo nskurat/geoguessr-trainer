@@ -516,3 +516,19 @@ Weaker photos: in-milestone: milestones are colour-coded by road class (yellow t
 Left out: state bollard family, state pole family (Stobie SA, NT rusty holey poles, QLD/VIC pole tops) and guardrail end (NSW): not attempted for photos beyond the first sheets (Category:Roads in Australia 109 files, Road signs in Australia 46); Category:Stobie poles (70 files) not viewed.
 Weaker photos: au-speed-sign photo 2 is shot from a car; au-chevron photo 2 is alpine. au-bollard stays at 1 photo.
 
+## Czechia (2026-12-18)
+
+Tests, sources and the search log: [data/czechia/RESEARCH.md](../czechia/RESEARCH.md) §8 (owner gate 2026-12-18).
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| czsk-bollard (NEW) | bollards | CZE / - | H | https://www.plonkit.net/czechia ; cs.wikipedia "Seznam dopravních značek v Česku" (Z 11, decree 294/2015) | Neveklov, silnice 114 II.jpg; Tisem, silnice 114.jpg; Směrový sloupek (přední část).jpg |
+| pl-chevron | signs | + CZE | H | Plonk It; Z 3 in the same decree | unchanged (at its limit of 3) |
+| czsk-pole (NEW) | poles | CZE / - | M | Plonk It only | Chrastava-Andělská Hora, silnice 592, čp. 93.jpg; Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg |
+
+- **Shared with Slovakia** (Plonk It, both pages): all three. When Slovakia joins the trainer, add `SVK` to each `core`;
+  the ids are neutral for that reason. `look` names Germany and Poland, the look-alikes, not the owner country.
+- **`de-bollard` `look` corrected:** its black band and slant are no longer unique in the trainer.
+- **Author "Aktron / Wikimedia Commons":** the credit the author's own template asks for. The Commons API returns the
+  template's notice instead, so `photos:recheck` will report these two as changed.
+- Left out: `cz-direction-sign` (solid white arrow tip, the best tell against Slovakia): every photo has legible place names.
