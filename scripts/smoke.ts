@@ -197,7 +197,7 @@ async function checkRelief(page: Page, label: string, shot: string | null, error
 /**
  * Scripts (docs/specs/scripts.md §7): every sign line must render in a real font. A letter as wide as
  * the missing-glyph box counts as a box; a line that is half boxes fails. The probe first proves it
- * sees boxes, on private-use characters no font draws.
+ * sees boxes, on unassigned code points no font can draw (Linux has fonts that draw private-use ones).
  */
 async function checkGlyphs(page: Page, country: Country, label: string, errors: string[]): Promise<void> {
   const lines = (country.scripts ?? []).flatMap((s) => s.samples.map((x) => ({ id: s.id, text: x.text })));
@@ -208,8 +208,8 @@ async function checkGlyphs(page: Page, country: Country, label: string, errors: 
     ctx.font = font;
     const box = ctx.measureText('\u0378').width;
     // No named inner functions: the runner's transform would wrap them in a helper the page lacks.
-    const all = [{ id: 'probe', text: '\uE000\uE001\uE002' }, ...list].map((l) => {
-      const letters = [...l.text].filter((ch) => /\p{L}|\p{Co}/u.test(ch));
+    const all = [{ id: 'probe', text: '\u0379\u0380\u0381' }, ...list].map((l) => {
+      const letters = [...l.text].filter((ch) => /\p{L}|\p{Cn}/u.test(ch));
       const boxes = letters.filter((ch) => Math.abs(ctx.measureText(ch).width - box) < 0.5).length;
       return { line: `${l.id}: ${l.text}`, boxed: boxes * 2 >= letters.length };
     });
