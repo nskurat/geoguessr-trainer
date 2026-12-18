@@ -23,7 +23,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
-  Australia) and wide countries waste the box (Indonesia); size the box to the outline and move or
+  Australia) and wide countries waste the box (Indonesia, Slovakia); size the box to the outline and move or
   split the stack.
 - **A native Belarusian read** of tips and texts (the community's language; Interface languages below).
 - **Community request forms** (planned below): lets the community ask for countries directly.
@@ -135,6 +135,8 @@ cheap win to slot in between if a small PR is wanted.
 - **Slovakia: area codes** (stage 2, approved 2026-12-18; `data/slovakia/RESEARCH.md` §4, §9): a `tel` set that asks exact
   codes only, because Trenčiansky mixes the 03x and 04x zones. It needs a codes-only `tel` in the engine (shared with the
   United States) and a sourced code → town list. Until then the region tip carries the codes.
+- Slovakia at 390 px, full view (QA 2026-12-18): Bratislava's name goes left of its dot and off the map's edge, and Nitra's and
+  Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the

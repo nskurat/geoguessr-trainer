@@ -24,7 +24,7 @@ export const slovakia: Country = {
   sets: ['dep', 'city', 'riv'],
   departmentCodes: 'hidden',
   projectionRefLat: outline.refLat,
-  departmentLabelOffsets: {},
+  departmentLabelOffsets: { TA: { dx: 20, dy: 49 } },
   outline: { viewBox: outline.viewBox, locations: outline.locations, affine: outline.affine },
   departments: departments as Department[],
   cities: cities as City[],

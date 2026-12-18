@@ -136,7 +136,7 @@ and Poland. Hand-drawn courses are accurate to a few km.
 - **Kraj names** stay Slovak, as the trainer does for units: Bratislavský, Trnavský, Trenčiansky, Nitriansky, Žilinský,
   Banskobystrický, Prešovský, Košický.
 - **Cities:** all 8 capitals, nearly every town over about 10,000 people outside Bratislava's own districts, then small towns on
-  main roads where the map is empty (north-east, south-centre): 75, 15 of them in tier 1. GeoNames, CC BY 4.0.
+  main roads where the map is empty (north-east, south-centre): 75, 14 of them in tier 1. GeoNames, CC BY 4.0.
   Trap: Komárno is there twice; take 3059436 (47.764, 18.123), not the misplaced seat record 3059435 (48.117, 18.317).
 - **Flag:** flag-icons 7.6.0 `4x3/sk.svg` (MIT, 1.2 KB).
 
