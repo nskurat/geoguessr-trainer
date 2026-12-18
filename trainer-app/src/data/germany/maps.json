@@ -1,0 +1,9 @@
+[
+  {"id": "germany", "name": "Germany", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "617d2526ed0f750001c24b21", "name": "A Balanced Germany", "by": "Steve", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "650c7a0dee04452e687bf4df", "name": "Plonk It Germany", "by": "AlexYP", "size": "132", "group": "clues", "about": "guide"},
+  {"id": "678258e944342d54cc1352b4", "name": "A Learnable Meta Germany", "by": "Chri", "size": "186", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "67f9426da33ebef907054fca", "name": "A Learnable Germany - RegionGHGuessing", "by": "OhneB", "size": "1000+", "group": "clues", "about": "regions", "learnable": true},
+  {"id": "64c1ac0288458417f7393668", "name": "Germany area codes", "by": "Biquette", "size": "234", "group": "topic", "about": "areaCodes"},
+  {"id": "64c6fc934e2ad61e0c843d0f", "name": "Landkreise (Districts of Germany)", "by": "Warum", "size": "1000+", "group": "topic", "about": "districts"}
+]

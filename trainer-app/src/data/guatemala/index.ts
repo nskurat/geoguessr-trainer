@@ -1,10 +1,11 @@
-import type { City, Country, Department, LatLon, Region, Relief } from '../../types/geo';
+import type { City, Country, Department, LatLon, Region, Relief, TrainingMap } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyRu } from './copy.ru';
 import { copyEn } from './copy.en';
 import departments from './departments.json';
 import locator from './locator.json';
+import maps from './maps.json';
 import relief from './relief.json';
 import outline from './outline.json';
 import regions from './regions.json';
@@ -44,5 +45,6 @@ export const guatemala: Country = {
   },
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
+  maps: maps as TrainingMap[],
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

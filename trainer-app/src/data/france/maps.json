@@ -1,0 +1,11 @@
+[
+  {"id": "france", "name": "France", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "5eb5ea048734a02c543f2ae1", "name": "La Diversité Française", "by": "La Commu GeoFrance", "size": "10K+", "group": "whole", "about": "perUnit"},
+  {"id": "66338d3804309d08d22387c0", "name": "An Equitable France", "by": "Alok", "size": "100K+", "group": "whole", "about": "coverage"},
+  {"id": "66cbabb95a125a1f1a7e444f", "name": "Plonk It France", "by": "Zajeec", "size": "238", "group": "clues", "about": "guide"},
+  {"id": "6813e19f970c7b33d310fa43", "name": "A Learnable France – No car or camera metas", "by": "Benoît M", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "680e2a29fb0f32a9e2bc9097", "name": "A Major Bajor France (learnable)", "by": "Major Bajor", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "63421e438418369fa2f8dd17", "name": "French phone codes", "size": "100", "group": "topic", "about": "areaCodes"},
+  {"id": "679b68640a525f3e44d08b21", "name": "Useful Rivers of France", "by": "MX-Futhark", "size": "500+", "group": "topic", "about": "rivers"},
+  {"id": "63b29dd99253181379e9f806", "name": "France Architecture Meta", "by": "Guigz", "size": "100", "group": "topic", "about": "architecture"}
+]

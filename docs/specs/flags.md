@@ -1,6 +1,7 @@
 # Country plate, flag and guide link
 
-**Status:** built 2026-12-08 (the flag first sat in the picker, 2026-11; replaced).
+**Status:** the guide link became the "Guide and maps" button on 2026-12-18 (`training-maps.md`, which owns its popup);
+the rest built 2026-12-08 (the flag first sat in the picker, 2026-11; replaced).
 
 ## Flag
 
@@ -14,21 +15,18 @@
 - The pickers top right are native selects with text-only options: a custom listbox with flags
   would cost keyboard, screen-reader and phone behaviour.
 
-## Plate and guide link
+## Plate and guide button
 
 The country's identity is one group at the left of the header: the **plate** (the locator map,
 76 × 57 px desktop, 56 × 44 phone, with the flag on its corner) spans the title, subtitle and a
-**guide link** under them. The top right holds only the country and language pickers, so the
+**"Guide and maps" button** under them. The top right holds only the country and language pickers, so the
 locator no longer reads as a control. On phones the pickers stay the first row; the plate and
-title come next, the link under the title (the subtitle is hidden there).
+title come next, the button under the title (the subtitle is hidden there).
 
 - The guide is registry data (`CountryEntry.guide`: a brand name and an https page), shown
-  before the country loads; a country without one shows no link. Every country links its
-  Plonkit page.
-- The link is a pill in `--blue` on `--card` with a `--line` border, 32 px tall, text
-  `guide.link` ("{name} guide", be «Даведнік {name}», ru «Гайд {name}») and an arrow; it opens
-  in a new tab with `rel="noopener noreferrer"`, and its accessible name adds `guide.newTab`.
-  No Plonkit logo (licensing): text only. It is hidden in print, as is the locator.
+  before the country loads. Every country links its Plonkit page.
+- The button is a pill in `--blue` on `--card` with a `--line` border, 32 px tall. The guide is the first
+  row of its popup. No Plonkit logo (licensing): text only. It is hidden in print, as is the locator.
 - Rejected: the link among the pickers (crowded, competes with the selects on phones); in the
   Learn card (a guide to the country, not to the selected unit); in the footer (unseen); the
   flag in the title text (breaks the title, worst in Cyrillic).

@@ -4,7 +4,8 @@ import { t, th } from '../i18n';
 import type { CountryIndex } from '../services/country/countryIndex';
 import { setLabel } from '../services/trainer/items';
 import type { StudySet } from '../types/trainer';
-import { CountryPlate, GuideLink } from './CountryPlate';
+import { CountryPlate } from './CountryPlate';
+import { GuideAndMaps } from './GuideAndMaps';
 import { Segmented } from './Segmented';
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
   onSet?: (set: StudySet) => void;
 }
 
-/** The country's plate, title, subtitle and guide link; the app preferences; the study-set buttons. */
+/** The country's plate, title, subtitle and the guide and maps button; the app preferences; the study-set buttons. */
 export function Header({ country, prefs, ix, set, onSet }: Props) {
   return (
     <header>
@@ -34,7 +35,7 @@ export function Header({ country, prefs, ix, set, onSet }: Props) {
         <p className="sub" id="subtitle">
           {ix?.copy.subtitle}
         </p>
-        <GuideLink country={country} />
+        <GuideAndMaps country={country} ix={ix} />
       </div>
       {ix && set && onSet ? (
         <Segmented

@@ -57,6 +57,15 @@ describe('validateCountry on broken data', () => {
     expect(errors).toContain(`duplicate department code "${france.departments[0].code}"`);
   });
 
+  it('flags a bad, repeated, missing or surplus training map', () => {
+    const map = { id: 'a'.repeat(24), name: 'A map', size: '100K+', group: 'topic', about: 'poles' } as const;
+    expect(errorsOf((c) => c.maps.push({ ...map, id: 'https://x' }))[0]).toMatch(/^maps\[\d+\]\.id/);
+    expect(errorsOf((c) => (c.maps = [c.maps[0], map, map]))).toEqual([`duplicate map "${map.id}"`]);
+    expect(errorsOf((c) => (c.maps = [map]))).toEqual(['maps: the official map is missing']);
+    const ten = Array.from({ length: 9 }, (_, i) => ({ ...map, id: String(i).repeat(24) }));
+    expect(errorsOf((c) => (c.maps = [c.maps[0], ...ten]))).toEqual(['maps: 10, at most 9']);
+  });
+
   it('flags a department in two regions', () => {
     const code = france.regions![0].codes[0];
     const errors = errorsOf((c) => c.regions![1].codes.push(code));

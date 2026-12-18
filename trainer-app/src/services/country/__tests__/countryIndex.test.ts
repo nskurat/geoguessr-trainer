@@ -76,6 +76,7 @@ function fixture(): Country {
         { id: 't2', name: 'Other', lat: 3, lon: 3 },
       ],
     },
+    maps: [],
     copy: {
       en: {
         countryName: 'Testland',

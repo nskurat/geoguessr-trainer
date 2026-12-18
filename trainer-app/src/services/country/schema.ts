@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { META_CATEGORIES, SCRIPT_FAMILIES, type Country, type MetaCategory, type ScriptFamily } from '../../types/geo';
+import { MAP_ABOUT, MAP_GROUPS, META_CATEGORIES, SCRIPT_FAMILIES, type Country, type MetaCategory, type ScriptFamily } from '../../types/geo';
 import { LANGS, SOURCE_LANG } from '../../types/i18n';
 import { projectionFromAffine } from '../geo/projection';
 import { boundsCover, reliefPlane } from '../geo/relief';
@@ -464,6 +464,20 @@ function dataTextErrors(country: Country): string[] {
 }
 
 /** Checks a country's data: schema shape first, then references between its parts. */
+/** A linked GeoGuessr map (docs/specs/training-maps.md). */
+export const TrainingMapSchema = z
+  .object({
+    id: z.string().regex(/^([0-9a-f]{24}|[a-z-]+)$/),
+    name: nonEmpty,
+    by: nonEmpty.optional(),
+    size: z.string().regex(/^\d+[KM]?\+?$/),
+    group: z.enum(MAP_GROUPS),
+    about: z.enum(MAP_ABOUT),
+    learnable: z.boolean().optional(),
+  })
+  .strict();
+const MAX_MAPS = 9;
+
 export function validateCountry(country: Country): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -496,6 +510,7 @@ export function validateCountry(country: Country): ValidationResult {
   check('scripts', ScriptSchema, scripts);
   const meta = country.meta ?? [];
   check('meta', MetaItemSchema, meta);
+  check('maps', TrainingMapSchema, country.maps);
   // Everything below indexes into the data, so stop here if its shape is wrong.
   if (errors.length) return { errors, warnings };
 
@@ -506,6 +521,12 @@ export function validateCountry(country: Country): ValidationResult {
   const unique = (label: string, list: string[]) => {
     for (const d of duplicates(list, (x) => x)) errors.push(`duplicate ${label} "${d}"`);
   };
+  unique(
+    'map',
+    country.maps.map((m) => m.id),
+  );
+  if (!country.maps.some((m) => m.about === 'official')) errors.push('maps: the official map is missing');
+  if (country.maps.length > MAX_MAPS) errors.push(`maps: ${country.maps.length}, at most ${MAX_MAPS}`);
   unique(
     'region key',
     regions.map((r) => r.key),

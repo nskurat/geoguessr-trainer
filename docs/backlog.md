@@ -33,6 +33,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   `land` country); Indonesia's kabupaten and a no-coverage flag; inset frames for remote units
   (Galápagos, Christmas Island, Fernando de Noronha); Germany's and Poland's finer units.
 - Accessibility pass; Preact or React (owner's call); adjacency colouring; smoke in CI and pixel diffs.
+- Guide and maps popup (`docs/specs/training-maps.md` §6): offer the current set's map after a Practice round; the
+  community documents Plonk It recommends as more *Read* rows.
 
 **P4, data upkeep (whenever a source or photo turns up)**
 - Photos wanted and M items to promote (Country meta, `vis`), unverified tips, data gaps per country.
