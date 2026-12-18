@@ -1,7 +1,7 @@
 # Slovakia — country brief and data notes
 
 **Status:** proposed 2026-12-18; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied;
-waiting for the owner's approval (§10). Nothing but the outline is built.
+approved by the owner, 2026-12-18 (§10, all three decisions as recommended); built 2026-12-18 (PR "Add Slovakia").
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source; **L** = memory or community meta, unverified.
@@ -100,10 +100,21 @@ Cirocha 5, Hornád 5, Laborec 5, Nitra 4, Orava 3.
 Set: **Dunaj, Váh, Hron, Nitra, Ipeľ, Orava, Hornád, Topľa, Laborec** (the last two cover the north-east). Žitava and
 Cirocha are left out as small, Poprad for its few river names.
 
-Lengths, km (en Wikipedia articles, **M**): Váh 403, Hron 271, Ipeľ 232, Hornád 286 in all (about 178 in Slovakia). The list
-page "List of rivers of Slovakia" (tagged for missing citations) disagrees for the Hron (298) and Hornád (193), so it is not trusted:
-Dunaj 2,850, Orava 60, Topľa 130 and Laborec 135 come only from it and need a second source at build, as does the Nitra (166 in
-its article, 197 on the list; the river was shortened). `lengthIsTotal`: Dunaj, Hornád, Ipeľ.
+Lengths, km (Wikipedia, **M**; the second source was read at build, 2026-12-18):
+
+| River | Used | Agree | Disagree |
+|---|---|---|---|
+| Dunaj | 2,850 | list 2,850; de 2,857 | |
+| Váh | 403 | en, de | |
+| Hron | 298 | de, list | en article 271 |
+| Nitra | 166 | en, de | sk 170 in the text, 197 in its table and on the list (the river was shortened) |
+| Ipeľ | 232 | en | |
+| Orava | 60 | list; sk 60.3; de 62 | |
+| Hornád | 286 | en, de | list 193 (the Slovak part) |
+| Topľa | 130 | list; de 129.8 | |
+| Laborec | 135 | list; sk 135.5 | de 129, en 126 |
+
+"List" is en Wikipedia's "List of rivers of Slovakia". `lengthIsTotal`: Dunaj, Hornád, Ipeľ.
 
 Natural Earth pitfalls, checked on the render and by distance to the towns:
 - Its **"Váh" follows the Orava** above Kraľovany: it passes 0.7 km from Tvrdošín but 25 km from Liptovský Mikuláš. The build
@@ -113,6 +124,9 @@ Natural Earth pitfalls, checked on the render and by distance to the towns:
 - The Váh, Hron, Hornád and Dunaj pass within about 3 km of their towns, except Levice (4.8 km from the Hron: not a river town) and
   Lučenec (near the Ipeľ, not on it).
 
+Built: in `index.ts` a hand-drawn `course` goes **before** Natural Earth's points (the Váh's headwaters), not after as in Germany
+and Poland. Hand-drawn courses are accurate to a few km.
+
 ## 7. Outline, cities, flag
 
 - **Outline:** Natural Earth 1:10m admin-1, 8 units, 27 KB (`npm run build:outline -- slovakia`). All 12 check points pass,
@@ -121,12 +135,16 @@ Natural Earth pitfalls, checked on the render and by distance to the towns:
   corrected: Prešovský, Trenčiansky. Looked at: shapes right, the smallest unit (Bratislavský) easy to tap.
 - **Kraj names** stay Slovak, as the trainer does for units: Bratislavský, Trnavský, Trenčiansky, Nitriansky, Žilinský,
   Banskobystrický, Prešovský, Košický.
-- **Cities:** all 8 capitals, every town over about 10,000 people outside Bratislava's own districts, then small towns on
-  main roads where the map is empty (north-east, south-centre). GeoNames, CC BY 4.0.
+- **Cities:** all 8 capitals, nearly every town over about 10,000 people outside Bratislava's own districts, then small towns on
+  main roads where the map is empty (north-east, south-centre): 75, 15 of them in tier 1. GeoNames, CC BY 4.0.
   Trap: Komárno is there twice; take 3059436 (47.764, 18.123), not the misplaced seat record 3059435 (48.117, 18.317).
 - **Flag:** flag-icons 7.6.0 `4x3/sk.svg` (MIT, 1.2 KB).
 
-## 8. Country meta: proposed items
+## 8. Country meta: items
+
+**Built 2026-12-18: 1 (`czsk-bollard`), 3 (`czsk-pole`), 4 (`sk-street-plate`) and 5 (`sk-crossing-sign`)**, with the final photos in
+`data/world/RESEARCH.md`. Item 5 changed at build: Germany's official
+sign is the same drawing, so Germany is in `core`, not `also`. No second source for 2 was found, so Slovakia did not join `pl-chevron`. The table is the brief as approved.
 
 Slovakia and Czechia share most furniture. "Also Czechia?" says what the spec's family and shared-core rules need; a shared
 design is **one item** with both countries in `core`, made by whichever PR lands first and
@@ -154,13 +172,13 @@ round); thin sign borders and blue direction signs (a difference of detail: a li
 
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
-| 1 | Add Slovakia | `dep`, `city`, `riv`, Country meta, tips for every deferred signal | Owner's approval | M |
+| 1 | Add Slovakia | `dep`, `city`, `riv`, Country meta, tips for every deferred signal | Owner's approval | M, built 2026-12-18 |
 | 2 | Slovakia: area codes | `tel`, exact codes only | The codes-only `tel` engine change (shared with the United States) and a sourced town list | M |
 | — | Later, not planned | Districts as units; `nom` prefixes | An allowed boundary source; the prefix kind | — |
 
 Shared files with the Czechia PR: the second to land merges `main`, keeps both entries and regenerates the generated files.
 
-## 10. Decisions for the owner
+## 10. Decisions (owner, 2026-12-18: approved as recommended)
 
 1. **Eight kraje as the units**, not the districts (§3). Districts would need an ODbL exception for OpenStreetMap
    boundaries, or a confirmed licence from the geodesy office. Recommended: kraje.
@@ -180,7 +198,7 @@ Shared files with the Czechia PR: the second to land merges `main`, keeps both e
 | [Plonk It, Slovakia](https://www.plonkit.net/slovakia) | Facts only | Nothing copied | 2026-12-18 |
 | [touchit.sk, 25 October 2022](https://touchit.sk/modre-cervene-kilometrovniky-vyznam/642753) | Bollard design | Facts only | 2026-12-18 |
 | Google Maps | Glance at what the guess map draws | Nothing copied | 2026-12-18 |
-| Wikimedia Commons | Photo candidates; licences to be read by `npm run photo` at build | Per file | 2026-12-18 |
+| Wikimedia Commons | Linked photos; licences read by `npm run photo` | Per file | 2026-12-18 |
 
 Conflict noted: de Wikipedia's bollard article gives Slovakia a red reflector on the right, without a source. The Commons photos show
 orange pairs, and touchit.sk and Plonk It both describe a newer single-reflector version, so it is probably the new standard.

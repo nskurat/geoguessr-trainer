@@ -16,8 +16,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 2. **The next country** (ranking below): the owner picks one; `add-country`, staged.
 
 **P2, soon (engine work that serves several countries)**
-- **Prefix pattern kind for `nom`:** five countries wait for it (Guatemala Xe-/Chi-, El/La/Los;
-  Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo).
+- **Prefix pattern kind for `nom`:** six countries wait for it (Guatemala Xe-/Chi-, El/La/Los;
+  Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo; Slovakia Liptov-/Orav-/Šariš-).
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
@@ -96,7 +96,8 @@ cheap win to slot in between if a small PR is wanted.
     `in-milestone`, `au-bollard`.
   - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
     `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-signpost`, `in-milestone`,
-    `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`.
+    `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`, `czsk-pole`,
+    `sk-street-plate`; Slovakia joins `pl-chevron` once a second source confirms its red-on-white boards.
   - **UX (QA 2026-12-15):** at 390 px the world map fills about half its frame and the European pins
     sit 6–8 px apart, so the first tap zooms (by design) with no hint; the Learn category buttons wrap
     to two rows in be and ru at 1280 px; the hover tip (about 300 × 400 px) covers the map east of the
@@ -131,6 +132,11 @@ cheap win to slot in between if a small PR is wanted.
   set) and powiat plate codes (the first letter is shown per voivodeship in `plate`; the 2–3
   letter county codes need powiat outlines). Also the 2022 extra first letters (V, J, A, Y, X, I)
   should be re-checked against the Ministry regulation when isap.sejm.gov.pl is reachable.
+- **Slovakia: area codes** (stage 2, approved 2026-12-18; `data/slovakia/RESEARCH.md` §4, §9): a `tel` set that asks exact
+  codes only, because Trenčiansky mixes the 03x and 04x zones. It needs a codes-only `tel` in the engine (shared with the
+  United States) and a sourced code → town list. Until then the region tip carries the codes.
+- Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
+  licence was unreachable).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The

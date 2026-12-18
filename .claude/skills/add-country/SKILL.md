@@ -85,7 +85,7 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
   - A source without ISO codes gets its ids from `idOverrides` by name; `zipEntry` reads a zipped
     download; `minTriangleArea` tames detailed coasts (keep `outline.json` near 100–150 KB).
 - GeoNames admin-1 follows today's units: after a reform, assign towns by point-in-polygon.
-- Rivers: NE names can be wrong (its "Tumbes" is the Chira; Thailand's Nan is labelled "Yom"),
+- Rivers: NE names can be wrong (its "Tumbes" is the Chira; Thailand's Nan is labelled "Yom"; Slovakia's "Váh" is the Orava above their confluence),
   lines can bundle rivers or run mouth → source: check each on the render, use `mouth` / `from`
   / `to`, `ne: [...]` aliases, `extraRiverLayers`, and hand-drawn `course` points where NE stops.
 - Tiny units must stay clickable; log the hard ones in the backlog.
@@ -115,6 +115,8 @@ Shapes in `types/geo.ts`:
 Rules for every file:
 - Coordinates to ~1 km from GeoNames (CC BY 4.0: credit it), cross-checked against Natural
   Earth populated places.
+- GeoNames can hold a town twice, once as a misplaced district seat (Slovakia's Komárno, 40 km off): look up each name for
+  duplicates, and check every river town's distance to its river.
 - Ids are stable counters (`c0`, `t0`, `n0`, `p0`, `r0`).
 - Place names keep their official spelling and accents.
 - `departmentLabelOffsets` for a label at its box centre that lands wrong: on an enclosed unit,

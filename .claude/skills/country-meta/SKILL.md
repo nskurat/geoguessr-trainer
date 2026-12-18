@@ -34,7 +34,8 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
      varies. A country with nothing recognisable in a category gets no item there.
    - **Recognisable:** players use it to name the country, so it is not a design that half the
      world shares (a plain white post). If another trainer country has the same design, add that
-     country to `core` or `also` and make it one item.
+     country to `core` or `also` and make it one item. For a sign, put the official diagrams of the trainer countries side by
+     side: the same drawing means `core` (Slovakia's and Germany's crossing signs), even when a guide says "similar".
    - **Frequent:** it is seen in most rounds there (rural bollards, poles), not a rare object.
    - **Stable:** it lasts for years. If a redesign is rolling out, keep the design coverage
      shows and say so in `look`, dated.
@@ -79,6 +80,7 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
     big as in a panorama frame. A close-up can be the second photo;
   - **no text gives the country away:** no place names, no plate country strip (`PL`, `D`, `F`),
     no local-language words on a non-sign item;
+  - a two-sided object shows its telling side (a Slovak bollard from the back passes for a German one);
   - for a sign item, the language is part of the design; a place name on it is not allowed.
 - **2–3 photos per item** (spec §10.1): different roads, light and distances; Practice shows them in
   turn. Fewer only when no other free photo exists (say so in RESEARCH.md). `alt` describes the

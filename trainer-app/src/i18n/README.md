@@ -138,6 +138,10 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | union territory (India) | саюзная тэрыторыя («Штаты і саюзныя тэрыторыі»); ru союзная территория | skarnik: союзный → саюзны, территория → тэрыторыя; the phrase not looked up |
 | region (India's study groups) | рэгіён, as for France and Peru | the groups are ours, not an official level (Area filter only) |
 | plate code (India card) | «Код на нумарах» (ru «Код на номерах») | own wording, as Vietnam's «Коды на нумарах» |
+| Slovakia | Славакія (ж.: «Уся Славакія»); ru Словакия | not looked up (standard forms) |
+| region (Slovakia, kraj) | край, мн. краі, Р. мн. краёў (м.); ru край, мн. края | the Slovak word's own cognate, not looked up; it keeps рэгіён free for the historical regions (Liptov, Spiš) in the tips |
+| Rusyn (language on signs) | па-русінску; ru по-русински | not looked up |
+| guardrail; pole bracket; nameplate; belt (Country meta) | агароджа; кранштэйн; таблічка; пояс (ru отбойник; кронштейн; табличка; пояс) | агароджа as in the Polish items; the rest not looked up |
 | Indic scripts: Devanagari, Gurmukhi, Gujarati, Bengali, Odia, Kannada, Telugu, Tamil, Malayalam, Meitei | дэванагары, гурмукхі, гуджараці, бенгальскае, орыя, канада, тэлугу, тамільскае, малаялам, мейтэй (ru деванагари, гурмукхи, гуджарати, бенгальское, ория, каннада, телугу, тамильское, малаялам, мейтей) | not looked up: transliterated after the Russian forms; «пісьмо» is the noun they qualify |
 | Tibetan script (Bhoti, Ladakh) | тыбецкае пісьмо (бхоці) (ru тибетское письмо (бхоти)) | not looked up: the usual adjective, with the Indian name in brackets as for Jawi |
 | sugarcane | цукровы трыснёг (ru сахарный тростник) | be.wikipedia «Цукровы трыснёг» unverified; the plant name in Belarusian dictionaries |

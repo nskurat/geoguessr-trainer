@@ -516,3 +516,24 @@ Weaker photos: in-milestone: milestones are colour-coded by road class (yellow t
 Left out: state bollard family, state pole family (Stobie SA, NT rusty holey poles, QLD/VIC pole tops) and guardrail end (NSW): not attempted for photos beyond the first sheets (Category:Roads in Australia 109 files, Road signs in Australia 46); Category:Stobie poles (70 files) not viewed.
 Weaker photos: au-speed-sign photo 2 is shot from a car; au-chevron photo 2 is alpine. au-bollard stays at 1 photo.
 
+## Slovakia (2026-12-18; approved by the owner the same day)
+
+Brief, tests and what was left out: `data/slovakia/RESEARCH.md` §8. Openverse was throttled, so Commons categories were read on contact
+sheets: roads I/18, I/59, I/66, I/67, I/77, D1 (LM-PP), Cesta Slobody, "Pedestrian crossings in Slovakia", "Utility poles in Slovakia" (part).
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| czsk-bollard | bollards | SVK / - | H | https://www.plonkit.net/slovakia ; https://touchit.sk/modre-cervene-kilometrovniky-vyznam/642753 | Hniezdne 17 Slovakia3.jpg; Cesta Slobody 21 Slovakia 4.jpg; D1Highway12Slovakia11.JPG |
+| czsk-pole | poles | SVK / - | M | Plonk It | Ciconia ciconia nest Gabčíkovo 20220713 1.jpg; … Kolárovo 1g 20220710.jpg; … Hurbanovo Javorová ul 20150703.JPG |
+| sk-crossing-sign | signs | SVK, DEU / - | H | Plonk It; the official diagrams: Slovak 325-10 and German Zeichen 350 are the same drawing | Tajovského, Banská Bystrica, budovy UMB.jpg; Aleja Slobody, Dolný Kubín, Slovakia, September 2023 03.jpg; diagram 325-10 |
+| sk-street-plate | signs | SVK / - | M | Plonk It; a dozen Commons photos agree | Rybnik okr Levice.JPG; P171111 10.59 01.jpg |
+
+- **Shared with Czechia:** `czsk-bollard` and `czsk-pole` are the same design there. Once Czechia is a trainer country, add CZE to their
+  `core`, not a second item. `sk-street-plate`: `also` CZE (border area only, without "ulica"). `sk-crossing-sign` is not Czech.
+- **Photo rule for `czsk-bollard`:** only the orange side. From the white side (`Národný park Slovenský raj. Dobšinská ľadová jaskyňa 22
+  Slovakia 10.jpg`) it can't be told from Germany's post in a still.
+- `de-bollard`'s text claimed the slanted black band as Germany's alone; it now names the two orange bars as the difference.
+- The crossing sign was compared by official diagram, 2026-12-18. Germany's is identical, so it is in `core` (the approved brief had it in
+  `also`). France (C20a) has five stripes without a belt; India no belt and words below; Poland (D-6) and Vietnam (I.423a) no thick
+  stripes. Not compared: Peru, Ecuador, Guatemala, Brazil, Thailand, Indonesia, Australia.
+- Weaker photos: D1Highway12Slovakia11.JPG is shot from a moving car, sideways; the crossing sign is small in the Aleja Slobody view.

@@ -1,0 +1,58 @@
+[
+  {
+    "code": "BC",
+    "name": "Banskobystrický",
+    "prefecture": "Banská Bystrica",
+    "lat": 48.739,
+    "lon": 19.149
+  },
+  {
+    "code": "BL",
+    "name": "Bratislavský",
+    "prefecture": "Bratislava",
+    "lat": 48.148,
+    "lon": 17.107
+  },
+  {
+    "code": "KI",
+    "name": "Košický",
+    "prefecture": "Košice",
+    "lat": 48.714,
+    "lon": 21.258
+  },
+  {
+    "code": "NI",
+    "name": "Nitriansky",
+    "prefecture": "Nitra",
+    "lat": 48.308,
+    "lon": 18.085
+  },
+  {
+    "code": "PV",
+    "name": "Prešovský",
+    "prefecture": "Prešov",
+    "lat": 48.999,
+    "lon": 21.235
+  },
+  {
+    "code": "TA",
+    "name": "Trnavský",
+    "prefecture": "Trnava",
+    "lat": 48.378,
+    "lon": 17.586
+  },
+  {
+    "code": "TC",
+    "name": "Trenčiansky",
+    "prefecture": "Trenčín",
+    "lat": 48.895,
+    "lon": 18.044
+  },
+  {
+    "code": "ZI",
+    "name": "Žilinský",
+    "prefecture": "Žilina",
+    "lat": 49.223,
+    "lon": 18.739
+  }
+]
