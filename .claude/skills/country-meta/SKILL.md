@@ -103,7 +103,8 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
 
 ## 4. Check
 
-- `npm run validate:data`, `typecheck`, `lint`, `test`, `build`; `smoke -- world --shots`.
+- `npm run check` (typecheck, lint, test, `validate:data`, build); the PR's CI job `smoke (world)`
+  and its `smoke-shots-world` screenshots.
 - Screens to look at:
   - the category grid of the fullest category;
   - a country's card with all its items;

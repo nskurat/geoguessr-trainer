@@ -161,13 +161,14 @@ and `scripts/validate-content.ts`.
 
 ## 5. Validate
 
-`typecheck`, `lint`, `test`, `validate:data` (0 errors; explain any warning), `build`. Fix data,
+`npm run check` (typecheck, lint, test, `validate:data`, build; explain any `validate:data` warning). Fix data,
 not the validator.
 
 ## 6. Browser check
 
-The `ai-sdlc` QA stage: the checks, `smoke --shots` (it includes the picker in every language),
-`--compare` against a `main` snapshot, and the shot list through the `ux-expert` routine. For a
+The `ai-sdlc` QA stage: `npm run check`, the PR's CI smoke for the country and its
+`smoke-shots-<country>` screenshots (they include the picker in every language; `--compare` runs
+there too), and the shot list through the `ux-expert` routine. For a
 country the list adds Relief on (mountains where the outline says) and the smallest units tapped.
 
 ## 7. PR
