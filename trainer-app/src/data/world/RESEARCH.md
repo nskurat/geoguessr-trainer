@@ -522,13 +522,35 @@ Tests, sources and the search log: [data/czechia/RESEARCH.md](../czechia/RESEARC
 
 | item id | category | core / also | confidence | sources | photos |
 |---|---|---|---|---|---|
-| czsk-bollard (NEW) | bollards | CZE / - | H | https://www.plonkit.net/czechia ; cs.wikipedia "Seznam dopravních značek v Česku" (Z 11, decree 294/2015) | Neveklov, silnice 114 II.jpg; Tisem, silnice 114.jpg; Směrový sloupek (přední část).jpg |
+| czsk-bollard (NEW) | bollards | CZE, SVK / - | H | https://www.plonkit.net/czechia ; cs.wikipedia "Seznam dopravních značek v Česku" (Z 11, decree 294/2015) | Neveklov, silnice 114 II.jpg; Tisem, silnice 114.jpg; Hniezdne 17 Slovakia3.jpg |
 | pl-chevron | signs | + CZE | H | Plonk It; Z 3 in the same decree | unchanged (at its limit of 3) |
-| czsk-pole (NEW) | poles | CZE / - | M | Plonk It only | Chrastava-Andělská Hora, silnice 592, čp. 93.jpg; Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg |
+| czsk-pole (NEW) | poles | CZE, SVK / - | M | Plonk It only | Chrastava-Andělská Hora, silnice 592, čp. 93.jpg; Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg; Ciconia ciconia nest Hurbanovo Javorová ul 20150703.JPG |
 
-- **Shared with Slovakia** (Plonk It, both pages): all three. When Slovakia joins the trainer, add `SVK` to each `core`;
+- **Shared with Slovakia** (Plonk It, both pages): all three, with CZE and SVK together in each `core`;
   the ids are neutral for that reason. `look` names Germany and Poland, the look-alikes, not the owner country.
 - **`de-bollard` `look` corrected:** its black band and slant are no longer unique in the trainer.
 - **Author "Aktron / Wikimedia Commons":** the credit the author's own template asks for. The Commons API returns the
   template's notice instead, so `photos:recheck` will report these two as changed.
 - Left out: `cz-direction-sign` (solid white arrow tip, the best tell against Slovakia): every photo has legible place names.
+
+## Slovakia (2026-12-18; approved by the owner the same day)
+
+Brief, tests and what was left out: `data/slovakia/RESEARCH.md` §8. Openverse was throttled, so Commons categories were read on contact
+sheets: roads I/18, I/59, I/66, I/67, I/77, D1 (LM-PP), Cesta Slobody, "Pedestrian crossings in Slovakia", "Utility poles in Slovakia" (part).
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| czsk-bollard | bollards | SVK / - | H | https://www.plonkit.net/slovakia ; https://touchit.sk/modre-cervene-kilometrovniky-vyznam/642753 | Hniezdne 17 Slovakia3.jpg; Cesta Slobody 21 Slovakia 4.jpg; D1Highway12Slovakia11.JPG |
+| czsk-pole | poles | SVK / - | M | Plonk It | Ciconia ciconia nest Gabčíkovo 20220713 1.jpg; … Kolárovo 1g 20220710.jpg; … Hurbanovo Javorová ul 20150703.JPG |
+| sk-crossing-sign | signs | SVK, DEU / - | H | Plonk It; the official diagrams: Slovak 325-10 and German Zeichen 350 are the same drawing | Tajovského, Banská Bystrica, budovy UMB.jpg; Aleja Slobody, Dolný Kubín, Slovakia, September 2023 03.jpg; diagram 325-10 |
+| sk-street-plate | signs | SVK / - | M | Plonk It; a dozen Commons photos agree | Rybnik okr Levice.JPG; P171111 10.59 01.jpg |
+
+- **Shared with Czechia:** `czsk-bollard`, `czsk-pole` and `pl-chevron` use one item with both countries in `core`.
+  `sk-street-plate`: `also` CZE (border area only, without "ulica"). `sk-crossing-sign` is not Czech.
+- **Photo rule for `czsk-bollard`:** only the orange side. From the white side (`Národný park Slovenský raj. Dobšinská ľadová jaskyňa 22
+  Slovakia 10.jpg`) it can't be told from Germany's post in a still.
+- `de-bollard`'s text claimed the slanted black band as Germany's alone; it now names the two orange bars as the difference.
+- The crossing sign was compared by official diagram, 2026-12-18. Germany's is identical, so it is in `core` (the approved brief had it in
+  `also`). France (C20a) has five stripes without a belt; India no belt and words below; Poland (D-6) and Vietnam (I.423a) no thick
+  stripes. Not compared: Peru, Ecuador, Guatemala, Brazil, Thailand, Indonesia, Australia.
+- Weaker photos: D1Highway12Slovakia11.JPG is shot from a moving car, sideways; the crossing sign is small in the Aleja Slobody view.

@@ -124,6 +124,13 @@ export const COUNTRIES: CountryEntry[] = [
     guide: plonkit('brazil'),
     load: () => import('./brazil').then((m) => m.brazil),
   },
+  {
+    id: 'slovakia',
+    name: { en: 'Slovakia', be: 'Славакія', ru: 'Словакия' },
+    flag: new URL('./slovakia/flag.svg', import.meta.url).href,
+    guide: plonkit('slovakia'),
+    load: () => import('./slovakia').then((m) => m.slovakia),
+  },
 ];
 
 export const TRAINER_COUNTRIES = COUNTRIES.filter((c) => c.kind !== 'world');

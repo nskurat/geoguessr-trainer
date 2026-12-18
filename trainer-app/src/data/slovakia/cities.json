@@ -1,0 +1,602 @@
+[
+  {
+    "id": "c0",
+    "name": "Bratislava",
+    "code": "BL",
+    "lat": 48.148,
+    "lon": 17.107,
+    "tier": 1
+  },
+  {
+    "id": "c1",
+    "name": "Košice",
+    "code": "KI",
+    "lat": 48.714,
+    "lon": 21.258,
+    "tier": 1
+  },
+  {
+    "id": "c2",
+    "name": "Prešov",
+    "code": "PV",
+    "lat": 48.999,
+    "lon": 21.235,
+    "tier": 1
+  },
+  {
+    "id": "c3",
+    "name": "Žilina",
+    "code": "ZI",
+    "lat": 49.223,
+    "lon": 18.739,
+    "tier": 1
+  },
+  {
+    "id": "c4",
+    "name": "Banská Bystrica",
+    "code": "BC",
+    "lat": 48.739,
+    "lon": 19.149,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Nitra",
+    "code": "NI",
+    "lat": 48.308,
+    "lon": 18.085,
+    "tier": 1
+  },
+  {
+    "id": "c6",
+    "name": "Trnava",
+    "code": "TA",
+    "lat": 48.378,
+    "lon": 17.586,
+    "tier": 1
+  },
+  {
+    "id": "c7",
+    "name": "Trenčín",
+    "code": "TC",
+    "lat": 48.895,
+    "lon": 18.044,
+    "tier": 1
+  },
+  {
+    "id": "c8",
+    "name": "Martin",
+    "code": "ZI",
+    "lat": 49.067,
+    "lon": 18.924,
+    "tier": 1
+  },
+  {
+    "id": "c9",
+    "name": "Poprad",
+    "code": "PV",
+    "lat": 49.061,
+    "lon": 20.298,
+    "tier": 1
+  },
+  {
+    "id": "c10",
+    "name": "Michalovce",
+    "code": "KI",
+    "lat": 48.754,
+    "lon": 21.919,
+    "tier": 1
+  },
+  {
+    "id": "c11",
+    "name": "Komárno",
+    "code": "NI",
+    "lat": 47.764,
+    "lon": 18.123,
+    "tier": 1
+  },
+  {
+    "id": "c12",
+    "name": "Lučenec",
+    "code": "BC",
+    "lat": 48.332,
+    "lon": 19.667,
+    "tier": 1
+  },
+  {
+    "id": "c13",
+    "name": "Bardejov",
+    "code": "PV",
+    "lat": 49.292,
+    "lon": 21.273,
+    "tier": 1
+  },
+  {
+    "id": "c14",
+    "name": "Liptovský Mikuláš",
+    "code": "ZI",
+    "lat": 49.081,
+    "lon": 19.622,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Prievidza",
+    "code": "TC",
+    "lat": 48.774,
+    "lon": 18.628,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Zvolen",
+    "code": "BC",
+    "lat": 48.574,
+    "lon": 19.153,
+    "tier": 2
+  },
+  {
+    "id": "c17",
+    "name": "Považská Bystrica",
+    "code": "TC",
+    "lat": 49.122,
+    "lon": 18.422,
+    "tier": 2
+  },
+  {
+    "id": "c18",
+    "name": "Nové Zámky",
+    "code": "NI",
+    "lat": 47.985,
+    "lon": 18.162,
+    "tier": 2
+  },
+  {
+    "id": "c19",
+    "name": "Spišská Nová Ves",
+    "code": "KI",
+    "lat": 48.945,
+    "lon": 20.562,
+    "tier": 2
+  },
+  {
+    "id": "c20",
+    "name": "Levice",
+    "code": "NI",
+    "lat": 48.216,
+    "lon": 18.607,
+    "tier": 2
+  },
+  {
+    "id": "c21",
+    "name": "Humenné",
+    "code": "PV",
+    "lat": 48.937,
+    "lon": 21.916,
+    "tier": 2
+  },
+  {
+    "id": "c22",
+    "name": "Piešťany",
+    "code": "TA",
+    "lat": 48.595,
+    "lon": 17.826,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Ružomberok",
+    "code": "ZI",
+    "lat": 49.075,
+    "lon": 19.308,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Pezinok",
+    "code": "BL",
+    "lat": 48.29,
+    "lon": 17.267,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Topoľčany",
+    "code": "NI",
+    "lat": 48.564,
+    "lon": 18.167,
+    "tier": 2
+  },
+  {
+    "id": "c26",
+    "name": "Trebišov",
+    "code": "KI",
+    "lat": 48.629,
+    "lon": 21.72,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Dunajská Streda",
+    "code": "TA",
+    "lat": 47.993,
+    "lon": 17.612,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Čadca",
+    "code": "ZI",
+    "lat": 49.435,
+    "lon": 18.789,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Snina",
+    "code": "PV",
+    "lat": 48.989,
+    "lon": 22.151,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Dubnica nad Váhom",
+    "code": "TC",
+    "lat": 48.96,
+    "lon": 18.166,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Rimavská Sobota",
+    "code": "BC",
+    "lat": 48.383,
+    "lon": 20.022,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Partizánske",
+    "code": "TC",
+    "lat": 48.629,
+    "lon": 18.385,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Vranov nad Topľou",
+    "code": "PV",
+    "lat": 48.888,
+    "lon": 21.685,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Šaľa",
+    "code": "NI",
+    "lat": 48.151,
+    "lon": 17.881,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Senec",
+    "code": "BL",
+    "lat": 48.22,
+    "lon": 17.4,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Hlohovec",
+    "code": "TA",
+    "lat": 48.432,
+    "lon": 17.803,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Brezno",
+    "code": "BC",
+    "lat": 48.804,
+    "lon": 19.636,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Senica",
+    "code": "TA",
+    "lat": 48.679,
+    "lon": 17.367,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Nové Mesto nad Váhom",
+    "code": "TC",
+    "lat": 48.758,
+    "lon": 17.831,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Malacky",
+    "code": "BL",
+    "lat": 48.436,
+    "lon": 17.022,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Dolný Kubín",
+    "code": "ZI",
+    "lat": 49.21,
+    "lon": 19.303,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Rožňava",
+    "code": "KI",
+    "lat": 48.66,
+    "lon": 20.538,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Púchov",
+    "code": "TC",
+    "lat": 49.125,
+    "lon": 18.326,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Žiar nad Hronom",
+    "code": "BC",
+    "lat": 48.592,
+    "lon": 18.85,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Bánovce nad Bebravou",
+    "code": "TC",
+    "lat": 48.721,
+    "lon": 18.258,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Handlová",
+    "code": "TC",
+    "lat": 48.728,
+    "lon": 18.76,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Stará Ľubovňa",
+    "code": "PV",
+    "lat": 49.299,
+    "lon": 20.686,
+    "tier": 2
+  },
+  {
+    "id": "c48",
+    "name": "Skalica",
+    "code": "TA",
+    "lat": 48.845,
+    "lon": 17.226,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Galanta",
+    "code": "TA",
+    "lat": 48.19,
+    "lon": 17.727,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Kežmarok",
+    "code": "PV",
+    "lat": 49.136,
+    "lon": 20.434,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Kysucké Nové Mesto",
+    "code": "ZI",
+    "lat": 49.3,
+    "lon": 18.783,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Levoča",
+    "code": "PV",
+    "lat": 49.022,
+    "lon": 20.592,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Detva",
+    "code": "BC",
+    "lat": 48.561,
+    "lon": 19.42,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Šamorín",
+    "code": "TA",
+    "lat": 48.03,
+    "lon": 17.31,
+    "tier": 2
+  },
+  {
+    "id": "c55",
+    "name": "Sabinov",
+    "code": "PV",
+    "lat": 49.103,
+    "lon": 21.099,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Zlaté Moravce",
+    "code": "NI",
+    "lat": 48.386,
+    "lon": 18.401,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Bytča",
+    "code": "ZI",
+    "lat": 49.224,
+    "lon": 18.559,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Revúca",
+    "code": "BC",
+    "lat": 48.683,
+    "lon": 20.117,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Myjava",
+    "code": "TC",
+    "lat": 48.759,
+    "lon": 17.569,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Veľký Krtíš",
+    "code": "BC",
+    "lat": 48.211,
+    "lon": 19.35,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Svidník",
+    "code": "PV",
+    "lat": 49.308,
+    "lon": 21.57,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Štúrovo",
+    "code": "NI",
+    "lat": 47.795,
+    "lon": 18.718,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Námestovo",
+    "code": "ZI",
+    "lat": 49.408,
+    "lon": 19.48,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Banská Štiavnica",
+    "code": "BC",
+    "lat": 48.449,
+    "lon": 18.91,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Medzilaborce",
+    "code": "PV",
+    "lat": 49.272,
+    "lon": 21.901,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Sobrance",
+    "code": "KI",
+    "lat": 48.745,
+    "lon": 22.181,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Kráľovský Chlmec",
+    "code": "KI",
+    "lat": 48.423,
+    "lon": 21.979,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Moldava nad Bodvou",
+    "code": "KI",
+    "lat": 48.614,
+    "lon": 21.0,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Gelnica",
+    "code": "KI",
+    "lat": 48.856,
+    "lon": 20.937,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Šahy",
+    "code": "NI",
+    "lat": 48.074,
+    "lon": 18.949,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Tornaľa",
+    "code": "BC",
+    "lat": 48.419,
+    "lon": 20.326,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Turčianske Teplice",
+    "code": "ZI",
+    "lat": 48.862,
+    "lon": 18.86,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Nová Baňa",
+    "code": "BC",
+    "lat": 48.423,
+    "lon": 18.64,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Krupina",
+    "code": "BC",
+    "lat": 48.355,
+    "lon": 19.065,
+    "tier": 2
+  }
+]

@@ -266,6 +266,19 @@ Gaps and doubts:
   *Australian area codes* have under 1,000 plays; they are here because the trainer drills the same thing.
 - **Dropped as dead:** Brazil City Streaks, which Plonk It still links.
 
+### Slovakia
+
+| Map | For | By | Locations | Plays | Notes script |
+|---|---|---|---|---|---|
+| [Slovakia](https://www.geoguessr.com/maps/slovakia) | Official | GeoGuessr | 10K+ | 333k |  |
+| [Plonk It Slovakia](https://www.geoguessr.com/maps/6af8cebda265be99f493aa2e) | Guide clues | evylovespbs4000 | 33 | 10 |  |
+| [A Learnable Slovakia - RegionGHGuessing](https://www.geoguessr.com/maps/67f2d26ab119f202d1750231) | Learnable, regions | OhneB | 104 | 1.7k | yes |
+| [A Learnable Czechia/Slovakia GHGuessing](https://www.geoguessr.com/maps/6824fa42157b398f0fc2fcc1) | Learnable, Slovakia or Czechia | OhneB | 146 | 5.7k | yes |
+| [Slovak phone codes](https://www.geoguessr.com/maps/6432f404da72523ce51ab4f9) | Topic: area codes, five places each | Anonymous | 125 | 268 |  |
+
+No balanced whole-country map is on the sources' lists. Left out: the two "road searching" bridge maps (26 and 7 plays) and
+"Slovakia area codes" (25 places). Czechia should take the shared learnable map too.
+
 ## 6. Later
 
 The map for the current set offered at the end of a Practice round ("Now play it: Brazil Phone Codes"); the

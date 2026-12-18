@@ -127,7 +127,7 @@
     "id": "de-bollard",
     "category": "bollards",
     "name": "Slanted post with a black band",
-    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. The Czech post has the same slant and black band, but with two stacked orange reflectors.",
+    "look": "A white post of triangular section whose top slopes down towards the road, with a wide black band near the top holding a rectangular white reflector (two small round ones on the back). Yellow-orange reflectors mark junctions. Czech and Slovak posts have the same slant and black band, but with two stacked orange reflectors.",
     "alt": "A forest road with white roadside posts with black bands on both verges",
     "core": [
       "DEU"
@@ -184,7 +184,8 @@
     "core": [
       "POL",
       "DEU",
-      "CZE"
+      "CZE",
+      "SVK"
     ],
     "also": [],
     "confidence": "H",
@@ -342,7 +343,8 @@
     "look": "A slim white post with a slanted top and a black band near it. On the right-hand side of the road the band holds two orange reflectors one above the other; the back has one short white one. Germany's post is the look-alike: its reflector is a single tall white one. Poland's band is red.",
     "alt": "A rural road with white posts on the verge, each with two stacked orange reflectors near the top",
     "core": [
-      "CZE"
+      "CZE",
+      "SVK"
     ],
     "also": [],
     "confidence": "H",
@@ -360,9 +362,10 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       },
       {
-        "file": "Směrový sloupek (přední část).jpg",
-        "author": "Tomáš Hanzal",
-        "licence": "Public domain"
+        "file": "Hniezdne 17 Slovakia3.jpg",
+        "author": "Ing.Mgr.Jozef Kotulič",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -373,7 +376,8 @@
     "look": "A plain round concrete pole, smooth and without holes, with short metal bars near the top that hold the insulators; sometimes the lower part is doubled by a second pole. Poland's poles have see-through holes and France's have ladder-like recesses.",
     "alt": "A round concrete utility pole with short metal bars at the top beside a street",
     "core": [
-      "CZE"
+      "CZE",
+      "SVK"
     ],
     "also": [],
     "confidence": "M",
@@ -389,6 +393,12 @@
         "author": "ŠJů",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Ciconia ciconia nest Hurbanovo Javorová ul 20150703.JPG",
+        "author": "Taz666",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
   },
@@ -931,6 +941,67 @@
         "author": "Tom Reynolds from Melbourne, Australia",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "sk-crossing-sign",
+    "category": "signs",
+    "name": "Crossing sign: walker with a belt",
+    "look": "On the blue pedestrian-crossing sign a light line, like a belt, cuts the walker at the waist; there are five stripes under the feet. Slovakia and Germany use the same drawing. France's walker also has five stripes but no belt; Poland's and Vietnam's have no thick stripes.",
+    "alt": "A blue pedestrian-crossing sign with a belted walker beside a zebra crossing",
+    "core": [
+      "SVK",
+      "DEU"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Tajovského, Banská Bystrica, budovy UMB.jpg",
+        "author": "Jetam2",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Aleja Slobody, Dolný Kubín, Slovakia, September 2023 03.jpg",
+        "author": "Oto Zapletal",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "325-10 Priechod pre chodcov (informačná značka; umiestnenie vpravo).svg",
+        "author": "Ministerstvo dopravy a výstavby SR",
+        "licence": "Public domain",
+        "diagram": true
+      }
+    ]
+  },
+  {
+    "id": "sk-street-plate",
+    "category": "signs",
+    "name": "Street plate with a red frame",
+    "look": "Street-name plates are white with blue capitals and a thin red frame, on fences, houses or their own post. The word “ulica” (street) is usually written out.",
+    "alt": "A white street-name plate with blue letters and a thin red frame on a post by the road",
+    "core": [
+      "SVK"
+    ],
+    "also": [
+      "CZE"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Rybnik okr Levice.JPG",
+        "author": "Rozcestnik.sk",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "P171111 10.59 01.jpg",
+        "author": "Hemrock",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   }
