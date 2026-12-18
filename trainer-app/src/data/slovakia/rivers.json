@@ -1,0 +1,621 @@
+{
+  "rivers": [
+    {
+      "id": "r0",
+      "name": "Dunaj",
+      "lengthKm": 2850,
+      "lengthIsTotal": true,
+      "flowsInto": "the Black Sea in Romania",
+      "course": [],
+      "towns": [
+        "t0",
+        "t1",
+        "t2",
+        "t3"
+      ]
+    },
+    {
+      "id": "r1",
+      "name": "Váh",
+      "lengthKm": 403,
+      "flowsInto": "the Dunaj at Komárno",
+      "course": [
+        [
+          48.98,
+          20.05
+        ],
+        [
+          49.0,
+          19.92
+        ],
+        [
+          49.03,
+          19.82
+        ],
+        [
+          49.04,
+          19.723
+        ],
+        [
+          49.079,
+          19.615
+        ],
+        [
+          49.1,
+          19.53
+        ],
+        [
+          49.095,
+          19.42
+        ],
+        [
+          49.08,
+          19.31
+        ],
+        [
+          49.115,
+          19.165
+        ],
+        [
+          49.15,
+          19.13
+        ]
+      ],
+      "towns": [
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16",
+        "t17",
+        "t18",
+        "t2"
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Hron",
+      "lengthKm": 298,
+      "flowsInto": "the Dunaj at Štúrovo",
+      "course": [],
+      "towns": [
+        "t19",
+        "t20",
+        "t21",
+        "t22",
+        "t23",
+        "t24"
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "Nitra",
+      "lengthKm": 166,
+      "flowsInto": "the Váh at Komoča",
+      "course": [
+        [
+          48.93,
+          18.665
+        ],
+        [
+          48.868,
+          18.634
+        ],
+        [
+          48.774,
+          18.628
+        ],
+        [
+          48.711,
+          18.534
+        ],
+        [
+          48.629,
+          18.385
+        ],
+        [
+          48.6,
+          18.28
+        ],
+        [
+          48.564,
+          18.18
+        ],
+        [
+          48.45,
+          18.11
+        ],
+        [
+          48.308,
+          18.09
+        ],
+        [
+          48.19,
+          18.14
+        ],
+        [
+          48.086,
+          18.184
+        ],
+        [
+          47.985,
+          18.15
+        ],
+        [
+          47.949,
+          18.02
+        ]
+      ],
+      "towns": [
+        "t25",
+        "t26",
+        "t27",
+        "t28",
+        "t29",
+        "t30",
+        "t31",
+        "t32"
+      ]
+    },
+    {
+      "id": "r4",
+      "name": "Ipeľ",
+      "lengthKm": 232,
+      "lengthIsTotal": true,
+      "flowsInto": "the Dunaj east of Štúrovo, on the Hungarian border",
+      "course": [],
+      "towns": [
+        "t33",
+        "t34"
+      ]
+    },
+    {
+      "id": "r5",
+      "name": "Orava",
+      "lengthKm": 60,
+      "flowsInto": "the Váh at Kraľovany",
+      "course": [],
+      "towns": [
+        "t35",
+        "t36",
+        "t37",
+        "t38"
+      ]
+    },
+    {
+      "id": "r6",
+      "name": "Hornád",
+      "lengthKm": 286,
+      "lengthIsTotal": true,
+      "flowsInto": "the Sajó (Slaná) in Hungary",
+      "course": [],
+      "towns": [
+        "t39",
+        "t40",
+        "t41"
+      ]
+    },
+    {
+      "id": "r7",
+      "name": "Topľa",
+      "lengthKm": 130,
+      "flowsInto": "the Ondava near Parchovany",
+      "course": [
+        [
+          49.262,
+          21.06
+        ],
+        [
+          49.32,
+          21.116
+        ],
+        [
+          49.292,
+          21.273
+        ],
+        [
+          49.226,
+          21.454
+        ],
+        [
+          49.17,
+          21.449
+        ],
+        [
+          49.114,
+          21.517
+        ],
+        [
+          49.027,
+          21.504
+        ],
+        [
+          48.888,
+          21.685
+        ],
+        [
+          48.8,
+          21.71
+        ],
+        [
+          48.769,
+          21.734
+        ]
+      ],
+      "towns": [
+        "t42",
+        "t43",
+        "t44",
+        "t45"
+      ]
+    },
+    {
+      "id": "r8",
+      "name": "Laborec",
+      "lengthKm": 135,
+      "flowsInto": "the Latorica in the south-east",
+      "course": [
+        [
+          49.365,
+          21.81
+        ],
+        [
+          49.325,
+          21.862
+        ],
+        [
+          49.272,
+          21.901
+        ],
+        [
+          49.24,
+          21.897
+        ],
+        [
+          49.1,
+          21.9
+        ],
+        [
+          48.937,
+          21.916
+        ],
+        [
+          48.873,
+          21.837
+        ],
+        [
+          48.754,
+          21.919
+        ],
+        [
+          48.632,
+          21.931
+        ],
+        [
+          48.593,
+          21.966
+        ],
+        [
+          48.52,
+          21.9
+        ]
+      ],
+      "towns": [
+        "t46",
+        "t47",
+        "t48",
+        "t49"
+      ]
+    }
+  ],
+  "towns": [
+    {
+      "id": "t0",
+      "name": "Bratislava",
+      "lat": 48.148,
+      "lon": 17.107
+    },
+    {
+      "id": "t1",
+      "name": "Gabčíkovo",
+      "lat": 47.892,
+      "lon": 17.579
+    },
+    {
+      "id": "t2",
+      "name": "Komárno",
+      "lat": 47.764,
+      "lon": 18.123
+    },
+    {
+      "id": "t3",
+      "name": "Štúrovo",
+      "lat": 47.795,
+      "lon": 18.718
+    },
+    {
+      "id": "t4",
+      "name": "Liptovský Hrádok",
+      "lat": 49.04,
+      "lon": 19.723
+    },
+    {
+      "id": "t5",
+      "name": "Liptovský Mikuláš",
+      "lat": 49.081,
+      "lon": 19.622
+    },
+    {
+      "id": "t6",
+      "name": "Ružomberok",
+      "lat": 49.075,
+      "lon": 19.308
+    },
+    {
+      "id": "t7",
+      "name": "Žilina",
+      "lat": 49.223,
+      "lon": 18.739
+    },
+    {
+      "id": "t8",
+      "name": "Bytča",
+      "lat": 49.224,
+      "lon": 18.559
+    },
+    {
+      "id": "t9",
+      "name": "Považská Bystrica",
+      "lat": 49.122,
+      "lon": 18.422
+    },
+    {
+      "id": "t10",
+      "name": "Púchov",
+      "lat": 49.125,
+      "lon": 18.326
+    },
+    {
+      "id": "t11",
+      "name": "Dubnica nad Váhom",
+      "lat": 48.96,
+      "lon": 18.166
+    },
+    {
+      "id": "t12",
+      "name": "Trenčín",
+      "lat": 48.895,
+      "lon": 18.044
+    },
+    {
+      "id": "t13",
+      "name": "Nové Mesto nad Váhom",
+      "lat": 48.758,
+      "lon": 17.831
+    },
+    {
+      "id": "t14",
+      "name": "Piešťany",
+      "lat": 48.595,
+      "lon": 17.826
+    },
+    {
+      "id": "t15",
+      "name": "Hlohovec",
+      "lat": 48.432,
+      "lon": 17.803
+    },
+    {
+      "id": "t16",
+      "name": "Sereď",
+      "lat": 48.291,
+      "lon": 17.733
+    },
+    {
+      "id": "t17",
+      "name": "Šaľa",
+      "lat": 48.151,
+      "lon": 17.881
+    },
+    {
+      "id": "t18",
+      "name": "Kolárovo",
+      "lat": 47.923,
+      "lon": 17.985
+    },
+    {
+      "id": "t19",
+      "name": "Brezno",
+      "lat": 48.804,
+      "lon": 19.636
+    },
+    {
+      "id": "t20",
+      "name": "Banská Bystrica",
+      "lat": 48.739,
+      "lon": 19.149
+    },
+    {
+      "id": "t21",
+      "name": "Zvolen",
+      "lat": 48.574,
+      "lon": 19.153
+    },
+    {
+      "id": "t22",
+      "name": "Žiar nad Hronom",
+      "lat": 48.592,
+      "lon": 18.85
+    },
+    {
+      "id": "t23",
+      "name": "Nová Baňa",
+      "lat": 48.423,
+      "lon": 18.64
+    },
+    {
+      "id": "t24",
+      "name": "Želiezovce",
+      "lat": 48.051,
+      "lon": 18.654
+    },
+    {
+      "id": "t25",
+      "name": "Nitrianske Pravno",
+      "lat": 48.868,
+      "lon": 18.634
+    },
+    {
+      "id": "t26",
+      "name": "Prievidza",
+      "lat": 48.774,
+      "lon": 18.628
+    },
+    {
+      "id": "t27",
+      "name": "Nováky",
+      "lat": 48.711,
+      "lon": 18.534
+    },
+    {
+      "id": "t28",
+      "name": "Partizánske",
+      "lat": 48.629,
+      "lon": 18.385
+    },
+    {
+      "id": "t29",
+      "name": "Topoľčany",
+      "lat": 48.564,
+      "lon": 18.167
+    },
+    {
+      "id": "t30",
+      "name": "Nitra",
+      "lat": 48.308,
+      "lon": 18.085
+    },
+    {
+      "id": "t31",
+      "name": "Šurany",
+      "lat": 48.086,
+      "lon": 18.184
+    },
+    {
+      "id": "t32",
+      "name": "Nové Zámky",
+      "lat": 47.985,
+      "lon": 18.162
+    },
+    {
+      "id": "t33",
+      "name": "Poltár",
+      "lat": 48.431,
+      "lon": 19.794
+    },
+    {
+      "id": "t34",
+      "name": "Šahy",
+      "lat": 48.074,
+      "lon": 18.949
+    },
+    {
+      "id": "t35",
+      "name": "Tvrdošín",
+      "lat": 49.337,
+      "lon": 19.556
+    },
+    {
+      "id": "t36",
+      "name": "Oravský Podzámok",
+      "lat": 49.259,
+      "lon": 19.357
+    },
+    {
+      "id": "t37",
+      "name": "Dolný Kubín",
+      "lat": 49.21,
+      "lon": 19.303
+    },
+    {
+      "id": "t38",
+      "name": "Kraľovany",
+      "lat": 49.152,
+      "lon": 19.131
+    },
+    {
+      "id": "t39",
+      "name": "Spišská Nová Ves",
+      "lat": 48.945,
+      "lon": 20.562
+    },
+    {
+      "id": "t40",
+      "name": "Krompachy",
+      "lat": 48.914,
+      "lon": 20.875
+    },
+    {
+      "id": "t41",
+      "name": "Košice",
+      "lat": 48.714,
+      "lon": 21.258
+    },
+    {
+      "id": "t42",
+      "name": "Bardejov",
+      "lat": 49.292,
+      "lon": 21.273
+    },
+    {
+      "id": "t43",
+      "name": "Giraltovce",
+      "lat": 49.114,
+      "lon": 21.517
+    },
+    {
+      "id": "t44",
+      "name": "Hanušovce nad Topľou",
+      "lat": 49.027,
+      "lon": 21.504
+    },
+    {
+      "id": "t45",
+      "name": "Vranov nad Topľou",
+      "lat": 48.888,
+      "lon": 21.685
+    },
+    {
+      "id": "t46",
+      "name": "Medzilaborce",
+      "lat": 49.272,
+      "lon": 21.901
+    },
+    {
+      "id": "t47",
+      "name": "Humenné",
+      "lat": 48.937,
+      "lon": 21.916
+    },
+    {
+      "id": "t48",
+      "name": "Strážske",
+      "lat": 48.873,
+      "lon": 21.837
+    },
+    {
+      "id": "t49",
+      "name": "Michalovce",
+      "lat": 48.754,
+      "lon": 21.919
+    }
+  ]
+}
