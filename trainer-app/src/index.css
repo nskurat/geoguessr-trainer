@@ -1168,6 +1168,34 @@ button.cue-photo {
 .credit a {
   color: inherit;
 }
+/* Learn: the Street View link under a cue's photo, or in its place (docs/specs/street-view-links.md). */
+.sv-line {
+  margin: 8px 0 0;
+}
+.sv-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.sv-line .sv-link {
+  color: var(--blue);
+}
+.sv-only {
+  margin: 8px 0 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--off);
+}
+.info .sv-only p {
+  margin: 0 0 12px;
+  color: var(--mute);
+}
+.sv-only .sv-link {
+  text-decoration: none;
+}
 /* Below the map there is room for the photo beside the text. */
 #detail .cue-card {
   display: grid;

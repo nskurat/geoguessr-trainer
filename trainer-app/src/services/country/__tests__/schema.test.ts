@@ -527,6 +527,24 @@ describe('validateCountry: visual cues', () => {
     expect(validateCountry(c).errors.some((e) => e.startsWith('cues[2].photos'))).toBe(true);
   });
 
+  it('accepts a cue with a Street View spot instead of a photo, Learn-only', async () => {
+    const c = await withCues();
+    const cue = c.cues![2];
+    cue.photos = [];
+    cue.streetView = { pano: 'Y3OxnHtolcZEjYrVlg-RgA', lat: -16.7, lon: -49.27, heading: 1, pitch: 3, fov: 15 };
+    cue.confidence = 'M';
+    expect(validateCountry(c).errors).toEqual([]);
+    cue.confidence = 'H';
+    expect(validateCountry(c).errors.some((e) => e.startsWith('cues[2].confidence'))).toBe(true);
+  });
+
+  it('rejects a user’s photo sphere and a camera out of range', async () => {
+    const c = await withCues();
+    c.cues![0].streetView = { pano: 'CIHM0ogKEICAgICX74GNKw', lat: 0, lon: 110, heading: 360, pitch: 0, fov: 5 };
+    const { errors } = validateCountry(c);
+    for (const field of ['pano', 'heading', 'fov']) expect(errors.some((e) => e.startsWith(`cues[0].streetView.${field}`))).toBe(true);
+  });
+
   it('rejects photo licences outside the policy and CC licences without a link', async () => {
     const c = await withCues();
     c.cues![0].photos = [

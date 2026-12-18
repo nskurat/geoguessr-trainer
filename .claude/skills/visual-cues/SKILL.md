@@ -29,7 +29,8 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
 ## 2. Photos from Wikimedia Commons and Flickr
 
 - Search Commons categories and file search for each cue; prefer road-level views that look like a
-  panorama over landmarks and close-ups. One or two photos per cue; every cue needs one.
+  panorama over landmarks and close-ups. One or two photos per cue; a cue with no usable photo may have a
+  Street View spot instead (M, Learn-only; rules and the by-eye check: `docs/specs/street-view-links.md` §4).
 - Flickr is a second source, and the larger one since NC is allowed (most Flickr CC photos are NC) ([photo-sources](../../../docs/specs/photo-sources.md)): find candidates in
   both with `npm run photos:find -- "<query>"` (a numbered contact sheet in `.cache/find/`).
 - **Use the script:** `npm run photo -- "<File>" "<Flickr page>" […]` reads author and licence from the API,
