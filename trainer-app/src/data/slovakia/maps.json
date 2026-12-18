@@ -1,0 +1,7 @@
+[
+  {"id": "slovakia", "name": "Slovakia", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "6af8cebda265be99f493aa2e", "name": "Plonk It Slovakia", "by": "evylovespbs4000", "size": "33", "group": "clues", "about": "guide"},
+  {"id": "67f2d26ab119f202d1750231", "name": "A Learnable Slovakia - RegionGHGuessing", "by": "OhneB", "size": "104", "group": "clues", "about": "regions", "learnable": true},
+  {"id": "6824fa42157b398f0fc2fcc1", "name": "A Learnable Czechia/Slovakia GHGuessing", "by": "OhneB", "size": "146", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6432f404da72523ce51ab4f9", "name": "Slovak phone codes", "size": "125", "group": "topic", "about": "areaCodesAll"}
+]

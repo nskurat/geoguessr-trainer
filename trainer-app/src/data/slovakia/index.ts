@@ -1,10 +1,11 @@
-import type { City, Country, Department, LatLon, Relief } from '../../types/geo';
+import type { City, Country, Department, LatLon, Relief, TrainingMap } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
 import departments from './departments.json';
 import locator from './locator.json';
+import maps from './maps.json';
 import outline from './outline.json';
 import relief from './relief.json';
 import riverCourses from './riverCourses.json';
@@ -41,5 +42,6 @@ export const slovakia: Country = {
   },
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
+  maps: maps as TrainingMap[],
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };
