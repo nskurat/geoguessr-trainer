@@ -161,7 +161,7 @@ and `scripts/validate-content.ts`.
 
 ## 5. Validate
 
-`typecheck`, `lint`, `test`, `validate:data` (0 errors; explain any warning), `build`. Fix data,
+`npm run check` (typecheck, lint, test, `validate:data`, build; explain any `validate:data` warning). Fix data,
 not the validator.
 
 ## 6. Browser check

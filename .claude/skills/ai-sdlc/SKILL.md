@@ -66,14 +66,15 @@ context are done inline. Parallel tasks only when their files do not overlap.
 
 ### 3 · QA (Sonnet)
 
-- **Run:** `typecheck`, `lint`, `test`, `validate:data`, `build`, then `smoke` on all countries
+- **Run:** `npm run check` (typecheck, lint, test, `validate:data`, build), then `smoke` on all countries
   with `--compare` against a `main` snapshot, plus `--shots` for the changed country.
   - The `main` snapshot, taken once per branch in a throwaway worktree (`$S` = scratchpad):
     `git worktree add $S/main-wt origin/main && cd $S/main-wt && npm ci && npm run build &&
     npm run smoke -- --snapshot $S/main.json`; then on the branch `npm run build && npm run smoke
     -- --compare $S/main.json`. Remove the worktree after.
-  - Known flakes (`docs/backlog.md`): the `vis` Learn snapshot in one or two random languages,
-    and Peru's header check in a full run. Re-run the one country before calling it a regression.
+  - CI (`ci.yml`, job `smoke`) runs the same on every PR for France and India only, with
+    `--compare` against the base branch and screenshots as the `smoke-shots` artifact: the
+    all-countries regression above stays local (owner, 2026-12-18).
 - **Shoot:** `smoke --shots` covers every set × language × width. Playwright adds the brief's
   shot list: the 8–10 risky screens in the states the change affects, always including the
   densest area, the phone layout, the longest language, dark, and the smallest units tapped.

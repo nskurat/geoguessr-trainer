@@ -297,26 +297,28 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   fallback).
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
-- Browser checks in CI, later steps: the `smoke` job runs on every PR since 2026-12-18 (one job per
-  country, `--compare` with the base branch, screenshots as artifacts; agents no longer run smoke
-  locally). Next: pixel diffs of a fixed set of views (`toHaveScreenshot`, which needs
+- Browser checks in CI, later steps: the `smoke` job runs on every PR since 2026-12-18 for France and
+  India only (owner: one or two complex countries in CI, the all-countries regression stays local
+  in QA). Next: pixel diffs of a fixed set of views (`toHaveScreenshot`, which needs
   `@playwright/test`, with baselines generated in the Playwright Docker image because fonts render
   differently on macOS and Linux), and the touch pass above.
 - Skill steps into scripts (owner, 2026-12-15: approved, later). Repeatable steps agents now do by
   hand from the skills, cheaper as scripts that print pass or the differences only. After each, cut
   the matching manual steps from the skills. Judgement (wording, sets, sources, photo choice, UX)
   stays in the skills. In priority order:
-  1. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
+  1. `npm run smoke:main`: the `ai-sdlc` QA `main` snapshot (worktree, `npm ci`, build, snapshot,
+     compare, clean-up), cached per `main` commit.
+  2. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
      the country, copy that names a set the country lacks, a `Term.counted` missing a CLDR plural
      form, an enclosed unit's label without `departmentLabelOffsets`.
-  2. `npm run review:pr -- <n>`: worktree, `npm ci`, `check` and the PR's CI smoke result, the shared-code files changed,
+  3. `npm run review:pr -- <n>`: worktree, `npm ci`, `check` and item 1, the shared-code files changed,
      and the new sources and dependencies to licence-check.
-  3. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
+  4. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
      instead of the dozen hand-picked `checks` and ad-hoc probes.
-  4. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
-  5. `npm run photos:find -- <country> <category>`: Commons category counts and top files before
+  5. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
+  6. `npm run photos:find -- <country> <category>`: Commons category counts and top files before
      `photo`.
-  6. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
+  7. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
      loads, `validate-content.ts`, `countryIso.ts`, `FRAMES`, world copy names.
 
 ## Settled decisions
