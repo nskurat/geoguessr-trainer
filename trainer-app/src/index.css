@@ -1168,9 +1168,26 @@ button.cue-photo {
 .credit a {
   color: inherit;
 }
-/* Learn: the Street View link under a cue's photo, or in its place (docs/specs/street-view-links.md). */
-.sv-line {
+/* Learn: Street View under a cue's photo, or in its place (docs/specs/street-view-links.md). */
+.sv-line,
+.sv-only,
+.sv-open {
   margin: 8px 0 0;
+}
+.sv-only {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--off);
+}
+.info .sv-only > p:first-child {
+  margin: 0 0 12px;
+}
+.sv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
 }
 .sv-link {
   display: inline-flex;
@@ -1178,23 +1195,16 @@ button.cue-photo {
   min-height: 40px;
   font-weight: 600;
   white-space: pre-wrap;
-}
-.sv-line .sv-link {
   color: var(--blue);
 }
-.sv-only {
-  margin: 8px 0 0;
-  padding: 18px;
+/* Google's credit and controls sit inside the frame: never crop or cover it. */
+.sv-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 260px;
   border: 1px solid var(--line);
-  border-radius: 10px;
   background: var(--off);
-}
-.info .sv-only p {
-  margin: 0 0 12px;
-  color: var(--mute);
-}
-.sv-only .sv-link {
-  text-decoration: none;
 }
 /* Below the map there is room for the photo beside the text. */
 #detail .cue-card {

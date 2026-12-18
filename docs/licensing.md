@@ -77,17 +77,20 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
   Commons credit stay visible, and the full credit appears with the answer.
 - `cues.json` records the file title, author, licence and licence URL; `validate:data` checks them.
 - Photos load from Wikimedia or Flickr (`live.staticflickr.com`, [photo-sources](specs/photo-sources.md)) only when shown,
-  without a referrer: the only third-party requests the app makes. Flickr photos follow every rule above,
+  without a referrer: the only third-party requests the app makes, apart from a Street View panorama the player opens
+  (below). Flickr photos follow every rule above,
   with the Flickr photo page in place of the Commons file page.
 - **Official road-sign diagrams** (Commons SVGs of a country's sign designs, usually public domain as
   official works) may stand for a `signs` item in Country meta, linked and credited like a photo and
   labelled "Sign design"; a road photo is preferred when one exists (owner, 2026-12-13,
   `docs/specs/country-meta.md` §9). They are the real design, not our drawing.
 
-## Street View links
+## Street View links and embeds
 
 A plain outbound link to a Google Street View spot is allowed (owner, 2026-12-16; `docs/specs/street-view-links.md`):
-nothing of Google's is copied, embedded or loaded by the app. Choose our own spots; never copy a guide's list of them.
+nothing of Google's is copied into the repository. The card may
+also show Google's own panorama in an iframe, loaded only when the player asks (owner, 2026-12-18): Google's Geo Guidelines
+allow embedding on a non-commercial website without permission, with the credit in the frame left visible. Choose our own spots; never copy a guide's list of them.
 
 ## Approved exceptions
 

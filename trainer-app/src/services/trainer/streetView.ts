@@ -22,3 +22,14 @@ export function streetViewUrl(spot: StreetViewSpot): string {
   });
   return `https://www.google.com/maps/@?${q}`;
 }
+
+/**
+ * The iframe address of the same view, in the form Google Maps' own "Share > Embed a map" writes: no key, but
+ * the `pb` format is not documented, so the plain link always stays beside it (docs/specs/street-view-links.md).
+ * Its last field is a zoom level, 180° / 2^zoom, not an angle.
+ */
+export function streetViewEmbedUrl(spot: StreetViewSpot): string {
+  const zoom = Number(Math.log2(180 / spot.fov).toFixed(3));
+  const view = `!1s${spot.pano}!2m2!1d${spot.lat}!2d${spot.lon}!3f${spot.heading}!4f${spot.pitch}!5f${zoom}`;
+  return `https://www.google.com/maps/embed?pb=!4v1!6m8!1m7${view}`;
+}

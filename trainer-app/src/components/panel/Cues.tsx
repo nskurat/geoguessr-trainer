@@ -3,7 +3,7 @@ import { t } from '../../i18n';
 import type { MessageKey } from '../../i18n/en';
 import { cuesIn } from '../../services/trainer/items';
 import { PHOTO_WIDTHS, isFlickr, photoPage, photoUrl, type PhotoSize } from '../../services/trainer/photos';
-import { streetViewUrl } from '../../services/trainer/streetView';
+import { streetViewEmbedUrl, streetViewUrl } from '../../services/trainer/streetView';
 import { CUE_CATEGORIES, SCRIPT_FAMILIES, type Cue, type CuePhoto as Photo, type StreetViewSpot } from '../../types/geo';
 import { CARD_STYLE } from './common';
 import { SignBox, SignLine } from './Signs';
@@ -208,27 +208,53 @@ export function CuePhotos({
 }
 
 /**
- * Learn only (in Practice it would give the place away): opens Google Street View where the cue shows
- * (docs/specs/street-view-links.md). Without a photo it stands in the photo's place.
+ * Learn only (in Practice it would give the place away): Google Street View where the cue shows
+ * (docs/specs/street-view-links.md). Nothing is requested from Google until the player asks for the
+ * panorama. Without a photo it stands in the photo's place.
  */
-function StreetViewLink({ spot, alone }: { spot: StreetViewSpot; alone: boolean }) {
+function StreetView({ spot, name, alone }: { spot: StreetViewSpot; name: string; alone: boolean }) {
+  const [open, setOpen] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  // The button that had the focus is gone: hand it to the panorama.
+  useEffect(() => {
+    if (open) frame.current?.focus();
+  }, [open]);
   const link = (
     <a
-      className={alone ? 'btn pri sv-link' : 'sv-link'}
+      className="sv-link"
       href={streetViewUrl(spot)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${t('info.streetView')} ${t('guide.newTab')}`}
+      aria-label={`${t('info.openMaps')} ${t('guide.newTab')}`}
     >
-      {t('info.streetView')}
+      {t('info.openMaps')}
       <span aria-hidden="true">{' ↗'}</span>
     </a>
   );
-  if (!alone) return <p className="sv-line">{link}</p>;
+  if (open)
+    return (
+      <div className="sv-open">
+        <iframe
+          ref={frame}
+          className="sv-frame"
+          src={streetViewEmbedUrl(spot)}
+          title={`Street View: ${name}`}
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+        {link}
+      </div>
+    );
   return (
-    <div className="sv-only">
-      <p>{t('info.noPhoto')}</p>
-      {link}
+    <div className={alone ? 'sv-only' : 'sv-line'}>
+      {alone && <p>{t('info.noPhoto')}</p>}
+      <div className="sv-row">
+        <button type="button" className={alone ? 'btn pri' : 'btn'} onClick={() => setOpen(true)}>
+          {t('info.streetView')}
+        </button>
+        {link}
+      </div>
+      <p className="credit">{t('info.streetViewNote')}</p>
     </div>
   );
 }
@@ -301,7 +327,9 @@ export function CueCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue;
         ) : (
           <CuePhotos photos={cue.photos} alt={cue.alt} linkFile />
         )}
-        {cue.streetView && <StreetViewLink spot={cue.streetView} alone={!cue.photos.length} />}
+        {cue.streetView && (
+          <StreetView key={cue.id} spot={cue.streetView} name={cue.name} alone={!cue.photos.length} />
+        )}
       </div>
       <div className="cue-text">
         <p className="k">{categoryLabel(cue.category)}</p>

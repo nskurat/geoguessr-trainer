@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { brazil } from '../../../data/brazil';
 import { indexCountry } from '../../country/countryIndex';
 import { drilledCues, hasMedia } from '../items';
-import { PANO_ID, streetViewUrl } from '../streetView';
+import { PANO_ID, streetViewEmbedUrl, streetViewUrl } from '../streetView';
 
 describe('Street View links', () => {
   it('builds the key-free Maps URL with the panorama, its fallback point and the camera', () => {
@@ -19,6 +19,12 @@ describe('Street View links', () => {
       pitch: '3',
       fov: '15',
     });
+  });
+
+  it('builds the iframe address of the same view, without a key', () => {
+    expect(
+      streetViewEmbedUrl({ pano: 'Y3OxnHtolcZEjYrVlg-RgA', lat: -16.7, lon: -49.27, heading: 1, pitch: 3, fov: 90 }),
+    ).toBe('https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sY3OxnHtolcZEjYrVlg-RgA!2m2!1d-16.7!2d-49.27!3f1!4f3!5f1');
   });
 
   it('takes Google’s own panoramas only', () => {
