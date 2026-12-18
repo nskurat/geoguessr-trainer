@@ -1,22 +1,30 @@
-# Street View links from Learn cards
+# Street View on Learn cards
 
-**Status:** approved by the owner and built 2026-12-18 (the engine and Brazil's first six spots).
+**Status:** approved by the owner and built 2026-12-18 (the engine and Brazil's first six spots). Amended the
+same day: the panorama also opens on the card, on click (owner).
 
 ## 1. Why
 
 Some cues are small (an insulator, a number painted on a pole) and no free photo shows them: Brazil's
 roadside cues had no cards for that reason (`data/brazil/RESEARCH.md` §13). Google's imagery may never be
-copied or shown here (`docs/licensing.md`), but a plain link to the spot may, and it shows the cue exactly
-as the game does.
+copied here (`docs/licensing.md`), but a link to the spot or Google's own embedded panorama may be used, and it
+shows the cue exactly as the game does.
 
 ## 2. Decisions
 
-1. **A cue may carry one Street View spot**, opened in a new tab from its Learn card. *Rejected:* an embed
-   or a thumbnail (needs a key, brings Google's imagery and requests into the page).
-2. **Learn only** (owner, 2026-12-16): in Practice the link gives the place away, so it is not shown there
+1. **A cue may carry one Street View spot.** Its Learn card has a "Show Street View here" button that loads
+   Google's panorama in an iframe on the card, and a plain "Open in Google Maps" link (owner, 2026-12-18;
+   first built as the link alone). The panorama loads **only on click**: a load makes about 30 requests to Google,
+   and most card views do not need it. *Rejected:* loading with the card; a stored thumbnail.
+   - The iframe uses the address form of Google Maps' own "Share > Embed a map": free and without a key.
+     *Rejected:* the Maps Embed API (a key in public code and a project with billing enabled).
+   - That address form is undocumented and may change, so the link always stays beside the panorama.
+   - Google's Geo Guidelines allow embedding Street View on a website without asking, and forbid screenshots
+     (read 2026-12-18).
+2. **Learn only** (owner, 2026-12-16): in Practice the panorama and the link give the place away, so they are not shown there
    even after the answer.
 3. **A cue may have a spot and no photo** (owner, 2026-12-18). It is then Learn-only (confidence M), and
-   the link stands in the photo's place with a line that says why. *Rejected:* a photo always required
+   the Street View block stands in the photo's place with a line that says why. *Rejected:* a photo always required
    (Brazil's roadside cues would stay a paragraph in the tip).
 4. **Guides are a lead, not a source of spots** (owner, 2026-12-18): a guide's link may show the area and
    what the cue looks like; we then choose our own panorama and camera and check it by eye. *Rejected:*
@@ -29,13 +37,15 @@ as the game does.
 ## 3. Data
 
 `Cue.streetView` (`types/geo.ts` `StreetViewSpot`): `{ pano, lat, lon, heading, pitch, fov }`. The URL is
-built in one place, `services/trainer/streetView.ts`, from Google's documented key-free Maps URL
-(`map_action=pano`). `validate:data` checks the ranges, refuses user photo spheres, and requires a photo or a
+built in one place, `services/trainer/streetView.ts`: the link from Google's documented key-free Maps URL
+(`map_action=pano`), the iframe from the same spot. `validate:data` checks the ranges, refuses user photo spheres, and requires a photo or a
 spot for every cue and M for a cue without a photo.
 
 ## 4. Rules a later change must keep
 
-- Only a link: no request to Google before the click, no key, no stored or shown imagery, no referrer.
+- No request to Google before a click, no key, no stored imagery. The iframe tells Google the site's origin only.
+- The frame is never cropped or covered: Google's credit inside it is required. Never smaller than 200 px.
+- The site stays non-commercial; otherwise Google requires its paid platform.
 - Every spot is opened through our own URL and looked at before it is committed: the cue is in the middle of
   the frame and can be recognised without moving. Record the place, the imagery date and the check date in
   the country's `RESEARCH.md`.
