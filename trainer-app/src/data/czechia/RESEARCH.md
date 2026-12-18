@@ -1,6 +1,6 @@
 # Czechia — country brief and data notes
 
-**Status:** proposed, 2026-12-18; waiting for the owner gate (§10).
+**Status:** approved by the owner, 2026-12-18 (§10, all three decisions as recommended).
 
 Confidence: **H** = read in a primary source or counted from a dataset, or two independent sources agree;
 **M** = one secondary source; **L** = memory or judgement, unverified.
@@ -209,7 +209,7 @@ name override (Prague → Praha). 35 KB.
 
 **Review:** `geoguessr-pro`, fresh context, 2026-12-18: approve with fixes; all ten findings applied.
 
-**For the owner:**
+**Owner decisions (approved as recommended, 2026-12-18):**
 1. The sets of PR 1: regions, cities, rivers and phone codes; no endings and no Bohemia/Moravia filter.
 2. The Country meta list (§8): a new bollard and pole, Czechia added to the red chevrons, the German bollard's text corrected. Shared
    items are recorded as one Czech and Slovak design.
