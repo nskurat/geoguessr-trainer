@@ -88,6 +88,10 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
 - Rivers: NE names can be wrong (its "Tumbes" is the Chira; Thailand's Nan is labelled "Yom"),
   lines can bundle rivers or run mouth → source: check each on the render, use `mouth` / `from`
   / `to`, `ne: [...]` aliases, `extraRiverLayers`, and hand-drawn `course` points where NE stops.
+- Rivers, check by distance: compute every river town's distance to its course (≤ 3 km) and its order along it; that
+  finds missing heads, wrong lines and towns that stand on another arm. A river whose two arms share its name
+  ("nad Orlicí") can be one course drawn down one arm, up and back down the other (Czechia's Orlice).
+- `course` in `rivers.json` is appended after NE's in some countries and prepended in others (a missing head): set it in `index.ts`.
 - Tiny units must stay clickable; log the hard ones in the backlog.
 - `checks` points need to be ~10 km inside their unit: twin towns across a border (Porto União and
   União da Vitória, Juazeiro and Petrolina) fail at the simplified outline's resolution, and so do
@@ -106,7 +110,8 @@ Shapes in `types/geo.ts`:
   in a dense cluster (QA has cut 22 to 17 twice). Check the full view for overlaps.
   Include all unit capitals and prefer towns on covered roads.
 - Only for enabled sets:
-  - `phone.json`: zone hues by adjacency, checked on the Learn render in light and dark;
+  - `phone.json`: zone hues by adjacency, checked on the Learn render in light and dark; `labelOffset` when a zone's number
+    lands in another zone (an arc round a neighbour), which no check sees;
     `borderDepartements: []` when most units touch another zone (the filter would drill almost
     everything);
   - `placeNames.json`: 4–8 example towns and 2–5 `extra` towns per pattern;
