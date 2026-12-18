@@ -1,0 +1,10 @@
+[
+  {"id": "vietnam", "name": "Vietnam", "by": "GeoGuessr", "size": "1000+", "group": "whole", "about": "official"},
+  {"id": "685f296859482938d5b066f0", "name": "A Balanced Vietnam", "by": "geoprizrak", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "68fa9c8b683fad7cd50084cf", "name": "Plonk It Vietnam", "by": "evylovespbs4000", "size": "128", "group": "clues", "about": "guide"},
+  {"id": "68b7ff05f53f81ad9c215845", "name": "A Learnable Meta Vietnam", "by": "trausi", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "68b773dfe40f32a09b5d404f", "name": "A Learnable Vietnam", "by": "Alexander Karlström", "size": "161", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "686eb31f711375949dc36d59", "name": "Vietnamese Provinces", "by": "Kodiak", "size": "189", "group": "topic", "about": "provincesOldNew"},
+  {"id": "686139a9c219e4f58135868c", "name": "A Learnable Meta Vietnam Poles", "by": "realBeelzebuub", "size": "95", "group": "topic", "about": "poles", "learnable": true},
+  {"id": "68614c6df94bb6f4a9c68e99", "name": "Vietnam Area Codes", "by": "IcyTown", "size": "126", "group": "topic", "about": "areaCodes"}
+]

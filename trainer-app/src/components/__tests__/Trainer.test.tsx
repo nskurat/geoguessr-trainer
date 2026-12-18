@@ -104,6 +104,15 @@ describe('Trainer', () => {
     vi.restoreAllMocks();
   });
 
+  it('leaves the keys of the guide and maps popup alone during a round', async () => {
+    const { container } = await renderTrainer(france, { set: 'reg', mode: 'practice', kind: 'name', size: '10' });
+    const button = container.querySelector('#guide')!;
+    fireEvent.click(button);
+    const before = container.querySelector('#prompt')!.innerHTML;
+    for (const el of [button, container.querySelector('.maps-row')!]) fireEvent.keyDown(el, { key: '1' });
+    expect(container.querySelector('#prompt')!.innerHTML).toBe(before);
+  });
+
   it('moves on by itself after a right answer', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     vi.spyOn(Math, 'random').mockReturnValue(0.3);

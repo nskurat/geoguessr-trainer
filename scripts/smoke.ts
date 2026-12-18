@@ -11,7 +11,7 @@
  *     settings name an area that does not exist (normalised to the whole country), and the
  *     Area filter must show exactly for the departments and cities of a country with regions;
  *     the country's plate beside the title (locator map, labelled, with the flag on its corner)
- *     and its guide link (new tab);
+ *     and its guide and maps button, whose popup lists the guide and every map and closes with Escape;
  *     the map's Relief button (countries with a relief layer) draws a decodable image and its
  *     credit, and a second press removes it;
  *   - plays a short Practice round of every question kind of every set, answering at random
@@ -137,7 +137,7 @@ const SNAPSHOT_SCRIPT = `(() => {
 /** Seeds Math.random in the page so practice rounds are repeatable. */
 const SEED_SCRIPT = `(() => { let s = 42; Math.random = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296); })()`;
 
-/** The plate: a labelled locator map left of the title with the flag on its corner; the guide link under the title. */
+/** The plate: a labelled locator map left of the title with the flag on its corner; the guide and maps button under the title. */
 async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[number], label: string, errors: string[]): Promise<void> {
   // The title's height depends on its web font: measure only once the fonts are in.
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -157,15 +157,22 @@ async function checkLocator(page: Page, country: Country, lang: (typeof LANGS)[n
   if (!box || !flag || flag.x + flag.width < box.x + box.width || flag.y + flag.height < box.y + box.height)
     errors.push(`${label}: the flag should be pinned to the locator map's lower right corner`);
   if (await page.locator('#countryL .country-flag').count()) errors.push(`${label}: the flag should not repeat in the country picker`);
-  const guide = COUNTRIES.find((c) => c.id === country.id)?.guide;
-  const link = page.locator('#guide');
-  if (guide) {
-    if ((await link.getAttribute('href')) !== guide.url || (await link.getAttribute('target')) !== '_blank')
-      errors.push(`${label}: the guide link should open ${guide.url} in a new tab`);
-    const lb = await link.boundingBox();
-    if (!lb || (title && lb.y < title.y + title.height - 1)) errors.push(`${label}: the guide link should sit under the title`);
-    else if (lb.height < 32) errors.push(`${label}: the guide link is ${lb.height} px tall, under 32`);
-  } else if (await link.count()) errors.push(`${label}: a guide link without a guide`);
+  const button = page.locator('#guide');
+  const lb = await button.boundingBox();
+  if (!lb || (title && lb.y < title.y + title.height - 1)) errors.push(`${label}: the guide and maps button should sit under the title`);
+  else if (lb.height < 32) errors.push(`${label}: the guide and maps button is ${lb.height} px tall, under 32`);
+  else {
+    await button.click();
+    const guide = COUNTRIES.find((c) => c.id === country.id)?.guide;
+    const want = [...(guide ? [guide.url] : []), ...country.maps.map((m) => `https://www.geoguessr.com/maps/${m.id}`)].sort();
+    const got = await page.locator('.maps-dialog[open] .maps-row').evaluateAll((l) => l.map((e) => e.getAttribute('href') ?? ''));
+    if (got.sort().join() !== want.join()) errors.push(`${label}: the guide and maps popup shows ${got.length} links, not the country's ${want.length}`);
+    await page.keyboard.press('Escape');
+    await page
+      .locator('.maps-dialog')
+      .waitFor({ state: 'detached', timeout: 2000 })
+      .catch(() => errors.push(`${label}: Escape should close the guide and maps popup`));
+  }
   await page.emulateMedia({ media: 'print' });
   if (await locator.isVisible()) errors.push(`${label}: the locator map should not print`);
   await page.emulateMedia({ media: 'screen' });

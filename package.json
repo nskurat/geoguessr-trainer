@@ -27,6 +27,7 @@
     "photos:contact": "tsx scripts/photos-contact.ts",
     "photos:find": "tsx scripts/photos-find.ts",
     "photos:summary": "tsx scripts/photos-summary.ts",
+    "maps:check": "tsx scripts/maps-check.ts",
     "land": "bash scripts/land-pr.sh"
   },
   "dependencies": {
