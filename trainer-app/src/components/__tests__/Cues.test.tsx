@@ -87,7 +87,7 @@ describe('visual cues in the panel', () => {
     expect(detail.querySelector('.cue-card .cue-media img')).not.toBeNull();
   });
 
-  it('opens Street View from the Learn card, in the photo’s place when there is none', () => {
+  it('shows Street View on the Learn card only when asked, in the photo’s place when there is none', () => {
     const br = indexCountry(brazil, 'en');
     const { container } = render(<LearnDetail {...props({}, { ix: br, selected: 'ce-crossbars' })} />);
     const link = container.querySelector('.sv-only a')!;
@@ -96,23 +96,39 @@ describe('visual cues in the panel', () => {
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     expect(container.querySelector('img')).toBeNull();
     expect(container.textContent).toContain('there is no photo to ask with');
+    // Nothing from Google before the click; then the panorama, focused, with the link still beside it.
+    expect(container.querySelector('iframe')).toBeNull();
+    fireEvent.click(container.querySelector('.sv-only button')!);
+    const frame = container.querySelector('iframe')!;
+    expect(frame.getAttribute('src')).toMatch(/^https:\/\/www\.google\.com\/maps\/embed\?pb=/);
+    expect(document.activeElement).toBe(frame);
+    expect(container.querySelector('.sv-open a')).not.toBeNull();
     cleanup();
     const here = render(<LearnDetail {...props({}, { ix: br, selected: 'GO' })} />).container;
     expect(here.querySelector('[data-u="go-pole-numbers"] .ph-msg')!.textContent).toBe(br.cueById['go-pole-numbers'].alt);
   });
 
-  it('puts the Street View link under the photos, and never in Practice', () => {
+  it('closes the panorama when another cue is picked', () => {
+    const br = indexCountry(brazil, 'en');
+    const view = render(<LearnDetail {...props({}, { ix: br, selected: 'ce-crossbars' })} />);
+    fireEvent.click(view.container.querySelector('.sv-only button')!);
+    view.rerender(<LearnDetail {...props({}, { ix: br, selected: 'brick-roads' })} />);
+    expect(view.container.querySelector('iframe')).toBeNull();
+  });
+
+  it('puts Street View under the photos, and never in Practice', () => {
     const spot = brazil.cues!.find((c) => c.streetView)!.streetView!;
     const cue = { ...ix.cueById['toraja-tongkonan'], streetView: spot };
     const linked = { ...ix, cueById: { ...ix.cueById, [cue.id]: cue } };
     const learn = render(<LearnDetail {...props({}, { ix: linked, selected: cue.id })} />).container;
     expect(learn.querySelector('.cue-media img')).not.toBeNull();
+    expect(learn.querySelector('.sv-line button')).not.toBeNull();
     expect(learn.querySelector('.sv-line a')).not.toBeNull();
     cleanup();
     for (const waiting of [false, true]) {
       const round = { ...newPracticeRound(1, [cue.id], () => 0), current: cue.id, queue: [], waiting };
       const { container } = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, { ix: linked, round })} />);
-      expect(container.querySelector('.sv-link')).toBeNull();
+      expect(container.querySelector('.sv-link, .sv-line, iframe')).toBeNull();
       cleanup();
     }
   });

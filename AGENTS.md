@@ -8,7 +8,7 @@ in one place; this file points to the skills and docs that own the details.
 A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, Guatemala,
 Thailand, Vietnam, Indonesia, Ecuador, Australia, India and Brazil: regions, departments, units after a reform (Vietnam's 34 provinces,
 `docs/specs/successors.md`), cities, rivers, landline zones, place-name endings, regional visual cues with linked photos
-(`docs/specs/visual-cues.md`) or a Street View link (`docs/specs/street-view-links.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/landscape.md`)
+(`docs/specs/visual-cues.md`) or a Street View panorama (`docs/specs/street-view-links.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/landscape.md`)
 (each country offers only the sets worth drilling; a road-number set was tried and dropped,
 `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
 rounds, Leitner spaced repetition in localStorage). Interface in Belarusian (default), English
