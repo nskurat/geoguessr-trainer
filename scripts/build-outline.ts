@@ -237,6 +237,41 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Katowice', lat: 50.264, lon: 19.024, id: 'SL' },
     ],
   },
+  slovakia: {
+    adm0: 'SVK',
+    isoPrefix: 'SK-',
+    // NE writes these two without the adjective ending or the accent.
+    nameOverrides: { Prešov: 'Prešovský', Trenciansky: 'Trenčiansky' },
+    expectedUnits: 8,
+    // Units: geoBoundaries' SVK layers are OpenStreetMap-derived (ODbL), so Natural Earth's kraje.
+    extraRiverLayers: ['rivers_europe'],
+    rivers: [
+      { key: 'Dunaj', ne: ['Donau', 'Danube', 'Duna', 'Dunaj'], mouth: [45.2, 29.7] },
+      // NE's "Váh" runs up the Orava from Kraľovany, not the Váh: the part below is the Váh, the
+      // part above is the Orava (cut at the reservoir dam). The upper Váh (Liptovský Mikuláš,
+      // Ružomberok) is drawn by hand in rivers.json.
+      { key: 'Váh', ne: 'Váh', mouth: [47.76, 18.13], from: [49.15, 19.13] },
+      { key: 'Orava', ne: 'Váh', mouth: [47.76, 18.13], from: [49.38, 19.55], to: [49.15, 19.13] },
+      { key: 'Hron', ne: 'Hron', mouth: [47.82, 18.74] },
+      { key: 'Ipeľ', ne: ['Ipeľ', 'Ipel', 'Ipoly'], mouth: [47.82, 18.86] },
+      { key: 'Hornád', ne: ['Hornád', 'Hornad', 'Hernád'], mouth: [47.9, 21.1] },
+    ],
+    missingRivers: ['Nitra', 'Topľa', 'Laborec'],
+    checks: [
+      { name: 'Bratislava', lat: 48.15, lon: 17.11, id: 'BL' },
+      { name: 'Trnava', lat: 48.377, lon: 17.588, id: 'TA' },
+      { name: 'Trenčín', lat: 48.894, lon: 18.04, id: 'TC' },
+      { name: 'Nitra', lat: 48.307, lon: 18.085, id: 'NI' },
+      { name: 'Žilina', lat: 49.223, lon: 18.74, id: 'ZI' },
+      { name: 'Banská Bystrica', lat: 48.739, lon: 19.153, id: 'BC' },
+      { name: 'Prešov', lat: 49.0, lon: 21.239, id: 'PV' },
+      { name: 'Košice', lat: 48.714, lon: 21.258, id: 'KI' },
+      { name: 'Poprad', lat: 49.06, lon: 20.298, id: 'PV' },
+      { name: 'Martin', lat: 49.065, lon: 18.922, id: 'ZI' },
+      { name: 'Lučenec', lat: 48.332, lon: 19.667, id: 'BC' },
+      { name: 'Komárno', lat: 47.777, lon: 18.129, id: 'NI' },
+    ],
+  },
   guatemala: {
     adm0: 'GTM',
     isoPrefix: 'GT-',
