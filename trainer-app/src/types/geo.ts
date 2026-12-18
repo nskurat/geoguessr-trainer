@@ -144,8 +144,8 @@ export interface CuePhoto {
 }
 
 /**
- * A Google Street View panorama where a cue shows clearly: an outbound link only, in Learn only, never
- * an image or an embed (docs/specs/street-view-links.md).
+ * A Google Street View panorama where a cue shows clearly: Learn only, Google's own frame on
+ * request or a link, never a stored image (docs/specs/street-view-links.md).
  */
 export interface StreetViewSpot {
   /** Google's own panorama id; `lat` and `lon` are the fallback when Google retires it. */
