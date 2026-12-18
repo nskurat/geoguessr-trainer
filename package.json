@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "check": "tsx scripts/check.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint trainer-app scripts",
     "validate:data": "tsx scripts/validate-content.ts",

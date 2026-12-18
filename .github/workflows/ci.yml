@@ -43,3 +43,79 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+  # The browser smoke test (scripts/smoke.ts) on every PR for the two countries that exercise the
+  # most code: France (regions and the Area filter, rivers, area codes, place-name endings) and
+  # India (visual cues, the sign-script glyph check, place-name endings). The all-countries
+  # regression stays a local QA step (ai-sdlc). Every language, set and question kind, the home
+  # page, and the Learn snapshot compared with the base branch's build. The base build is
+  # snapshotted with this PR's smoke.ts (`--snapshot-only`), so both sides are read the same way;
+  # if that script cannot run on the older code, the base's own copy is used. Screenshots
+  # (`--shots`) are kept as the `smoke-shots` artifact.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COUNTRIES: france india
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .base
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix .base
+
+      # Noto: the glyph check on India's sign samples needs real fonts for every script, as a
+      # user's system would have; the runner ships few.
+      - name: Install Chromium for Playwright, and fonts
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+
+      - name: Snapshot the base branch
+        working-directory: .base
+        env:
+          OUT: ${{ runner.temp }}/base.json
+        run: |
+          npx playwright install chromium
+          npm run build
+          cp scripts/smoke.ts "$RUNNER_TEMP/base-smoke.ts"
+          cp ../scripts/smoke.ts scripts/smoke.ts
+          npx tsx scripts/smoke.ts $COUNTRIES --snapshot-only --snapshot "$OUT" || true
+          if [ ! -s "$OUT" ]; then
+            echo "This PR's smoke.ts did not run on the base code; trying the base's own."
+            cp "$RUNNER_TEMP/base-smoke.ts" scripts/smoke.ts
+            npx tsx scripts/smoke.ts $COUNTRIES --snapshot "$OUT" || true
+          fi
+          if [ ! -s "$OUT" ]; then
+            echo "::warning::No base snapshot: Learn is not compared."
+            echo '{}' > "$OUT"
+          fi
+
+      - name: Build site
+        run: npm run build
+
+      - name: Smoke test
+        run: npm run smoke -- $COUNTRIES --shots --compare "$RUNNER_TEMP/base.json"
+
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-shots
+          path: .cache/smoke/
+          retention-days: 14
+          if-no-files-found: ignore

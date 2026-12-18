@@ -66,12 +66,10 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
 
 ## 4. Check
 
-- `npm run validate:data` (photos, licences, translations, counts), `typecheck`, `lint`, `test`,
-  `build`; `smoke -- <id> --shots` (its `vis` kinds are `find` and `name`).
+- `npm run check` (its `validate:data` step covers photos, licences, translations, counts); `smoke -- <id> --shots` (its `vis` kinds are `find` and `name`).
 - Screens to look at: the cue card with one and with two photos, a province with several cues
   (gallery), the hover tip, the `find` prompt on a 390 px phone (photo beside the text), `name` tiles
-  2 × 2, a dark-theme photo, the longest language. The `vis` Learn snapshot can flake in
-  `--compare` (backlog): re-run the country before calling it a regression.
+  2 × 2, a dark-theme photo, the longest language.
 
 ## 5. PR
 

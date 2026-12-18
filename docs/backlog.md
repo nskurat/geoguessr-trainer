@@ -14,8 +14,6 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    no key, no embed, no stored imagery (`docs/licensing.md`). A small engine spec first. First users:
    Brazil's roadside cues (RESEARCH §13), then every "photos wanted" list below, which it partly answers.
 2. **The next country** (ranking below): the owner picks one; `add-country`, staged.
-3. **`npm run check`, then the two smoke flakes** (skill steps into scripts, item 1; Known issues):
-   every PR pays for these by hand today, and they unblock smoke in CI.
 
 **P2, soon (engine work that serves several countries)**
 - **Prefix pattern kind for `nom`:** five countries wait for it (Guatemala Xe-/Chi-, El/La/Los;
@@ -276,13 +274,6 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   (`@fontsource/*`, OFL notices) to drop the Google Fonts requests; whether the allowed-licence list
   covers dev-only tools (MPL-2.0, Blue Oak).
 
-- Smoke flake (2026-12-12; seen again 2026-12-15 for Australia too): `smoke -- indonesia --compare` reports
-  "Learn snapshot differs" for the `vis` set in one or two random languages, also when `main` is compared with its own snapshot taken
-  minutes earlier. The visual-cues Learn view is likely captured before its thumbnails or layout settle.
-- Smoke flake (2026-12-10): in a full run, "peru/be/phone: the guide link should sit under the title"
-  fails now and then and passes when Peru runs alone; the check likely measures the title before its
-  web font has loaded. Wait for `document.fonts.ready` in `scripts/smoke.ts` before the header check.
-
 - Bundle size after the React port: the main script is ≈ 90 KB gzip (main before: ≈ 18 KB),
   ≈ 220 KB raw of it React DOM; country data still loads lazily. Owner's call: switch to
   Preact with `preact/compat` (≈ 60 KB smaller, same code) or keep React.
@@ -306,35 +297,28 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   fallback).
 - The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
   set passes silently; list removed and added keys in its output.
-- Browser checks in CI (owner, 2026-12-15: useful, not now). `ci.yml` never runs
-  `scripts/smoke.ts`; only agents run it in QA and PR review, which costs tokens on every change.
-  First step: fix the two smoke flakes above, then add a CI job that installs Chromium, builds and
-  runs `smoke` (one matrix job per country if it gets slow), plus a `--compare` against a `main`
-  snapshot (built in the job or kept as an artifact from `deploy.yml`). Later: pixel diffs of a fixed
-  set of views (`toHaveScreenshot`, which needs `@playwright/test`, with baselines generated in the
-  Playwright Docker image because fonts render differently on macOS and Linux), and the touch pass
-  above. After that, update `ai-sdlc`, `review-agent-pr` and `ux-expert` to rely on a green CI and
-  look only at what is new.
+- Browser checks in CI, later steps: the `smoke` job runs on every PR since 2026-12-18 for France and
+  India only (owner: one or two complex countries in CI, the all-countries regression stays local
+  in QA). Next: pixel diffs of a fixed set of views (`toHaveScreenshot`, which needs
+  `@playwright/test`, with baselines generated in the Playwright Docker image because fonts render
+  differently on macOS and Linux), and the touch pass above.
 - Skill steps into scripts (owner, 2026-12-15: approved, later). Repeatable steps agents now do by
   hand from the skills, cheaper as scripts that print pass or the differences only. After each, cut
   the matching manual steps from the skills. Judgement (wording, sets, sources, photo choice, UX)
   stays in the skills. In priority order:
-  1. `npm run check`: typecheck, lint, test, `validate:data`, build in one command, printing one
-     pass line or the first failure (five skills list these steps).
-  2. `npm run smoke:main`: the `ai-sdlc` QA `main` snapshot (worktree, `npm ci`, build, snapshot,
-     compare, clean-up), cached per `main` commit, re-running a single country before reporting a
-     difference (the known flakes). Shared with the CI entry above.
-  3. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
+  1. `npm run smoke:main`: the `ai-sdlc` QA `main` snapshot (worktree, `npm ci`, build, snapshot,
+     compare, clean-up), cached per `main` commit.
+  2. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
      the country, copy that names a set the country lacks, a `Term.counted` missing a CLDR plural
      form, an enclosed unit's label without `departmentLabelOffsets`.
-  4. `npm run review:pr -- <n>`: worktree, `npm ci`, items 1 and 2, the shared-code files changed,
+  3. `npm run review:pr -- <n>`: worktree, `npm ci`, `check` and item 1, the shared-code files changed,
      and the new sources and dependencies to licence-check.
-  5. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
+  4. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
      instead of the dozen hand-picked `checks` and ad-hoc probes.
-  6. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
-  7. `npm run photos:find -- <country> <category>`: Commons category counts and top files before
+  5. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
+  6. `npm run photos:find -- <country> <category>`: Commons category counts and top files before
      `photo`.
-  8. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
+  7. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
      loads, `validate-content.ts`, `countryIso.ts`, `FRAMES`, world copy names.
 
 ## Settled decisions
