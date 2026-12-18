@@ -1,0 +1,6 @@
+[
+  {"id": "world", "name": "World", "by": "GeoGuessr", "size": "1M+", "group": "whole", "about": "official"},
+  {"id": "62a44b22040f04bd36e8a914", "name": "A Community World", "by": "A Community World", "size": "100K+", "group": "whole", "about": "picked"},
+  {"id": "66fda352ee1c8ee4735e1aa8", "name": "A Learnable Meta World - Basics", "by": "trausi", "size": "1000+", "group": "clues", "about": "first", "learnable": true},
+  {"id": "66c0d3feff4dbe492e06174e", "name": "A Learnable Meta World - Beginner", "by": "trausi", "size": "1000+", "group": "clues", "about": "next", "learnable": true}
+]

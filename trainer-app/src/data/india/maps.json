@@ -1,0 +1,11 @@
+[
+  {"id": "india", "name": "India", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "62e10035c97fc44e29bd8e0e", "name": "A Balanced AI Generated India", "by": "John Harvey Kellogg", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "65244667a40ed82f351a097f", "name": "Ai Degenerated India", "by": "duskron", "size": "100K+", "group": "whole", "about": "perUnit"},
+  {"id": "661246bbc95ff6583a8ee0a3", "name": "Plonk It India", "by": "Linus Sköldberg", "size": "250+", "group": "clues", "about": "guide"},
+  {"id": "67272d30e0770225ea846f20", "name": "A Learnable Meta India", "by": "trausi", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "68c945378532cc8e05324a7d", "name": "A Learnable Meta - Indian Languages", "by": "D-7.84", "size": "250+", "group": "topic", "about": "languages", "learnable": true},
+  {"id": "6842af9246135966582ad0b2", "name": "A Major Bajor India - Landscape", "by": "Major Bajor", "size": "500+", "group": "topic", "about": "landscape", "learnable": true},
+  {"id": "68c3352f94330f329a8ea556", "name": "India - Infrastructur Guide - Poles", "by": "Block Gamer", "size": "65", "group": "topic", "about": "poles", "learnable": true},
+  {"id": "658ca70af65447cbd1a513d1", "name": "Northeast India", "by": "Alok", "size": "50K+", "group": "topic", "about": "northeast"}
+]

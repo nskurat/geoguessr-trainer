@@ -398,6 +398,32 @@ export interface CountryCopy {
   data?: DataText;
 }
 
+/** What a training map is good for, the line under its name (`maps.about.*` in i18n). */
+export const MAP_ABOUT = [
+  'official', 'even', 'picked', 'perUnit', 'coverage', 'junctions', 'rural',
+  'guide', 'mixed', 'first', 'next', 'regions', 'advanced', 'latinAmerica',
+  'areaCodes', 'areaCodesAll', 'rivers', 'architecture', 'poles', 'politicalLogos', 'districts', 'abbreviations',
+  'provinces', 'provincesOldNew', 'kabupaten', 'taxis', 'landscape', 'plates', 'roads', 'languages', 'northeast',
+  'vegetation',
+] as const;
+export const MAP_GROUPS = ['whole', 'clues', 'topic'] as const;
+
+/** A GeoGuessr map to train the country on, linked from the header's popup (docs/specs/training-maps.md). */
+export interface TrainingMap {
+  /** The id in `geoguessr.com/maps/<id>`. */
+  id: string;
+  /** The map's own name, never translated. */
+  name: string;
+  /** The author's nickname; omitted when the account is gone. */
+  by?: string;
+  /** How many places it has, as GeoGuessr writes it: "238", "100K+". */
+  size: string;
+  group: (typeof MAP_GROUPS)[number];
+  about: (typeof MAP_ABOUT)[number];
+  /** In the LearnableMeta catalogue: its script shows a note after each guess. */
+  learnable?: boolean;
+}
+
 export interface Country {
   id: string;
   /** English name, for tooling output; the interface uses `copy[lang].countryName`. */
@@ -445,6 +471,8 @@ export interface Country {
   relief?: Relief;
   /** The `land` set's data; required exactly when `sets` includes `land`. */
   landscape?: Landscape;
+  /** GeoGuessr maps to play, in display order within each group (docs/specs/training-maps.md). */
+  maps: TrainingMap[];
   /** Interface text per language (`data/<country>/copy.<lang>.ts`); every language is required. */
   copy: Record<Lang, CountryCopy>;
 }

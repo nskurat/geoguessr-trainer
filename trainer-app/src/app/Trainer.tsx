@@ -356,6 +356,8 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'SELECT') return;
+    // The guide and maps popup, its button and the photo dialogs keep their own keys.
+    if (target.closest?.('dialog, #guide')) return;
     if (settings.mode === 'practice' && (e.key === 'Enter' || e.key === ' ') && target.closest?.('.seg,.choices,#prompt'))
       e.preventDefault();
     if (settings.mode !== 'practice' || !round || !round.current) return;

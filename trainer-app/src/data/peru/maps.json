@@ -1,0 +1,10 @@
+[
+  {"id": "peru", "name": "Peru", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "63e7e2184c0ca2dca3723ca2", "name": "A Balanced Peru", "by": "John Harvey Kellogg", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "66707ffacb6baed272320960", "name": "Plonk It Peru", "by": "Das Schnootz", "size": "215", "group": "clues", "about": "guide"},
+  {"id": "6812da56311dc4bd9b7034d5", "name": "A Learnable Peru", "by": "Herkules", "size": "1000+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "67b179e0011ba29549e35890", "name": "A Learnable Meta Peru", "by": "Cxlvxn and Hobbes", "size": "500+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "68187cd8dd72a1caaeaccf95", "name": "A Learnable Peru: Poles", "by": "Herkules", "size": "250+", "group": "topic", "about": "poles", "learnable": true},
+  {"id": "68187f815801f34add0d4128", "name": "A Learnable Peru: Political Logos", "by": "Herkules", "size": "239", "group": "topic", "about": "politicalLogos", "learnable": true},
+  {"id": "654fe933493274762c177d58", "name": "Peru Phone Codes", "by": "moodeuce", "size": "46", "group": "topic", "about": "areaCodes"}
+]

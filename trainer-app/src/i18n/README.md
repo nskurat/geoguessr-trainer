@@ -119,6 +119,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | odd, even (numbers) | няцотны, цотны | Hunspell be-official |
 | locator map | «{country} на карце: {area}» (area from the country's copy, nominative) | own wording, avoids declining the continent's name |
 | guide link; opens in a new tab | «Даведнік {name}» (ru «Гайд {name}», en «{name} guide»); «адкрываецца ў новай укладцы» (ru «открывается в новой вкладке») | own wording; {name} is the site's brand (Plonkit), never declined or translated; укладка is the usual Belarusian word for a browser tab, not looked up |
+| guide and maps popup; locations; regency (kabupaten); Learnable | «Даведнік і карты», «Карты для трэніроўкі» (ru «Гайд и карты», «Карты для тренировки»); «лакацый: {n}» (ru «локаций: {n}»), the number after the word so nothing is declined; «Акругі (kabupaten)»; Learnable stays as the maps' own name | own wording, not looked up; акруга as below |
 | Australia; Oceania (locator area) | Аўстралія (ж.: «Уся Аўстралія»); Акіянія; ru Австралия, Океания | not looked up (standard forms) |
 | state (Australia) | штат, мн. штаты, Р. мн. штатаў (м.); ru штат | skarnik.by «штат» → штат, -та, м. р. (checked 2026-12-11) |
 | territory (ACT, NT), in the set label | тэрыторыя («Штаты і тэрыторыі») | skarnik: территория → тэрыторыя; the Area filter label is the same word, but Australia has no Area filter |

@@ -1,0 +1,11 @@
+[
+  {"id": "brazil", "name": "Brazil", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "61df8477a94f5d0001ef9f2c", "name": "A Balanced Brazil", "by": "Steve", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "6463d22e69666cb4d28fbc09", "name": "Plonk It Brazil", "by": "Cheddarman", "size": "171", "group": "clues", "about": "guide"},
+  {"id": "67438c0a2e55e7ece126724f", "name": "A Learnable Brazil", "by": "Vincent Skerved", "size": "231", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6742209e6d68a18b54a849b6", "name": "A Major Bajor Brazil (learnable)", "by": "Major Bajor", "size": "500+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "67f40851b354fabddc9bd593", "name": "Brazil Phone Codes - chrispunkt´s Learnable", "by": "chrispunkt", "size": "250+", "group": "topic", "about": "areaCodes", "learnable": true},
+  {"id": "6284d238e52ac884bb36938a", "name": "Brazil Area Codes - Complete (11-99)", "by": "Harrier (YT)", "size": "250+", "group": "topic", "about": "areaCodesAll"},
+  {"id": "682f72974b4204c8b6a3cc6d", "name": "A Learnable Meta Brazil Poles", "by": "realBeelzebuub", "size": "130", "group": "topic", "about": "poles", "learnable": true},
+  {"id": "6857dcd4087c8c0071fe0740", "name": "A Learnable Meta Brazil - Vegetation", "by": "Novas", "size": "93", "group": "topic", "about": "vegetation", "learnable": true}
+]
