@@ -83,3 +83,14 @@ once a second source confirms them.
 Files can be deleted or relicensed on Commons. Run `npm run photos:recheck [-- <country>]` (every
 photo of cues, landscape zones and the world's `meta.json`; prints only differences); a missing page or a licence outside the allowed list means a replacement
 (§2) or dropping the photo; update the checked date in RESEARCH.md.
+
+## Finding a Street View spot
+
+In a browser, open `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=<lat>,<lon>&heading=0&pitch=10&fov=90`
+on an ordinary street of the right town, then aim at the pole or house you see:
+
+- Maps treats `fov` as the **vertical** angle. With the target `dx` px right of centre in a screenshot `H` px high,
+  turn by `atan(dx / (H / 2 / tan(fov / 2)))` degrees. A 15° view is the closest.
+- Read the panorama id from the final address (`!1s<22 characters>`), pin it, and open the finished link again.
+- "Fotos 360", a person's name in the corner box, or an id starting `CIHM` is a user's photo sphere: move on.
+- Stop after about ten tries per cue and put the cue in the backlog.
