@@ -404,5 +404,142 @@
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     ]
+  },
+  {
+    "id": "ce-crossbars",
+    "category": "roadside",
+    "name": "Lopsided concrete crossbars",
+    "look": "A bare concrete crossbar on top of the pole, much longer on one side, with no brace under it. Ceará above all; Rondônia has a rarer metal one. Elsewhere a lopsided crossbar usually rests on a diagonal brace.",
+    "alt": "A concrete pole with a crossbar that is longer on one side",
+    "core": [
+      "CE"
+    ],
+    "also": [
+      "RO"
+    ],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "eXXW9F56RU0Q-rtBhKVC8A",
+      "lat": -3.8862628,
+      "lon": -38.6760689,
+      "heading": 36,
+      "pitch": 44,
+      "fov": 30
+    }
+  },
+  {
+    "id": "ma-cast-plates",
+    "category": "roadside",
+    "name": "Number plates cast into poles",
+    "look": "A small beige plate with the pole’s number in two rows, set into the concrete at about head height. Most poles in Maranhão have one; some in Pará and Piauí do too.",
+    "alt": "A small beige plate with digits set into a concrete pole",
+    "core": [
+      "MA"
+    ],
+    "also": [
+      "PA",
+      "PI"
+    ],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "bT7qghdjYw4pCMIu9NFSbw",
+      "lat": -2.5359184,
+      "lon": -44.2847426,
+      "heading": 103,
+      "pitch": -6,
+      "fov": 15
+    }
+  },
+  {
+    "id": "go-pole-numbers",
+    "category": "roadside",
+    "name": "Long yellow pole numbers",
+    "look": "A long number painted down the pole in black on a faded yellow strip, digits only. The same strip with a letter first is Bahia or Pernambuco.",
+    "alt": "A vertical yellow strip with black digits on a concrete pole",
+    "core": [
+      "GO"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "Y3OxnHtolcZEjYrVlg-RgA",
+      "lat": -16.7021231,
+      "lon": -49.2701852,
+      "heading": 1,
+      "pitch": 3,
+      "fov": 15
+    }
+  },
+  {
+    "id": "dark-insulators",
+    "category": "roadside",
+    "name": "Dark brown insulators",
+    "look": "Dark brown, almost black insulators standing on the crossbar, with grey bases. Common in Santa Catarina and Rio Grande do Sul; single dark ones turn up elsewhere, so use them together with the landscape.",
+    "alt": "Three dark insulators on the crossbar of a utility pole",
+    "core": [
+      "SC",
+      "RS"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "rdbDJNPslOjGG1gIXEziVw",
+      "lat": -29.6900198,
+      "lon": -53.810176,
+      "heading": 358,
+      "pitch": 22,
+      "fov": 15
+    }
+  },
+  {
+    "id": "glass-insulators",
+    "category": "roadside",
+    "name": "Glass insulators",
+    "look": "See-through, greenish glass insulators standing on the crossbar. Alagoas and Santa Catarina, far apart, so the landscape tells them apart; also Sergipe, Ceará and the Distrito Federal.",
+    "alt": "Three greenish glass insulators on the crossbar of a utility pole",
+    "core": [
+      "AL",
+      "SC"
+    ],
+    "also": [
+      "SE",
+      "CE",
+      "DF"
+    ],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "ReA-EP33G58AJgTxvjGemQ",
+      "lat": -28.4730048,
+      "lon": -49.0069817,
+      "heading": 305,
+      "pitch": 17,
+      "fov": 15
+    }
+  },
+  {
+    "id": "brick-roads",
+    "category": "roadside",
+    "name": "Red-brick streets",
+    "look": "A street paved with small red bricks instead of asphalt, in towns. Some streets in Acre, not most: no bricks does not rule the state out.",
+    "alt": "A town street paved with red bricks",
+    "core": [
+      "AC"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "jgeewVbeidf6y53ZyU0dlA",
+      "lat": -9.951812,
+      "lon": -67.8313212,
+      "heading": 0,
+      "pitch": -15,
+      "fov": 75
+    }
   }
 ]

@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { brazil } from '../../data/brazil';
 import { indonesia } from '../../data/indonesia';
 import { setLanguage } from '../../i18n';
 import { indexCountry } from '../../services/country/countryIndex';
@@ -84,6 +85,36 @@ describe('visual cues in the panel', () => {
     const detail = render(<LearnDetail {...props({}, { selected: 'toraja-tongkonan' })} />).container;
     expect(detail.querySelector('.cue-card h3')!.textContent).toBe('Toraja tongkonan');
     expect(detail.querySelector('.cue-card .cue-media img')).not.toBeNull();
+  });
+
+  it('opens Street View from the Learn card, in the photo’s place when there is none', () => {
+    const br = indexCountry(brazil, 'en');
+    const { container } = render(<LearnDetail {...props({}, { ix: br, selected: 'ce-crossbars' })} />);
+    const link = container.querySelector('.sv-only a')!;
+    expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.google\.com\/maps\/@\?api=1&map_action=pano&pano=/);
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.textContent).toContain('there is no photo to ask with');
+    cleanup();
+    const here = render(<LearnDetail {...props({}, { ix: br, selected: 'GO' })} />).container;
+    expect(here.querySelector('[data-u="go-pole-numbers"] .ph-msg')!.textContent).toBe(br.cueById['go-pole-numbers'].alt);
+  });
+
+  it('puts the Street View link under the photos, and never in Practice', () => {
+    const spot = brazil.cues!.find((c) => c.streetView)!.streetView!;
+    const cue = { ...ix.cueById['toraja-tongkonan'], streetView: spot };
+    const linked = { ...ix, cueById: { ...ix.cueById, [cue.id]: cue } };
+    const learn = render(<LearnDetail {...props({}, { ix: linked, selected: cue.id })} />).container;
+    expect(learn.querySelector('.cue-media img')).not.toBeNull();
+    expect(learn.querySelector('.sv-line a')).not.toBeNull();
+    cleanup();
+    for (const waiting of [false, true]) {
+      const round = { ...newPracticeRound(1, [cue.id], () => 0), current: cue.id, queue: [], waiting };
+      const { container } = render(<PracticePrompt {...props({ mode: 'practice', kind: 'find' }, { ix: linked, round })} />);
+      expect(container.querySelector('.sv-link')).toBeNull();
+      cleanup();
+    }
   });
 
   it('hides the cue’s name and the file link until a “Photo → map” question is answered', () => {
