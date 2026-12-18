@@ -202,6 +202,48 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Saarbrücken', lat: 49.233, lon: 7.01, id: 'SL' },
     ],
   },
+  czechia: {
+    adm0: 'CZE',
+    isoPrefix: 'CZ-',
+    expectedUnits: 14,
+    nameOverrides: { Prague: 'Praha' },
+    extraRiverLayers: ['rivers_europe'],
+    rivers: [
+      { key: 'Vltava', ne: 'Vltava', mouth: [50.35, 14.47] },
+      // Cut at the German border (Hřensko).
+      { key: 'Labe', ne: 'Elbe', mouth: [53.9, 8.7], to: [50.87, 14.23] },
+      // Cut where the Dyje joins at the Austrian and Slovak borders.
+      { key: 'Morava', ne: 'Morava', mouth: [48.17, 16.97], to: [48.62, 16.94] },
+      { key: 'Ohře', ne: 'Eger', mouth: [50.53, 14.15], from: [50.09, 12.2] },
+      // NE's "Uhlava" is a northern tributary, then the Mže, then the Berounka from Plzeň: it starts
+      // where the Mže joins; the Mže above that (Tachov) is drawn by hand in rivers.json.
+      { key: 'Berounka', ne: 'Uhlava', mouth: [50.0, 14.4], from: [49.793, 12.868] },
+      { key: 'Sázava', ne: 'Sázava', mouth: [49.89, 14.4] },
+      { key: 'Dyje', ne: 'Dyje', mouth: [48.62, 16.94], from: [48.89, 15.6] },
+      { key: 'Svratka', ne: 'Svratka', mouth: [48.9, 16.6] },
+      // Cut at the Polish border (Bohumín).
+      { key: 'Odra', ne: 'Oder', mouth: [53.7, 14.3], to: [49.93, 18.33] },
+      // NE's "Svitava" runs up the Jihlava and then down the Lužnice: only its Lužnice half,
+      // from below Suchdol; the reach from the Austrian border is drawn by hand in rivers.json.
+      { key: 'Lužnice', ne: 'Svitava', mouth: [49.24, 14.38], from: [48.982, 14.859] },
+    ],
+    checks: [
+      { name: 'Praha', lat: 50.088, lon: 14.42, id: 'PR' },
+      { name: 'Benešov', lat: 49.782, lon: 14.687, id: 'ST' },
+      { name: 'České Budějovice', lat: 48.975, lon: 14.474, id: 'JC' },
+      { name: 'Plzeň', lat: 49.747, lon: 13.378, id: 'PL' },
+      { name: 'Karlovy Vary', lat: 50.232, lon: 12.871, id: 'KA' },
+      { name: 'Most', lat: 50.503, lon: 13.636, id: 'US' },
+      { name: 'Liberec', lat: 50.767, lon: 15.056, id: 'LI' },
+      { name: 'Hradec Králové', lat: 50.209, lon: 15.832, id: 'KR' },
+      { name: 'Pardubice', lat: 50.04, lon: 15.777, id: 'PA' },
+      { name: 'Jihlava', lat: 49.396, lon: 15.591, id: 'VY' },
+      { name: 'Brno', lat: 49.195, lon: 16.608, id: 'JM' },
+      { name: 'Olomouc', lat: 49.594, lon: 17.251, id: 'OL' },
+      { name: 'Zlín', lat: 49.227, lon: 17.667, id: 'ZL' },
+      { name: 'Opava', lat: 49.939, lon: 17.903, id: 'MO' },
+    ],
+  },
   poland: {
     adm0: 'POL',
     isoPrefix: 'PL-',
@@ -1019,7 +1061,9 @@ async function main() {
       console.log(`  river ${spec.key}: not found in Natural Earth (${names.join(', ')})`);
       continue;
     }
-    let line = chainLines(lines).sort((a, b) => lineLength(b) - lineLength(a))[0];
+    // Namesakes abroad (Serbia's Morava) lose to a chain that touches the country.
+    const chains = chainLines(lines).sort((a, b) => lineLength(b) - lineLength(a));
+    let line = chains.find((c) => c.some(inCountry)) ?? chains[0];
     const dEnd = (q: Position) => Math.hypot(q[0] - spec.mouth[1], q[1] - spec.mouth[0]);
     if (dEnd(line[0]) < dEnd(line[line.length - 1])) line = line.slice().reverse();
     if (spec.from) line = line.slice(nearestIndex(line, spec.from));
