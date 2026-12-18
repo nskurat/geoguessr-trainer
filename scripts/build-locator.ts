@@ -48,6 +48,7 @@ const FRAMES: Record<string, Frame> = {
   france: EUROPE,
   germany: EUROPE,
   poland: EUROPE,
+  czechia: EUROPE,
   peru: SOUTH_AMERICA,
   ecuador: SOUTH_AMERICA,
   guatemala: CENTRAL_AMERICA,

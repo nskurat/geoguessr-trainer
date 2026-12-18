@@ -56,6 +56,8 @@ export interface PhoneZone {
   description: string;
   /** Hue (0–360) of the zone's fill in learn mode. */
   hue: number;
+  /** Nudge, in map units, for a zone whose weighted centre falls in another zone (a ring around it). */
+  labelOffset?: { dx?: number; dy?: number };
 }
 
 export interface PhoneData {

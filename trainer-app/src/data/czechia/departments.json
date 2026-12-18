@@ -1,0 +1,114 @@
+[
+  {
+    "code": "PR",
+    "name": "Praha",
+    "prefecture": "Praha",
+    "lat": 50.088,
+    "lon": 14.421,
+    "plate": "A"
+  },
+  {
+    "code": "ST",
+    "name": "Středočeský",
+    "prefecture": "Praha",
+    "lat": 50.088,
+    "lon": 14.421,
+    "plate": "S"
+  },
+  {
+    "code": "JC",
+    "name": "Jihočeský",
+    "prefecture": "České Budějovice",
+    "lat": 48.974,
+    "lon": 14.474,
+    "plate": "C"
+  },
+  {
+    "code": "PL",
+    "name": "Plzeňský",
+    "prefecture": "Plzeň",
+    "lat": 49.747,
+    "lon": 13.378,
+    "plate": "P"
+  },
+  {
+    "code": "KA",
+    "name": "Karlovarský",
+    "prefecture": "Karlovy Vary",
+    "lat": 50.233,
+    "lon": 12.871,
+    "plate": "K"
+  },
+  {
+    "code": "US",
+    "name": "Ústecký",
+    "prefecture": "Ústí nad Labem",
+    "lat": 50.661,
+    "lon": 14.032,
+    "plate": "U"
+  },
+  {
+    "code": "LI",
+    "name": "Liberecký",
+    "prefecture": "Liberec",
+    "lat": 50.767,
+    "lon": 15.056,
+    "plate": "L"
+  },
+  {
+    "code": "KR",
+    "name": "Královéhradecký",
+    "prefecture": "Hradec Králové",
+    "lat": 50.209,
+    "lon": 15.833,
+    "plate": "H"
+  },
+  {
+    "code": "PA",
+    "name": "Pardubický",
+    "prefecture": "Pardubice",
+    "lat": 50.041,
+    "lon": 15.777,
+    "plate": "E"
+  },
+  {
+    "code": "VY",
+    "name": "Vysočina",
+    "prefecture": "Jihlava",
+    "lat": 49.396,
+    "lon": 15.591,
+    "plate": "J"
+  },
+  {
+    "code": "JM",
+    "name": "Jihomoravský",
+    "prefecture": "Brno",
+    "lat": 49.195,
+    "lon": 16.608,
+    "plate": "B"
+  },
+  {
+    "code": "OL",
+    "name": "Olomoucký",
+    "prefecture": "Olomouc",
+    "lat": 49.596,
+    "lon": 17.252,
+    "plate": "M"
+  },
+  {
+    "code": "ZL",
+    "name": "Zlínský",
+    "prefecture": "Zlín",
+    "lat": 49.226,
+    "lon": 17.671,
+    "plate": "Z"
+  },
+  {
+    "code": "MO",
+    "name": "Moravskoslezský",
+    "prefecture": "Ostrava",
+    "lat": 49.835,
+    "lon": 18.282,
+    "plate": "T"
+  }
+]

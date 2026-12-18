@@ -135,20 +135,25 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
     };
   });
 
+  const labelAt = (code: string) => {
+    const nudge = country.departmentLabelOffsets?.[code];
+    return { x: boxes[code].cx + (nudge?.dx ?? 0), y: boxes[code].cy + (nudge?.dy ?? 0) };
+  };
+
   return {
     boxes,
     placed: new Set(placedDeps.map((d) => d.code)),
     projection,
     regionCentres,
-    departmentLabels: placedDeps.map((d) => {
-      const nudge = country.departmentLabelOffsets?.[d.code];
-      return { code: d.code, x: boxes[d.code].cx + (nudge?.dx ?? 0), y: boxes[d.code].cy + (nudge?.dy ?? 0) };
-    }),
+    departmentLabels: placedDeps.map((d) => ({ code: d.code, ...labelAt(d.code) })),
     pos,
     rivers,
-    zoneLabels: ix.phoneZones.map((z) => ({ zone: z.zone, ...weightedCentre(boxes, ix.departmentsInZone[z.zone]) })),
+    zoneLabels: ix.phoneZones.map((z) => {
+      const c = weightedCentre(boxes, ix.departmentsInZone[z.zone]);
+      return { zone: z.zone, x: c.x + (z.labelOffset?.dx ?? 0), y: c.y + (z.labelOffset?.dy ?? 0) };
+    }),
     prefixLabels: placedDeps
       .filter((d) => localPrefixes(ix, d.code).length)
-      .map((d) => ({ code: d.code, x: boxes[d.code].cx, y: boxes[d.code].cy, text: localPrefixes(ix, d.code).join(' ') })),
+      .map((d) => ({ code: d.code, ...labelAt(d.code), text: localPrefixes(ix, d.code).join(' ') })),
   };
 }

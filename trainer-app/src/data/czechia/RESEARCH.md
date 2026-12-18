@@ -1,6 +1,6 @@
 # Czechia — country brief and data notes
 
-**Status:** approved by the owner, 2026-12-18 (§10, all three decisions as recommended).
+**Status:** approved by the owner, 2026-12-18 (§10, all three decisions as recommended); PR 1 built 2026-12-18.
 
 Confidence: **H** = read in a primary source or counted from a dataset, or two independent sources agree;
 **M** = one secondary source; **L** = memory or judgement, unverified.
@@ -44,7 +44,7 @@ region's name (E Pardubice, T Moravia-Silesia, M Olomouc, S Central Bohemia).
 | `dep` | **Enable**: 14 units, the 13 regions (kraje) and Prague | The official level, stable since 2000, and the level phone codes and plates use. ISO codes hidden |
 | `reg` | **Skip**, no grouping and no Area filter | See below |
 | `suc` | **Skip** | No reform |
-| `city` | **Enable**: about 75 towns | Towns on signs. Tier 1, about 15: the 13 regional capitals, with at most one more where the map is empty. Tier 2: the larger towns, the "nad <river>" towns of §5, border and spa towns. Must include the confusable pairs: Ústí, Veselí, Týnec, Kostelec, Jablonec (nad Nisou and nad Jizerou, both Liberec) |
+| `city` | **Enable**: 80 towns | Towns on signs. Tier 1: the 13 regional capitals. Tier 2: the larger towns, the "nad <river>" towns of §5, border and spa towns. Must include the confusable pairs: Ústí, Veselí, Týnec, Kostelec, Jablonec (nad Nisou and nad Jizerou, both Liberec) |
 | `riv` | **Enable**: 13 rivers (§5) | Passes the rivers test: the river is in the town's name |
 | `tel` | **Enable**: 4 zones (2, 3, 4, 5) and the exact two-digit codes | Codes follow today's regions exactly (§7). Zones are small and easy; the exact code gives the region, so "Code → map" and "Map → code" are the real drill |
 | `nom` | **Skip** | Endings do not split the country (§4) |
@@ -108,17 +108,21 @@ Lužnicí, nad Moravou).
 
 **Lengths** (Wikipedia, "List of rivers of the Czech Republic", **M**): Vltava 431, Labe 1,165 in total, Morava 352
 in total, Ohře 305 in total, Berounka with the Mže 245 in total, Sázava 225, Dyje 311 in total, Svratka 174, Odra 861 in total,
-Lužnice 198 in total, Jizera 167, Orlice with the Divoká Orlice 132 in total. The Nisa's length still needs a source.
+Lužnice 198 in total, Jizera 167, Orlice with the Divoká Orlice 132 in total. Nisa 252 in total (Czech and English Wikipedia).
 
 **Courses.** Natural Earth has ten of the thirteen, some under misleading names:
 - "Uhlava" is a northern tributary, then the Mže and Berounka. Used from where the Mže joins; the head past Tachov is hand-drawn.
 - "Svitava" runs up the Jihlava and then down the Lužnice. Only the Lužnice below Suchdol is used; the reach from the Austrian
   border through České Velenice and Suchdol is hand-drawn.
 - Serbia's Morava shares the name of ours (§9).
+- The Labe's first few km, down from Špindlerův Mlýn, are missing: one hand-drawn point.
 - The Jizera, Orlice and Nisa are missing: hand-drawn in `rivers.json` through GeoNames towns that stand on them, good to a few km.
 
-The reviewer found the main towns on the other eight within 3 km. The build must check that every river town, the "nad" towns
-above included, is within about 3 km of its course.
+**The Orlice has two arms,** and towns on both are "nad Orlicí" (Ústí, Jablonné and Brandýs on the Tichá; Klášterec and
+Kostelec on the Divoká), so it stays one river: its course goes down the Tichá, up and back down the Divoká, then to the Labe, which
+draws a Y. In the town list the Tichá's towns come first. The length is with the Divoká.
+
+Checked at build: every one of the 101 river towns is within 3 km of its course, and they run from source to mouth.
 
 ## 6. Visual cues test (`vis`)
 
@@ -162,7 +166,7 @@ items have neutral ids, agreed with the Slovakia session's notes: the first PR t
 |---|---|---|---|---|---|---|
 | `czsk-bollard` White post, slanted top and black band, **two orange reflectors one above the other** on the right-hand side of the road, one short white one on the back. Red posts mark field-road exits, blue ones icy stretches | bollards | CZE (+ SVK) | **Yes, the same.** Plonk It: only these two countries. Slovakia has begun a new design, still very rare | H | Plonk It; Czech Wikipedia on decree 294/2015 (Z 11) and TP 58 | Neveklov, silnice 114 II.jpg · Tisem, silnice 114.jpg · Směrový sloupek (přední část).jpg. All show the orange side; never a white-side photo alone |
 | `pl-chevron` (existing item: red chevrons on white) | signs | add CZE (+ SVK) | **Yes** | H | Plonk It; Z 3 in the same decree | Silnice 605 u Svojkovic (3).jpg (the item is at its limit of 3 photos: swap one or add none) |
-| `czsk-pole` Round concrete pole, sometimes doubled, with short metal bars holding the insulators | poles | CZE (+ SVK) | **Yes** | M | Plonk It only | Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg (doubled, bars) · Chrastava-Andělská Hora, silnice 592, čp. 93.jpg |
+| `czsk-pole` Round concrete pole, sometimes doubled, with short metal bars holding the insulators | poles | CZE (+ SVK) | **Yes** | M | Plonk It only | Chrastava-Andělská Hora, silnice 592, čp. 93.jpg (road view, first) · Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg (doubled, bars) |
 
 **Against Germany and Poland.** Germany's post also has a slanted top and black band, and the white back of a Czech post looks
 close to it. `look` must say so: two stacked orange reflectors against Germany's single tall white one, and Poland's band is red.
@@ -194,9 +198,12 @@ name override (Prague → Praha). 35 KB.
   Velenice, Zlaté Hory). None is a region's seat; avoid them as dots or check them by hand.
 - **Prague** is an enclave 42 × 30 units on a 617-unit-wide map, about 24 × 17 px at 390 px. It is the smallest unit.
   Central Bohemia surrounds it and its
-  label would fall on Prague: it needs a `departmentLabelOffsets` entry. Both are on the QA list.
+  label would fall on Prague, so `departmentLabelOffsets` moves it south; Olomoucký's moves too. Praha opens on a tap at 390 px (QA).
 - **Names:** the adjectives as on signs without "kraj" (Jihočeský, Středočeský …), as Poland's are; Vysočina and Praha as
   they are. Central Bohemia's seat is Prague, outside the region (H): its card says "Praha".
+- **Phone labels (shared map code):** a region's second digits now follow its label offset, and a zone can carry a `labelOffset`:
+  zone 4 is an arc whose centre fell in Central Bohemia, zone 3.
+- **Flag:** [flag-icons 7.6.0, 4x3/cz.svg](https://github.com/lipis/flag-icons/blob/v7.6.0/flags/4x3/cz.svg) (MIT), unchanged, 2026-12-18.
 - One small script fix: `build-outline.ts` now prefers a river line that touches the country over a longer namesake
   abroad. It changes nothing unless the longest line lies wholly outside.
 
@@ -204,7 +211,7 @@ name override (Prague → Praha). 35 KB.
 
 | # | PR | Sets | Depends on | Size | Status |
 |---|---|---|---|---|---|
-| 1 | Add Czechia | `dep`, `city`, `riv`, `tel`, Country meta | the gate | M | proposed |
+| 1 | Add Czechia | `dep`, `city`, `riv`, `tel`, Country meta | the gate | M | built 2026-12-18 |
 | 2 | Czechia: visual cues | `vis`, small | PR 1, second sources | M | backlog, when PR 1 merges |
 
 **Review:** `geoguessr-pro`, fresh context, 2026-12-18: approve with fixes; all ten findings applied.

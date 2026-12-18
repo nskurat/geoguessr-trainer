@@ -62,6 +62,13 @@ export const COUNTRIES: CountryEntry[] = [
     load: () => import('./poland').then((m) => m.poland),
   },
   {
+    id: 'czechia',
+    name: { en: 'Czechia', be: 'Чэхія', ru: 'Чехия' },
+    flag: new URL('./czechia/flag.svg', import.meta.url).href,
+    guide: plonkit('czechia'),
+    load: () => import('./czechia').then((m) => m.czechia),
+  },
+  {
     id: 'guatemala',
     name: { en: 'Guatemala', be: 'Гватэмала', ru: 'Гватемала' },
     flag: new URL('./guatemala/flag.svg', import.meta.url).href,
