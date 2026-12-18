@@ -125,7 +125,8 @@ Rules for every file:
 
 `index.ts` exports the `Country` (pattern: `data/vietnam/index.ts`; `departmentCodes: 'shown'`
 only if players know the codes). Register it in `data/countries.ts` (with the static flag URL and `guide: plonkit('<page>')`, its Plonkit page checked to load)
-and `scripts/validate-content.ts`.
+and `scripts/validate-content.ts`. Fill `maps.json` (`docs/specs/training-maps.md` §4–5: the sources and how a map
+qualifies; at most nine, the official one included) and run `npm run maps:check -- <id>`.
 
 - **Flag:** the 4:3 SVG from [flag-icons](https://github.com/lipis/flag-icons) (MIT, notice in
   `data/FLAGS-LICENSE.md`).

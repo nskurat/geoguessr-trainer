@@ -1,0 +1,10 @@
+[
+  {"id": "indonesia", "name": "Indonesia", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "619086606e5572000185a1db", "name": "AI gen - Indonesia", "by": "Kodiak", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "6730afe5443b59170cce90d9", "name": "Plonk It Indonesia", "by": "Linus Sköldberg", "size": "207", "group": "clues", "about": "guide"},
+  {"id": "6730c7e71067595212e11a4d", "name": "A Learnable Meta - Indonesia", "by": "Bandoeng", "size": "200", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "67e4d8067f5a6ee78d3bd341", "name": "A Learnable Indonesia", "by": "Cxlvxn and Hobbes", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6181d5ef34994a0001f63105", "name": "Kabupaten Practice - Indonesia", "by": "Kodiak", "size": "1000+", "group": "topic", "about": "kabupaten"},
+  {"id": "674e3a3ec04532f1eaa44d77", "name": "ALM - Indonesia (All) Kabupaten", "by": "όլδօ", "size": "250+", "group": "topic", "about": "kabupaten", "learnable": true},
+  {"id": "6a882f2012018cf2cfad9396", "name": "A RMRG Learnable Indonesia - Architecture", "by": "Meta Generated Brain", "size": "1000+", "group": "topic", "about": "architecture", "learnable": true}
+]

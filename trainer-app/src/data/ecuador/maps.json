@@ -1,0 +1,9 @@
+[
+  {"id": "ecuador", "name": "Ecuador", "by": "GeoGuessr", "size": "1000+", "group": "whole", "about": "official"},
+  {"id": "679b9708833de1b6d9529cf6", "name": "An Arbitrary Ecuador", "by": "xumakis", "size": "50K+", "group": "whole", "about": "even"},
+  {"id": "644fd243553dc436d234d94e", "name": "An Arbitrary Rural Ecuador (AAREC)", "by": "slashP", "size": "1000+", "group": "whole", "about": "rural"},
+  {"id": "6859994b7d31fe6bc996ddb5", "name": "A Learnable Ecuador", "by": "Chrort", "size": "124", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6a2043477f315bd541828ff1", "name": "A Learnable Ecuador - Advanced Meta", "by": "AWIS", "size": "250+", "group": "clues", "about": "advanced", "learnable": true},
+  {"id": "6a65f2ada66861b727dfd11e", "name": "ALM - Ecuadorian Provinces", "by": "Chrort", "size": "44", "group": "topic", "about": "provinces", "learnable": true},
+  {"id": "664f07de1f7c9988c5cebcff", "name": "Ecuador Taxis", "by": "Biquette", "size": "46", "group": "topic", "about": "taxis"}
+]

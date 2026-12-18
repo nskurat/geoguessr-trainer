@@ -9,6 +9,7 @@ A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, G
 Thailand, Vietnam, Indonesia, Ecuador, Australia, India, Brazil and Slovakia: regions, departments, units after a reform (Vietnam's 34 provinces,
 `docs/specs/successors.md`), cities, rivers, landline zones, place-name endings, regional visual cues with linked photos
 (`docs/specs/visual-cues.md`) or a Street View panorama (`docs/specs/street-view-links.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/landscape.md`)
+and, in a header popup, the Plonkit guide and GeoGuessr maps to play (`docs/specs/training-maps.md`)
 (each country offers only the sets worth drilling; a road-number set was tried and dropped,
 `docs/specs/roads.md`). Each set has Learn (explore the map) and Practice (question kinds,
 rounds, Leitner spaced repetition in localStorage). Interface in Belarusian (default), English
@@ -42,6 +43,7 @@ From the repo root (no nested `package.json`).
 | `npm run photos:recheck [-- <country>…]` | Every linked photo against Commons or Flickr: missing, licence or author changed (prints differences) |
 | `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
 | `npm run photos:summary -- <country>` | A photo PR's numbers as Markdown: items per category, photo counts, licences, hosts, items with an NC photo |
+| `npm run maps:check [-- <country>…]` | Every linked GeoGuessr training map: gone, renamed, author or size changed (prints differences) |
 | `npm run land -- <PR>` | On the owner's word: wait for checks, merge, update `main`, remove the worktree and branch |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff. CI runs it on every PR for France and India |
 | `npm run test:coverage` | Coverage report |
@@ -65,7 +67,7 @@ trainer-app/src/
   i18n/               en.ts (defines the keys), be.ts, ru.ts, index.ts (t/th), README.md (terms)
   data/countries.ts   Registry (lazy loads, flags; `world` = the Country meta page); data/world.json (home map);
                       data/world/ (Country meta: meta.json, outline from build:world); data/<country>/: JSON, index.ts (the Country),
-                      copy.<lang>.ts, flag.svg, outline.json, locator.json, relief.*, RESEARCH.md
+                      copy.<lang>.ts, maps.json, flag.svg, outline.json, locator.json, relief.*, RESEARCH.md
   services/country/   countryIndex (lookups, localized data), schema (zod, validateCountry), choose
   services/i18n/      format (interpolation, plurals), negotiate (URL → saved → default)
   services/geo/       projection (lat/lon → SVG affine; haversine), relief

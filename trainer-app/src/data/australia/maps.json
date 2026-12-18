@@ -1,0 +1,11 @@
+[
+  {"id": "australia", "name": "Australia", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "60afb9b2dcdbe60001438fa6", "name": "A Balanced Australia", "by": "slashP", "size": "50K+", "group": "whole", "about": "even"},
+  {"id": "64a1ceadb96fb3167bb2ad71", "name": "Plonk It Australia", "by": "AlexYP", "size": "227", "group": "clues", "about": "guide"},
+  {"id": "671f7d0a62423ae866572ba6", "name": "A Learnable Meta Australia", "by": "trausi", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6769a532c90f037ddbc4dfb9", "name": "A Major Bajor Australia (learnable)", "by": "Major Bajor", "size": "222", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6775a8f4485faedf6456dd9f", "name": "ALM - Australian Landscape", "by": "Ye", "size": "160", "group": "topic", "about": "landscape", "learnable": true},
+  {"id": "684f5eec447d74c6705bc7fc", "name": "A Learnable Australia - License Plates", "by": "N0vak", "size": "72", "group": "topic", "about": "plates", "learnable": true},
+  {"id": "67f6c9c3c016139ffbb62f73", "name": "ALM Australia Roads", "by": "Richardrepa", "size": "1000+", "group": "topic", "about": "roads", "learnable": true},
+  {"id": "64a1bdec3a657674f10eb3fe", "name": "Australian area codes", "size": "138", "group": "topic", "about": "areaCodes"}
+]

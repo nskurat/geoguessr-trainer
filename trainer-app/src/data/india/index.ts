@@ -1,4 +1,4 @@
-import type { City, Country, Cue, Department, NamePattern, Region, Relief, ScriptItem } from '../../types/geo';
+import type { City, Country, Cue, Department, NamePattern, Region, Relief, ScriptItem, TrainingMap } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import cues from './cues.json';
@@ -6,6 +6,7 @@ import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
 import departments from './departments.json';
 import locator from './locator.json';
+import maps from './maps.json';
 import outline from './outline.json';
 import namePatterns from './placeNames.json';
 import regions from './regions.json';
@@ -49,5 +50,6 @@ export const india: Country = {
   rivers: { rivers: [], towns: [] },
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
+  maps: maps as TrainingMap[],
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };

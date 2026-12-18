@@ -1,0 +1,8 @@
+[
+  {"id": "thailand", "name": "Thailand", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "638777aabd4e538d5e52d4f9", "name": "AI gen - Thailand", "by": "Kodiak", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "644fd01fef64f0dbc532efe6", "name": "An Arbitrary Rural Thailand (AARTH)", "by": "slashP", "size": "100K+", "group": "whole", "about": "rural"},
+  {"id": "67723cd61f1d1097f1eb7383", "name": "Plonk It - Thailand", "by": "Irene", "size": "237", "group": "clues", "about": "guide"},
+  {"id": "67c940756707c94f470db4af", "name": "A Learnable Thailand - Regionguessing", "by": "Lireax", "size": "155", "group": "clues", "about": "regions", "learnable": true},
+  {"id": "63de6611e650f64e1d390a38", "name": "Thai Province Abbreviations Practice", "by": "aussiegolfer", "size": "250+", "group": "topic", "about": "abbreviations"}
+]

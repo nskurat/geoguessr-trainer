@@ -1,0 +1,7 @@
+[
+  {"id": "guatemala", "name": "Guatemala", "by": "GeoGuessr", "size": "1000+", "group": "whole", "about": "official"},
+  {"id": "61dcfc18c7dbc10001e4874e", "name": "AI gen - Guatemala", "by": "Kodiak", "size": "10K+", "group": "whole", "about": "even"},
+  {"id": "6185ef9d4f37de0001ea0416", "name": "IntersectionGuessr - Guatemala", "by": "John Harvey Kellogg", "size": "10K+", "group": "whole", "about": "junctions"},
+  {"id": "67f1cfbc2025e89ec5525984", "name": "A Learnable Guatemala", "by": "Teloso", "size": "110", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "66fda2f8ee1c8ee4735e167f", "name": "A Learnable Meta Latin America - Beginner", "by": "trausi", "size": "500+", "group": "clues", "about": "latinAmerica", "learnable": true}
+]
