@@ -1,7 +1,7 @@
 # Slovakia — country brief and data notes
 
 **Status:** proposed 2026-12-18; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied;
-approved by the owner, 2026-12-18 (§10, all three decisions as recommended); built 2026-12-18 (PR "Add Slovakia").
+approved by the owner, 2026-12-18 (§10, all three decisions as recommended); built 2026-12-18 (PR 94, "Add Slovakia").
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source; **L** = memory or community meta, unverified.
