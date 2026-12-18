@@ -43,3 +43,106 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+  # The list of countries for the smoke matrix, read from the registry (data/countries.ts), so a
+  # new country is smoke-tested without editing this file.
+  smoke-countries:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.list.outputs.ids }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - id: list
+        name: List countries
+        run: echo "ids=$(npx tsx -e "import { COUNTRIES } from './trainer-app/src/data/countries'; console.log(JSON.stringify(COUNTRIES.map((c) => c.id)))")" >> "$GITHUB_OUTPUT"
+
+  # The browser smoke test (scripts/smoke.ts) on every PR, one job per country, so agents need not
+  # run it locally: every language, set and question kind, the home page, and the Learn snapshot
+  # compared with the base branch's build (a change must leave the other countries alone). The
+  # base build is snapshotted with this PR's smoke.ts (`--snapshot-only`), so both sides are read
+  # the same way; if that script cannot run on the older code, the base's own copy is used. A
+  # country new in this PR has no base snapshot. Screenshots (`--shots`) are kept as the
+  # `smoke-shots-<country>` artifact for QA and review.
+  smoke:
+    needs: smoke-countries
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        country: ${{ fromJSON(needs.smoke-countries.outputs.ids) }}
+    name: smoke (${{ matrix.country }})
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .base
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm ci --prefix .base
+
+      # Noto: the scripts check (India's sign samples) needs real fonts for every script, as a
+      # user's system would have; the runner ships few.
+      - name: Install Chromium for Playwright, and fonts
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+
+      - name: Snapshot the base branch
+        working-directory: .base
+        env:
+          COUNTRY: ${{ matrix.country }}
+          OUT: ${{ runner.temp }}/base.json
+        run: |
+          npx playwright install chromium
+          npm run build
+          cp scripts/smoke.ts "$RUNNER_TEMP/base-smoke.ts"
+          cp ../scripts/smoke.ts scripts/smoke.ts
+          npx tsx scripts/smoke.ts "$COUNTRY" --snapshot-only --snapshot "$OUT" || true
+          if [ ! -s "$OUT" ]; then
+            echo "This PR's smoke.ts did not run on the base code; trying the base's own."
+            cp "$RUNNER_TEMP/base-smoke.ts" scripts/smoke.ts
+            npx tsx scripts/smoke.ts "$COUNTRY" --snapshot "$OUT" || true
+          fi
+          if [ ! -s "$OUT" ]; then
+            echo "::notice::No base snapshot for $COUNTRY (new in this PR?): Learn is not compared."
+            echo '{}' > "$OUT"
+          fi
+
+      - name: Build site
+        run: npm run build
+
+      - name: Smoke test
+        run: npm run smoke -- "${{ matrix.country }}" --shots --compare "$RUNNER_TEMP/base.json"
+
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-shots-${{ matrix.country }}
+          path: .cache/smoke/
+          retention-days: 14
+          if-no-files-found: ignore
