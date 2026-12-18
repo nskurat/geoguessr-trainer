@@ -66,16 +66,15 @@ context are done inline. Parallel tasks only when their files do not overlap.
 
 ### 3 · QA (Sonnet)
 
-- **Run locally:** `npm run check` only. **No `smoke` in the local process** (owner, 2026-12-18): CI
-  runs it on the PR (`ci.yml`, one `smoke (<country>)` job per country: every language, set and
-  kind, the home page, and the Learn snapshot compared with the base branch). Once `check` passes,
-  push and open the PR as a draft, then watch its checks; do not wait in a loop, the Auto-fix
-  monitor reports.
-  - A failed smoke job: `gh run view <run-id> --log-failed`. Explain every "Learn snapshot
-    differs": intended (the changed country) or a regression.
-  - Its screenshots (desktop light and phone dark, every set and language) are the
-    `smoke-shots-<country>` artifact: `gh run download <run-id> -n smoke-shots-<country> -D $S/shots`.
-- **Shoot:** the CI screenshots cover every set × language × width. Playwright adds the brief's
+- **Run:** `typecheck`, `lint`, `test`, `validate:data`, `build`, then `smoke` on all countries
+  with `--compare` against a `main` snapshot, plus `--shots` for the changed country.
+  - The `main` snapshot, taken once per branch in a throwaway worktree (`$S` = scratchpad):
+    `git worktree add $S/main-wt origin/main && cd $S/main-wt && npm ci && npm run build &&
+    npm run smoke -- --snapshot $S/main.json`; then on the branch `npm run build && npm run smoke
+    -- --compare $S/main.json`. Remove the worktree after.
+  - Known flakes (`docs/backlog.md`): the `vis` Learn snapshot in one or two random languages,
+    and Peru's header check in a full run. Re-run the one country before calling it a regression.
+- **Shoot:** `smoke --shots` covers every set × language × width. Playwright adds the brief's
   shot list: the 8–10 risky screens in the states the change affects, always including the
   densest area, the phone layout, the longest language, dark, and the smallest units tapped.
 - **Look at every screenshot you report on**, or list the ones you did not.
@@ -83,7 +82,7 @@ context are done inline. Parallel tasks only when their files do not overlap.
   `display`, so an opacity-hidden or overlapping label passes).
 - **A probe that finds nothing proves nothing** until it has found a known case (an overlap
   probe with a wrong selector reports "no overlaps").
-- Keep the Playwright script in the scratchpad for the re-check.
+- Keep the `main` snapshot and the Playwright script in the scratchpad for the re-check.
 - Report in one page: pass or fail per command, findings each with a screenshot, what was not
   checked. Fix nothing.
 
@@ -105,8 +104,8 @@ context are done inline. Parallel tasks only when their files do not overlap.
 The checkout may be shared with other sessions: run `git status` before branching or
 committing, commit only your own files, and never switch branches with someone else's
 uncommitted changes in the tree (they move with you); do branch work in a worktree instead.
-Commit in logical steps, open the PR with the body the feature's skill asks for (a draft from QA
-on, since smoke runs only in CI), mark it ready after review, and turn on Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, data PRs
+Commit in logical steps, open the PR with the body the feature's skill asks for, and turn on
+Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, data PRs
 included (owner, 2026-12-03); then **`npm run land -- <PR>`** does the rest in one step: waits for
 the checks, merges, fast-forwards the root checkout's `main` when it is clean, removes the PR's
 worktree and deletes the branch (gh calls have timeouts: `gh pr view` once hung after a merge).

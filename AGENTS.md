@@ -30,7 +30,6 @@ From the repo root (no nested `package.json`).
 | `npm run dev` | Dev server (root `trainer-app/`), `http://localhost:5173` |
 | `npm run build` / `preview` | Build into `dist/` / serve it at its sub-path |
 | `npm test` | Vitest: projects `unit` (`*.test.ts`) and `components` (`*.test.tsx`) in `__tests__/`; one project: `npx vitest run --project unit` |
-| `npm run check` | typecheck, lint, test, `validate:data`, build (what `ci.yml` runs): one line per step, output of the first failure |
 | `npm run typecheck` / `lint` | Must stay clean |
 | `npm run validate:data` | Zod + referential checks for every country; non-zero on errors |
 | `npm run build:outline -- <id>` | Outline + river courses (Natural Earth, or a pinned `unitSource`) |
@@ -43,7 +42,7 @@ From the repo root (no nested `package.json`).
 | `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
 | `npm run photos:summary -- <country>` | A photo PR's numbers as Markdown: items per category, photo counts, licences, hosts, items with an NC photo |
 | `npm run land -- <PR>` | On the owner's word: wait for checks, merge, update `main`, remove the worktree and branch |
-| `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff. CI runs it on every PR (one job per country, screenshots as `smoke-shots-<id>`): not run locally |
+| `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff |
 | `npm run test:coverage` | Coverage report |
 
 ## Layout

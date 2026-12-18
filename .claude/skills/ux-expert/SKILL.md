@@ -14,8 +14,7 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
 1. Read `AGENTS.md`, `docs/backlog.md`, the feature's code and any requirements note (answer its
    open UX questions explicitly).
 2. **Look at the real UI** (the Playwright routine, also used by QA and `add-country`):
-   - For a PR, download its `smoke-shots-<country>` CI artifact (`gh run download`); before
-     there is one, build, then run `npm run smoke -- <country> --shots`. It screenshots every set (desktop
+   - Build, then run `npm run smoke -- <country> --shots`. It screenshots every set (desktop
      light, phone dark, every language) into `.cache/smoke/` and fails on page errors.
    - For other states, serve the build with `npx vite preview --port <free>` (it runs at
      `/geoguessr-trainer/`). Screenshot with Playwright (`require('playwright')`) at 1280 px and
