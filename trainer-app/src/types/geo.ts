@@ -403,7 +403,7 @@ export interface CountryCopy {
 /** What a training map is good for, the line under its name (`maps.about.*` in i18n). */
 export const MAP_ABOUT = [
   'official', 'even', 'picked', 'perUnit', 'coverage', 'junctions', 'rural',
-  'guide', 'mixed', 'first', 'next', 'regions', 'advanced', 'latinAmerica',
+  'guide', 'mixed', 'first', 'next', 'regions', 'advanced', 'latinAmerica', 'lookAlike',
   'areaCodes', 'areaCodesAll', 'rivers', 'architecture', 'poles', 'politicalLogos', 'districts', 'abbreviations',
   'provinces', 'provincesOldNew', 'kabupaten', 'taxis', 'landscape', 'plates', 'roads', 'languages', 'northeast',
   'vegetation',

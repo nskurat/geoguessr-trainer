@@ -1,10 +1,11 @@
-import type { City, Country, Department, LatLon, PhoneData, Relief } from '../../types/geo';
+import type { City, Country, Department, LatLon, PhoneData, Relief, TrainingMap } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
 import departments from './departments.json';
 import locator from './locator.json';
+import maps from './maps.json';
 import outline from './outline.json';
 import phone from './phone.json';
 import relief from './relief.json';
@@ -42,6 +43,7 @@ export const czechia: Country = {
     towns: rivers.towns,
   },
   locator,
+  maps: maps as TrainingMap[],
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
   copy: { en: copyEn, be: copyBe, ru: copyRu },
 };
