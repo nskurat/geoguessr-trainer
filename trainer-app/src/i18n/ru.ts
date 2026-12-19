@@ -288,6 +288,7 @@ export const ru: Messages = {
   'maps.about.regions': 'Как различать регионы',
   'maps.about.advanced': 'Более редкие приметы',
   'maps.about.latinAmerica': 'Приметы всей Латинской Америки',
+  'maps.about.lookAlike': 'Две похожие страны',
   'maps.about.areaCodes': 'Телефонные коды',
   'maps.about.areaCodesAll': 'Все телефонные коды',
   'maps.about.rivers': 'Реки',

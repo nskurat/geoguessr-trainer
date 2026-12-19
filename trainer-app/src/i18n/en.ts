@@ -287,6 +287,7 @@ export const en = {
   'maps.about.regions': 'Telling regions apart',
   'maps.about.advanced': 'Rarer clues',
   'maps.about.latinAmerica': 'Clues for all Latin America',
+  'maps.about.lookAlike': 'Two look-alike countries',
   'maps.about.areaCodes': 'Area codes',
   'maps.about.areaCodesAll': 'Every area code',
   'maps.about.rivers': 'Rivers',

@@ -1,0 +1,97 @@
+{
+  "zones": [
+    {
+      "zone": "2",
+      "name": "Praha",
+      "description": "Praha alone, with no second digit to narrow it. The official numbering area joins Praha and Středočeský, so a 2 just outside the city is possible.",
+      "hue": 350
+    },
+    {
+      "zone": "3",
+      "name": "West, south and centre of Bohemia",
+      "description": "31 and 32 Středočeský, 35 Karlovarský, 37 Plzeňský, 38 and 39 Jihočeský.",
+      "hue": 210
+    },
+    {
+      "zone": "4",
+      "name": "North and east of Bohemia",
+      "description": "41 and 47 Ústecký, 48 Liberecký, 49 Královéhradecký, 46 Pardubický.",
+      "hue": 40,
+      "labelOffset": {
+        "dx": 54,
+        "dy": 37
+      }
+    },
+    {
+      "zone": "5",
+      "name": "Moravia, Silesia and Vysočina",
+      "description": "51, 53 and 54 Jihomoravský, 55 and 59 Moravskoslezský, 56 Vysočina, 57 Zlínský, 58 Olomoucký.",
+      "hue": 140
+    }
+  ],
+  "zoneByDepartement": {
+    "PR": "2",
+    "ST": "3",
+    "KA": "3",
+    "PL": "3",
+    "JC": "3",
+    "US": "4",
+    "LI": "4",
+    "KR": "4",
+    "PA": "4",
+    "JM": "5",
+    "MO": "5",
+    "VY": "5",
+    "ZL": "5",
+    "OL": "5"
+  },
+  "borderDepartements": [],
+  "localPrefixes": {
+    "ST": [
+      "1",
+      "2"
+    ],
+    "KA": [
+      "5"
+    ],
+    "PL": [
+      "7"
+    ],
+    "JC": [
+      "8",
+      "9"
+    ],
+    "US": [
+      "1",
+      "7"
+    ],
+    "PA": [
+      "6"
+    ],
+    "LI": [
+      "8"
+    ],
+    "KR": [
+      "9"
+    ],
+    "JM": [
+      "1",
+      "3",
+      "4"
+    ],
+    "MO": [
+      "5",
+      "9"
+    ],
+    "VY": [
+      "6"
+    ],
+    "ZL": [
+      "7"
+    ],
+    "OL": [
+      "8"
+    ]
+  },
+  "localPrefixJoin": ""
+}

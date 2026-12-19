@@ -50,6 +50,7 @@ export const PhoneZoneSchema = z.object({
   name: nonEmpty,
   description: z.string(),
   hue,
+  labelOffset: z.object({ dx: z.number().optional(), dy: z.number().optional() }).optional(),
 });
 
 export const PhoneDataSchema = z.object({

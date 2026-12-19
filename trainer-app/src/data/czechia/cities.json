@@ -1,0 +1,642 @@
+[
+  {
+    "id": "c0",
+    "name": "Praha",
+    "code": "PR",
+    "lat": 50.088,
+    "lon": 14.421,
+    "tier": 1
+  },
+  {
+    "id": "c1",
+    "name": "České Budějovice",
+    "code": "JC",
+    "lat": 48.974,
+    "lon": 14.474,
+    "tier": 1
+  },
+  {
+    "id": "c2",
+    "name": "Plzeň",
+    "code": "PL",
+    "lat": 49.747,
+    "lon": 13.378,
+    "tier": 1
+  },
+  {
+    "id": "c3",
+    "name": "Karlovy Vary",
+    "code": "KA",
+    "lat": 50.233,
+    "lon": 12.871,
+    "tier": 1
+  },
+  {
+    "id": "c4",
+    "name": "Ústí nad Labem",
+    "code": "US",
+    "lat": 50.661,
+    "lon": 14.032,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Liberec",
+    "code": "LI",
+    "lat": 50.767,
+    "lon": 15.056,
+    "tier": 1
+  },
+  {
+    "id": "c6",
+    "name": "Hradec Králové",
+    "code": "KR",
+    "lat": 50.209,
+    "lon": 15.833,
+    "tier": 1
+  },
+  {
+    "id": "c7",
+    "name": "Pardubice",
+    "code": "PA",
+    "lat": 50.041,
+    "lon": 15.777,
+    "tier": 1
+  },
+  {
+    "id": "c8",
+    "name": "Jihlava",
+    "code": "VY",
+    "lat": 49.396,
+    "lon": 15.591,
+    "tier": 1
+  },
+  {
+    "id": "c9",
+    "name": "Brno",
+    "code": "JM",
+    "lat": 49.195,
+    "lon": 16.608,
+    "tier": 1
+  },
+  {
+    "id": "c10",
+    "name": "Olomouc",
+    "code": "OL",
+    "lat": 49.596,
+    "lon": 17.252,
+    "tier": 1
+  },
+  {
+    "id": "c11",
+    "name": "Zlín",
+    "code": "ZL",
+    "lat": 49.226,
+    "lon": 17.671,
+    "tier": 1
+  },
+  {
+    "id": "c12",
+    "name": "Ostrava",
+    "code": "MO",
+    "lat": 49.835,
+    "lon": 18.282,
+    "tier": 1
+  },
+  {
+    "id": "c13",
+    "name": "Kladno",
+    "code": "ST",
+    "lat": 50.147,
+    "lon": 14.103,
+    "tier": 2
+  },
+  {
+    "id": "c14",
+    "name": "Mladá Boleslav",
+    "code": "ST",
+    "lat": 50.411,
+    "lon": 14.903,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Příbram",
+    "code": "ST",
+    "lat": 49.69,
+    "lon": 14.01,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Kolín",
+    "code": "ST",
+    "lat": 50.028,
+    "lon": 15.2,
+    "tier": 2
+  },
+  {
+    "id": "c17",
+    "name": "Kutná Hora",
+    "code": "ST",
+    "lat": 49.948,
+    "lon": 15.268,
+    "tier": 2
+  },
+  {
+    "id": "c18",
+    "name": "Mělník",
+    "code": "ST",
+    "lat": 50.35,
+    "lon": 14.474,
+    "tier": 2
+  },
+  {
+    "id": "c19",
+    "name": "Benešov",
+    "code": "ST",
+    "lat": 49.782,
+    "lon": 14.687,
+    "tier": 2
+  },
+  {
+    "id": "c20",
+    "name": "Týnec nad Labem",
+    "code": "ST",
+    "lat": 50.042,
+    "lon": 15.358,
+    "tier": 2
+  },
+  {
+    "id": "c21",
+    "name": "Týnec nad Sázavou",
+    "code": "ST",
+    "lat": 49.833,
+    "lon": 14.59,
+    "tier": 2
+  },
+  {
+    "id": "c22",
+    "name": "Tábor",
+    "code": "JC",
+    "lat": 49.414,
+    "lon": 14.658,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Písek",
+    "code": "JC",
+    "lat": 49.309,
+    "lon": 14.148,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Strakonice",
+    "code": "JC",
+    "lat": 49.261,
+    "lon": 13.902,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Český Krumlov",
+    "code": "JC",
+    "lat": 48.811,
+    "lon": 14.315,
+    "tier": 2
+  },
+  {
+    "id": "c26",
+    "name": "Jindřichův Hradec",
+    "code": "JC",
+    "lat": 49.144,
+    "lon": 15.003,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Prachatice",
+    "code": "JC",
+    "lat": 49.013,
+    "lon": 13.998,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Týn nad Vltavou",
+    "code": "JC",
+    "lat": 49.223,
+    "lon": 14.421,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Veselí nad Lužnicí",
+    "code": "JC",
+    "lat": 49.184,
+    "lon": 14.697,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Klatovy",
+    "code": "PL",
+    "lat": 49.396,
+    "lon": 13.295,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Domažlice",
+    "code": "PL",
+    "lat": 49.44,
+    "lon": 12.93,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Železná Ruda",
+    "code": "PL",
+    "lat": 49.137,
+    "lon": 13.235,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Cheb",
+    "code": "KA",
+    "lat": 50.08,
+    "lon": 12.374,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Sokolov",
+    "code": "KA",
+    "lat": 50.181,
+    "lon": 12.64,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Mariánské Lázně",
+    "code": "KA",
+    "lat": 49.965,
+    "lon": 12.701,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Aš",
+    "code": "KA",
+    "lat": 50.224,
+    "lon": 12.195,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Děčín",
+    "code": "US",
+    "lat": 50.782,
+    "lon": 14.215,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Teplice",
+    "code": "US",
+    "lat": 50.64,
+    "lon": 13.825,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Most",
+    "code": "US",
+    "lat": 50.503,
+    "lon": 13.636,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Chomutov",
+    "code": "US",
+    "lat": 50.46,
+    "lon": 13.418,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Litoměřice",
+    "code": "US",
+    "lat": 50.533,
+    "lon": 14.132,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Rumburk",
+    "code": "US",
+    "lat": 50.952,
+    "lon": 14.557,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Jablonec nad Nisou",
+    "code": "LI",
+    "lat": 50.724,
+    "lon": 15.171,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Česká Lípa",
+    "code": "LI",
+    "lat": 50.686,
+    "lon": 14.538,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Turnov",
+    "code": "LI",
+    "lat": 50.584,
+    "lon": 15.152,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Jablonec nad Jizerou",
+    "code": "LI",
+    "lat": 50.703,
+    "lon": 15.43,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Trutnov",
+    "code": "KR",
+    "lat": 50.561,
+    "lon": 15.913,
+    "tier": 2
+  },
+  {
+    "id": "c48",
+    "name": "Náchod",
+    "code": "KR",
+    "lat": 50.417,
+    "lon": 16.163,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Jičín",
+    "code": "KR",
+    "lat": 50.437,
+    "lon": 15.352,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Dvůr Králové nad Labem",
+    "code": "KR",
+    "lat": 50.432,
+    "lon": 15.814,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Kostelec nad Orlicí",
+    "code": "KR",
+    "lat": 50.123,
+    "lon": 16.213,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Chrudim",
+    "code": "PA",
+    "lat": 49.951,
+    "lon": 15.796,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Ústí nad Orlicí",
+    "code": "PA",
+    "lat": 49.974,
+    "lon": 16.394,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Svitavy",
+    "code": "PA",
+    "lat": 49.756,
+    "lon": 16.468,
+    "tier": 2
+  },
+  {
+    "id": "c55",
+    "name": "Třebíč",
+    "code": "VY",
+    "lat": 49.215,
+    "lon": 15.882,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Havlíčkův Brod",
+    "code": "VY",
+    "lat": 49.607,
+    "lon": 15.579,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Žďár nad Sázavou",
+    "code": "VY",
+    "lat": 49.563,
+    "lon": 15.939,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Pelhřimov",
+    "code": "VY",
+    "lat": 49.431,
+    "lon": 15.223,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Nové Město na Moravě",
+    "code": "VY",
+    "lat": 49.561,
+    "lon": 16.074,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Znojmo",
+    "code": "JM",
+    "lat": 48.855,
+    "lon": 16.049,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Břeclav",
+    "code": "JM",
+    "lat": 48.759,
+    "lon": 16.882,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Hodonín",
+    "code": "JM",
+    "lat": 48.849,
+    "lon": 17.132,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Veselí nad Moravou",
+    "code": "JM",
+    "lat": 48.954,
+    "lon": 17.376,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Mikulov",
+    "code": "JM",
+    "lat": 48.806,
+    "lon": 16.638,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Prostějov",
+    "code": "OL",
+    "lat": 49.472,
+    "lon": 17.112,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Přerov",
+    "code": "OL",
+    "lat": 49.455,
+    "lon": 17.451,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Šumperk",
+    "code": "OL",
+    "lat": 49.965,
+    "lon": 16.971,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Jeseník",
+    "code": "OL",
+    "lat": 50.229,
+    "lon": 17.205,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Kostelec na Hané",
+    "code": "OL",
+    "lat": 49.514,
+    "lon": 17.058,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Kroměříž",
+    "code": "ZL",
+    "lat": 49.298,
+    "lon": 17.393,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Vsetín",
+    "code": "ZL",
+    "lat": 49.339,
+    "lon": 17.996,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Uherské Hradiště",
+    "code": "ZL",
+    "lat": 49.07,
+    "lon": 17.46,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Valašské Meziříčí",
+    "code": "ZL",
+    "lat": 49.472,
+    "lon": 17.971,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Opava",
+    "code": "MO",
+    "lat": 49.939,
+    "lon": 17.903,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Frýdek-Místek",
+    "code": "MO",
+    "lat": 49.683,
+    "lon": 18.35,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Karviná",
+    "code": "MO",
+    "lat": 49.854,
+    "lon": 18.542,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "Nový Jičín",
+    "code": "MO",
+    "lat": 49.594,
+    "lon": 18.01,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "Bruntál",
+    "code": "MO",
+    "lat": 49.988,
+    "lon": 17.465,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Třinec",
+    "code": "MO",
+    "lat": 49.678,
+    "lon": 18.671,
+    "tier": 2
+  }
+]
