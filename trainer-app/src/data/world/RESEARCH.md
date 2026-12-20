@@ -526,7 +526,7 @@ Tests, sources and the search log: [data/czechia/RESEARCH.md](../czechia/RESEARC
 | pl-chevron | signs | + CZE | H | Plonk It; Z 3 in the same decree | unchanged (at its limit of 3) |
 | czsk-pole (NEW) | poles | CZE, SVK / - | M | Plonk It only | Chrastava-Andělská Hora, silnice 592, čp. 93.jpg; Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg; Ciconia ciconia nest Hurbanovo Javorová ul 20150703.JPG |
 
-- **Shared with Slovakia** (Plonk It, both pages): all three, with CZE and SVK together in each `core`;
+- **Shared with Slovakia** (Plonk It, both pages): the bollard and the pole, with CZE and SVK together in each `core`;
   the ids are neutral for that reason. `look` names Germany and Poland, the look-alikes, not the owner country.
 - **`de-bollard` `look` corrected:** its black band and slant are no longer unique in the trainer.
 - **Author "Aktron / Wikimedia Commons":** the credit the author's own template asks for. The Commons API returns the
@@ -545,7 +545,8 @@ sheets: roads I/18, I/59, I/66, I/67, I/77, D1 (LM-PP), Cesta Slobody, "Pedestri
 | sk-crossing-sign | signs | SVK, DEU / - | H | Plonk It; the official diagrams: Slovak 325-10 and German Zeichen 350 are the same drawing | Tajovského, Banská Bystrica, budovy UMB.jpg; Aleja Slobody, Dolný Kubín, Slovakia, September 2023 03.jpg; diagram 325-10 |
 | sk-street-plate | signs | SVK / - | M | Plonk It; a dozen Commons photos agree | Rybnik okr Levice.JPG; P171111 10.59 01.jpg |
 
-- **Shared with Czechia:** `czsk-bollard`, `czsk-pole` and `pl-chevron` use one item with both countries in `core`.
+- **Shared with Czechia:** `czsk-bollard` and `czsk-pole` use one item with both countries in `core`. `pl-chevron` has
+  CZE but not SVK: Slovakia joins only with a second source beside Plonk It (`data/slovakia/RESEARCH.md` §8).
   `sk-street-plate`: `also` CZE (border area only, without "ulica"). `sk-crossing-sign` is not Czech.
 - **Photo rule for `czsk-bollard`:** only the orange side. From the white side (`Národný park Slovenský raj. Dobšinská ľadová jaskyňa 22
   Slovakia 10.jpg`) it can't be told from Germany's post in a still.

@@ -20,6 +20,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo; Slovakia Liptov-/Orav-/Šariš-).
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
+- **Codes-only `tel`** (exact codes, no first-digit zones): Slovakia's approved stage 2 and the United States both
+  need it; details under Slovakia below.
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
@@ -29,10 +31,10 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 - **Community request forms** (planned below): lets the community ask for countries directly.
 
 **P3, later (one country or polish)**
-- `vis` for Vietnam, Thailand and a small Ecuador set; the landscape roadmap (Guatemala as the second
+- `vis` for Vietnam, Thailand, and small Ecuador and Czechia sets; the landscape roadmap (Guatemala as the second
   `land` country); Indonesia's kabupaten and a no-coverage flag; inset frames for remote units
   (Galápagos, Christmas Island, Fernando de Noronha); Germany's and Poland's finer units.
-- Accessibility pass; Preact or React (owner's call); adjacency colouring; smoke in CI and pixel diffs.
+- Accessibility pass; Preact or React (owner's call); adjacency colouring; pixel diffs in the smoke test.
 - Guide and maps popup (`docs/specs/training-maps.md` §6): offer the current set's map after a Practice round; the
   community documents Plonk It recommends as more *Read* rows.
 
@@ -99,7 +101,12 @@ cheap win to slot in between if a small PR is wanted.
   - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
     `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-signpost`, `in-milestone`,
     `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`, `czsk-pole`,
-    `sk-street-plate`; Slovakia joins `pl-chevron` once a second source confirms its red-on-white boards.
+    `sk-street-plate`; Slovakia joins `pl-chevron` once a second source confirms its red-on-white boards (the
+    official Slovak sign drawing would do; a merge had added it without one, taken out 2026-12-20).
+  - **`sk-crossing-sign`:** not yet compared with the official drawings of Peru, Ecuador, Guatemala, Brazil, Thailand,
+    Indonesia and Australia; an identical one joins `core`.
+  - `photos:recheck` will always report the two Aktron photos of `czsk-bollard` as changed (the API returns the author's
+    template, not the credit it asks for): let the script accept a recorded exception.
   - **UX (QA 2026-12-15):** at 390 px the world map fills about half its frame and the European pins
     sit 6–8 px apart, so the first tap zooms (by design) with no hint; the Learn category buttons wrap
     to two rows in be and ru at 1280 px; the hover tip (about 300 × 400 px) covers the map east of the
@@ -140,7 +147,7 @@ cheap win to slot in between if a small PR is wanted.
 - Slovakia at 390 px, full view (QA 2026-12-18): Bratislava's name goes left of its dot and off the map's edge, and Nitra's and
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
-  licence was unreachable).
+  licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The

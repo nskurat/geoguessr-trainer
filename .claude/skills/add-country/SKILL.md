@@ -56,6 +56,10 @@ Stages:
    touch different data files and copy keys; one that needs a spec or engine change goes last, its
    spec written alongside the others.
 
+**Two countries at once** (neighbours share furniture): agree on the shared meta items' ids, and write each country's own
+confidence into both briefs. The second PR to land merges `main` itself. After that merge, whoever did it, compare every
+shared item's `core`, `also` and photos with both briefs: a merge can add a country that its brief left out, and no check sees it.
+
 Each follow-up gets a backlog entry when stage 1 merges, its own owner gate only if it brings new
 decisions, and the full QA for its set plus `--compare`. RESEARCH.md stays the spec for every stage:
 each PR adds its section (decisions, sources) and updates the split table's status.

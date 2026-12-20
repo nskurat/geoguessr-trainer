@@ -165,7 +165,7 @@ items have neutral ids, agreed with the Slovakia session's notes: the first PR t
 | Item | Category | Core | Slovakia too? | Conf. | Sources | Photos (Commons) |
 |---|---|---|---|---|---|---|
 | `czsk-bollard` White post, slanted top and black band, **two orange reflectors one above the other** on the right-hand side of the road, one short white one on the back. Red posts mark field-road exits, blue ones icy stretches | bollards | CZE (+ SVK) | **Yes, the same.** Plonk It: only these two countries. Slovakia has begun a new design, still very rare | H | Plonk It; Czech Wikipedia on decree 294/2015 (Z 11) and TP 58 | Neveklov, silnice 114 II.jpg · Tisem, silnice 114.jpg · Směrový sloupek (přední část).jpg. All show the orange side; never a white-side photo alone |
-| `pl-chevron` (existing item: red chevrons on white) | signs | add CZE (+ SVK) | **Yes** | H | Plonk It; Z 3 in the same decree | Silnice 605 u Svojkovic (3).jpg (the item is at its limit of 3 photos: swap one or add none) |
+| `pl-chevron` (existing item: red chevrons on white) | signs | add CZE (SVK only with a second source, Slovakia §8) | **Yes** | H | Plonk It; Z 3 in the same decree | Silnice 605 u Svojkovic (3).jpg (the item is at its limit of 3 photos: swap one or add none) |
 | `czsk-pole` Round concrete pole, sometimes doubled, with short metal bars holding the insulators | poles | CZE (+ SVK) | **Yes** | M | Plonk It only | Chrastava-Andělská Hora, silnice 592, čp. 93.jpg (road view, first) · Sedlčany, Vítěžská a Na Vyhlídce, sloup.jpg (doubled, bars) |
 
 **Against Germany and Poland.** Germany's post also has a slanted top and black band, and the white back of a Czech post looks
