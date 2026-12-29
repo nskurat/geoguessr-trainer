@@ -22,6 +22,12 @@ export interface ScreenBox {
 /** Minimum touch target in CSS px (comfortable for a fingertip; the app's buttons use 40). */
 export const TOUCH_TARGET_PX = 32;
 
+/**
+ * Slack in "smaller than the touch minimum": the zoom below brings a cluster's smallest unit to exactly the minimum,
+ * and rounding can leave it a hair under. It would then stay tiny and take taps from its neighbour.
+ */
+const SIZE_SLACK_PX = 0.5;
+
 /** What a touch tap means: a unit (or none), or "zoom in by `zoom`" for a dense cluster. */
 export type TouchTarget = { unit: string | undefined } | { zoom: number };
 
@@ -34,8 +40,9 @@ export function resolveTouch(
   boxes: ScreenBox[],
   minSize = TOUCH_TARGET_PX,
 ): TouchTarget {
+  const tiny = (b: ScreenBox) => Math.min(b.w, b.h) < minSize - SIZE_SLACK_PX;
   const candidates = boxes.filter((b) => {
-    if (Math.min(b.w, b.h) >= minSize) return false;
+    if (!tiny(b)) return false;
     const ex = Math.max(0, (minSize - b.w) / 2);
     const ey = Math.max(0, (minSize - b.h) / 2);
     return point.x >= b.x - ex && point.x <= b.x + b.w + ex && point.y >= b.y - ey && point.y <= b.y + b.h + ey;
@@ -46,7 +53,7 @@ export function resolveTouch(
     // neighbour is left small enough to take taps from the others afterwards.
     const near = boxes.filter(
       (b) =>
-        Math.min(b.w, b.h) < minSize && Math.hypot(b.x + b.w / 2 - point.x, b.y + b.h / 2 - point.y) <= minSize,
+        tiny(b) && Math.hypot(b.x + b.w / 2 - point.x, b.y + b.h / 2 - point.y) <= minSize,
     );
     const smallest = Math.min(...[...candidates, ...near].map((b) => Math.max(1, Math.min(b.w, b.h))));
     return { zoom: Math.max(2, minSize / smallest) };

@@ -42,6 +42,15 @@ describe('resolveTouch', () => {
     expect(resolveTouch('a', { x: 21, y: 10 }, near)).toEqual({ zoom: 2 });
   });
 
+  it('answers exactly once the zoom has brought the smallest unit to the minimum, rounding included', () => {
+    // Kenya's Kisii and Nyamira after the zoom on a phone: Nyamira's box overlaps Kisii's and is a hair under 32 px.
+    const zoomed = [
+      { code: 'kisii', x: 49.64, y: 335.81, w: 41.18, h: 48.04 },
+      { code: 'nyamira', x: 66.84, y: 326.41, w: 31.999999, h: 48.94 },
+    ];
+    expect(resolveTouch('kisii', { x: 70.2, y: 359.8 }, zoomed)).toEqual({ unit: 'kisii' });
+  });
+
   it('leaves taps away from small units alone', () => {
     expect(resolveTouch('77', { x: 180, y: 160 }, boxes)).toEqual({ unit: '77' });
     expect(resolveTouch(undefined, { x: 600, y: 600 }, boxes)).toEqual({ unit: undefined });

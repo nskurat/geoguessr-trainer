@@ -25,7 +25,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
-  Australia) and wide countries waste the box (Indonesia, Slovakia); size the box to the outline and move or
+  Australia, Kenya: most of Lamu, Malindi's and Mombasa's names) and wide countries waste the box (Indonesia, Slovakia); size the box to the outline and move or
   split the stack.
 - **A native Belarusian read** of tips and texts (the community's language; Interface languages below).
 - **Community request forms** (planned below): lets the community ask for countries directly.
@@ -153,7 +153,8 @@ cheap win to slot in between if a small PR is wanted.
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4): needs the
   codes-only set and wording per country (a postcode is not a phone code), spec first. **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: `ke-pole` is M (compare with the other countries' poles); move Kenya to `core` of `pe-yellow-centre-line` (Commons
-  photos agree with Plonk It; owner's word needed); photos wanted for the green direction sign and the DANGER / HATARI plate.
+  photos agree with Plonk It; owner's word needed); photos wanted for the green direction sign and the DANGER / HATARI plate. At 390 px Mandera's
+  name runs off the map's right edge (as Slovakia's Bratislava).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The

@@ -143,7 +143,9 @@ over 440 under "Roads in Kenya", so photos are likely. Verdict: **probably Build
 - COD-AB wins mainly because its source and licence can be checked. HDX notes it is not an official national layer, though endorsed for
   operational use.
 - Build from COD-AB: 47 units, 122 KB, all 14 check points pass. Looked at: shapes right. Mombasa is the
-  one very small county, then Vihiga; both need a tap check on a phone.
+  one very small county, then Vihiga; every county was tapped at 390 px
+  (2026-12-29): all answer, 20 on the second tap after a zoom; most of Lamu lies under the zoom buttons. The check found a rounding fault
+  in the touch targets (Kisii answered Nyamira), fixed in `services/trainer/hitArea.ts`.
 - The source keeps the disputed **Ilemi Triangle** apart. The build leaves it out: no coverage, disputed with South Sudan.
 - County areas include their part of Lake Victoria and Lake Turkana, as Google Maps draws them.
 - **Cities:** all 47 county towns, then towns on covered roads. GeoNames, CC BY 4.0. Nanyuki and Busia keep their real county.

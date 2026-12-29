@@ -96,7 +96,8 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
   finds missing heads, wrong lines and towns that stand on another arm. A river whose two arms share its name
   ("nad Orlicí") can be one course drawn down one arm, up and back down the other (Czechia's Orlice).
 - `course` in `rivers.json` is appended after NE's in some countries and prepended in others (a missing head): set it in `index.ts`.
-- Tiny units must stay clickable; log the hard ones in the backlog.
+- Tiny units must stay clickable: tap **every** unit at 390 px by script, not a sample, and compare the card with the unit (Kenya: Kisii
+  answered Nyamira, a fault in shared code no other check saw). Log the hard ones in the backlog.
 - `checks` points need to be ~10 km inside their unit: twin towns across a border (Porto União and
   União da Vitória, Juazeiro and Petrolina) fail at the simplified outline's resolution, and so do
   coastal city centres. Move the point, with a comment, rather than loosen the outline.
