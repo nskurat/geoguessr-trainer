@@ -628,7 +628,7 @@ can't read (earlier quotes stand). Outcome: India gains one H item; no country l
 ## Fourth pass, batch: Asia (2026-12-29; approved by the owner the same day)
 
 Same goal as the third pass. Three Sonnet agents gathered; the lead checked every photo below and the quoted standards.
-Thailand has 3 H items, Indonesia 2 and India 2: no country is "Little listed yet".
+Thailand has 3 H items, Indonesia 2 and India 2: none of the three is "Little listed yet" (Kenya, added the same day, still is).
 
 | item id | category | core / also | confidence | sources | photos, in order |
 |---|---|---|---|---|---|

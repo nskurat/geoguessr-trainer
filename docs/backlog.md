@@ -89,7 +89,8 @@ cheap win to slot in between if a small PR is wanted.
     taken along a given road), which is how the missing poles and guardrails could be found. It needs
     a free API key from the owner's Flickr account, kept out of the repository (an environment
     variable for the scripts only; the app never calls the API).
-  - **Little listed yet:** none since 2026-12-29 (fourth Asia pass). Still wanted there: a road-view photo of
+  - **Little listed yet:** Kenya (`ke-pole` is M). Thailand, Indonesia and India left the list 2026-12-29 (fourth
+    Asia pass). Still wanted there: a road-view photo of
     Indonesia's km stone and a standard for it, a second trident pole, a second source for `in-milestone` as a
     clue, a free photo of the Thai km post, and Permenhub 48/2023 (it may replace PM 82/2018).
     Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
