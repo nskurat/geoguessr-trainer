@@ -307,6 +307,8 @@ export const ru: Messages = {
   'maps.about.languages': 'Языки и письменности',
   'maps.about.northeast': 'Северо-Восток',
   'maps.about.vegetation': 'Растительность',
+  'maps.about.counties': 'Округа',
+  'maps.about.postcodes': 'Почтовые индексы',
   // Country meta (docs/specs/country-meta.md)
   'app.worldTitle': '{country}: тренажёр GeoGuessr',
   'app.worldH1': '<span class="country">{country}</span> <span>на карте мира</span>',

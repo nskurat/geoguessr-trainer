@@ -306,6 +306,8 @@ export const en = {
   'maps.about.languages': 'Languages and scripts',
   'maps.about.northeast': 'The North-East',
   'maps.about.vegetation': 'Vegetation',
+  'maps.about.counties': 'Counties',
+  'maps.about.postcodes': 'Postcodes',
   // Country meta (docs/specs/country-meta.md)
   'app.worldTitle': '{country}: GeoGuessr trainer',
   'app.worldH1': '<span class="country">{country}</span> <span>on the world map</span>',

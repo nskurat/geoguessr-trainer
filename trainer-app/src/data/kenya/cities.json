@@ -1,0 +1,682 @@
+[
+  {
+    "id": "c0",
+    "name": "Ahero",
+    "code": "17",
+    "lat": -0.174,
+    "lon": 34.919,
+    "tier": 2
+  },
+  {
+    "id": "c1",
+    "name": "Archer's Post",
+    "code": "37",
+    "lat": 0.64,
+    "lon": 37.666,
+    "tier": 2
+  },
+  {
+    "id": "c2",
+    "name": "Athi River",
+    "code": "22",
+    "lat": -1.456,
+    "lon": 36.978,
+    "tier": 2
+  },
+  {
+    "id": "c3",
+    "name": "Bomet",
+    "code": "02",
+    "lat": -0.781,
+    "lon": 35.342,
+    "tier": 2
+  },
+  {
+    "id": "c4",
+    "name": "Bungoma",
+    "code": "03",
+    "lat": 0.564,
+    "lon": 34.561,
+    "tier": 2
+  },
+  {
+    "id": "c5",
+    "name": "Busia",
+    "code": "04",
+    "lat": 0.465,
+    "lon": 34.111,
+    "tier": 2
+  },
+  {
+    "id": "c6",
+    "name": "Chuka",
+    "code": "41",
+    "lat": -0.333,
+    "lon": 37.646,
+    "tier": 2
+  },
+  {
+    "id": "c7",
+    "name": "El Wak",
+    "code": "24",
+    "lat": 2.809,
+    "lon": 40.929,
+    "tier": 2
+  },
+  {
+    "id": "c8",
+    "name": "Eldama Ravine",
+    "code": "01",
+    "lat": 0.052,
+    "lon": 35.727,
+    "tier": 2
+  },
+  {
+    "id": "c9",
+    "name": "Eldoret",
+    "code": "44",
+    "lat": 0.52,
+    "lon": 35.27,
+    "tier": 1
+  },
+  {
+    "id": "c10",
+    "name": "Emali",
+    "code": "23",
+    "lat": -2.08,
+    "lon": 37.472,
+    "tier": 2
+  },
+  {
+    "id": "c11",
+    "name": "Embu",
+    "code": "06",
+    "lat": -0.54,
+    "lon": 37.457,
+    "tier": 2
+  },
+  {
+    "id": "c12",
+    "name": "Garissa",
+    "code": "07",
+    "lat": -0.453,
+    "lon": 39.646,
+    "tier": 1
+  },
+  {
+    "id": "c13",
+    "name": "Garsen",
+    "code": "40",
+    "lat": -2.266,
+    "lon": 40.11,
+    "tier": 2
+  },
+  {
+    "id": "c14",
+    "name": "Habaswein",
+    "code": "46",
+    "lat": 1.017,
+    "lon": 39.491,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Hola",
+    "code": "40",
+    "lat": -1.483,
+    "lon": 40.033,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Homa Bay",
+    "code": "08",
+    "lat": -0.527,
+    "lon": 34.457,
+    "tier": 2
+  },
+  {
+    "id": "c17",
+    "name": "Isebania",
+    "code": "27",
+    "lat": -1.225,
+    "lon": 34.464,
+    "tier": 2
+  },
+  {
+    "id": "c18",
+    "name": "Isiolo",
+    "code": "09",
+    "lat": 0.355,
+    "lon": 37.582,
+    "tier": 1
+  },
+  {
+    "id": "c19",
+    "name": "Iten",
+    "code": "05",
+    "lat": 0.67,
+    "lon": 35.508,
+    "tier": 2
+  },
+  {
+    "id": "c20",
+    "name": "Kabarnet",
+    "code": "01",
+    "lat": 0.492,
+    "lon": 35.743,
+    "tier": 2
+  },
+  {
+    "id": "c21",
+    "name": "Kajiado",
+    "code": "10",
+    "lat": -1.852,
+    "lon": 36.777,
+    "tier": 2
+  },
+  {
+    "id": "c22",
+    "name": "Kakamega",
+    "code": "11",
+    "lat": 0.284,
+    "lon": 34.752,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Kakuma",
+    "code": "43",
+    "lat": 3.714,
+    "lon": 34.857,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Kapenguria",
+    "code": "47",
+    "lat": 1.239,
+    "lon": 35.112,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Kapsabet",
+    "code": "32",
+    "lat": 0.201,
+    "lon": 35.098,
+    "tier": 2
+  },
+  {
+    "id": "c26",
+    "name": "Karatina",
+    "code": "36",
+    "lat": -0.484,
+    "lon": 37.127,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Kathwana",
+    "code": "41",
+    "lat": -0.331,
+    "lon": 37.869,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Kericho",
+    "code": "12",
+    "lat": -0.368,
+    "lon": 35.283,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Kerugoya",
+    "code": "15",
+    "lat": -0.499,
+    "lon": 37.28,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Kiambu",
+    "code": "13",
+    "lat": -1.171,
+    "lon": 36.836,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Kibwezi",
+    "code": "23",
+    "lat": -2.409,
+    "lon": 37.966,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Kilgoris",
+    "code": "33",
+    "lat": -1.008,
+    "lon": 34.878,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Kilifi",
+    "code": "14",
+    "lat": -3.63,
+    "lon": 39.85,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Kisii",
+    "code": "16",
+    "lat": -0.682,
+    "lon": 34.767,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Kisumu",
+    "code": "17",
+    "lat": -0.102,
+    "lon": 34.762,
+    "tier": 1
+  },
+  {
+    "id": "c36",
+    "name": "Kitale",
+    "code": "42",
+    "lat": 1.016,
+    "lon": 35.006,
+    "tier": 1
+  },
+  {
+    "id": "c37",
+    "name": "Kitui",
+    "code": "18",
+    "lat": -1.367,
+    "lon": 38.011,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Kwale",
+    "code": "19",
+    "lat": -4.174,
+    "lon": 39.452,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Laisamis",
+    "code": "25",
+    "lat": 1.593,
+    "lon": 37.806,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Lamu",
+    "code": "21",
+    "lat": -2.272,
+    "lon": 40.902,
+    "tier": 1
+  },
+  {
+    "id": "c41",
+    "name": "Lodwar",
+    "code": "43",
+    "lat": 3.12,
+    "lon": 35.596,
+    "tier": 1
+  },
+  {
+    "id": "c42",
+    "name": "Loitokitok",
+    "code": "10",
+    "lat": -2.927,
+    "lon": 37.51,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Lokichoggio",
+    "code": "43",
+    "lat": 4.208,
+    "lon": 34.354,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Machakos",
+    "code": "22",
+    "lat": -1.522,
+    "lon": 37.265,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Malaba",
+    "code": "04",
+    "lat": 0.635,
+    "lon": 34.282,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Malindi",
+    "code": "14",
+    "lat": -3.218,
+    "lon": 40.117,
+    "tier": 1
+  },
+  {
+    "id": "c47",
+    "name": "Mandera",
+    "code": "24",
+    "lat": 3.937,
+    "lon": 41.857,
+    "tier": 1
+  },
+  {
+    "id": "c48",
+    "name": "Maralal",
+    "code": "37",
+    "lat": 1.097,
+    "lon": 36.698,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Mariakani",
+    "code": "14",
+    "lat": -3.863,
+    "lon": 39.475,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Marigat",
+    "code": "01",
+    "lat": 0.471,
+    "lon": 35.986,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Marsabit",
+    "code": "25",
+    "lat": 2.335,
+    "lon": 37.991,
+    "tier": 1
+  },
+  {
+    "id": "c52",
+    "name": "Maua",
+    "code": "26",
+    "lat": 0.233,
+    "lon": 37.941,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Mbale",
+    "code": "45",
+    "lat": 0.082,
+    "lon": 34.721,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Meru",
+    "code": "26",
+    "lat": 0.046,
+    "lon": 37.656,
+    "tier": 1
+  },
+  {
+    "id": "c55",
+    "name": "Migori",
+    "code": "27",
+    "lat": -1.063,
+    "lon": 34.473,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Molo",
+    "code": "31",
+    "lat": -0.248,
+    "lon": 35.732,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Mombasa",
+    "code": "28",
+    "lat": -4.055,
+    "lon": 39.664,
+    "tier": 1
+  },
+  {
+    "id": "c58",
+    "name": "Moyale",
+    "code": "25",
+    "lat": 3.527,
+    "lon": 39.056,
+    "tier": 1
+  },
+  {
+    "id": "c59",
+    "name": "Mtito Andei",
+    "code": "23",
+    "lat": -2.69,
+    "lon": 38.167,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Mumias",
+    "code": "11",
+    "lat": 0.335,
+    "lon": 34.488,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Murang'a",
+    "code": "29",
+    "lat": -0.721,
+    "lon": 37.153,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Mwatate",
+    "code": "39",
+    "lat": -3.505,
+    "lon": 38.377,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Mwingi",
+    "code": "18",
+    "lat": -0.936,
+    "lon": 38.06,
+    "tier": 2
+  },
+  {
+    "id": "c64",
+    "name": "Nairobi",
+    "code": "30",
+    "lat": -1.283,
+    "lon": 36.817,
+    "tier": 1
+  },
+  {
+    "id": "c65",
+    "name": "Naivasha",
+    "code": "31",
+    "lat": -0.714,
+    "lon": 36.433,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Nakuru",
+    "code": "31",
+    "lat": -0.307,
+    "lon": 36.072,
+    "tier": 1
+  },
+  {
+    "id": "c67",
+    "name": "Namanga",
+    "code": "10",
+    "lat": -2.545,
+    "lon": 36.791,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Nanyuki",
+    "code": "20",
+    "lat": 0.006,
+    "lon": 37.074,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Narok",
+    "code": "33",
+    "lat": -1.081,
+    "lon": 35.871,
+    "tier": 1
+  },
+  {
+    "id": "c70",
+    "name": "Nyahururu",
+    "code": "20",
+    "lat": 0.038,
+    "lon": 36.363,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Nyamira",
+    "code": "34",
+    "lat": -0.563,
+    "lon": 34.936,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Nyeri",
+    "code": "36",
+    "lat": -0.42,
+    "lon": 36.948,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Ol Kalou",
+    "code": "35",
+    "lat": -0.271,
+    "lon": 36.379,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Oyugis",
+    "code": "08",
+    "lat": -0.51,
+    "lon": 34.731,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Rumuruti",
+    "code": "20",
+    "lat": 0.273,
+    "lon": 36.538,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Siaya",
+    "code": "38",
+    "lat": 0.061,
+    "lon": 34.288,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "Taveta",
+    "code": "39",
+    "lat": -3.399,
+    "lon": 37.683,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "Thika",
+    "code": "13",
+    "lat": -1.033,
+    "lon": 37.069,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Timau",
+    "code": "26",
+    "lat": 0.084,
+    "lon": 37.239,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Ukunda",
+    "code": "19",
+    "lat": -4.293,
+    "lon": 39.564,
+    "tier": 2
+  },
+  {
+    "id": "c81",
+    "name": "Voi",
+    "code": "39",
+    "lat": -3.396,
+    "lon": 38.556,
+    "tier": 1
+  },
+  {
+    "id": "c82",
+    "name": "Wajir",
+    "code": "46",
+    "lat": 1.747,
+    "lon": 40.057,
+    "tier": 1
+  },
+  {
+    "id": "c83",
+    "name": "Webuye",
+    "code": "03",
+    "lat": 0.6,
+    "lon": 34.771,
+    "tier": 2
+  },
+  {
+    "id": "c84",
+    "name": "Wote",
+    "code": "23",
+    "lat": -1.781,
+    "lon": 37.629,
+    "tier": 2
+  }
+]

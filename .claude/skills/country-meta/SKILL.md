@@ -136,3 +136,8 @@ and M items to promote once a second source confirms them.
 `npm run photos:recheck -- world`, then as in `visual-cues` ("Recheck or replace photos"). Also check
 for redesigns: a country changing its bollard or sign standard turns an H item into a dated
 note, and both designs may need to coexist for years.
+
+## A guide's words against its picture
+
+Before writing an item from a guide's phrase, look at its picture: Kenya's "L shaped crossbar" is a level steel bar with an L profile, not
+a bar set to one side. Then check that the photo you link shows that same feature. The guide's picture is never copied.

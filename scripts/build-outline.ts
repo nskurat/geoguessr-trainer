@@ -470,6 +470,52 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Makassar', lat: -5.147, lon: 119.432, id: 'SN' },
     ],
   },
+  kenya: {
+    adm0: 'KEN',
+    isoPrefix: 'KE-',
+    // The 47 counties (data/kenya/RESEARCH.md §7). Natural Earth still has the eight provinces abolished in
+    // 2013. OCHA COD-AB (IEBC boundaries, CC BY-IGO) has the counties without ISO codes: ids by name.
+    unitSource: {
+      url: 'https://data.humdata.org/dataset/2c0b7571-4bef-4347-9b81-b2174c13f9ef/resource/ca8be64b-a1cc-435e-827e-61f329ed66d8/download/ken_admin_boundaries.geojson.zip',
+      file: 'cod-ab-ken/ken_admin1.geojson',
+      zipEntry: 'ken_admin1.geojson',
+      credit: 'IEBC via OCHA COD-AB (HDX), CC BY-IGO 3.0',
+      isoProp: 'adm1_srcid',
+      nameProp: 'adm1_name',
+    },
+    idOverrides: {
+      Baringo: '01', Bomet: '02', Bungoma: '03', Busia: '04', 'Elgeyo-Marakwet': '05', Embu: '06', Garissa: '07',
+      'Homa Bay': '08', 'Ilemi Triangle': 'ILEMI', Isiolo: '09', Kajiado: '10', Kakamega: '11', Kericho: '12',
+      Kiambu: '13', Kilifi: '14', Kirinyaga: '15', Kisii: '16', Kisumu: '17', Kitui: '18', Kwale: '19',
+      Laikipia: '20', Lamu: '21', Machakos: '22', Makueni: '23', Mandera: '24', Marsabit: '25', Meru: '26',
+      Migori: '27', Mombasa: '28', "Murang'a": '29', Nairobi: '30', Nakuru: '31', Nandi: '32', Narok: '33',
+      Nyamira: '34', Nyandarua: '35', Nyeri: '36', Samburu: '37', Siaya: '38', 'Taita Taveta': '39',
+      'Tana River': '40', 'Tharaka-Nithi': '41', 'Trans Nzoia': '42', Turkana: '43', 'Uasin Gishu': '44',
+      Vihiga: '45', Wajir: '46', 'West Pokot': '47',
+    },
+    // Disputed with South Sudan and Ethiopia, no coverage; the source keeps it apart from Turkana.
+    excludeUnits: ['ILEMI'],
+    minTriangleArea: 0.03,
+    expectedUnits: 47,
+    // No river set (RESEARCH.md §3): town names do not carry the river.
+    rivers: [],
+    checks: [
+      { name: 'Nairobi', lat: -1.286, lon: 36.817, id: '30' },
+      { name: 'Mombasa', lat: -4.04, lon: 39.65, id: '28' },
+      { name: 'Kisumu', lat: -0.09, lon: 34.77, id: '17' },
+      { name: 'Nakuru', lat: -0.303, lon: 36.08, id: '31' },
+      { name: 'Eldoret', lat: 0.52, lon: 35.27, id: '44' },
+      { name: 'Kakamega', lat: 0.284, lon: 34.752, id: '11' },
+      { name: 'Kisii', lat: -0.68, lon: 34.77, id: '16' },
+      { name: 'Embu', lat: -0.531, lon: 37.45, id: '06' },
+      { name: 'Meru', lat: 0.047, lon: 37.65, id: '26' },
+      { name: 'Garissa', lat: -0.453, lon: 39.646, id: '07' },
+      { name: 'Hola', lat: -1.482, lon: 40.033, id: '40' },
+      { name: 'Kilgoris', lat: -1.008, lon: 34.878, id: '33' },
+      { name: 'Lodwar', lat: 3.119, lon: 35.597, id: '43' },
+      { name: 'Voi', lat: -3.396, lon: 38.556, id: '39' },
+    ],
+  },
   ecuador: {
     adm0: 'ECU',
     isoPrefix: 'EC-',
