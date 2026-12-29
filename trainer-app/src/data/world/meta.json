@@ -829,13 +829,13 @@
     "id": "in-signpost",
     "category": "signs",
     "name": "Black-and-white banded signpost",
-    "look": "Sign posts are painted in alternating black and white bands from the ground up, under round red-bordered or triangular signs. Kerbs and crash-barrier blocks are often painted in the same black and white.",
+    "look": "Sign posts are painted in alternating black and white bands from the ground up, under round red-bordered or triangular signs.",
     "alt": "A curving highway with a speed sign on a black-and-white post and black-and-white kerb blocks",
     "core": [
       "IND"
     ],
     "also": [],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
         "file": "National highways of India NH 27 (old NH 76) Rajasthan Roads March 2015 e.jpg",

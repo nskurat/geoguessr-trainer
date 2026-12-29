@@ -89,8 +89,10 @@ cheap win to slot in between if a small PR is wanted.
     taken along a given road), which is how the missing poles and guardrails could be found. It needs
     a free API key from the owner's Flickr account, kept out of the repository (an environment
     variable for the scripts only; the app never calls the API).
-  - **Little listed yet:** Thailand, Indonesia, India (second sources: the Thai Department of
-    Highways guide-post standard; IRC:2-1968 / IRC:79-2019 for India's signposts, scanned PDFs).
+  - **Little listed yet:** Thailand, Indonesia, India (third pass 2026-12-20: `in-signpost` is H,
+    so India needs one more; Openverse and scanned standards blocked the rest). Next: the Thai Department of
+    Highways guide-post standard and a free photo of the Thai km post; IRC:8 or MoRTH circular 603.17 for
+    India's milestone colours; Permenhub 48/2023 and the Bina Marga manuals for Indonesia.
     Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
     still need photos (the CNT road survey on Commons has none).
   - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
@@ -99,7 +101,7 @@ cheap win to slot in between if a small PR is wanted.
     family; one-photo items: `de-town-sign`, `th-signpost`, `vn-bollard`, `id-bollard`,
     `in-milestone`, `au-bollard`.
   - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
-    `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-signpost`, `in-milestone`,
+    `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-milestone`,
     `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`, `czsk-pole`,
     `sk-street-plate`; Slovakia joins `pl-chevron` once a second source confirms its red-on-white boards (the
     official Slovak sign drawing would do; a merge had added it without one, taken out 2026-12-20).
