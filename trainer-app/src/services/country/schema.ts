@@ -59,6 +59,21 @@ export const PhoneDataSchema = z.object({
   borderDepartements: z.array(z.string()),
   localPrefixes: z.record(z.string(), z.array(nonEmpty).min(1)).optional(),
   localPrefixJoin: z.string().optional(),
+  codes: z
+    .array(
+      z
+        .object({
+          code: z.string().regex(/^\d+$/),
+          town: nonEmpty.optional(),
+          core: z.array(nonEmpty).min(1),
+          also: z.array(nonEmpty).min(1).optional(),
+        })
+        .strict(),
+    )
+    .min(1)
+    .optional(),
+  codeKind: z.enum(['phone', 'postcode']).optional(),
+  codeExample: z.string().includes('{code}').optional(),
 });
 
 const StudySetSchema = z.enum(['reg', 'dep', 'suc', 'city', 'riv', 'tel', 'nom', 'vis', 'scr', 'land', 'meta']);
@@ -463,6 +478,27 @@ function dataTextErrors(country: Country): string[] {
   return errors;
 }
 
+/** A codes-only set: no zones beside it, every unit has a code, and a unit is not both "core" and "also" (docs/specs/codes-only.md). */
+function exactCodeErrors({ phone, departments }: Country): string[] {
+  if (!phone.codes) return [];
+  const errors: string[] = [];
+  if (phone.zones.length || Object.keys(phone.zoneByDepartement).length || phone.localPrefixes)
+    errors.push('phone has both codes and zones: give one or the other');
+  const known = new Set(departments.map((d) => d.code));
+  const seen = new Set<string>();
+  const covered = new Set<string>();
+  for (const { code, core, also = [] } of phone.codes) {
+    if (seen.has(code)) errors.push(`code ${code} is listed twice`);
+    seen.add(code);
+    const units = [...core, ...also];
+    if (new Set(units).size !== units.length) errors.push(`code ${code} lists a department twice`);
+    for (const d of units) if (!known.has(d)) errors.push(`code ${code} has unknown department ${d}`);
+    for (const d of core) covered.add(d);
+  }
+  for (const d of departments) if (!covered.has(d.code)) errors.push(`department ${d.code} (${d.name}) has no code`);
+  return errors;
+}
+
 /** Checks a country's data: schema shape first, then references between its parts. */
 /** A linked GeoGuessr map (docs/specs/training-maps.md). */
 export const TrainingMapSchema = z
@@ -623,10 +659,11 @@ export function validateCountry(country: Country): ValidationResult {
 
   // Phone zones: every department needs one only when the phone set is offered.
   const zones = new Set(country.phone.zones.map((z) => z.zone));
+  errors.push(...exactCodeErrors(country));
   for (const d of country.departments) {
     const zone = country.phone.zoneByDepartement[d.code];
     if (!zone) {
-      if (country.sets.includes('tel')) errors.push(`department ${d.code} (${d.name}) has no phone zone`);
+      if (country.sets.includes('tel') && !country.phone.codes) errors.push(`department ${d.code} (${d.name}) has no phone zone`);
     } else if (!zones.has(zone)) errors.push(`department ${d.code} has unknown phone zone ${zone}`);
   }
   for (const code of Object.keys(country.phone.zoneByDepartement)) {
@@ -711,7 +748,7 @@ export function validateCountry(country: Country): ValidationResult {
     suc: successors.length,
     city: country.cities.length,
     riv: country.rivers.rivers.length,
-    tel: country.phone.zones.length,
+    tel: country.phone.zones.length || (country.phone.codes?.length ?? 0),
     nom: country.namePatterns.length,
     vis: cues.length,
     scr: scripts.length,

@@ -1,5 +1,5 @@
 import { t } from '../../i18n';
-import { exactQuiz, kindLabel, placedDepartments, pool, setLabel } from '../../services/trainer/items';
+import { codesOnly, exactQuiz, kindLabel, placedDepartments, pool, setLabel } from '../../services/trainer/items';
 import { ProgressBlock } from './ProgressBlock';
 import type { PanelProps } from './types';
 
@@ -7,7 +7,7 @@ import type { PanelProps } from './types';
 export function ProgressFor(p: PanelProps) {
   const { ix, settings, placed } = p;
   const items =
-    settings.mode === 'learn' && settings.set === 'tel'
+    settings.mode === 'learn' && settings.set === 'tel' && !codesOnly(ix)
       ? placedDepartments(ix, placed).map((d) => d.code)
       : pool(ix, settings, placed);
   const name = setLabel(ix, settings.set);

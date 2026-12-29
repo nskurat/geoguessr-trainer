@@ -91,6 +91,21 @@ export function pickMetaChoices(
  * the department's (`own`), from the answer's zone first, then the zones next to it in `zones`
  * order, then any (docs/specs/area-codes.md).
  */
+/**
+ * Options for a codes-only set: the answer and three codes sharing the longest beginning with it ("201": 20x first),
+ * never one of `own` (the asked department's codes).
+ */
+export function pickNearCodes(answer: string, own: string[], codes: string[], rng: Rng): string[] {
+  const shared = (c: string) => {
+    let n = 0;
+    while (n < c.length && c[n] === answer[n]) n++;
+    return n;
+  };
+  const others = shuffle(codes.filter((c) => c !== answer && !own.includes(c)), rng);
+  others.sort((a, b) => shared(b) - shared(a));
+  return shuffle([answer, ...others.slice(0, 3)], rng);
+}
+
 export function pickCodeChoices(
   answer: string,
   own: string[],

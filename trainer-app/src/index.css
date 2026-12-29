@@ -678,6 +678,10 @@ h1 .country {
   fill: var(--mute);
   font-weight: 600;
 }
+/* Codes-only sets: the codes are the map's labels, not a detail under a zone number. */
+#lp.codes text {
+  fill: var(--ink);
+}
 #rvl text {
   fill: var(--river);
   font-style: italic;
@@ -1034,6 +1038,18 @@ h1 .country {
   padding: 5px 10px;
   cursor: pointer;
   min-height: 32px;
+}
+.chips.coderow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 6px;
+}
+.chips.coderow button {
+  padding: 5px 0;
+}
+/* The digits to read in the example address ("P.O. Box 123-20100"). */
+.target small b {
+  color: var(--ink);
 }
 .missed {
   font-size: 14px;

@@ -20,8 +20,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo; Slovakia Liptov-/Orav-/Šariš-).
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
-- **Codes-only `tel`** (exact codes, no first-digit zones): Slovakia's approved stage 2, Kenya's postcodes (PR 2) and the
-  United States need it; details under Slovakia and Kenya below.
+- **Slovakia's area codes** (stage 2, approved): the codes-only `tel` they needed is built (`docs/specs/codes-only.md`, 2026-12-29, Kenya's
+  postcodes); what is missing is a sourced code → town list. The United States can use the mode too.
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
@@ -142,14 +142,14 @@ cheap win to slot in between if a small PR is wanted.
   letter county codes need powiat outlines). Also the 2022 extra first letters (V, J, A, Y, X, I)
   should be re-checked against the Ministry regulation when isap.sejm.gov.pl is reachable.
 - **Slovakia: area codes** (stage 2, approved 2026-12-18; `data/slovakia/RESEARCH.md` §4, §9): a `tel` set that asks exact
-  codes only, because Trenčiansky mixes the 03x and 04x zones. It needs a codes-only `tel` in the engine (shared with the
-  United States) and a sourced code → town list. Until then the region tip carries the codes.
+  codes only, because Trenčiansky mixes the 03x and 04x zones. The engine has that since 2026-12-29 (`docs/specs/codes-only.md`);
+  it still needs a sourced code → town list. Until then the region tip carries the codes.
 - Slovakia at 390 px, full view (QA 2026-12-18): Bratislava's name goes left of its dot and off the map's edge, and Nitra's and
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
-- **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4): needs the
-  codes-only set and wording per country (a postcode is not a phone code), spec first. **Visual cues** (`vis`, PR 3, §6): own brief and
+- **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
+  built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: `ke-pole` is M (compare with the other countries' poles); move Kenya to `core` of `pe-yellow-centre-line` (Commons
   photos agree with Plonk It; owner's word needed); photos wanted for the green direction sign and the DANGER / HATARI plate. At 390 px Mandera's
   name runs off the map's right edge (as Slovakia's Bratislava).

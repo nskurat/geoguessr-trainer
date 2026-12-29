@@ -1,7 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { kenya } from '../../data/kenya';
 import { setLanguage } from '../../i18n';
 import type { Cue } from '../../types/geo';
+import { indexCountry } from '../../services/country/countryIndex';
 import { haversineKm } from '../../services/geo/projection';
 import type { Settings } from '../../services/practice/settings';
 import { buildGeometry } from '../../services/trainer/geometry';
@@ -207,5 +209,26 @@ describe('usePractice: country meta', () => {
     expect(round().tries).toBe(0);
     expect(round().tapped).toBeNull();
     expect(round().feedback).toMatchObject({ tone: 'hint' });
+  });
+});
+
+describe('usePractice: a codes-only set (docs/specs/codes-only.md)', () => {
+  it('spends no try on an edge county, then accepts a main one', () => {
+    setLanguage('en');
+    const ix = indexCountry(kenya, 'en');
+    const code = (name: string) => ix.departments.find((d) => d.name === name)!.code;
+    const settings = stateOf(ix, { settings: { set: 'tel', mode: 'practice', kind: 'find' } }).settings;
+    const record = vi.fn();
+    const { result } = renderHook(() =>
+      usePractice({ ix, settings, geometry: buildGeometry(ix, fakeBoxes(ix)), progress: {}, record, rng: () => 0 }),
+    );
+    act(() => result.current.start(['k:801']));
+    act(() => result.current.click(code('Kwale'), origin));
+    expect(result.current.round!.tries).toBe(0);
+    expect(result.current.round!.feedback!.text).toMatch(/part of Kwale/);
+    act(() => result.current.click(code('Kilifi'), origin));
+    expect(result.current.round!.outcome).toBe(0);
+    expect(result.current.round!.feedback!.text).toContain('801 · Mombasa: Mombasa and Kilifi');
+    expect(record).toHaveBeenCalledWith('tel|k:801', false);
   });
 });

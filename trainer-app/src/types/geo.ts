@@ -60,7 +60,20 @@ export interface PhoneZone {
   labelOffset?: { dx?: number; dy?: number };
 }
 
+/** One code of a codes-only set (docs/specs/codes-only.md). */
+export interface ExactCode {
+  /** As on signs, leading zero included: "201", "041". */
+  code: string;
+  /** The town the code is named after or run from; never translated. */
+  town?: string;
+  /** Departments where it is a right answer; never empty. */
+  core: string[];
+  /** Departments that use it only at the edge: a tap there costs no try. Disjoint from `core`. */
+  also?: string[];
+}
+
 export interface PhoneData {
+  /** Empty when the country has `codes` instead. */
   zones: PhoneZone[];
   /** Department code → landline prefix. */
   zoneByDepartement: Record<string, string>;
@@ -73,6 +86,15 @@ export interface PhoneData {
   localPrefixes?: Record<string, string[]>;
   /** Text between the zone and a local prefix when printed together; default ' ' (France "01 40"), '' for "0214". */
   localPrefixJoin?: string;
+  /**
+   * Codes-only set: exact codes and no zones, for countries where a department has codes with different
+   * first digits (docs/specs/codes-only.md). Excludes `zones` and `localPrefixes`.
+   */
+  codes?: ExactCode[];
+  /** What `codes` are, for the wording; default 'phone'. */
+  codeKind?: 'phone' | 'postcode';
+  /** Where the code stands on a sign, `{code}` marking it ("P.O. Box 123-{code}00"); shown under the question. */
+  codeExample?: string;
 }
 
 export interface NameTown {

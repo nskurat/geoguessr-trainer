@@ -6,7 +6,7 @@ import type { Country, Point, Region } from '../../types/geo';
 import { smoothPath } from '../../utils/svgPath';
 import type { CountryIndex } from '../country/countryIndex';
 import { fitProjection, projectionFromAffine, type Projection } from '../geo/projection';
-import { localPrefixes } from './items';
+import { codesOnly, localPrefixes } from './items';
 
 export interface Box {
   x: number;
@@ -153,7 +153,8 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       return { zone: z.zone, x: c.x + (z.labelOffset?.dx ?? 0), y: c.y + (z.labelOffset?.dy ?? 0) };
     }),
     prefixLabels: placedDeps
-      .filter((d) => localPrefixes(ix, d.code).length)
-      .map((d) => ({ code: d.code, ...labelAt(d.code), text: localPrefixes(ix, d.code).join(' ') })),
+      .map((d) => ({ d, codes: codesOnly(ix) ? ix.codesOfDepartment[d.code] : localPrefixes(ix, d.code) }))
+      .filter(({ codes }) => codes.length)
+      .map(({ d, codes }) => ({ code: d.code, ...labelAt(d.code), text: codes.join(' ') })),
   };
 }

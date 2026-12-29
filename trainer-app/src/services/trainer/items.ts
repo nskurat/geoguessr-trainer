@@ -12,7 +12,8 @@
  *   tel  "Z<zone>_<copy>" for find-the-zone questions (each zone asked 3 times),
  *        "z<zone>" for zone answer choices, department codes otherwise; exact codes
  *        (docs/specs/area-codes.md): "k:<code>" for a code ("k:47", asked or offered),
- *        "q:<department>" for a department asked for its code.
+ *        "q:<department>" for a department asked for its code; a codes-only set
+ *        (docs/specs/codes-only.md) has only these two.
  */
 import { t } from '../../i18n';
 import { en, type MessageKey } from '../../i18n/en';
@@ -88,12 +89,38 @@ export const localPrefixes = (ix: CountryIndex, code: string) => ix.country.phon
 export const localCode = (ix: CountryIndex, zone: string, p: string) =>
   zone + (ix.country.phone.localPrefixJoin ?? ' ') + p;
 
-/** Whether the country has exact area codes to drill (local prefixes). */
+/** Whether the country's `tel` set is exact codes without zones (docs/specs/codes-only.md). */
+export const codesOnly = (ix: CountryIndex) => !!ix.country.phone.codes;
+
+/** Whether those codes are postcodes, for the wording. */
+export const postcodes = (ix: CountryIndex) => codesOnly(ix) && ix.country.phone.codeKind === 'postcode';
+
+/** Codes a department uses only at the edge, in code order. */
+export const alsoCodesOf = (ix: CountryIndex, code: string): string[] =>
+  Object.keys(ix.departmentsOfCode).filter((c) => ix.alsoOfCode[c]?.includes(code));
+
+/** A code with its town, where the data names one: "201 · Nakuru". */
+export function codeWithTown(ix: CountryIndex, code: string): string {
+  const town = ix.country.phone.codes?.find((c) => c.code === code)?.town;
+  return town ? `${code} · ${town}` : code;
+}
+
+/** Codes in rows by the first digit that differs between them (Kenya "2…", Slovakia "03…"), rows and codes ascending. */
+export function codeRows(ix: CountryIndex): string[][] {
+  const codes = Object.keys(ix.departmentsOfCode).sort();
+  let n = 0;
+  while (codes.every((c) => c.length > n && c[n] === codes[0][n]) && codes.length > 1) n++;
+  const rows = new Map<string, string[]>();
+  for (const c of codes) rows.set(c.slice(0, n + 1), [...(rows.get(c.slice(0, n + 1)) ?? []), c]);
+  return [...rows.values()];
+}
+
+/** Whether the country has exact area codes to drill (local prefixes, or a codes-only set). */
 export const hasExactCodes = (ix: CountryIndex) => Object.keys(ix.departmentsOfCode).length > 0;
 
 /** Area codes practised by exact code ("47" → Santa Catarina, and back) rather than by zone. */
 export const exactQuiz = (ix: CountryIndex, s: Pick<Settings, 'set' | 'mode' | 'exact'>) =>
-  s.set === 'tel' && s.mode === 'practice' && s.exact && hasExactCodes(ix);
+  s.set === 'tel' && s.mode === 'practice' && (codesOnly(ix) || (s.exact && hasExactCodes(ix)));
 
 /** The code of an exact-code item ("k:47" → "47"). */
 export const codeOfItem = (u: string): string | undefined => (u.startsWith('k:') ? u.slice(2) : undefined);
@@ -196,6 +223,7 @@ export function zoneOf(ix: CountryIndex, u: string): string[] {
 export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
   const d = ix.departmentByCode[u];
   if (isLandSet(set) && zoneIdOf(u)) return nameOf(ix, u);
+  if (set === 'tel' && d && codesOnly(ix)) return nameOf(ix, u, 'full') + ' → ' + ix.codesOfDepartment[u].join(', ');
   if (set === 'tel' && d) {
     const local = localPrefixes(ix, u);
     const join = ix.country.phone.localPrefixJoin ?? ' ';
@@ -244,6 +272,7 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
       : [0, 1, 2].flatMap((n) => ix.landZones.map((z) => 'g:' + z.id + '#' + n));
   }
   if (set === 'tel') {
+    if (mode === 'learn' && codesOnly(ix)) return Object.keys(ix.departmentsOfCode).map((c) => 'k:' + c);
     if (mode === 'learn') return ix.phoneZones.map((z) => z.zone);
     if (exactQuiz(ix, settings))
       return kind === 'name'
