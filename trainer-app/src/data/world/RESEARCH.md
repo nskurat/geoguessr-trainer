@@ -555,3 +555,59 @@ sheets: roads I/18, I/59, I/66, I/67, I/77, D1 (LM-PP), Cesta Slobody, "Pedestri
   `also`). France (C20a) has five stripes without a belt; India no belt and words below; Poland (D-6) and Vietnam (I.423a) no thick
   stripes. Not compared: Peru, Ecuador, Guatemala, Brazil, Thailand, Indonesia, Australia.
 - Weaker photos: D1Highway12Slovakia11.JPG is shot from a moving car, sideways; the crossing sign is small in the Aleja Slobody view.
+
+## Third pass, batch: Asia (2026-12-20; approved by the owner 2026-12-29)
+
+Goal: two H items with photos for each "Little listed yet" country (Thailand, Indonesia, India). Research by three
+Sonnet agents, judged by the lead. Openverse blocked every `photos:find` query with HTTP 429 (about 24 h) after the
+first 1–4; Commons search often answered `cirrussearch-too-busy`; plonkit.net is now a JavaScript page that curl
+can't read (earlier quotes stand). Outcome: India gains one H item; no country leaves the list.
+
+### India
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| in-signpost | signs | IND / - | H (was M) | https://www.plonkit.net/india ; IRC:67-2012 cl. 8.2, https://law.resource.org/pub/in/bis/irc/irc.gov.in.067.2012.pdf (printed p. 19): "the sign posts shall be painted in 250 mm wide bands, alternately black and white. The lowest band next to the ground shall be in black" (level-crossing signs excepted) | 2, unchanged |
+| in-milestone | signs | IND / - | M | as before; dome colours by road class only on news and exam-prep pages | 1, unchanged |
+
+- `in-signpost` `look`: dropped the kerb sentence ("Kerbs and crash-barrier blocks are often painted…"): no source; IRC:35-2015
+  cl. 14 asks for black-and-white or black-and-yellow stripes only on obstructions.
+- Not added: "Salem Bangalore Highway in Krishnagiri district (48186333841).jpg" (CC0, road view, no text) shows banded kerbs
+  and delineators but no sign post, so it would teach the wrong thing.
+- Left out: kerb paint → national (obstructions only); delineators (IRC:79-2019 cl. 3.1: black bands and white reflective
+  sheeting on guide posts) → recognisable (banded posts are common worldwide) and photo; trident pole tops → photo (as before).
+- Milestone photos: every road-view candidate shows a legible place name (Yamuna Expressway: मथुरा, पलवल; Rampurhat–Dumka;
+  Balamuri, Coorg). Sources not reachable: IRC:8-1980 and IRC:2-1968 (404 on law.resource.org), MoRTH circular 603.17
+  (refuses scripts), IRC:67-2022 (scanned images).
+- Searched: Flickr "kilometre stone India highway" (0), "milestone India NH road" (1); Commons Milestones in India (49, 10
+  previewed), Road signs in India (~90, 9 previewed), Crash barriers in India (1), Guardrails in India (0).
+
+### Thailand
+- `th-bollard`, `th-signpost` stay M: no DOH or DRR standard for guide posts or sign posts found (Thai-language searches
+  "กรมทางหลวง หลักนำทาง มาตรฐาน…", "กรมทางหลวงชนบท มาตรฐาน หลักนำทาง…"; DRR pages cover only rubber guide posts; the DOH 2018
+  sign manual on yotathai.com not opened). th.wikipedia has no guide-post page.
+- New lead, not added: **km post** (white square concrete post with a pyramid top, Garuda, route and km number on the
+  road side), th.wikipedia https://th.wikipedia.org/wiki/หลักกิโลเมตร ("เป็นเสาปูนสี่เหลี่ยม ยอดสามเหลี่ยมหรือพีระมิด ทาสีขาว").
+  No Plonk It quote readable now and no free road-view photo (Commons "Thai milestone" files are old stone markers). M once a photo exists.
+- Left out: kerb paint (red-white, black-white) → recognisable (Indonesia, Vietnam too) and no source.
+- Photo candidates not added: "Noen Makok - NiKhom Khao Bo Kaeo Road - panoramio.jpg" (CC BY 3.0, road view; the signpost's
+  black foot is not visible at 500 px); Flickr jukkah/55678695262 (CC BY-NC 4.0, kerb paint only). Many Flickr Isan road
+  photos are All Rights Reserved.
+- Searched: Openverse "Thailand roadside posts rural road" (1), "หลักกิโลเมตร", "หลักนำทาง", "Thailand kilometre post road" (0);
+  Flickr public feed by tags (thailand + roadside, countryroad, isan, highway, ถนน: ~100 links, 20 licence-checked, 2 free).
+  Commons: no Delineators, Kilometre markers, Guide posts or Road markings category for Thailand.
+
+### Indonesia
+- `id-bollard` stays M, one photo. PM 82/2018 defines "Patok Lalu Lintas atau Delineator" without colours (search snippet;
+  https://peraturan.bpk.go.id/Download/93300/PM_82_TAHUN_2018.pdf is a 16 MB scan, not read; reportedly revoked by
+  Permenhub 48/2023, not read). id.wikipedia has no Patok kilometer or Patok pengarah article.
+- Km stones (patok kilometer) → photo (all three candidates show legible codes: DPS/BLI/PNL, PLG/BDR, KM 48 CLN/GHL) and
+  probably national (yellow, orange and white-red-black seen; colour varies by road class or region, no source).
+- Searched: Openverse "patok kilometer" (1), "patok jalan", "patok pengarah", "patok km jalan raya" (0), then 429 on eight
+  more; Commons Milestones in Indonesia (2 files); Kilometre posts, Delineators, Guardrails, Crash barriers in Indonesia
+  do not exist; Road signs in Indonesia (87 files, 26 subcategories) not scanned.
+- Next: Bina Marga manual previews (binamarga.pu.go.id/uploads/files/2034/preview_2034-1-5.pdf, /1551/preview_1551-1-5.pdf),
+  Permenhub 48/2023, the road-sign subcategories, `Roads in Sumatra|Kalimantan|Sulawesi`.
+
+### Still blocking
+- Photo search: Openverse's anonymous limit. A Flickr API key (backlog) would search by area and licence directly.
+- Standards: scanned PDFs need OCR (no `pdftotext` here); MoRTH and DOH sites refuse scripts.
