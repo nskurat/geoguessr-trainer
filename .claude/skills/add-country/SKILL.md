@@ -126,6 +126,8 @@ Rules for every file:
   Earth populated places.
 - GeoNames can hold a town twice, once as a misplaced district seat (Slovakia's Komárno, 40 km off): look up each name for
   duplicates, and check every river town's distance to its river.
+- A border town may be missing from GeoNames as a populated place (Kenya's Namanga is only a locality 14 km off): check its feature
+  class before using a match by name, and record another source.
 - Ids are stable counters (`c0`, `t0`, `n0`, `p0`, `r0`).
 - Place names keep their official spelling and accents.
 - `departmentLabelOffsets` for a label at its box centre that lands wrong: on an enclosed unit,
@@ -135,7 +137,7 @@ Rules for every file:
 `index.ts` exports the `Country` (pattern: `data/vietnam/index.ts`; `departmentCodes: 'shown'`
 only if players know the codes). Register it in `data/countries.ts` (with the static flag URL and `guide: plonkit('<page>')`, its Plonkit page checked to load)
 and `scripts/validate-content.ts`. Fill `maps.json` (`docs/specs/training-maps.md` §4–5: the sources and how a map
-qualifies; at most nine, the official one included) and run `npm run maps:check -- <id>`.
+qualifies; at most nine, the official one included) and run `npm run maps:check -- <id>`; copy author names from the API, not by eye (look-alike letters).
 
 - **Flag:** the 4:3 SVG from [flag-icons](https://github.com/lipis/flag-icons) (MIT, notice in
   `data/FLAGS-LICENSE.md`).

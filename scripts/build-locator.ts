@@ -41,6 +41,7 @@ const CENTRAL_AMERICA: Frame = { area: 'Central America', lon: [-98, -78], lat: 
 const SOUTHEAST_ASIA: Frame = { area: 'Southeast Asia', lon: [88, 124], lat: 12 };
 const MARITIME_SOUTHEAST_ASIA: Frame = { area: 'Southeast Asia', lon: [90, 146], lat: -2 };
 const OCEANIA: Frame = { area: 'Oceania', lon: [94, 182], lat: -22 };
+const EAST_AFRICA: Frame = { area: 'East Africa', lon: [14, 62], lat: 2 };
 const SOUTH_ASIA: Frame = { area: 'South Asia', lon: [56, 104], lat: 21 };
 
 /** Country id → frame (the ISO code is in `lib/countryIso.ts`). */
@@ -59,6 +60,7 @@ const FRAMES: Record<string, Frame> = {
   india: SOUTH_ASIA,
   brazil: SOUTH_AMERICA,
   slovakia: EUROPE,
+  kenya: EAST_AFRICA,
 };
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));

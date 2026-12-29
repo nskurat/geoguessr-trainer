@@ -465,7 +465,7 @@
     "id": "pe-yellow-centre-line",
     "category": "markings",
     "name": "Yellow centre line, white edge lines",
-    "look": "The line between the two directions is yellow (single dashed, solid, or a double line where overtaking is banned) and the edge lines are white, as across the Americas and in Thailand. European, Australian and Indian roads use white centre lines instead.",
+    "look": "The line between the two directions is yellow (single dashed, solid, or a double line where overtaking is banned) and the edge lines are white, as across the Americas, in Thailand and in Kenya. European, Australian and Indian roads use white centre lines instead.",
     "alt": "A two-lane road with a yellow centre line and white edge lines",
     "core": [
       "PER",
@@ -476,7 +476,8 @@
     ],
     "also": [
       "VNM",
-      "IDN"
+      "IDN",
+      "KEN"
     ],
     "confidence": "H",
     "photos": [
@@ -1001,6 +1002,32 @@
         "author": "Hemrock",
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "ke-pole",
+    "category": "poles",
+    "name": "Pole with a level steel bar on two braces",
+    "look": "A plain round pole of concrete or wood with one level steel bar at the top, L-shaped in section, held by two short braces like a V. Three small insulators stand upright on the bar. In towns more wires run below it, one under another on the side of the pole.",
+    "alt": "A wooden pole with a level steel bar and three upright insulators at the top, above a town street",
+    "core": [
+      "KEN"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "A Port Victoria Street.jpg",
+        "author": "Peter Bwire",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "A104 in Nairobi 2017.jpg",
+        "author": "flightlog",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
   }

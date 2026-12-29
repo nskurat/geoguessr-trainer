@@ -1,0 +1,8 @@
+[
+  {"id": "kenya", "name": "Kenya", "by": "GeoGuessr", "size": "1000+", "group": "whole", "about": "official"},
+  {"id": "638188a2ce5dad8d44eb9cae", "name": "A Balanced Kenya", "by": "snowf", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "64063eef856ea5c65c390e7f", "name": "Plonk It Kenya", "by": "cron (retired)", "size": "73", "group": "clues", "about": "guide"},
+  {"id": "67c28b251c373912a108ba8e", "name": "A Learnable Kenya - Regionguessing", "by": "Lireax", "size": "35", "group": "clues", "about": "regions", "learnable": true},
+  {"id": "6789e329c85e81c3e3bacee6", "name": "ALM - Kenya Counties", "by": "όլδօ", "size": "140", "group": "topic", "about": "counties", "learnable": true},
+  {"id": "68cf35820663e13f3004af8b", "name": "Kenya Postal Codes", "by": "Neuer3", "size": "132", "group": "topic", "about": "postcodes"}
+]

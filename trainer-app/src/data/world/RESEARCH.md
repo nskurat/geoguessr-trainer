@@ -555,3 +555,16 @@ sheets: roads I/18, I/59, I/66, I/67, I/77, D1 (LM-PP), Cesta Slobody, "Pedestri
   `also`). France (C20a) has five stripes without a belt; India no belt and words below; Poland (D-6) and Vietnam (I.423a) no thick
   stripes. Not compared: Peru, Ecuador, Guatemala, Brazil, Thailand, Indonesia, Australia.
 - Weaker photos: D1Highway12Slovakia11.JPG is shot from a moving car, sideways; the crossing sign is small in the Aleja Slobody view.
+
+## Kenya (2026-12-29; approved by the owner the same day)
+
+Brief and what was left out: `data/kenya/RESEARCH.md` §8. Commons roads and streets of Kenya read on contact sheets.
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| pe-yellow-centre-line | markings | KEN joins `also` | H (item) | Plonk It; Commons road photos agree | none added |
+| ke-pole | poles | KEN / - | M | https://www.plonkit.net/kenya | A Port Victoria Street.jpg; A104 in Nairobi 2017.jpg |
+
+- `ke-pole` is Learn-only: a level bar on two braces is a common design; Ghana, outside the trainer, has a similar one, and the trainer's
+  other countries were not compared one by one. Compare them before promoting it.
+- Wanted: the green direction sign, the white DANGER / HATARI plate (`docs/backlog.md`).
