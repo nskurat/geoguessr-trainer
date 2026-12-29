@@ -624,3 +624,45 @@ can't read (earlier quotes stand). Outcome: India gains one H item; no country l
 ### Still blocking
 - Photo search: Openverse's anonymous limit. A Flickr API key (backlog) would search by area and licence directly.
 - Standards: scanned PDFs need OCR (no `pdftotext` here); MoRTH and DOH sites refuse scripts.
+
+## Fourth pass, batch: Asia (2026-12-29; approved by the owner the same day)
+
+Same goal as the third pass. Three Sonnet agents gathered; the lead checked every photo below and the quoted standards.
+Thailand has 3 H items, Indonesia 2 and India 2: none of the three is "Little listed yet" (Kenya, added the same day, still is).
+
+| item id | category | core / also | confidence | sources | photos, in order |
+|---|---|---|---|---|---|
+| th-bollard | bollards | THA, **IDN** (was `also`) / - | M → **H** | Plonk It Thailand ("square shaped with a pointed top … black-and-white stripes", also in Indonesia) and Indonesia ("black-and-white square or circular"); Thai DOH standard drawing RS-607 (2015), sheet 80; Indonesia PM 82/2018 annex p. 34, Gambar 38 | **new** Chiang Saen - Mae Ngoen road. - panoramio - CHAMRAT CHAROENKHET (20).jpg (THA); **new** Kaligesing.jpg (IDN); Mountain Road in Ko Pha Ngan 2.jpg (THA). Out: Main road in Ko Lanta (2).jpg (three is the limit) |
+| th-signpost | signs | THA / - | M → **H** | Plonk It ("usually white … bottom painted black", unique in Southeast Asia); DOH RS-101 (2015), sheet 51, note 9: the 20 cm above road level black, the rest white | **new** ทางหลวงแผ่นดินหมายเลข 101 ตอน ท่าวังผา-ปัว.jpg; Ko Pha Ngan, April, 2018-1.jpg; **new** Road out of Sa Kaeo - panoramio.jpg |
+| id-bollard | bollards | IDN / - | M → **H** | Plonk It ("yellow-and-black ones, which can also have a red reflector"); PM 82/2018 annex p. 34, Gambar 39 | Marka Jalan Patok Pembatas Jalan Raya.jpg (1 only) |
+| id-waystone (**new**) | signs | IDN / - | M (Learn only) | Plonk It ("usually yellow waystones that are angled towards the road, and have a cutout close to the top are unique to Indonesia"); no standard found | Sarinagen, Cipongkor, West Bandung Regency, West Java, Indonesia - panoramio.jpg; Kilometer stone of Bali 200507.jpg; Flickr baka_neko_baka/36034541642 |
+| in-trident-pole (**new**) | poles | IND / IDN | **H** | Plonk It India ("The most common Indian utility pole is a concrete square pole with a trident pole top") and Indonesia (tridents in Central Java); REC tender drawings p. 13 and 18 (V cross arm plus pole-top bracket, three pin insulators) | 2019 roads and highways in Telangana India - 22.jpg (1 only) |
+| in-signpost | signs | IND / - | H | as in the third pass | **new** 0 Roads and highways in Andhra Pradesh - 8.jpg; the NH 27 photo. Out: Go slow sign.jpg (backlit close-up) |
+| in-milestone | signs | IND / - | M, unchanged | IRC:8-1980 cl. 6.1: domes "canary yellow … on National Highways, brilliant green … on State Highways, and white on Major District Roads"; not on Plonk It, and Wikipedia gives no colours | **new** 2019 roads and highways in Telangana India - 12.jpg; Govindpur, Odisha, India - panoramio.jpg |
+
+Sources: DOH drawings https://data.yotathai.org/d/dt7x25.pdf (PDF p. 61, 90; a mirror, the agency's site was not used); rural roads
+agree, https://data.yotathai.org/d/33vh79.pdf (p. 53, 73; not checked by the lead); PM 82/2018
+https://peraturan.bpk.go.id/Download/93300/PM_82_TAHUN_2018.pdf (PDF p. 64; reportedly replaced by Permenhub 48/2023, not read, but coverage
+shows these posts); IRC:8-1980 https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.008.1980.pdf; REC
+https://www.recpdcl.in/assets/data/tenders/TenderDrawings.pdf (a rural-electrification tender: shows the design, not how common it is).
+
+Town codes on the `id-waystone` photos are allowed (owner, 2026-12-29): they are part of the design, and an M item is never asked.
+
+Text changed with the data: `th-signpost` "bottom half-metre or so" → the foot, about 20 cm; `th-bollard` names both countries' use;
+`id-bollard` points to the shared black-and-white post; `in-milestone` gains the yellow and green rule.
+
+Weaker photos: the `id-waystone` ones are close and carry three-letter town codes (DPS, PLG); its colour varies (yellow, orange,
+white-red-black), so `look` rests on the shape. In Telangana 12 a town name (Jangaon) can be read at full
+size, not at card size. `in-trident-pole` and `id-bollard` have one photo.
+
+Left out:
+- Indonesia's black poles with a flag band (poles) → photo: none shows the band; no second source.
+- Thai km post (signs) → photo: the one road view has readable town names. Thai holey poles (poles) → photo.
+- Rejected photos: Asian Highway 25 (Trans-Sumatran Highway), Serdang Bedagai, North Sumatra.jpg (approved for `id-bollard`, then taken
+  out: at card size its posts can't be seen, so Practice would ask an unanswerable question); 2013 Beware of the Elephants.jpg (large Thai and English text); Amaravathi road in Penumaka.jpg (wall lettering, mixed
+  pole tops); Highway-21 Loei.jpg (no black foot, possibly a Street View screenshot).
+
+Searched: Openverse blocked after 7 queries in all (HTTP 429), so Flickr is still barely searched. Commons text search was
+down; browsing categories found everything: Roads in <province or state>, Road signs in Thailand (page 1), Milestones in India,
+Utility poles in India. The road series by Ms Sarah Welch (India), Firzafp (Indonesia) and CHAMRAT CHAROENKHET
+(Thailand) are the best sources.
