@@ -64,6 +64,12 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
   request every few seconds (a burst gets HTTP 429), then a contact sheet of
   `Special:FilePath/<file>?width=500` thumbnails. Road-survey imports are the best road views:
   Brazil's CNT survey ("<State> - <road> (sinalização|geometria|pavimento)", CC BY 2.0, every state).
+- **Browse Commons by category, not by search** (2026-12-29: search was down, categories gave every new photo): `Roads in
+  <province or state>`, `Road signs in <country>` as contact sheets, then the rest of a good photographer's road series.
+  Agents share one Openverse quota: about 7 queries in all, then a 24 h block.
+- **Judge a photo at tile size** (`photos:contact`): if the object vanishes there, an H item's question can't be answered.
+- **Standards decide H.** Look for the road agency's drawings and annexes, not only its sign manual; scanned PDFs can be read
+  with macOS PDFKit and Vision (Thai, Indonesian and Hindi included) or rendered to PNG and Read.
 - **Commons categories that exist** (API check, 2026-12-13), by `<country>`:
   `Delineators in <country>` (all under `Delineators by country`; France's are under
   `J6 (road sign, France)`), `Utility poles in <country>`, `Crash barriers in <country>` /

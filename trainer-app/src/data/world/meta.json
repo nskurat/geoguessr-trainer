@@ -654,26 +654,31 @@
   {
     "id": "th-bollard",
     "category": "bollards",
-    "name": "Black-banded square bollard",
-    "look": "A short, square white post with a pointed top and a black band (often two) near the top, standing every few dozen metres on the verge. Square and pointed tells it from round European posts; the white-topped red post is the neighbouring design further east.",
-    "alt": "A mountain road with white roadside posts banded in black and a white signpost with a black foot",
+    "name": "Black-banded square post",
+    "look": "A short, square white concrete post with a pointed top and one or two black bands, standing in rows on the verge. Square and pointed tells it from round European posts. Two countries use nearly the same post, so look at the signposts and road signs to decide between them.",
+    "alt": "A country road with a yellow centre line and short square white posts banded in black on the verge",
     "core": [
-      "THA"
-    ],
-    "also": [
+      "THA",
       "IDN"
     ],
-    "confidence": "M",
+    "also": [],
+    "confidence": "H",
     "photos": [
       {
-        "file": "Mountain Road in Ko Pha Ngan 2.jpg",
-        "author": "Christophe95",
+        "file": "Chiang Saen - Mae Ngoen road. - panoramio - CHAMRAT CHAROENKHET (20).jpg",
+        "author": "CHAMRAT CHAROENKHET",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Kaligesing.jpg",
+        "author": "Wakhid hidayat 89",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       {
-        "file": "Main road in Ko Lanta (2).jpg",
-        "author": "Krzysztof Golik",
+        "file": "Mountain Road in Ko Pha Ngan 2.jpg",
+        "author": "Christophe95",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
@@ -683,19 +688,31 @@
     "id": "th-signpost",
     "category": "signs",
     "name": "White signpost with a black foot",
-    "look": "Sign posts are thick, square-section and white, with the bottom half-metre or so painted black. Look at the foot of any warning or chevron sign: a white post ending in black is the giveaway.",
-    "alt": "A winding road with yellow warning and chevron signs on white posts painted black at the bottom",
+    "look": "Sign posts are thick, square-section and white, with only the foot, about 20 cm, painted black. Look at the bottom of any sign: a white post ending in black is the giveaway.",
+    "alt": "A road with a route-number sign on a square white post with a black foot",
     "core": [
       "THA"
     ],
     "also": [],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
+      {
+        "file": "ทางหลวงแผ่นดินหมายเลข 101 ตอน ท่าวังผา-ปัว.jpg",
+        "author": "SARANPHONG YIMKLAN",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
       {
         "file": "Ko Pha Ngan, April, 2018-1.jpg",
         "author": "Alexey Komarov",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Road out of Sa Kaeo - panoramio.jpg",
+        "author": "Adriaan Castermans",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     ]
   },
@@ -809,13 +826,13 @@
     "id": "id-bollard",
     "category": "bollards",
     "name": "Black post with yellow bands",
-    "look": "A slim round post, black with two or three yellow bands, sometimes with a red reflector, standing in rows along the verge. Black-and-white banded posts are common too, so the yellow banding is the sharper clue.",
+    "look": "A slim round post, black with yellow or orange bands, sometimes with a red reflector, standing in rows along the verge. Square black-and-white posts are common too, but a neighbour in the trainer shares those, so the yellow banding is the sharper clue.",
     "alt": "A row of black posts with yellow bands along the edge of a road",
     "core": [
       "IDN"
     ],
     "also": [],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
         "file": "Marka Jalan Patok Pembatas Jalan Raya.jpg",
@@ -826,11 +843,44 @@
     ]
   },
   {
+    "id": "id-waystone",
+    "category": "signs",
+    "name": "Angled km stone with town codes",
+    "look": "A stout concrete block set with one corner towards the road, so two faces can be read from a car. The upper part is cut back to a flat panel; below it each side carries a three-letter town code and a distance. Often yellow, but also orange or white, red and black: trust the shape.",
+    "alt": "A concrete distance stone on a grassy verge, with short codes and numbers on its two faces",
+    "core": [
+      "IDN"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Sarinagen, Cipongkor, West Bandung Regency, West Java, Indonesia - panoramio.jpg",
+        "author": "Devitapra",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Kilometer stone of Bali 200507.jpg",
+        "author": "っ",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "flickr:4326/36034541642_c1b509026a",
+        "page": "https://www.flickr.com/photos/131810676@N03/36034541642/",
+        "author": "baka_neko_baka",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
     "id": "in-signpost",
     "category": "signs",
     "name": "Black-and-white banded signpost",
     "look": "Sign posts are painted in alternating black and white bands from the ground up, under round red-bordered or triangular signs.",
-    "alt": "A curving highway with a speed sign on a black-and-white post and black-and-white kerb blocks",
+    "alt": "A divided road with a crossing sign and a speed sign on black-and-white banded posts",
     "core": [
       "IND"
     ],
@@ -838,14 +888,14 @@
     "confidence": "H",
     "photos": [
       {
-        "file": "National highways of India NH 27 (old NH 76) Rajasthan Roads March 2015 e.jpg",
-        "author": "TeshTesh",
+        "file": "0 Roads and highways in Andhra Pradesh - 8.jpg",
+        "author": "Ms Sarah Welch",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       {
-        "file": "Go slow sign.jpg",
-        "author": "adbh266",
+        "file": "National highways of India NH 27 (old NH 76) Rajasthan Roads March 2015 e.jpg",
+        "author": "TeshTesh",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
@@ -855,8 +905,8 @@
     "id": "in-milestone",
     "category": "signs",
     "name": "Milestone with a coloured dome",
-    "look": "A white stone block with a coloured rounded top. They stand every kilometre, low by the verge.",
-    "alt": "A rural road by a pond with a white roadside stone topped in orange and banded posts",
+    "look": "A white stone block with a coloured rounded top, standing every kilometre, low by the verge. The colour shows the road: yellow on national highways, green on state highways.",
+    "alt": "A straight road with a white stone with a yellow rounded top on the verge",
     "core": [
       "IND"
     ],
@@ -864,10 +914,36 @@
     "confidence": "M",
     "photos": [
       {
+        "file": "2019 roads and highways in Telangana India - 12.jpg",
+        "author": "Ms Sarah Welch",
+        "licence": "CC0"
+      },
+      {
         "file": "Govindpur, Odisha, India - panoramio.jpg",
         "author": "Deepak das",
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "in-trident-pole",
+    "category": "poles",
+    "name": "Concrete pole with a trident top",
+    "look": "A square concrete pole with three insulators standing up like a trident: one on the very tip and one at each end of a V-shaped arm just below it. Tops vary by region, but this one is the most common.",
+    "alt": "A straight road with a concrete utility pole whose top forms a three-pointed fork",
+    "core": [
+      "IND"
+    ],
+    "also": [
+      "IDN"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "2019 roads and highways in Telangana India - 22.jpg",
+        "author": "Ms Sarah Welch",
+        "licence": "CC0"
       }
     ]
   },
