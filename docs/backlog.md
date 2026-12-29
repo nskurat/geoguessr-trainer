@@ -20,8 +20,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo; Slovakia Liptov-/Orav-/Šariš-).
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
-- **Codes-only `tel`** (exact codes, no first-digit zones): Slovakia's approved stage 2, Kenya's postcodes (PR 2) and the
-  United States need it; details under Slovakia and Kenya below.
+- **Codes-only `tel`** (exact codes, no first-digit zones): spec proposed 2026-12-29, `docs/specs/codes-only.md`, waiting for the owner. Kenya's
+  postcodes (PR 2) build it; Slovakia's approved stage 2 and the United States reuse it.
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
@@ -150,8 +150,8 @@ cheap win to slot in between if a small PR is wanted.
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
-- **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4): needs the
-  codes-only set and wording per country (a postcode is not a phone code), spec first. **Visual cues** (`vis`, PR 3, §6): own brief and
+- **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4): spec
+  proposed 2026-12-29 (`docs/specs/codes-only.md`), waiting for the owner. **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: `ke-pole` is M (compare with the other countries' poles); move Kenya to `core` of `pe-yellow-centre-line` (Commons
   photos agree with Plonk It; owner's word needed); photos wanted for the green direction sign and the DANGER / HATARI plate. At 390 px Mandera's
   name runs off the map's right edge (as Slovakia's Bratislava).

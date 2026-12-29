@@ -1,13 +1,14 @@
 # Kenya — country brief and data notes
 
 **Status:** proposed 2026-12-29; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied; approved by the owner
-2026-12-29 (§10, all four as recommended). PR 1 "Add Kenya" built 2026-12-29; PRs 2 and 3 open (§9).
+2026-12-29 (§10, all four as recommended). PR 1 "Add Kenya" built 2026-12-29. PR 2, postcodes: spec
+proposed 2026-12-29 (`docs/specs/codes-only.md`), waiting for the owner. PR 3 open (§9).
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source; **L** = memory or community meta, unverified.
 
 Reached while compiling (2026-12-29): Plonk It and Google Maps (browser), OCHA COD-AB, geoBoundaries, Natural Earth, GeoNames
-(places and postcodes), the Posta Kenya post-office directory (its 105 listed offices), libphonenumber, en Wikipedia, Commons.
+(places and postcodes), the Posta Kenya post-office directory (622 offices, read in full for PR 2), libphonenumber, en Wikipedia, Commons.
 **Not reached:** RCMRD's own page for the county boundaries (now behind a sign-in), GeoHints' Kenya page (404), the community
 documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a national road-sign manual.
 
@@ -46,7 +47,7 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 |---|---|---|
 | `dep` | **Enable**: 47 counties, county town as seat, ISO codes hidden | The county is written on signs, and Google Maps draws its border |
 | `city` | **Enable**: 85 towns, 18 in tier 1 | Towns follow the P.O. Box; the map labels towns, not counties |
-| Postcodes | **Deferred to PR 2** (§4) | Probably the best code clue in the country, but the engine can't ask it correctly yet |
+| Postcodes (`tel`, codes only) | **PR 2, spec proposed** (§4) | Probably the best code clue in the country: 57 three-digit codes, 41 of them with one main county |
 | `vis` | **Deferred to PR 3**, its own brief first (§6) | Promising; the photos and second sources are a research load of their own |
 | Grouping | **Area filter only**: seven study groups, names ours (below) | Each group shares landscape and mostly its postcode digits. Rejected: the eight former provinces, because Rift Valley and Eastern each mix dry north with farmed south |
 | `riv` | **Skip** | Fails the rivers test: town names don't carry the river. The Tana gets one tip line |
@@ -65,44 +66,46 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 
 ## 4. Postcodes: probably the best code clue
 
-Five digits. The first is a broad zone; the first three point to a head office and usually one county.
-Counted by placing GeoNames' 890 postcodes in the county polygons, then compared with Posta Kenya's directory: the county and three-digit
-pairs on its page agree, apart from boundary offices. GeoNames' positions are partly rough (Timau
-carries Nanyuki's), so strays were checked by town name, and PR 2 must assign codes by town. **H** for the codes shown; the list of
-minor codes may not be complete.
+Five digits; the first three belong to a head office (201 Nakuru) and usually to one county. Set and engine:
+`docs/specs/codes-only.md` (proposed 2026-12-29). Redone 2026-12-29 from Posta Kenya's full directory; it replaces the first count,
+which placed GeoNames' points in the county polygons.
 
-| First digit | Counties |
+**Sources compared**
+- **Posta Kenya's directory (primary):** 622 offices, 621 with a postcode, each with a county. It drops leading zeros (204 is 00204).
+- **GeoNames `KE.zip`:** 890 rows; it has 567 of Posta's 621 codes. Missing are Iten 30700, Meru 60200, Maua 60600 and Mwingi 90400, and all of
+  606. It gives old provinces, not counties.
+- **kenyans.co.ke list:** 552 of 553 offices matched by name have Posta's code (Mbumbuni is 00127 there, 90127 in the other two).
+
+The codes are **H**. The counties are **H** where Posta's field and the place name agree, **M** for the corrections below.
+
+**Main and "also" counties per code.** Main: two or more offices, or one in a town of our towns set, or the only county. "Also": one other office.
+
+| Digit | Codes: main counties (also: county, office) |
 |---|---|
-| 0 | Nairobi 001–008, Kiambu 002 009 010, Kajiado 002 005 011, Machakos (Athi River) 002 005, southern Murang'a 010 |
-| 1 | Nyeri 101, Murang'a 102, Kirinyaga 103, Laikipia 104, Meru (Timau) 104 |
-| 2 | Nakuru 201, Kericho 202, Nyandarua 203, Bomet 204, Narok 205, Samburu 206, western Laikipia 203, southern Baringo 201 |
-| 3 | Uasin Gishu 301, Elgeyo-Marakwet 301 307, Trans Nzoia 302, Nandi 303, Baringo 304, Turkana 305, West Pokot 306 |
-| 4 | Kisumu 401, Kisii 402, Homa Bay 403, Migori 404, Nyamira 405, Siaya 406, western Narok 407 |
-| 5 | Kakamega 501, Bungoma 502, Vihiga 503, Busia 504 |
-| 6 | Embu 601, Meru 602 606, Isiolo 603, Tharaka-Nithi 602 604, Marsabit 605 607, Samburu (Archer's Post) 603 |
-| 7 | Garissa and Tana River (Hola) 701, Wajir 702, Mandera 703 |
-| 8 | Mombasa and Kilifi 801, Kilifi and Tana River (Garsen) 802, Taita Taveta 803, Kwale 804, Lamu 805 |
-| 9 | Machakos and Makueni 901, Kitui 902 904, Makueni 903 |
+| 0 | 001, 003, 004, 008 Nairobi · 002 Kiambu, Kajiado, Nairobi, Machakos (Athi River) · 005 Nairobi (also Machakos, Mlolongo; Kajiado, Ongata Rongai) · 006 Nairobi, Kiambu · 009 Kiambu · 010 Murang'a, Kiambu, Machakos (also Embu, Kindaruma) · 011 Kajiado |
+| 1 | 101 Nyeri · 102 Murang'a (also Kirinyaga, Sagana) · 103 Kirinyaga · 104 Laikipia, Meru (Timau) |
+| 2 | 201 Nakuru, Baringo (Eldama Ravine, Mogotio) · 202 Kericho · 203 Nyandarua, Laikipia · 204 Bomet · 205 Narok · 206 Samburu |
+| 3 | 301 Uasin Gishu, Elgeyo-Marakwet · 302 Trans Nzoia, Uasin Gishu (also Elgeyo-Marakwet, Kapcherop; Bungoma, Tongaren) · 303 Nandi · 304 Baringo · 305 Turkana · 306 West Pokot · 307 Elgeyo-Marakwet |
+| 4 | 401 Kisumu (also Siaya, Akala) · 402 Kisii, Homa Bay (Oyugis) (also Nyamira, Keroka; Migori, Uriri) · 403 Homa Bay · 404 Migori · 405 Nyamira (also Kisii, Magena) · 406 Siaya · 407 Narok (Kilgoris) |
+| 5 | 501 Kakamega · 502 Bungoma, Kakamega (Lumakanda) (also Busia, Amagoro) · 503 Vihiga · 504 Busia |
+| 6 | 601 Embu · 602 Meru, Tharaka-Nithi · 603 Isiolo, Samburu (Archer's Post) · 604 Tharaka-Nithi (also Meru, Igoji) · 605, 607 Marsabit · 606 Meru |
+| 7 | 701 Garissa, Tana River (Hola) · 702 Wajir · 703 Mandera |
+| 8 | 801 Mombasa, Kilifi (also Kwale, Samburu town) · 802 Kilifi, Tana River (Garsen) · 803 Taita Taveta · 804 Kwale · 805 Lamu |
+| 9 | 901 Machakos, Makueni · 902 Kitui (also Embu, Kyeni) · 903 Makueni · 904 Kitui |
 
-**Why it waits.** The phone set gives each unit exactly one zone. At least eight counties have two first digits, confirmed by two lists
-(GeoNames; kenyans.co.ke):
+57 codes, 76 main pairs, 14 "also"; 41 codes have one main county, and 27 counties have one code.
 
-| County | First zone | Second zone |
-|---|---|---|
-| Laikipia | 1: Nanyuki 10400 | 2: Rumuruti 20321, Nyahururu 20300 |
-| Narok | 2: Narok 20500 | 4: Kilgoris 40700 |
-| Baringo | 3: Kabarnet 30400 | 2: Eldama Ravine 20103 |
-| Murang'a | 1: Murang'a 10200 | 0: the south, by Thika (010…) |
-| Machakos | 9: Machakos 90100 | 0: Athi River 00204 |
-| Tana River | 7: Hola 70101 | 8: Garsen 80201 |
-| Meru | 6: Meru 60200 | 1: Timau 10406 |
-| Samburu | 2: Maralal 20600 | 6: Archer's Post 60302 |
+**Two first digits** (main codes): Laikipia 104 / 203, Narok 205 / 407, Baringo 304 / 201, Murang'a 102 / 010, Machakos 901 / 002 and 010, Tana River 701 /
+802, Meru 602 and 606 / 104, Samburu 206 / 603. The same eight as in the first count; the codes-only set needs no special case for them.
 
-Possible, not proven: Nandi (Chemase 40143) and Kirinyaga (Mururi 60120).
+**Corrections to Posta's county field**, by place name against its map point and GeoNames (**M**, recheck at build): Mutomo is in Kitui, not
+Embu; Mogogosiek Bomet, not Kericho; Kinamba Laikipia, not Nakuru; Nyaramba Nyamira, not Kisii; Mago and Banja Vihiga, not Kakamega; Ikuu
+Tharaka-Nithi, not Meru; Mitunguu Meru, not Tharaka-Nithi; Kabarak Nakuru, not Baringo (from memory, **L**; it changes no pair); Mbagathi Nairobi, not Kajiado; Maseno Kisumu, not
+Vihiga. For offices with two counties in the field: Kiminini Trans Nzoia, Mazeras Kilifi, Gituamba Murang'a, Ndithini Machakos (the
+weakest: without it Machakos is only "also" for 010).
+Kiptagich 30402 is left out (Nakuru by Posta, Baringo by GeoNames). Archer's Post 60302 is not in Posta's directory; the other two lists have it.
 
-One zone each would teach a wrong answer. The set also says "Landlines start with" in every language. PR 2 therefore needs
-the **codes-only** set the backlog already plans for Slovakia and the United States (exact codes, no zones), and wording a country can
-choose (phone code or postcode). Until then the `dep` tip gives the ten first digits as areas, not counties, and says border towns differ.
+Never place a postcode by its map point: many of Posta's are a namesake or a default in Nairobi (Mandera, Maua, Makindu).
 
 **Landlines** (libphonenumber, 27 codes): one code covers up to four counties (046 = Garissa, Wajir, Mandera and Hola), and
 signs mostly show mobiles (**L**). Postcodes do the same job better: no landline set.
@@ -181,7 +184,7 @@ Left out: snorkel, follow car and roof rack (recording meta); plates (parked); S
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
 | 1 | Add Kenya | `dep`, `city`, Area filter, Country meta, tips for every deferred signal | The owner's approval | M |
-| 2 | Kenya: postcodes | Postcode zones and exact codes | Engine: codes-only set (shared with Slovakia and the United States), wording per country; spec first | M |
+| 2 | Kenya: postcodes | `tel` with exact three-digit codes, no zones | The owner's approval of `docs/specs/codes-only.md` (engine mode shared with Slovakia) | M |
 | 3 | Kenya: visual cues | `vis` | Its own brief and owner gate | M–L |
 
 ## 10. Decisions (owner, 2026-12-29: all four approved as recommended)
@@ -192,6 +195,8 @@ Left out: snorkel, follow car and roof rack (recording meta); plates (parked); S
 3. **Seven study groups as an Area filter** (§3), not the former provinces. Recommended: yes.
 4. **Country meta items 1 and 2** (§8), not quizzed for Kenya until second sources are found; Kenya starts with the "little listed yet" warning. Recommended: yes.
 
+PR 2 has its own open decisions: `docs/specs/codes-only.md`, "Open".
+
 ## 11. Sources and licences
 
 | Source | Used for | Licence | Checked |
@@ -200,7 +205,7 @@ Left out: snorkel, follow car and roof rack (recording meta); plates (parked); S
 | [geoBoundaries API, KEN ADM1](https://www.geoboundaries.org/api/current/gbOpen/KEN/ADM1/) | Comparison only | Public domain (its claim) | 2026-12-29 |
 | Natural Earth 1:10m admin-1 | Checked, not used for units; later locator and relief | Public domain | 2026-12-29 |
 | GeoNames `KE.zip`, places and postcodes | Towns, name counts, postcodes | CC BY 4.0: credit in every copy | 2026-12-29 |
-| [Posta Kenya, post offices](https://posta.co.ke/post-offices/) | Postcode check (primary) | Facts only | 2026-12-29 |
+| [Posta Kenya, post offices](https://posta.co.ke/post-offices/) | Postcodes and their counties (primary; the data behind the page's map) | Facts only | 2026-12-29 |
 | [kenyans.co.ke postcode list](https://www.kenyans.co.ke/news/38212-postal-codes-list-all-postal-codes-kenya) | Second postcode list | Facts only | 2026-12-29 |
 | libphonenumber `geocoding/en/254.txt` | Landline codes (not bundled) | Apache 2.0 | 2026-12-29 |
 | en Wikipedia: Counties of, Telephone numbers in, Vehicle registration plates of Kenya | Facts only | CC BY-SA, nothing copied | 2026-12-29 |
