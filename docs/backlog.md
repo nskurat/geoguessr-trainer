@@ -89,19 +89,17 @@ cheap win to slot in between if a small PR is wanted.
     taken along a given road), which is how the missing poles and guardrails could be found. It needs
     a free API key from the owner's Flickr account, kept out of the repository (an environment
     variable for the scripts only; the app never calls the API).
-  - **Little listed yet:** Thailand, Indonesia, India (third pass 2026-12-20: `in-signpost` is H,
-    so India needs one more; Openverse and scanned standards blocked the rest). Next: the Thai Department of
-    Highways guide-post standard and a free photo of the Thai km post; IRC:8 or MoRTH circular 603.17 for
-    India's milestone colours; Permenhub 48/2023 and the Bina Marga manuals for Indonesia.
+  - **Little listed yet:** Kenya (`ke-pole` is M). Thailand, Indonesia and India left the list 2026-12-29 (fourth
+    Asia pass). Still wanted there: a road-view photo of
+    Indonesia's km stone and a standard for it, a second trident pole, a second source for `in-milestone` as a
+    clue, a free photo of the Thai km post, and Permenhub 48/2023 (it may replace PM 82/2018).
     Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
     still need photos (the CNT road survey on Commons has none).
   - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
-    and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Indian trident
-    pole tops, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
-    family; one-photo items: `de-town-sign`, `th-signpost`, `vn-bollard`, `id-bollard`,
-    `in-milestone`, `au-bollard`.
+    and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
+    family; one-photo items: `de-town-sign`, `vn-bollard`, `au-bollard`, `id-bollard`, `in-trident-pole`.
   - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
-    `th-bollard`, `th-signpost`, `vn-yellow-dashes`, `id-bollard`, `in-milestone`,
+    `vn-yellow-dashes`, `id-waystone`, `in-milestone`,
     `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`, `czsk-pole`,
     `sk-street-plate`; Slovakia joins `pl-chevron` once a second source confirms its red-on-white boards (the
     official Slovak sign drawing would do; a merge had added it without one, taken out 2026-12-20).
