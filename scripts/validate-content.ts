@@ -19,6 +19,7 @@ import { czechia } from '../trainer-app/src/data/czechia/index';
 import { france } from '../trainer-app/src/data/france/index';
 import { germany } from '../trainer-app/src/data/germany/index';
 import { guatemala } from '../trainer-app/src/data/guatemala/index';
+import { kenya } from '../trainer-app/src/data/kenya/index';
 import { slovakia } from '../trainer-app/src/data/slovakia/index';
 import { thailand } from '../trainer-app/src/data/thailand/index';
 import { poland } from '../trainer-app/src/data/poland/index';
@@ -36,7 +37,7 @@ import { LANGS } from '../trainer-app/src/types/i18n';
 import { validateFlags } from './validate-flags';
 import { ISO_A3 } from './lib/countryIso';
 
-const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala, thailand, vietnam, indonesia, ecuador, australia, india, brazil, czechia, slovakia, world];
+const COUNTRIES: Country[] = [france, peru, germany, poland, guatemala, thailand, vietnam, indonesia, ecuador, australia, india, brazil, czechia, slovakia, kenya, world];
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '../trainer-app/src/data');
 
 /** A JSON file of the country's folder, or undefined when it does not exist. */

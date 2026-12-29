@@ -1,0 +1,331 @@
+[
+  {
+    "code": "01",
+    "name": "Baringo",
+    "prefecture": "Kabarnet",
+    "lat": 0.492,
+    "lon": 35.743
+  },
+  {
+    "code": "02",
+    "name": "Bomet",
+    "prefecture": "Bomet",
+    "lat": -0.781,
+    "lon": 35.342
+  },
+  {
+    "code": "03",
+    "name": "Bungoma",
+    "prefecture": "Bungoma",
+    "lat": 0.564,
+    "lon": 34.561
+  },
+  {
+    "code": "04",
+    "name": "Busia",
+    "prefecture": "Busia",
+    "lat": 0.465,
+    "lon": 34.111
+  },
+  {
+    "code": "05",
+    "name": "Elgeyo-Marakwet",
+    "prefecture": "Iten",
+    "lat": 0.67,
+    "lon": 35.508
+  },
+  {
+    "code": "06",
+    "name": "Embu",
+    "prefecture": "Embu",
+    "lat": -0.54,
+    "lon": 37.457
+  },
+  {
+    "code": "07",
+    "name": "Garissa",
+    "prefecture": "Garissa",
+    "lat": -0.453,
+    "lon": 39.646
+  },
+  {
+    "code": "08",
+    "name": "Homa Bay",
+    "prefecture": "Homa Bay",
+    "lat": -0.527,
+    "lon": 34.457
+  },
+  {
+    "code": "09",
+    "name": "Isiolo",
+    "prefecture": "Isiolo",
+    "lat": 0.355,
+    "lon": 37.582
+  },
+  {
+    "code": "10",
+    "name": "Kajiado",
+    "prefecture": "Kajiado",
+    "lat": -1.852,
+    "lon": 36.777
+  },
+  {
+    "code": "11",
+    "name": "Kakamega",
+    "prefecture": "Kakamega",
+    "lat": 0.284,
+    "lon": 34.752
+  },
+  {
+    "code": "12",
+    "name": "Kericho",
+    "prefecture": "Kericho",
+    "lat": -0.368,
+    "lon": 35.283
+  },
+  {
+    "code": "13",
+    "name": "Kiambu",
+    "prefecture": "Kiambu",
+    "lat": -1.171,
+    "lon": 36.836
+  },
+  {
+    "code": "14",
+    "name": "Kilifi",
+    "prefecture": "Kilifi",
+    "lat": -3.63,
+    "lon": 39.85
+  },
+  {
+    "code": "15",
+    "name": "Kirinyaga",
+    "prefecture": "Kerugoya",
+    "lat": -0.499,
+    "lon": 37.28
+  },
+  {
+    "code": "16",
+    "name": "Kisii",
+    "prefecture": "Kisii",
+    "lat": -0.682,
+    "lon": 34.767
+  },
+  {
+    "code": "17",
+    "name": "Kisumu",
+    "prefecture": "Kisumu",
+    "lat": -0.102,
+    "lon": 34.762
+  },
+  {
+    "code": "18",
+    "name": "Kitui",
+    "prefecture": "Kitui",
+    "lat": -1.367,
+    "lon": 38.011
+  },
+  {
+    "code": "19",
+    "name": "Kwale",
+    "prefecture": "Kwale",
+    "lat": -4.174,
+    "lon": 39.452
+  },
+  {
+    "code": "20",
+    "name": "Laikipia",
+    "prefecture": "Rumuruti",
+    "lat": 0.273,
+    "lon": 36.538
+  },
+  {
+    "code": "21",
+    "name": "Lamu",
+    "prefecture": "Lamu",
+    "lat": -2.272,
+    "lon": 40.902
+  },
+  {
+    "code": "22",
+    "name": "Machakos",
+    "prefecture": "Machakos",
+    "lat": -1.522,
+    "lon": 37.265
+  },
+  {
+    "code": "23",
+    "name": "Makueni",
+    "prefecture": "Wote",
+    "lat": -1.781,
+    "lon": 37.629
+  },
+  {
+    "code": "24",
+    "name": "Mandera",
+    "prefecture": "Mandera",
+    "lat": 3.937,
+    "lon": 41.857
+  },
+  {
+    "code": "25",
+    "name": "Marsabit",
+    "prefecture": "Marsabit",
+    "lat": 2.335,
+    "lon": 37.991
+  },
+  {
+    "code": "26",
+    "name": "Meru",
+    "prefecture": "Meru",
+    "lat": 0.046,
+    "lon": 37.656
+  },
+  {
+    "code": "27",
+    "name": "Migori",
+    "prefecture": "Migori",
+    "lat": -1.063,
+    "lon": 34.473
+  },
+  {
+    "code": "28",
+    "name": "Mombasa",
+    "prefecture": "Mombasa",
+    "lat": -4.055,
+    "lon": 39.664
+  },
+  {
+    "code": "29",
+    "name": "Murang'a",
+    "prefecture": "Murang'a",
+    "lat": -0.721,
+    "lon": 37.153
+  },
+  {
+    "code": "30",
+    "name": "Nairobi",
+    "prefecture": "Nairobi",
+    "lat": -1.283,
+    "lon": 36.817
+  },
+  {
+    "code": "31",
+    "name": "Nakuru",
+    "prefecture": "Nakuru",
+    "lat": -0.307,
+    "lon": 36.072
+  },
+  {
+    "code": "32",
+    "name": "Nandi",
+    "prefecture": "Kapsabet",
+    "lat": 0.201,
+    "lon": 35.098
+  },
+  {
+    "code": "33",
+    "name": "Narok",
+    "prefecture": "Narok",
+    "lat": -1.081,
+    "lon": 35.871
+  },
+  {
+    "code": "34",
+    "name": "Nyamira",
+    "prefecture": "Nyamira",
+    "lat": -0.563,
+    "lon": 34.936
+  },
+  {
+    "code": "35",
+    "name": "Nyandarua",
+    "prefecture": "Ol Kalou",
+    "lat": -0.271,
+    "lon": 36.379
+  },
+  {
+    "code": "36",
+    "name": "Nyeri",
+    "prefecture": "Nyeri",
+    "lat": -0.42,
+    "lon": 36.948
+  },
+  {
+    "code": "37",
+    "name": "Samburu",
+    "prefecture": "Maralal",
+    "lat": 1.097,
+    "lon": 36.698
+  },
+  {
+    "code": "38",
+    "name": "Siaya",
+    "prefecture": "Siaya",
+    "lat": 0.061,
+    "lon": 34.288
+  },
+  {
+    "code": "39",
+    "name": "Taita Taveta",
+    "prefecture": "Mwatate",
+    "lat": -3.505,
+    "lon": 38.377
+  },
+  {
+    "code": "40",
+    "name": "Tana River",
+    "prefecture": "Hola",
+    "lat": -1.483,
+    "lon": 40.033
+  },
+  {
+    "code": "41",
+    "name": "Tharaka-Nithi",
+    "prefecture": "Kathwana",
+    "lat": -0.331,
+    "lon": 37.869
+  },
+  {
+    "code": "42",
+    "name": "Trans Nzoia",
+    "prefecture": "Kitale",
+    "lat": 1.016,
+    "lon": 35.006
+  },
+  {
+    "code": "43",
+    "name": "Turkana",
+    "prefecture": "Lodwar",
+    "lat": 3.12,
+    "lon": 35.596
+  },
+  {
+    "code": "44",
+    "name": "Uasin Gishu",
+    "prefecture": "Eldoret",
+    "lat": 0.52,
+    "lon": 35.27
+  },
+  {
+    "code": "45",
+    "name": "Vihiga",
+    "prefecture": "Mbale",
+    "lat": 0.082,
+    "lon": 34.721
+  },
+  {
+    "code": "46",
+    "name": "Wajir",
+    "prefecture": "Wajir",
+    "lat": 1.747,
+    "lon": 40.057
+  },
+  {
+    "code": "47",
+    "name": "West Pokot",
+    "prefecture": "Kapenguria",
+    "lat": 1.239,
+    "lon": 35.112
+  }
+]

@@ -406,7 +406,7 @@ export const MAP_ABOUT = [
   'guide', 'mixed', 'first', 'next', 'regions', 'advanced', 'latinAmerica', 'lookAlike',
   'areaCodes', 'areaCodesAll', 'rivers', 'architecture', 'poles', 'politicalLogos', 'districts', 'abbreviations',
   'provinces', 'provincesOldNew', 'kabupaten', 'taxis', 'landscape', 'plates', 'roads', 'languages', 'northeast',
-  'vegetation',
+  'vegetation', 'counties', 'postcodes',
 ] as const;
 export const MAP_GROUPS = ['whole', 'clues', 'topic'] as const;
 

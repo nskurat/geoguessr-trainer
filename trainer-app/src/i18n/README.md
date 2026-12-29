@@ -159,6 +159,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | Brazilian state and town names (São Paulo, Fernando de Noronha), road numbers (BR-101) | kept in Portuguese with accents, undeclined, like place names | as for other countries |
 | region (Czech kraj); Czechia; Moravia, Silesia; Bohemia | край, мн. краі, Р. мн. краёў (ru край, края, краёв); Чэхія (ru Чехия); Маравія, Сілезія (ru Моравия, Силезия); «гістарычная Чэхія» (ru «историческая Чехия»), as «Багемія» reads as foreign | not looked up: the cognate of kraj; own wording for Bohemia |
 | landline; reflector; metal bar (on a pole) | стацыянарны нумар (ru стационарный номер); адбівальнік (ru отражатель), as for the other bollards; планка (ru планка) | own wording, not looked up |
+| county (Kenya); Kenya; highlands | акруга (ru округ); Кенія (ru Кения); нагор’е (ru нагорье) | округ is ru Wikipedia's word for the 47 counties, акруга as for the Indonesian kabupaten; the others not looked up |
 | Country meta (world page set) | «Мета краін» (ru «Мета стран») | owner decision (spec country-meta §9.2, 2026-12-13): GeoGuessr players say "meta" in every language |
 | utility pole; guardrail; road lines (category); barriers (category) | слуп; агароджа (ru отбойник for a guardrail, «Ограждения» for the category); «Разметка» (ru «Разметка»); «Агароджы» | own wording, not looked up; «Слупкі» / «Слупы» keep the bollard and the pole apart as in Australia's copy |
 | sign design (an official diagram, not a photo) | «Малюнак знака» (ru «Рисунок знака») | own wording, not looked up |

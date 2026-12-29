@@ -1,0 +1,105 @@
+[
+  {
+    "key": "ke-coast",
+    "name": "Coast",
+    "capital": "Mombasa",
+    "hue": 195,
+    "codes": [
+      "28",
+      "19",
+      "14",
+      "40",
+      "21",
+      "39"
+    ]
+  },
+  {
+    "key": "ke-north",
+    "name": "North",
+    "capital": "Garissa",
+    "hue": 40,
+    "codes": [
+      "43",
+      "25",
+      "37",
+      "09",
+      "07",
+      "46",
+      "24"
+    ]
+  },
+  {
+    "key": "ke-west",
+    "name": "Lake and west",
+    "capital": "Kisumu",
+    "hue": 275,
+    "codes": [
+      "17",
+      "38",
+      "08",
+      "27",
+      "16",
+      "34",
+      "11",
+      "45",
+      "03",
+      "04"
+    ]
+  },
+  {
+    "key": "ke-whigh",
+    "name": "Western highlands",
+    "capital": "Eldoret",
+    "hue": 95,
+    "codes": [
+      "42",
+      "44",
+      "32",
+      "05",
+      "47",
+      "01",
+      "12",
+      "02"
+    ]
+  },
+  {
+    "key": "ke-srift",
+    "name": "Southern Rift",
+    "capital": "Nakuru",
+    "hue": 10,
+    "codes": [
+      "31",
+      "33",
+      "10"
+    ]
+  },
+  {
+    "key": "ke-chigh",
+    "name": "Central highlands",
+    "capital": "Nairobi",
+    "hue": 150,
+    "codes": [
+      "30",
+      "13",
+      "29",
+      "15",
+      "36",
+      "35",
+      "20",
+      "06",
+      "41",
+      "26"
+    ]
+  },
+  {
+    "key": "ke-seast",
+    "name": "South-east",
+    "capital": "Machakos",
+    "hue": 320,
+    "codes": [
+      "22",
+      "23",
+      "18"
+    ]
+  }
+]

@@ -96,7 +96,8 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
   finds missing heads, wrong lines and towns that stand on another arm. A river whose two arms share its name
   ("nad Orlicí") can be one course drawn down one arm, up and back down the other (Czechia's Orlice).
 - `course` in `rivers.json` is appended after NE's in some countries and prepended in others (a missing head): set it in `index.ts`.
-- Tiny units must stay clickable; log the hard ones in the backlog.
+- Tiny units must stay clickable: tap **every** unit at 390 px by script, not a sample, and compare the card with the unit (Kenya: Kisii
+  answered Nyamira, a fault in shared code no other check saw). Log the hard ones in the backlog.
 - `checks` points need to be ~10 km inside their unit: twin towns across a border (Porto União and
   União da Vitória, Juazeiro and Petrolina) fail at the simplified outline's resolution, and so do
   coastal city centres. Move the point, with a comment, rather than loosen the outline.
@@ -126,6 +127,8 @@ Rules for every file:
   Earth populated places.
 - GeoNames can hold a town twice, once as a misplaced district seat (Slovakia's Komárno, 40 km off): look up each name for
   duplicates, and check every river town's distance to its river.
+- A border town may be missing from GeoNames as a populated place (Kenya's Namanga has only localities, 3 and 15 km off): check its feature
+  class before using a match by name, and record another source.
 - Ids are stable counters (`c0`, `t0`, `n0`, `p0`, `r0`).
 - Place names keep their official spelling and accents.
 - `departmentLabelOffsets` for a label at its box centre that lands wrong: on an enclosed unit,
@@ -135,7 +138,7 @@ Rules for every file:
 `index.ts` exports the `Country` (pattern: `data/vietnam/index.ts`; `departmentCodes: 'shown'`
 only if players know the codes). Register it in `data/countries.ts` (with the static flag URL and `guide: plonkit('<page>')`, its Plonkit page checked to load)
 and `scripts/validate-content.ts`. Fill `maps.json` (`docs/specs/training-maps.md` §4–5: the sources and how a map
-qualifies; at most nine, the official one included) and run `npm run maps:check -- <id>`.
+qualifies; at most nine, the official one included) and run `npm run maps:check -- <id>`; copy author names from the API, not by eye (look-alike letters).
 
 - **Flag:** the 4:3 SVG from [flag-icons](https://github.com/lipis/flag-icons) (MIT, notice in
   `data/FLAGS-LICENSE.md`).

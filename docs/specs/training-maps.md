@@ -279,6 +279,20 @@ Gaps and doubts:
 No balanced whole-country map is on the sources' lists. Left out: the two "road searching" bridge maps (26 and 7 plays) and
 "Slovakia area codes" (25 places). Czechia should take the shared learnable map too.
 
+### Kenya
+
+| Map | For | By | Locations | Plays | Notes script |
+|---|---|---|---|---|---|
+| [Kenya](https://www.geoguessr.com/maps/kenya) | Official | GeoGuessr | 1000+ | 123k |  |
+| [A Balanced Kenya](https://www.geoguessr.com/maps/638188a2ce5dad8d44eb9cae) | Balanced | snowf | 100K+ | 38k |  |
+| [Plonk It Kenya](https://www.geoguessr.com/maps/64063eef856ea5c65c390e7f) | Guide clues | cron (retired) | 73 | 5.5k |  |
+| [A Learnable Kenya - Regionguessing](https://www.geoguessr.com/maps/67c28b251c373912a108ba8e) | Learnable, regions | Lireax | 35 | 6.3k | yes |
+| [ALM - Kenya Counties](https://www.geoguessr.com/maps/6789e329c85e81c3e3bacee6) | Topic: counties on signs | όլδօ | 140 | 2.8k | yes |
+| [Kenya Postal Codes](https://www.geoguessr.com/maps/68cf35820663e13f3004af8b) | Topic: postcodes | Neuer3 | 132 | 837 |  |
+
+Left out: "Kenya counties" (46 places, 2023; the learnable one covers it), "Getting better in Kenya with city names" (30 places,
+114 plays), the national parks map (few roads a normal round shows).
+
 ## 6. Later
 
 The map for the current set offered at the end of a Practice round ("Now play it: Brazil Phone Codes"); the
