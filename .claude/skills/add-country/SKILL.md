@@ -126,7 +126,7 @@ Rules for every file:
   Earth populated places.
 - GeoNames can hold a town twice, once as a misplaced district seat (Slovakia's Komárno, 40 km off): look up each name for
   duplicates, and check every river town's distance to its river.
-- A border town may be missing from GeoNames as a populated place (Kenya's Namanga is only a locality 14 km off): check its feature
+- A border town may be missing from GeoNames as a populated place (Kenya's Namanga has only localities, 3 and 15 km off): check its feature
   class before using a match by name, and record another source.
 - Ids are stable counters (`c0`, `t0`, `n0`, `p0`, `r0`).
 - Place names keep their official spelling and accents.
