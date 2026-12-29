@@ -1,6 +1,6 @@
 # Codes-only `tel` set: exact codes without zones, and Kenya's postcodes
 
-**Status:** proposed 2026-12-29. Nothing is built. Owner decisions 1–4 are open (last section).
+**Status:** approved by the owner 2026-12-29, all four decisions as recommended (last section).
 Extends [area-codes.md](area-codes.md), which stays as it is for Brazil, Vietnam and France.
 
 ## Why (geoguessr-pro)
@@ -94,14 +94,14 @@ on a small unit); 002 picked (four main counties) and 402 (two main, two "also")
 801) that costs no try; the third miss on 010; Map → code for Nairobi and Vihiga (touch targets); the Belarusian heading, the longest,
 above the map. Brazil, Vietnam, France and Thailand: Learn and every question type unchanged (`smoke --compare`).
 
-## Open
-
-Owner decisions, each with the recommendation:
+## Owner decisions (2026-12-29: all four approved as recommended)
 
 1. **Three-digit codes, 57 of them**, as Kenya's drill. Recommended: yes.
 2. **A tap on an "also" county costs no try.** Recommended: yes. The alternative is to accept it as right.
 3. **The wording in the table**, above all the Belarusian. Recommended: as written.
 4. **Buttons for the codes in Learn.** Recommended: yes. Without them the PR is smaller, but a code can't be looked up,
    only a county.
+
+## Open
 
 Later: a filter by first digit if rounds of 57 codes feel too wide.
