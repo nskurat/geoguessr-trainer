@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { france } from '../../data/france';
+import { kenya } from '../../data/kenya';
 import { setLanguage } from '../../i18n';
 import { indexCountry } from '../../services/country/countryIndex';
 import { DEFAULT_SETTINGS, type Settings } from '../../services/practice/settings';
@@ -63,6 +64,18 @@ describe('LearnPrompt', () => {
     expect(container.querySelector('h3')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Start practising' }));
     expect(p.onPractise).toHaveBeenCalled();
+  });
+
+  it('lists a codes-only set by code, and shows a code with its main and edge counties', () => {
+    const ke = indexCountry(kenya, 'en');
+    const p = { ...props({ set: 'tel' }, 'k:801'), ix: ke };
+    const list = render(<LearnPrompt {...p} />);
+    expect(list.container.querySelectorAll('.coderow button')).toHaveLength(57);
+    expect(screen.getByRole('button', { name: '801' }).getAttribute('aria-pressed')).toBe('true');
+    list.unmount();
+    render(<LearnDetail {...p} />);
+    expect(screen.getByRole('heading').textContent).toBe('801 · Mombasa');
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Mombasa', 'Kilifi', 'Kwale']);
   });
 
   it('shows the successor line only when the copy has a label', () => {

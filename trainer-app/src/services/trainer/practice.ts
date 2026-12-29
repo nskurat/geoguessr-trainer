@@ -1,9 +1,9 @@
 /* Pure parts of the practice flow. */
 import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
-import { pickChoices, pickCodeChoices, pickCueChoices, pickMetaChoices, pickPatternChoices } from '../practice/distractors';
+import { pickChoices, pickCodeChoices, pickCueChoices, pickMetaChoices, pickNearCodes, pickPatternChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
-import { askedForCode, drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
+import { alsoCodesOf, askedForCode, codesOnly, drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
 import { exampleIdOf } from './landscape';
 import type { PracticeRound } from './round';
 
@@ -39,6 +39,11 @@ export function choicesFor(
 ): string[] {
   const { set } = s;
   const asked = askedForCode(answer);
+  if (asked && codesOnly(ix)) {
+    const right = rightChoice(ix, s, answer, sample).slice(2);
+    const own = [...ix.codesOfDepartment[asked], ...alsoCodesOf(ix, asked)];
+    return pickNearCodes(right, own, Object.keys(ix.departmentsOfCode), rng).map((c) => 'k:' + c);
+  }
   if (asked) {
     const codes = Object.entries(ix.departmentsOfCode).map(([code, ds]) => ({ code, zone: ix.zoneOfDepartment[ds[0]] }));
     const right = rightChoice(ix, s, answer, sample).slice(2);

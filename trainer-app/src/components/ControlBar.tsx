@@ -3,7 +3,7 @@ import type { MessageKey } from '../i18n/en';
 import type { CountryIndex } from '../services/country/countryIndex';
 import type { Settings } from '../services/practice/settings';
 import { metaView } from '../services/country/countryIndex';
-import { areaFilterShown, codesShown, exactQuiz, hasExactCodes, kindLabel, metaCategories } from '../services/trainer/items';
+import { areaFilterShown, codesOnly, codesShown, exactQuiz, hasExactCodes, kindLabel, metaCategories } from '../services/trainer/items';
 import type { Mode, QuestionKind } from '../types/trainer';
 import { Segmented } from './Segmented';
 
@@ -58,7 +58,7 @@ export function ControlBar({ ix, settings, onMode, onKind, onFilter }: Props) {
           ...KINDS.map((k) => ({
             value: k as KindValue,
             label: kindLabel(set, k),
-            hidden: (k === 'town' && set !== 'riv' && set !== 'nom' && set !== 'suc') || (k === 'dot' && set !== 'city'),
+            hidden: (set === 'tel' && codesOnly(ix)) || (k === 'town' && set !== 'riv' && set !== 'nom' && set !== 'suc') || (k === 'dot' && set !== 'city'),
           })),
           { value: 'codeFind', label: kindLabel(set, 'find', true), hidden: !exactOffered },
           { value: 'codeName', label: kindLabel(set, 'name', true), hidden: !exactOffered },

@@ -1,6 +1,6 @@
 # Codes-only `tel` set: exact codes without zones, and Kenya's postcodes
 
-**Status:** approved by the owner 2026-12-29, all four decisions as recommended (last section).
+**Status:** built 2026-12-29 for Kenya (PR "Kenya: postcodes"); approved by the owner the same day, all four decisions as recommended (below). Slovakia's data is a later PR.
 Extends [area-codes.md](area-codes.md), which stays as it is for Brazil, Vietnam and France.
 
 ## Why (geoguessr-pro)
@@ -17,7 +17,7 @@ Data behind it: Kenya's [RESEARCH.md §4](../../trainer-app/src/data/kenya/RESEA
 ## Decisions
 
 **The mode**
-- **A country gives either zones or codes.** Codes-only phone data lists each unit's full codes and has no zones. Practice then
+- **A country gives either zones or codes.** Codes-only phone data lists each full code with its units and has no zones. Practice then
   offers two question types, **Code → map** and **Map → code**; the two zone types and the "Near zone borders" filter are
   not shown. Rejected: a zone per code instead of per unit (it keeps a first-digit quiz that has no single right answer);
   a new study set (the same questions, progress and map as `tel` under another name).
@@ -29,7 +29,7 @@ Data behind it: Kenya's [RESEARCH.md §4](../../trainer-app/src/data/kenya/RESEA
 - **Map → code** asks a unit for one of its main codes, picked at random. The three wrong options share the longest beginning
   with the answer (for 201: 202–206 first), and are never a code of that unit, main or "also". This replaces "same zone
   first", which needs zones.
-- **Each code may name its town** (201 Nakuru, 041 Žilina). The town follows the code in the feedback and on the card: it is the
+- **Each code may name its town** (201 Nakuru, 041 Žilina; Nairobi's street offices and 002 name none). The town follows the code in the feedback and on the card: it is the
   best way to remember a code, and the player meets the same name in the towns set.
 
 **Wording**

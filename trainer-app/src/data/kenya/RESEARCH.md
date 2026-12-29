@@ -1,8 +1,8 @@
 # Kenya — country brief and data notes
 
 **Status:** proposed 2026-12-29; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied; approved by the owner
-2026-12-29 (§10, all four as recommended). PR 1 "Add Kenya" built 2026-12-29. PR 2, postcodes: spec
-proposed 2026-12-29 (`docs/specs/codes-only.md`), waiting for the owner. PR 3 open (§9).
+2026-12-29 (§10, all four as recommended). PR 1 "Add Kenya" built 2026-12-29. PR 2, postcodes, built 2026-12-29
+(`docs/specs/codes-only.md`, approved the same day). PR 3 open (§9).
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source; **L** = memory or community meta, unverified.
@@ -27,7 +27,7 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 | # | Signal | Narrows to | In the trainer | Conf. |
 |---|---|---|---|---|
 | 1 | County name on signs, billboards and posters | One county | `dep` | M (Plonk It) |
-| 2 | Postcode in the address: "P.O. Box 123-**201**00" | One county, or a part of it | Tip now, set in PR 2 (§4) | H (codes), M (how often seen) |
+| 2 | Postcode in the address: "P.O. Box 123-**201**00" | One county, or a part of it | `tel`, postcodes (§4) | H (codes), M (how often seen) |
 | 3 | Town name, often right after the P.O. Box | Tens of km | `city` | M (Plonk It) |
 | 4 | Landscape: flat dry east and north, green farmed west, coconut palms on the coast | Broad | Relief, tips; `vis` later (§6) | M (Plonk It) |
 | 5 | Houses: red brick in the west and east of Nairobi; pale blocks with thick mortar on the coast; mud and sticks in both | Broad | Tip | M (Plonk It) |
@@ -47,7 +47,7 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 |---|---|---|
 | `dep` | **Enable**: 47 counties, county town as seat, ISO codes hidden | The county is written on signs, and Google Maps draws its border |
 | `city` | **Enable**: 85 towns, 18 in tier 1 | Towns follow the P.O. Box; the map labels towns, not counties |
-| Postcodes (`tel`, codes only) | **PR 2, spec proposed** (§4) | Probably the best code clue in the country: 57 three-digit codes, 41 of them with one main county |
+| Postcodes (`tel`, codes only) | **Enable** (§4) | Probably the best code clue in the country: 57 three-digit codes, 41 of them with one main county |
 | `vis` | **Deferred to PR 3**, its own brief first (§6) | Promising; the photos and second sources are a research load of their own |
 | Grouping | **Area filter only**: seven study groups, names ours (below) | Each group shares landscape and mostly its postcode digits. Rejected: the eight former provinces, because Rift Valley and Eastern each mix dry north with farmed south |
 | `riv` | **Skip** | Fails the rivers test: town names don't carry the river. The Tana gets one tip line |
@@ -67,7 +67,7 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 ## 4. Postcodes: probably the best code clue
 
 Five digits; the first three belong to a head office (201 Nakuru) and usually to one county. Set and engine:
-`docs/specs/codes-only.md` (proposed 2026-12-29). Redone 2026-12-29 from Posta Kenya's full directory; it replaces the first count,
+`docs/specs/codes-only.md` (built 2026-12-29; data in `postcodes.json`). Redone 2026-12-29 from Posta Kenya's full directory; it replaces the first count,
 which placed GeoNames' points in the county polygons.
 
 **Sources compared**
@@ -98,7 +98,7 @@ The codes are **H**. The counties are **H** where Posta's field and the place na
 **Two first digits** (main codes): Laikipia 104 / 203, Narok 205 / 407, Baringo 304 / 201, Murang'a 102 / 010, Machakos 901 / 002 and 010, Tana River 701 /
 802, Meru 602 and 606 / 104, Samburu 206 / 603. The same eight as in the first count; the codes-only set needs no special case for them.
 
-**Corrections to Posta's county field**, by place name against its map point and GeoNames (**M**, recheck at build): Mutomo is in Kitui, not
+**Corrections to Posta's county field**, by place name against its map point and GeoNames (**M**): Mutomo is in Kitui, not
 Embu; Mogogosiek Bomet, not Kericho; Kinamba Laikipia, not Nakuru; Nyaramba Nyamira, not Kisii; Mago and Banja Vihiga, not Kakamega; Ikuu
 Tharaka-Nithi, not Meru; Mitunguu Meru, not Tharaka-Nithi; Kabarak Nakuru, not Baringo (from memory, **L**; it changes no pair); Mbagathi Nairobi, not Kajiado; Maseno Kisumu, not
 Vihiga. For offices with two counties in the field: Kiminini Trans Nzoia, Mazeras Kilifi, Gituamba Murang'a, Ndithini Machakos (the
@@ -184,7 +184,7 @@ Left out: snorkel, follow car and roof rack (recording meta); plates (parked); S
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
 | 1 | Add Kenya | `dep`, `city`, Area filter, Country meta, tips for every deferred signal | The owner's approval | M |
-| 2 | Kenya: postcodes | `tel` with exact three-digit codes, no zones | The owner's approval of `docs/specs/codes-only.md` (engine mode shared with Slovakia) | M |
+| 2 | Kenya: postcodes | `tel` with exact three-digit codes, no zones | Engine mode of `docs/specs/codes-only.md`, shared with Slovakia | M, built 2026-12-29 |
 | 3 | Kenya: visual cues | `vis` | Its own brief and owner gate | M–L |
 
 ## 10. Decisions (owner, 2026-12-29: all four approved as recommended)
@@ -195,7 +195,7 @@ Left out: snorkel, follow car and roof rack (recording meta); plates (parked); S
 3. **Seven study groups as an Area filter** (§3), not the former provinces. Recommended: yes.
 4. **Country meta items 1 and 2** (§8), not quizzed for Kenya until second sources are found; Kenya starts with the "little listed yet" warning. Recommended: yes.
 
-PR 2 has its own open decisions: `docs/specs/codes-only.md`, "Open".
+PR 2's four decisions (approved 2026-12-29): `docs/specs/codes-only.md`.
 
 ## 11. Sources and licences
 

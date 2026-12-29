@@ -5,7 +5,7 @@ import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
-import { groupAnswers, isCueSet, isGroupSet } from '../../services/trainer/items';
+import { codesOnly, groupAnswers, isCueSet, isGroupSet } from '../../services/trainer/items';
 import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
@@ -283,6 +283,7 @@ export function MapView(props: Props) {
   const telLabelPlacement = useMemo(() => {
     if (!geometry || set !== 'tel') return { hidden: new Set<string>(), moved: {} };
     const zoneFont = ix.phoneZones.length <= 8 ? 30 : 15;
+    const prefixFont = codesOnly(ix) ? 10.5 : 8;
     const inBox = (b: { x: number; y: number; w: number; h: number }, px: number, py: number) =>
       px >= b.x * z && px <= (b.x + b.w) * z && py >= b.y * z && py <= (b.y + b.h) * z;
     const zones = geometry.zoneLabels.map((l) => {
@@ -304,7 +305,7 @@ export function MapView(props: Props) {
       if (!b) return [];
       const x = l.x * z;
       const y = l.y * z;
-      const size = estimateLabelSize(l.text, 8);
+      const size = estimateLabelSize(l.text, prefixFont);
       return [
         {
           key: `p:${l.code}`,
@@ -543,7 +544,13 @@ export function MapView(props: Props) {
             </text>
           ))}
         </g>
-        <g id="lp" className="lab" fontSize={8 / z} strokeWidth={2.5 / z} style={hidden(layers.prefixes)}>
+        <g
+          id="lp"
+          className={codesOnly(ix) ? 'lab codes' : 'lab'}
+          fontSize={(codesOnly(ix) ? 10.5 : 8) / z}
+          strokeWidth={2.5 / z}
+          style={hidden(layers.prefixes)}
+        >
           {geometry?.prefixLabels.map((l) => (
             <text
               key={l.code}

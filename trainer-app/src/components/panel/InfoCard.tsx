@@ -1,5 +1,5 @@
 import { t, termFor } from '../../i18n';
-import { codesShown, isCueSet, isMetaSet, localCode, localPrefixes, nameOf, patternsIn } from '../../services/trainer/items';
+import { alsoCodesOf, codeOfItem, codeRows, codesOnly, codesShown, codeWithTown, postcodes, isCueSet, isMetaSet, localCode, localPrefixes, nameOf, patternsIn, setLabel } from '../../services/trainer/items';
 import { zoneIdOf } from '../../services/trainer/landscape';
 import { hueFill } from '../../services/trainer/mapStyle';
 import { CARD_STYLE, HtmlP, Joiner } from './common';
@@ -45,6 +45,38 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         <div className="chips">
           {r.codes.map((c) => chip(c, (codesShown(ix) ? c + ' ' : '') + ix.departmentByCode[c].name))}
         </div>
+      </>,
+    );
+  }
+  if (settings.set === 'tel' && codesOnly(ix)) {
+    const code = codeOfItem(u);
+    const names = (codes: string[]) => codes.map((c) => chip(c, ix.departmentByCode[c].name));
+    if (code)
+      return card(
+        <>
+          <h3>{codeWithTown(ix, code)}</h3>
+          <div className="chips">{names(ix.departmentsOfCode[code])}</div>
+          {ix.alsoOfCode[code].length > 0 && (
+            <>
+              <p className="hint">{t('info.codeAlso')}</p>
+              <div className="chips">{names(ix.alsoOfCode[code])}</div>
+            </>
+          )}
+        </>,
+      );
+    if (!d) return null;
+    const also = alsoCodesOf(ix, d.code);
+    return card(
+      <>
+        <h3>{nameOf(ix, d.code, 'full')}</h3>
+        <p>{t(postcodes(ix) ? 'info.postcodes' : 'info.areaCodes')}</p>
+        <div className="chips">{ix.codesOfDepartment[d.code].map((c) => chip('k:' + c, codeWithTown(ix, c)))}</div>
+        {also.length > 0 && (
+          <>
+            <p className="hint">{t('info.codesAlso')}</p>
+            <div className="chips">{also.map((c) => chip('k:' + c, codeWithTown(ix, c)))}</div>
+          </>
+        )}
       </>,
     );
   }
@@ -188,6 +220,20 @@ function LandCard({ ix, zoneId }: { ix: PanelProps['ix']; zoneId: string }) {
 /** Learn mode, the side column: the list to pick from (zone legend, pattern or cue chips); nothing for map-only sets. */
 export function LearnList(p: PanelProps) {
   const { ix, settings, selected } = p;
+  if (settings.set === 'tel' && codesOnly(ix))
+    return (
+      <div role="group" aria-label={setLabel(ix, 'tel')} style={{ margin: '12px 0' }}>
+        {codeRows(ix).map((row) => (
+          <div key={row[0]} className="chips coderow">
+            {row.map((c) => (
+              <button key={c} data-u={'k:' + c} aria-pressed={'k:' + c === selected} onClick={() => p.onSelect('k:' + c)}>
+                {c}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
   if (settings.set === 'tel')
     return (
       <div className="card info" style={CARD_STYLE}>
@@ -251,7 +297,7 @@ export function LearnList(p: PanelProps) {
 /** Learn mode, below the map: the details of what was picked, with room for photos (docs/specs/learn-layout.md). */
 export function LearnDetail(p: PanelProps) {
   // Nothing picked yet: no empty strip; the set's heading already says to hover or tap the map.
-  if (!p.selected || (p.settings.set === 'tel' && !p.ix.departmentByCode[p.selected])) return null;
+  if (!p.selected || (p.settings.set === 'tel' && !p.ix.departmentByCode[p.selected] && !codeOfItem(p.selected))) return null;
   if (p.settings.set === 'land') {
     const zone = zoneIdOf(p.selected);
     return zone && p.ix.landZoneById[zone] ? <LandCard key={zone} ix={p.ix} zoneId={zone} /> : null;

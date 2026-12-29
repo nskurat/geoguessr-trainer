@@ -30,6 +30,7 @@ import {
   zoneOf,
   zoneOfQuestion,
   codeOfItem,
+  codeWithTown,
   type NameStyle,
 } from '../services/trainer/items';
 import { exampleIdOf, zoneIdOf } from '../services/trainer/landscape';
@@ -135,7 +136,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
     const code = codeOfItem(current);
     const where = code
       ? t('fb.codeWhere', {
-          code,
+          code: codeWithTown(ix, code),
           names: ix.departmentsOfCode[code].map((d) => ix.departmentByCode[d].name).join(t('list.and')),
         })
       : settings.set === 'tel'
@@ -226,6 +227,13 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       if (!unit) return;
       if (zoneOf(ix, current).includes(unit)) {
         setRound(zoneDone(r0, r0.tries as Outcome));
+        return;
+      }
+      // A code used only at this department's edge: no try spent (docs/specs/codes-only.md).
+      if (ix.alsoOfCode[codeOfItem(current) ?? '']?.includes(unit)) {
+        const r = cloneRound(r0);
+        r.feedback = { text: t('fb.codeAlso', { name: ix.departmentByCode[unit].name }), tone: 'hint' };
+        setRound(r);
         return;
       }
       // A cue seen "too" here: not wrong, not the answer; no try spent.

@@ -1,5 +1,5 @@
 /* Colours of the map's departments and rivers, and which layers show. */
-import { askedForCode, groupAnswers, isCueSet, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
+import { askedForCode, codeOfItem, codesOnly, groupAnswers, isCueSet, isGroupSet, isLandSet, isZoneSet, zoneOf } from './items';
 import { exampleIdOf, zoneIdOf } from './landscape';
 import type { MapState } from './mapState';
 import { revealed } from './round';
@@ -61,9 +61,22 @@ function cueFill(s: MapState, code: string, learn: boolean): string {
   return 'var(--land)';
 }
 
+/** Codes-only set in learn mode: the picked code's departments, or every department in its own (or its region's) hue. */
+function learnCodeFill(s: MapState, code: string): string {
+  const { ix, selected } = s;
+  const picked = selected ? codeOfItem(selected) : undefined;
+  if (!picked) {
+    const region = ix.departmentByCode[code].region;
+    return hueFill(region ? ix.regionByKey[region].hue : ownHue(s, code));
+  }
+  if (ix.departmentsOfCode[picked]?.includes(code)) return mix('var(--hl)', 60);
+  return ix.alsoOfCode[picked]?.includes(code) ? ALSO_HATCH : 'var(--land)';
+}
+
 function zoneFill(s: MapState, code: string, learn: boolean): string {
   const { ix, settings, round } = s;
   if (isCueSet(settings.set)) return cueFill(s, code, learn);
+  if (settings.set === 'tel' && learn && codesOnly(ix)) return learnCodeFill(s, code);
   if (settings.set === 'tel' && learn) return hueFill(ix.phoneZoneById[ix.zoneOfDepartment[code]].hue);
   if (learn) {
     const p = learnPattern(s);
@@ -80,6 +93,7 @@ function zoneFill(s: MapState, code: string, learn: boolean): string {
   const zone = zoneOf(ix, round.current);
   if (settings.kind === 'name') return zone.includes(code) ? mix('var(--blue)', 70) : 'var(--land)';
   if (round.waiting && zone.includes(code)) return round.outcome === 0 ? mix('var(--ok)', 75) : mix('var(--red)', 60);
+  if (round.waiting && ix.alsoOfCode[codeOfItem(round.current) ?? '']?.includes(code)) return ALSO_HATCH_MUTED;
   return 'var(--land)';
 }
 

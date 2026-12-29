@@ -70,7 +70,7 @@ reveal) and the Paris ring in Map → code at 390 px. Density risk: Vietnam's Re
 
 ## Open
 
-- Exact codes without zones (Kenya's postcodes, Slovakia): [codes-only.md](codes-only.md), proposed.
+- Exact codes without zones (Kenya's postcodes, Slovakia): [codes-only.md](codes-only.md), built 2026-12-29.
 - Later: a zone filter ("only 4x codes") if rounds feel too wide; pre-2017 Vietnamese codes as a
   separate drill; Brazil's Rio Negro (48 per Wikipedia) to check against Anatel; plate-code quizzes
   (Vietnam, Ecuador, France) may reuse Code → map with several codes per unit (backlog).

@@ -47,12 +47,11 @@ what to drill, what to skip, why.
   narrow it to units, and make the card and tip teach those digits.
 - **Unit granularity decides `tel` and plates.** If codes follow units finer than the map's
   (German Vorwahl, Kfz districts), mapping them onto coarse units teaches wrong answers: skip
-  the set, keep a tip, log a backlog entry. Never force one zone per unit.
-- **The engine quizzes the zone, not the full code.** `tel` asks only zones; finer codes
-  (`localPrefixes`) are shown on cards and in Learn, never asked. If the zone is coarse and the
-  finer code is what pins the unit (Brazil: two-digit DDDs, zone 6 spans seven states), say so in
-  the brief and log the exact-code quiz as an engine gap. Explain any engine gap to the owner by
-  the country that already has the set (France's zones) and what this country needs beyond it.
+  the set, keep a tip, log a backlog entry. Never force one zone per unit: if units mix first digits but each full code
+  has a clear main unit, use a codes-only `tel` (`docs/specs/codes-only.md`: Kenya's postcodes).
+- **Zone or full code.** `tel` asks zones, and exact codes where the data has them (`localPrefixes`, or
+  codes only). Take a code's unit from the office's or town's name, never its map point: directories geocode to namesakes.
+  If the zone is coarse and the finer code pins the unit (Brazil's DDDs), drill the exact codes.
 - **After a reform, both unit sets.** The clue side follows the imagery: drill the units coverage
   shows (mostly pre-reform) as `dep`. The guess side follows Google Maps, which redraws borders
   and labels soon after a reform: offer the new units as `suc` (their names, and each old unit

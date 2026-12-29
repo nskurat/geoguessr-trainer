@@ -64,6 +64,8 @@ export interface CountryIndex {
   codesOfDepartment: Record<string, string[]>;
   /** Exact area code → the departments that use it (two or more for a shared code), in code order. */
   departmentsOfCode: Record<string, string[]>;
+  /** Codes-only sets: code → the departments that use it only at the edge (docs/specs/codes-only.md). */
+  alsoOfCode: Record<string, string[]>;
   borderDepartments: string[];
   namePatterns: NamePattern[];
   patternById: Record<string, NamePattern>;
@@ -209,6 +211,11 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     }
     for (const [d, cs] of Object.entries(codesOfDepartment)) for (const c of cs) (departmentsOfCode[c] ??= []).push(d);
   }
+  for (const c of country.phone.codes ?? []) {
+    departmentsOfCode[c.code] = c.core;
+    for (const d of c.core) (codesOfDepartment[d] ??= []).push(c.code);
+  }
+  const alsoOfCode = Object.fromEntries((country.phone.codes ?? []).map((c) => [c.code, c.also ?? []]));
   const codeOrder = Object.keys(departmentsOfCode).sort();
 
   const nameTowns = namePatterns.flatMap((p) => p.towns.map((t) => ({ ...t, pattern: p.id })));
@@ -241,6 +248,7 @@ export function indexCountry(country: Country, lang: Lang = SOURCE_LANG): Countr
     departmentsInZone,
     codesOfDepartment,
     departmentsOfCode: Object.fromEntries(codeOrder.map((c) => [c, departmentsOfCode[c]])),
+    alsoOfCode,
     borderDepartments: country.phone.borderDepartements,
     namePatterns,
     patternById: byKey(namePatterns, (p) => p.id),

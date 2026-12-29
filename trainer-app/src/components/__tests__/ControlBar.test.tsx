@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { france } from '../../data/france';
+import { kenya } from '../../data/kenya';
 import { peru } from '../../data/peru';
 import { setLanguage } from '../../i18n';
 import { indexCountry } from '../../services/country/countryIndex';
@@ -35,6 +36,13 @@ describe('ControlBar', () => {
     const peruTel = renderBar(peru, { set: 'tel', mode: 'practice' });
     const peruKinds = [...peruTel.container.querySelectorAll<HTMLElement>('#kindSeg button')];
     expect(peruKinds.filter((b) => b.style.display !== 'none').map((b) => b.dataset.v)).toEqual(['find', 'name']);
+  });
+
+  it('offers only the code question types in a codes-only country', () => {
+    const { container, shown } = renderBar(kenya, { set: 'tel', mode: 'practice', kind: 'name' });
+    const kinds = [...container.querySelectorAll<HTMLElement>('#kindSeg button')];
+    expect(kinds.filter((b) => b.style.display !== 'none').map((b) => b.dataset.v)).toEqual(['codeFind', 'codeName']);
+    expect(shown('telfL')).toBe(false);
   });
 
   it('shows the filters that apply', () => {

@@ -15,6 +15,7 @@ import {
   pool,
   zoneOfQuestion,
   codeOfItem,
+  postcodes,
   exactQuiz,
   type NameStyle,
 } from '../../services/trainer/items';
@@ -29,6 +30,17 @@ import type { MessageKey } from '../../i18n/en';
 import { ProgressFor } from './ProgressFor';
 import type { PanelProps } from './types';
 
+/** Where the asked code stands on a sign: "P.O. Box 123-<b>201</b>00"; nothing without an example in the data. */
+function codeExample(example: string | undefined, code: string): ReactNode {
+  if (!example) return '';
+  const [before, after] = example.split('{code}');
+  return (
+    <>
+      {before}<b>{code}</b>{after}
+    </>
+  );
+}
+
 /** The practice prompt card: the question, answer options, feedback; the results at the end. */
 export function PracticePrompt(p: PanelProps) {
   const { ix, settings } = p;
@@ -40,7 +52,7 @@ export function PracticePrompt(p: PanelProps) {
   let heading = kind === 'find' || kind === 'dot' ? t('q.find') : kind === 'town' ? t('q.placeTown') : t('q.name');
   const exact = exactQuiz(ix, settings);
   if (set === 'tel') heading = kind === 'find' ? t('q.telFind', { term: depTerm(ix) }) : t('q.telName');
-  if (exact) heading = kind === 'find' ? t('q.codeFind') : t('q.codeName');
+  if (exact) heading = kind === 'find' ? t(postcodes(ix) ? 'q.postFind' : 'q.codeFind') : t(postcodes(ix) ? 'q.postName' : 'q.codeName');
   if (set === 'nom') heading = kind === 'find' ? t('q.nomFind') : kind === 'town' ? t('q.nomTown') : t('q.nomName');
   if (set === 'vis') heading = kind === 'find' ? t('q.visFind') : t('q.visName');
   if (isMetaSet(set)) heading = kind === 'find' ? t('q.metaFind') : t('q.metaName');
@@ -49,7 +61,7 @@ export function PracticePrompt(p: PanelProps) {
   if (oldOnNew(settings)) heading = t('q.find');
 
   let target: ReactNode;
-  let sub: string;
+  let sub: ReactNode;
   /** Visual cues: the photo (or the cue's description) under the question. */
   let picture: ReactNode = null;
   if (isCueSet(set)) {
@@ -119,7 +131,7 @@ export function PracticePrompt(p: PanelProps) {
     sub =
       kind === 'find'
         ? exact
-          ? ''
+          ? codeExample(ix.country.phone.codeExample, codeOfItem(cur)!)
           : t('sub.telFind', { term: depTerm(ix) })
         : exact
           ? p.touchOnly
