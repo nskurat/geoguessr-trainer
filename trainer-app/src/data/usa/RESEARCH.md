@@ -27,7 +27,7 @@ Plonk It links, Google Maps itself.
 | 4 | **Interstate and US route numbers** | A band of the country | Tip in `city` | H (Plonk It, Wikipedia) |
 | 5 | **Landscape and plants**: Great Plains, Rockies, sagebrush, saguaro (Arizona), southern pines, Spanish moss, mesas | A group of states | `vis` later; Relief now | M (Plonk It) |
 | 6 | **Roadside furniture by state**: California's three yellow bands on poles, Wisconsin's pole plates, South Carolina's black street signs, bollards out west | One to three states | `vis` (`roadside`) later | M (Plonk It) |
-| 7 | **Border rivers**: Mississippi, Ohio, Missouri, Delaware, Savannah, Colorado, Rio Grande | A border | `riv` later (§3) | H (geography), L (how often signs name them) |
+| 7 | **Border rivers**: Mississippi, Ohio, Missouri, Delaware, Savannah, Colorado, Rio Grande | A border | `riv` (§5a) | H (geography), L (how often signs name them) |
 | 8 | **Plates**: a design per state; about half the states need no front plate | One state, when not blurred | Tip | M (Plonk It) |
 | 9 | Shop chains (H-E-B Texas, Publix Florida and the Deep South) | A few states | No: chains change (reshoot test) | M |
 
@@ -49,7 +49,7 @@ Plonk It links, Google Maps itself.
 | Grouping | **Area filter only**: the eight regions of the Bureau of Economic Analysis | Official, 4 to 12 states each, names players know. Not a `reg` set: neither map shows them. Rejected: four Census regions (up to 17 states each), nine Census divisions (names like "East North Central") |
 | `city` | **Enable**: 100 towns, every capital, 18 in tier 1 | Town names are on every guide sign, and several capitals are small and little known |
 | `tel` | **Enabled in PR 2**: exact codes, no zones (§5) | The best drill in the country: each code names one state |
-| `riv` | **PR 3**, about 12 border rivers | Passes the rivers test only as "pins a border". Rejected for now: rivers inside one state |
+| `riv` | **Enabled in PR 3**: 14 border rivers (§5a) | Passes the rivers test only as "pins a border". Rejected for now: rivers inside one state |
 | `vis` | **PR 4**, its own brief and gate (§6) | Passes on paper; photos and second sources are a research load of their own |
 | `nom` | **Skip** | Endings such as -ville and -burg are nationwide (**L**) |
 | `land` | **Skip** | Relief and `vis` cover it |
@@ -107,6 +107,37 @@ Plonk It links, Google Maps itself.
   town libphonenumber lists there (**M**). Set by hand, each named by at least one of the two sources: 336 Greensboro, 516 Hempstead, 320 St. Cloud,
   845 Poughkeepsie, 310 and 424 Santa Monica, 909 San Bernardino, and overlays 331, 351, 442, 551, 774, 947 after their older code.
 
+## 5a. Border rivers (PR 3)
+
+Built 2026-12-30: 14 rivers, each a state border (or, for the Rio Grande, the border with Mexico) for a good part of its way.
+
+| River | Parts (H) | Length, km (M) |
+|---|---|---|
+| Connecticut | VT / NH | 660 |
+| Delaware | PA / NJ, NY / PA | 454, to the bay |
+| Potomac | MD / VA, MD / WV | 652, with the North Branch |
+| Savannah | GA / SC | 484 |
+| Chattahoochee | GA / AL, the lower half | 692 |
+| Mississippi | MN / WI, IA and MO / IL, AR / TN and MS, LA / MS | 3,766 |
+| Ohio | OH, IN, IL / WV, KY | 1,579 |
+| Missouri | NE / IA, NE and KS / MO | 3,734 |
+| Red River | OK / TX | 2,189 |
+| Sabine | TX / LA | 930 |
+| Rio Grande | TX / Mexico | 3,051 |
+| Colorado | AZ / NV and CA | 2,330 |
+| Snake | ID / OR | 1,738 |
+| Columbia | WA / OR | 2,000 |
+
+- **Lengths** are the infobox figures of the rivers' English Wikipedia articles, read 2026-12-30; other sources differ by some per cent.
+- **Courses:** Natural Earth. It calls the Snake "Columbia", so the build picks that line by a point on it. Drawn by hand, because Natural
+  Earth stops early: the tidal Delaware, the Potomac below Washington, the last kilometres of the Columbia and the Connecticut.
+- **Towns:** 120, coordinates from GeoNames, each at most 5 km from the drawn course and in order from source to mouth (checked by script).
+  Left out because the river passes further off: Atlanta, Portland (it stands on the Willamette), Las Cruces, Twin Falls, Blythe, Greenville MS. Camden and Hood River are left
+  out because their names cover Philadelphia's and The Dalles' at the river's view.
+- **No two towns share a name,** since the set shows no state: Alexandria is Virginia's, Hancock New York's.
+- **Left out:** the Wabash (a border only in its lower part) and the Red River of the North (its name would clash; Fargo is in the towns set).
+- **How often signs name these rivers** is unverified (**L**): the tip says to look at big bridges, no more.
+
 ## 6. Visual cues (PR 4): first look
 
 Verdict: **probably Build, in two parts.** Landscape and plants first: saguaro, sagebrush, southern pines with red soil, Spanish moss, red mesas,
@@ -133,7 +164,7 @@ it is Learn-only (M). 5 is left out: one source, no road photo, and the three ne
 |---|---|---|---|---|
 | 1 | Add United States | `dep`, Area filter, `city`, outline with `cutLakes`, flag, locator (a North America frame), home map, relief, training maps, Country meta, tips for every later signal | The owner's approval | L |
 | 2 | United States: area codes (built 2026-12-30) | `tel` with 281 exact codes; Area filter for codes-only sets; wrapped code labels | 1 | M |
-| 3 | United States: rivers | `riv`, about 12 border rivers | 1 | M |
+| 3 | United States: rivers (built 2026-12-30) | `riv`, 14 border rivers | 1 | M |
 | 4 | United States: visual cues | `vis`, its own brief and gate | 1 | L |
 
 **Training maps for PR 1** (checked on GeoGuessr 2026-12-30): USA (official); An Arbitrary United States and A Community USA v2.0 (whole country,
@@ -155,7 +186,9 @@ All checked 2026-12-30.
 | Source | Used for | Licence |
 |---|---|---|
 | Natural Earth 1:10m `admin_1_states_provinces_lakes` | State outlines; later locator and relief | Public domain |
-| GeoNames `US.zip` | Towns | CC BY 4.0: credit in every copy |
+| Natural Earth 1:10m `rivers_lake_centerlines` | River courses | Public domain |
+| en Wikipedia, the 14 rivers' articles | Lengths, borders | Facts only |
+| GeoNames `US.zip` | Towns, river towns | CC BY 4.0: credit in every copy |
 | en Wikipedia, "List of North American Numbering Plan area codes" (rev 1392263284) | Codes, states, dates | Facts only |
 | libphonenumber `geocoding/en/1.txt` | Second source for code → state | Apache 2.0, not bundled |
 | en Wikipedia: Interstate Highway System (1393907739), United States Numbered Highway System (1391286337), Road signs in the United States (1387344902), List of regions of the United States (1393224878) | Number rules, sign codes, regions | Facts only |

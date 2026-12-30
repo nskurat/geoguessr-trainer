@@ -88,6 +88,8 @@ export interface RiverShape {
   /** Line width in px by length. */
   width: number;
   labelAt: Point;
+  /** Other points on the river for its name, in order, when another river's name is in the way. */
+  labelSpots: Point[];
 }
 
 export interface Geometry {
@@ -132,6 +134,7 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
       d: smoothPath(pts),
       width: r.lengthKm > 700 ? 3.4 : r.lengthKm > 400 ? 2.7 : 2.1,
       labelAt: pts[Math.floor(pts.length / 2)],
+      labelSpots: [0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.9, 0.1].map((f) => pts[Math.floor((pts.length - 1) * f)]),
     };
   });
 
