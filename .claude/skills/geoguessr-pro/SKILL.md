@@ -22,7 +22,9 @@ what to drill, what to skip, why.
 3. Research: Plonk It (a JavaScript app: read it in a browser with `get_page_text`, never its
    API), GeoHints, Geomastr docs, Wikipedia for codes, plates and phone systems. Read Wikipedia
    via the API wikitext (`prop=revisions&rvprop=content`, grep the table): ~1k tokens vs 10–50k
-   for page text; `rvstart` + `rvdir=older` gives a revision from before a change. Behind a
+   for page text; `rvstart` + `rvdir=older` gives a revision from before a change.
+   In bulk (every municipality): Wikidata SPARQL first (P473 is the dialling code), then infoboxes with `rvsection=0`, 50 titles a call, one
+   call at a time, honouring `retry-after` (parallel calls get 429). A town hall's own phone number is a second source for its code. Behind a
    firewall, use GitHub-mirrored dumps (GeoNames, libphonenumber, Natural Earth).
 4. **Never present memory as fact.** Mark every claim H / M / L, cite a source for everything
    that becomes data (two independent sources where possible), say "unverified" rather than
