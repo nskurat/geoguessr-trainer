@@ -123,6 +123,9 @@ export function departmentStyle(s: MapState, code: string): DepartmentStyle {
     if (u === round.current && (settings.kind === 'name' || round.locked)) fill = 'var(--blue)';
   }
   if (isZoneSet(set)) fill = zoneFill(s, code, learn);
+  // A codes-only set follows the Area filter; a code's units outside it still light up with the answer.
+  const lit = fill !== 'var(--land)' && !(learn && !s.selected?.startsWith('k:'));
+  if (!inScope && set === 'tel' && codesOnly(ix) && !lit) fill = 'var(--off)';
   const pulse =
     !isZoneSet(set) &&
     !learn &&

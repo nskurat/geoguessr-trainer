@@ -102,7 +102,7 @@ export interface Geometry {
   pos: Record<string, Point>;
   rivers: RiverShape[];
   zoneLabels: { zone: string; x: number; y: number }[];
-  prefixLabels: { code: string; x: number; y: number; text: string }[];
+  prefixLabels: { code: string; x: number; y: number; codes: string[] }[];
 }
 
 export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geometry {
@@ -155,6 +155,6 @@ export function buildGeometry(ix: CountryIndex, boxes: Record<string, Box>): Geo
     prefixLabels: placedDeps
       .map((d) => ({ d, codes: codesOnly(ix) ? ix.codesOfDepartment[d.code] : localPrefixes(ix, d.code) }))
       .filter(({ codes }) => codes.length)
-      .map(({ d, codes }) => ({ code: d.code, ...labelAt(d.code), text: codes.join(' ') })),
+      .map(({ d, codes }) => ({ code: d.code, ...labelAt(d.code), codes })),
   };
 }

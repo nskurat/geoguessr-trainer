@@ -223,7 +223,7 @@ export function LearnList(p: PanelProps) {
   if (settings.set === 'tel' && codesOnly(ix))
     return (
       <div role="group" aria-label={setLabel(ix, 'tel')} style={{ margin: '12px 0' }}>
-        {codeRows(ix).map((row) => (
+        {codeRows(ix, settings.scope).map((row) => (
           <div key={row[0]} className="chips coderow">
             {row.map((c) => (
               <button key={c} data-u={'k:' + c} aria-pressed={'k:' + c === selected} onClick={() => p.onSelect('k:' + c)}>

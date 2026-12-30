@@ -1,7 +1,7 @@
 # Codes-only `tel` set: exact codes without zones, and Kenya's postcodes
 
 **Status:** built 2026-12-29 for Kenya (PR "Kenya: postcodes"); approved by the owner the same day, all four decisions as recommended (below). Slovakia's area codes
-built 2026-12-30 (PR "Slovakia: area codes").
+built 2026-12-30 (PR "Slovakia: area codes"). The United States' area codes, with the Area filter and labels that fit their unit: built 2026-12-30.
 Extends [area-codes.md](area-codes.md), which stays as it is for Brazil, Vietnam and France.
 
 ## Why (geoguessr-pro)
@@ -68,7 +68,12 @@ Data behind it: Kenya's [RESEARCH.md §4](../../trainer-app/src/data/kenya/RESEA
 - **Practice:** screens as in area-codes.md. The code stands alone and large. For postcodes a line under it shows where to look:
   "P.O. Box 123-**201**00". The answer lights every main county and hatches the "also" ones.
 - **Tips:** the first-digit list moves from the Counties tip to the new set's tip; one sentence pointing to the set stays.
-- No Area filter in this version, as for every code set.
+- **Area filter** (2026-12-30, approved with the United States' spec, RESEARCH.md §5): a codes-only set of a country with regions has it, so Kenya
+  gains it too. The filter keeps the codes with a main unit in the region and, for Map → code, the region's units. Units outside are grey and
+  don't take taps; one that is a right answer for the code still lights up with the answer. Rejected: a filter by first digit (in the US it means nothing).
+- **Labels fit their unit** (2026-12-30): a unit's codes take the fewest lines, of up to six codes, that fit its box at the current zoom, and
+  are hidden until zoomed in when none do. On a phone, one-line labels lay over the neighbours (Louisiana's codes on Texas and Alabama)
+  and named the wrong state. A single code always shows. Rejected: "24 codes" as a stand-in (a number to misread as a code); a smaller font.
 
 ## Rules
 
@@ -86,7 +91,7 @@ Data behind it: Kenya's [RESEARCH.md §4](../../trainer-app/src/data/kenya/RESEA
    with codes of two first digits) shows that the mode serves it.
 2. **"Slovakia: area codes"**: data only (Slovakia RESEARCH.md §4). Its main / "also" rule goes by towns, not by the number of places (owner, 2026-12-30).
 
-The United States can use the mode too, but some 300 codes on small eastern states need their own look at Learn.
+3. **"United States: area codes"**: 281 codes, the Area filter and labels that fit their unit.
 
 ## QA screen checklist
 
@@ -105,4 +110,4 @@ above the map. Brazil, Vietnam, France and Thailand: Learn and every question ty
 
 ## Open
 
-Later: a filter by first digit if rounds of 57 codes feel too wide.
+Nothing.

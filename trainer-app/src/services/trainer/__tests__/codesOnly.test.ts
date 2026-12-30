@@ -5,7 +5,7 @@ import type { Country } from '../../../types/geo';
 import { indexCountry } from '../../country/countryIndex';
 import { validateCountry } from '../../country/schema';
 import { pickNearCodes } from '../../practice/distractors';
-import { alsoCodesOf, codeRows, codesOnly, codeWithTown, exactQuiz, pool, tipText, zoneOf } from '../items';
+import { alsoCodesOf, areaFilterShown, codeRows, codesOnly, codeWithTown, exactQuiz, pool, scopeCodes, tipText, unitFromHit, zoneOf } from '../items';
 import { ALSO_HATCH, ALSO_HATCH_MUTED, departmentStyle } from '../mapStyle';
 import { choicesFor, rightChoice } from '../practice';
 import { newPracticeRound } from '../round';
@@ -46,6 +46,23 @@ describe('codes-only set (docs/specs/codes-only.md)', () => {
     expect(pool(ke, quiz('find'), placed)).toHaveLength(57);
     expect(pool(ke, quiz('name'), placed)).toHaveLength(47);
     expect(pool(ke, settingsOf({ set: 'tel', mode: 'learn' }), placed)).toContain('k:001');
+  });
+
+  it('follows the Area filter: codes with a main county there, its counties, its taps', () => {
+    const region = ke.regions[0];
+    const scoped = (kind: 'find' | 'name') => ({ ...quiz(kind), scope: region.key });
+    expect(areaFilterShown(ke, 'tel')).toBe(true);
+    expect(areaFilterShown(fr, 'tel')).toBe(false);
+    expect(scopeCodes(ke, scoped('find'))).toEqual(region.codes);
+    const codes = pool(ke, scoped('find'), placed).map((u) => u.slice(2));
+    expect(codes.length).toBeGreaterThan(0);
+    expect(codes.length).toBeLessThan(57);
+    expect(codes.every((c) => ke.departmentsOfCode[c].some((d) => region.codes.includes(d)))).toBe(true);
+    expect(codeRows(ke, region.key).flat()).toEqual([...codes].sort());
+    expect(pool(ke, scoped('name'), placed).sort()).toEqual(region.codes.map((c) => 'q:' + c).sort());
+    const outside = ke.departments.find((d) => d.region !== region.key)!.code;
+    expect(unitFromHit(ke, scoped('find'), { department: outside })).toBeNull();
+    expect(unitFromHit(ke, scoped('find'), { department: region.codes[0] })).toBe(region.codes[0]);
   });
 
   it('accepts a county for codes with two first digits', () => {
