@@ -35,15 +35,16 @@
     "id": "fr-pole-ladder",
     "category": "poles",
     "name": "Ladder (waffle) concrete pole",
-    "look": "A tall grey concrete pole, square or slightly tapered, with a column of rectangular recesses down its length like the rungs of a ladder; the head often carries a diamond-shaped crossarm with the wires on it. Spain uses the same pole, and Ecuador has a few.",
+    "look": "A tall grey concrete pole, square or slightly tapered, with a column of rectangular recesses down its length like the rungs of a ladder; the head often carries a diamond-shaped crossarm with the wires on it. Spain uses the same pole, and Ecuador has a few; Brazil's common poles have only a few long recesses, near the bottom.",
     "alt": "A tall grey concrete utility pole with a regular column of rectangular recesses along it, standing in a field beside a road.",
     "core": [
       "FRA"
     ],
     "also": [
-      "ECU"
+      "ECU",
+      "BRA"
     ],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
         "file": "flickr:65535/52122414030_a737da9776",
@@ -184,7 +185,8 @@
     "core": [
       "POL",
       "DEU",
-      "CZE"
+      "CZE",
+      "SVK"
     ],
     "also": [],
     "confidence": "H",
@@ -245,13 +247,16 @@
     "id": "pl-pole",
     "category": "poles",
     "name": "Holey concrete pole",
-    "look": "A thin grey concrete pole with a row of see-through holes along its length, usually stopping short of the ground; two are often joined side by side or set as an A-frame. Bulkier holey poles exist in neighbouring countries outside the trainer.",
+    "look": "A thin grey concrete pole with a row of see-through holes along its length, usually stopping short of the ground; two are often joined side by side or set as an A-frame. Vietnam and western India have holey poles too, and bulkier ones stand in Hungary and Romania.",
     "alt": "A slim concrete utility pole with holes beside a suburban road",
     "core": [
       "POL"
     ],
-    "also": [],
-    "confidence": "M",
+    "also": [
+      "VNM",
+      "IND"
+    ],
+    "confidence": "H",
     "photos": [
       {
         "file": "Roadside concrete pole.jpg",
@@ -311,15 +316,18 @@
     "id": "pl-double-line",
     "category": "markings",
     "name": "Double centre line",
-    "look": "Two white lines side by side in the middle of ordinary two-lane roads, both solid or one solid and one dashed, where many countries paint a single line. All permanent lines are white; yellow is only for roadworks.",
+    "look": "Two white lines side by side in the middle of ordinary two-lane roads, both solid or one solid and one dashed, where the neighbours mostly paint a single one and keep the double line for emphasis. All permanent lines are white; yellow is only for roadworks.",
     "alt": "A two-lane road through forest with a double white centre line",
     "core": [
       "POL"
     ],
     "also": [
-      "AUS"
+      "AUS",
+      "DEU",
+      "CZE",
+      "SVK"
     ],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
         "file": "2024-09-11 Droga wojewódzka nr 182 koło Klempicza.jpg",
@@ -438,26 +446,32 @@
     "category": "signs",
     "name": "Stop sign reading PARE",
     "look": "A red octagon with PARE in white. South America writes PARE; Central America and Mexico write ALTO, and the other trainer countries use STOP or their own script, so the one word settles the region.",
-    "alt": "A red octagonal stop sign with a white word",
+    "alt": "A red octagonal stop sign with a white word beside a country road",
     "core": [
       "PER",
       "ECU",
       "BRA"
     ],
     "also": [],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
-        "file": "PE road sign R-1.svg",
-        "author": "Government of the Republic of Peru – Ministry of Transport and Communications",
-        "licence": "Public domain",
-        "diagram": true
+        "file": "Untitled - panoramio - robertoadolfo (21).jpg",
+        "author": "robertoadolfo",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       {
         "file": "Construction, Metro de Quito, Parque La Carolina, (PARE) stop sign.jpg",
         "author": "David Adam Kess",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "PE road sign R-1.svg",
+        "author": "Government of the Republic of Peru – Ministry of Transport and Communications",
+        "licence": "Public domain",
+        "diagram": true
       }
     ]
   },
@@ -472,20 +486,20 @@
       "ECU",
       "GTM",
       "BRA",
-      "THA"
+      "THA",
+      "KEN"
     ],
     "also": [
       "VNM",
-      "IDN",
-      "KEN"
+      "IDN"
     ],
     "confidence": "H",
     "photos": [
       {
-        "file": "Road to Patulul.jpg",
-        "author": "HighVoltage 5576",
-        "licence": "CC BY-SA 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        "file": "A2 Road passing around Mount Ololokwe in Samburu County, Northern Kenya (2023).jpg",
+        "author": "Ninara",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       {
         "file": "14-Pan-American Highway (Peru)-nX-7.jpg",
@@ -592,22 +606,16 @@
     "id": "br-km-sign",
     "category": "signs",
     "name": "Blue kilometre sign with route code",
-    "look": "A small upright blue rectangle on a post at the roadside: the route code on top (BR- and a number for federal roads, two letters for a state road), then km and the kilometre in white. Peru's kilometre posts are black-and-white concrete and Ecuador's are green with the highway shield, so a blue plate points to Brazil.",
+    "look": "A small upright blue rectangle on a post at the roadside: km and the kilometre in white, often with the route code above (BR- and a number for federal roads, two letters for a state road). Peru's kilometre posts are black-and-white concrete and Ecuador's are green with the highway shield, so a blue plate points to Brazil.",
     "alt": "A blue rectangular sign on a post beside a road, showing a route code and a kilometre number",
     "core": [
       "BRA"
     ],
     "also": [],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
         "file": "Espírito Santo - BR-381 (sinalização) (8102608869).jpg",
-        "author": "Agencia CNT de Noticias",
-        "licence": "CC BY 2.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
-      },
-      {
-        "file": "Pará - BR-010 (sinalização) (8102615151).jpg",
         "author": "Agencia CNT de Noticias",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
@@ -769,7 +777,7 @@
     "id": "vn-yellow-dashes",
     "category": "markings",
     "name": "Short yellow centre dashes",
-    "look": "A yellow centre line broken into short dashes with long gaps between them, with white edge lines. Other yellow-line countries mostly paint longer dashes or solid lines.",
+    "look": "A yellow centre line broken into short dashes with long gaps between them, with white edge lines. Brazil may paint dashes as short, so check the signs and poles too.",
     "alt": "A divided highway with short yellow dashes between the lanes and a guardrail on the verge",
     "core": [
       "VNM"
@@ -937,7 +945,9 @@
       "IND"
     ],
     "also": [
-      "IDN"
+      "IDN",
+      "CZE",
+      "SVK"
     ],
     "confidence": "H",
     "photos": [
@@ -972,7 +982,7 @@
     "id": "au-chevron",
     "category": "signs",
     "name": "Black-and-yellow or black-and-white chevrons",
-    "look": "Curve chevrons come as a black arrow on yellow, or a white arrow on black, usually one big arrow per sign and several signs round the bend.",
+    "look": "Curve chevrons come as a black arrow on yellow, or a white arrow on black. White on black is the clue: black on yellow is also used in Latin America, South-East Asia and India.",
     "alt": "Motorcyclists on a bend with black arrows on yellow signs along a guardrail",
     "core": [
       "AUS"
