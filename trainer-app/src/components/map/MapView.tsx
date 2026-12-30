@@ -343,6 +343,24 @@ export function MapView(props: Props) {
     return [...styled.filter((r) => !r.style.highlighted), ...styled.filter((r) => r.style.highlighted)];
   }, [geometry, state]);
 
+  // River names: a longer river keeps its middle, another moves along its course or waits for the zoom.
+  const riverNames = useMemo(
+    () =>
+      placeLabels(
+        (geometry?.rivers ?? [])
+          .filter((r) => riverLabelShown(state, r.id))
+          .map((r) => ({
+            key: r.id,
+            x: r.labelAt[0] * z,
+            y: r.labelAt[1] * z,
+            ...estimateLabelSize(ix.riverById[r.id].name, 12.5),
+            priority: ix.riverById[r.id].lengthKm + (state.selected === r.id ? 1e6 : 0),
+            alternatives: r.labelSpots.map(([x, y]) => ({ dx: (x - r.labelAt[0]) * z, dy: (y - r.labelAt[1]) * z })),
+          })),
+      ),
+    [geometry, state, ix, z],
+  );
+
   const dot = (id: string, fill: string, big = false) => {
     const [x, y] = geometry!.pos[id];
     return <circle cx={x} cy={y} r={(big ? 7 : 3.6) / z} strokeWidth={1.5 / z} style={fill ? { fill } : undefined} />;
@@ -522,8 +540,9 @@ export function MapView(props: Props) {
             <text
               key={r.id}
               data-rv={r.id}
-              x={r.labelAt[0]}
-              y={r.labelAt[1]}
+              className={riverNames.hidden.has(r.id) ? 'collide' : undefined}
+              x={r.labelAt[0] + (riverNames.moved[r.id]?.dx ?? 0) / z}
+              y={r.labelAt[1] + (riverNames.moved[r.id]?.dy ?? 0) / z}
               dy={-9 / z}
               style={hidden(riverLabelShown(state, r.id))}
             >

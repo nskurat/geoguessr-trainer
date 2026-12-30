@@ -56,7 +56,7 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
   - Tap targets are 40 px or more. Keyboard hints are hidden on touch-only devices (`sub.*Touch`
     keys, `kbd` hidden by `(hover: none) and (pointer: coarse)`).
 - **Labels** (`services/trainer/labelCollision.ts`): region, department and phone-zone /
-  prefix labels go through one collision pass.
+  prefix labels go through one collision pass; river names have their own (they move along the river, longest first).
   - The bigger unit on screen keeps its spot; the others move within their area or fade
     (`collide`, opacity 0, kept for screen readers) until zoomed in.
   - Dot names sit in one layer above all dots.

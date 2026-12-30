@@ -94,6 +94,8 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
 - Rivers: NE names can be wrong (its "Tumbes" is the Chira; Thailand's Nan is labelled "Yom"; Slovakia's "Váh" is the Orava above their confluence),
   lines can bundle rivers or run mouth → source: check each on the render, use `mouth` / `from`
   / `to`, `ne: [...]` aliases, `extraRiverLayers`, and hand-drawn `course` points where NE stops.
+- A river NE seems to lack may sit under another name (the Snake is a "Columbia"): search its lines by place before drawing by hand;
+  `chainNear`, `minLineDeg` and `maxPoints` in the builder pick the line, skip stubs and suit very long rivers.
 - Rivers, check by distance: compute every river town's distance to its course (≤ 3 km) and its order along it; that
   finds missing heads, wrong lines and towns that stand on another arm. A river whose two arms share its name
   ("nad Orlicí") can be one course drawn down one arm, up and back down the other (Czechia's Orlice).

@@ -144,7 +144,7 @@ cheap win to slot in between if a small PR is wanted.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
 - **United States** (`data/usa/RESEARCH.md` §8–9; owner gate 2026-12-30): "Add United States" built 2026-12-30 (states, cities, Area filter,
-  Country meta); **area codes** (PR 2, §5) built the same day. Next **border rivers** (PR 3), **visual cues** (PR 4, own brief and gate). Alaska and Hawaii
+  Country meta); **area codes** (PR 2, §5) and **border rivers** (PR 3, §5a) built the same day. Next **visual cues** (PR 4, own brief and gate). Alaska and Hawaii
   wait for inset frames. Country meta wants a road photo of the NO PASSING ZONE pennant (`us-no-passing-zone` is Learn-only without one)
   and a comparison of the wooden transformer poles with Guatemala, Ecuador and Peru.
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
@@ -281,7 +281,7 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 - **Texts no native speaker has read** (the one list; add to it, don't repeat it in reports). Belarusian was checked against
   dictionaries (`src/i18n/README.md`), Russian had one review pass. Everything is unread; newest first, as the likeliest to have mistakes:
-  Slovakia's area-code tip (be, ru), Kenya (be, ru: all texts, postcodes included), the Country meta items changed in December 2026 (be, ru),
+  the United States (be, ru: all texts), Slovakia's area-code tip (be, ru), Kenya (be, ru: all texts, postcodes included), the Country meta items changed in December 2026 (be, ru),
   then the other countries' tips and name-pattern texts.
 - France's r8 `flowsInto` is the English exonym 'Rhine' in en/be/ru copies; by the
   place-name rule it should be 'Rhin' (or 'Rhein', as Germany uses).

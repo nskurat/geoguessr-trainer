@@ -58,6 +58,12 @@ interface RiverSpec {
   from?: LatLon;
   /** Keep the course up to the vertex nearest this point. */
   to?: LatLon;
+  /** Take the chain passing nearest this point, not the longest (NE names the Snake "Columbia"). */
+  chainNear?: LatLon;
+  /** Ignore lines shorter than this (degrees): a stub at a joint stops the chain there. */
+  minLineDeg?: number;
+  /** More points for a very long river (default RIVER_MAX_POINTS). */
+  maxPoints?: number;
 }
 
 /** Admin-1 units from a GeoJSON other than Natural Earth (used where NE's boundaries are wrong). */
@@ -724,7 +730,24 @@ const COUNTRIES: Record<string, CountryConfig> = {
     // Drawn, Alaska and Hawaii would shrink the other states to a third of the map; the two are a tip
     // (data/usa/RESEARCH.md §4).
     excludeUnits: ['AK', 'HI'],
-    rivers: [],
+    // Border rivers (data/usa/RESEARCH.md §5a). NE stops the Delaware at Philadelphia and the Potomac at Washington: the
+    // tidal parts are drawn in rivers.json, as are the Columbia's and the Connecticut's last km. Its Chattahoochee runs on down the Apalachicola: cut at the Flint.
+    rivers: [
+      { key: 'Connecticut', ne: 'Connecticut', mouth: [41.27, -72.34] },
+      { key: 'Delaware', ne: 'Delaware', mouth: [39.95, -75.13] },
+      { key: 'Potomac', ne: 'Potomac', mouth: [38.9, -77.04] },
+      { key: 'Savannah', ne: 'Savannah', mouth: [32.03, -80.89] },
+      { key: 'Chattahoochee', ne: 'Chattahoochee', mouth: [30.71, -84.86], to: [30.71, -84.86] },
+      { key: 'Mississippi', ne: 'Mississippi', mouth: [29.2, -89.03], maxPoints: 160, minLineDeg: 0.05 },
+      { key: 'Ohio', ne: 'Ohio', mouth: [36.99, -89.13], maxPoints: 160 },
+      { key: 'Missouri', ne: 'Missouri', mouth: [38.82, -90.13], maxPoints: 160 },
+      { key: 'Red River', ne: 'Red', mouth: [31.0, -91.66], maxPoints: 160 },
+      { key: 'Sabine', ne: 'Sabine', mouth: [29.99, -93.8] },
+      { key: 'Rio Grande', ne: 'Rio Grande', mouth: [25.97, -97.14], maxPoints: 160 },
+      { key: 'Colorado', ne: 'Colorado', mouth: [31.97, -115.04], maxPoints: 160 },
+      { key: 'Columbia', ne: 'Columbia', mouth: [46.25, -124.05], maxPoints: 160 },
+      { key: 'Snake', ne: ['Snake', 'Columbia'], mouth: [46.22, -119.03], chainNear: [43.84, -110.63], maxPoints: 160 },
+    ],
     checks: [
       { name: 'Montgomery', lat: 32.367, lon: -86.3, id: 'AL' },
       { name: 'Phoenix', lat: 33.448, lon: -112.074, id: 'AZ' },
@@ -913,7 +936,7 @@ function douglasPeucker(pts: Pt[], tol: number): number[] {
  * Douglas–Peucker with the tolerance chosen so the river keeps at most RIVER_MAX_POINTS
  * (and no detail finer than RIVER_MIN_TOLERANCE), but at least RIVER_MIN_POINTS when it has them.
  */
-function simplifyRiver(pts: Pt[]): number[] {
+function simplifyRiver(pts: Pt[], maxPoints = RIVER_MAX_POINTS): number[] {
   if (pts.length <= RIVER_MIN_POINTS) return pts.map((_, i) => i);
   // count(tol) decreases with tol: bisect for the smallest tol with count ≤ max, …
   const bisect = (ok: (n: number) => boolean, lo: number, hi: number, wantSmall: boolean) => {
@@ -925,7 +948,7 @@ function simplifyRiver(pts: Pt[]): number[] {
     }
     return wantSmall ? hi : lo;
   };
-  let tol = Math.max(RIVER_MIN_TOLERANCE, bisect((n) => n <= RIVER_MAX_POINTS, 0, 50, true));
+  let tol = Math.max(RIVER_MIN_TOLERANCE, bisect((n) => n <= maxPoints, 0, 50, true));
   // … then back off to the largest tol that still keeps the minimum.
   if (douglasPeucker(pts, tol).length < RIVER_MIN_POINTS) tol = bisect((n) => n >= RIVER_MIN_POINTS, 0, tol, false);
   return douglasPeucker(pts, tol);
@@ -1211,8 +1234,13 @@ async function main() {
       continue;
     }
     // Namesakes abroad (Serbia's Morava) lose to a chain that touches the country.
-    const chains = chainLines(lines).sort((a, b) => lineLength(b) - lineLength(a));
+    const { chainNear, minLineDeg = 0 } = spec;
+    const chains = chainLines(lines.filter((l) => lineLength(l) >= minLineDeg)).sort((a, b) => lineLength(b) - lineLength(a));
     let line = chains.find((c) => c.some(inCountry)) ?? chains[0];
+    if (chainNear) {
+      const d = (c: Position[]) => Math.min(...c.map((q) => Math.hypot(q[0] - chainNear[1], q[1] - chainNear[0])));
+      line = chains.reduce((a, b) => (d(b) < d(a) ? b : a));
+    }
     const dEnd = (q: Position) => Math.hypot(q[0] - spec.mouth[1], q[1] - spec.mouth[0]);
     if (dEnd(line[0]) < dEnd(line[line.length - 1])) line = line.slice().reverse();
     if (spec.from) line = line.slice(nearestIndex(line, spec.from));
@@ -1232,7 +1260,7 @@ async function main() {
       continue;
     }
     const pts = best.map(([lon, lat]) => project(lat, lon));
-    const keep = simplifyRiver(pts);
+    const keep = simplifyRiver(pts, spec.maxPoints);
     courses[spec.key] = keep.map((i) => [round(best[i][1], 3), round(best[i][0], 3)]);
     console.log(`  river ${spec.key}: ${best.length} → ${keep.length} points`);
   }

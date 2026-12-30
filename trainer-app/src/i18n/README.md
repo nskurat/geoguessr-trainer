@@ -102,6 +102,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | seat (of a voivodeship) | цэнтр | usage for administrative centres, as in «адміністрацыйны цэнтр» above |
 | Guatemala | Гватэмала (fem.: «Уся Гватэмала») | be.wikipedia article «Гватэмала» (checked 2026-11-29) |
 | department (Guatemala) | дэпартамент, as for France | be.wikipedia «Гватэмала»: «Падзяляецца на 22 дэпартамента» (checked 2026-11-29) |
+| Long Island Sound, Chesapeake Bay, Delaware Bay, Gulf of California | праліў Лонг-Айленд, Чэсапікскі заліў, заліў Дэлавэр, Каліфарнійскі заліў | not looked up (2026-12-30) |
 | Caribbean Sea, Gulf of Mexico | Карыбскае мора, Мексіканскі заліў | be.wikipedia article titles (checked 2026-11-29) |
 | Honduras, Mexico (river mouths, borders) | Гандурас (Гандурасам), Мексіка (праз Мексіку) | be.wikipedia «Гандурас», «Мексіка»; the Gulf of Honduras has no be.wikipedia article, so the Motagua's mouth is described as «каля мяжы з Гандурасам» |
 | river names (Motagua, Polochic, Usumacinta…), lakes | kept in Latin script and undeclined, like place names: «возера Izabal», «Usumacinta, які ўтвараецца пры зліцці з Pasión» | no checkable Belarusian forms; avoids declining names |

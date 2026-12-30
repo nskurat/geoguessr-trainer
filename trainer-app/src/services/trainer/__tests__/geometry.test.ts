@@ -63,3 +63,12 @@ describe('buildGeometry', () => {
     expect(at(c).x - at(buildGeometry(ixPlain, fakeBoxes(ixPlain))).x).toBeCloseTo(54);
   });
 });
+
+describe('river name spots', () => {
+  it('offers other points of the same course', () => {
+    const river = buildGeometry(indexCountry(czechia, 'en'), {}).rivers[0];
+    expect(river.labelSpots).toHaveLength(8);
+    expect(new Set(river.labelSpots.map(String)).size).toBeGreaterThan(4);
+    expect(river.labelSpots.every((p) => p.every(Number.isFinite))).toBe(true);
+  });
+});
