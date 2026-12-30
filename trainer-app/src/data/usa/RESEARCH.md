@@ -138,11 +138,87 @@ Built 2026-12-30: 14 rivers, each a state border (or, for the Rio Grande, the bo
 - **Left out:** the Wabash (a border only in its lower part) and the Red River of the North (its name would clash; Fargo is in the towns set).
 - **How often signs name these rivers** is unverified (**L**): the tip says to look at big bridges, no more.
 
-## 6. Visual cues (PR 4): first look
+## 6. Visual cues (`cues.json`, PR 4, 2026-12-30)
 
-Verdict: **probably Build, in two parts.** Landscape and plants first: saguaro, sagebrush, southern pines with red soil, Spanish moss, red mesas,
-prairie, Palouse wheat. Then furniture by state (§2, 6) and shields. All are Plonk It alone today (**M**), so each needs a second source to
-be drilled.
+Status: **proposed**, waits for the owner. Nothing is built.
+
+Verdict: **Build.** 18 cues have two sources (H), so Practice can ask them; 3 are Learn-only (M). They split the country into far more than
+three areas and add what `tel` and `dep` cannot: a guess on an empty road with no sign. In the table, `core` units are right answers and
+`also` units are places where the cue occurs but is not typical. First source for every cue: Plonk It's United States guide, read 2026-12-30.
+
+| # | Cue | Category | `core` | `also` | Conf. | Second source (en Wikipedia, revision) |
+|---|---|---|---|---|---|---|
+| 1 | Saguaro cactus | plants | AZ | CA | H | Saguaro (1392109218) |
+| 2 | Sagebrush in dry basins | plants | NV, UT, ID, WY, OR | WA, CO, CA | H | Artemisia tridentata (1392998823) |
+| 3 | Red mesas and red soil | landscape | UT, AZ | NM, CO | H | Colorado Plateau (1389228423), Monument Valley (1388542474) |
+| 4 | Rolling wheat hills (Palouse) | landscape | WA | ID, OR | H | Palouse (1383761161) |
+| 5 | Open plains with few trees | landscape | ND, SD, NE, KS | MT, WY, CO, OK, TX, NM | H | Great Plains (1393743399) |
+| 6 | Grass-covered dunes (Sandhills) | landscape | NE | | H | Sandhills (Nebraska) (1388581875) |
+| 7 | Tall southern pines | plants | GA, AL, MS, LA, FL, SC, NC | TX, AR, VA | H | Pinus taeda (1387459299), P. palustris (1385977150) |
+| 8 | Spanish moss | plants | LA, FL, GA, SC | AL, MS, TX, NC, AR, VA | H | Spanish moss (1390341747) |
+| 9 | Wet conifer forest | landscape | WA, OR | CA | H | Pacific temperate rainforests (1372312694) |
+| 10 | Rice fields | plants | AR, LA | MS, TX, CA, MO | H | Rice production in the United States (1393060652) |
+| 11 | Cotton fields | plants | TX, GA, MS, AR | AL, NC, SC, TN, MO, OK, CA, AZ | H | Cotton production in the United States (1363886713) |
+| 12 | Adobe houses (Pueblo Revival) | houses | NM | AZ, CO | H | Pueblo Revival architecture (1389536573) |
+| 13 | Three-deckers | houses | MA, RI | CT, NY | H | Three-decker (1383076853) |
+| 14 | Shotgun houses | houses | LA | MS, KY, TX | H | Shotgun house (1389193464) |
+| 15 | Dry stone walls by the road | roadside | MA, CT, RI, NH | VT, ME, NY, NJ, PA, KY | H | Dry stone (1392649976) |
+| 16 | Roads named with letters | roadside | MO | WI | H | Missouri supplemental route (1385581999), County highways in Wisconsin (1388195350) |
+| 17 | Corn fields and farmsteads | plants | IA, IL, IN | NE, MN, OH, MO, MI, KS, SD, WI | H | Corn Belt (1392726542) |
+| 18 | Valleys between long wooded ridges | landscape | PA, VA, WV | NY, NJ, MD, KY, TN, GA, AL | H | Ridge-and-Valley Appalachians (1393868128) |
+| 19 | Grey shingle walls | houses | MA | RI, CT, ME, NH | M | Cape Cod (house) (1372439475): the whole Northeast, no states |
+| 20 | Traffic signals hung on wires | roadside | MI | | M | None found |
+| 21 | Oil pumpjacks | roadside | TX, ND, NM | | M | Pumpjack (1393349913) and Bakken Formation (1390640545) do not rank states |
+
+**Judgement calls**
+- Plonk It names regions, not states, for most plants and crops; the states come from the Wikipedia article. `core` keeps the states where the
+  cue is typical; the split between `core` and `also` is ours (M).
+- 2: neither source lists states. Wikipedia says the Intermountain West and the Great Basin, the guide "the interior western United States";
+  the five `core` states are our reading of that (M).
+- 4: the guide says "eastern Washington"; Idaho and Oregon come from Wikipedia. 11: SC and AZ come from the guide alone.
+- 13: the guide also ranks New York and Connecticut; Wikipedia names Massachusetts and Rhode Island, so the other two are `also`.
+- 15: the guide has the four `core` states; Wikipedia says New England, New York, New Jersey, Pennsylvania and Kentucky.
+- 16: Missouri's sign is a letter alone; Wisconsin's has "COUNTY" above it. No free photo shows Wisconsin's legibly, so it stays `also`; with
+  a photo it becomes its own cue.
+- 6 lies inside 5's area: Nebraska is right for both, and `look` must say dunes against flat land.
+- 17 and 21 are visible in many other states: `look` says so.
+
+**Photos** (Commons, licence read from the API and every photo looked at, 2026-12-30; no NC). In table order, `/` separates two photos of one cue:
+1. Carnegiea gigantea in Saguaro National Park near Tucson, Arizona during November (06).jpg / (41).jpg, CC BY-SA 3.0
+2. U.S. Route 50.jpg, CC BY-SA 3.0 / Sage steppe at Arapaho National Wildlife Refuge (48714200878).jpg, PD
+3. Monument Valley, Az Hwy 163N (5947488782).jpg, CC BY-SA 2.0 / 163fls.jpg, CC BY-SA 3.0
+4. Idaho Palouse (10489966005).jpg / Palouse (10490072573).jpg, CC BY 2.0
+5. Oklahoma Panhandle Road.jpg, CC BY 2.0 / Lower brule reservation1 sd.jpg, CC BY-SA 3.0
+6. Sand Hills Nebraska.jpg, CC BY-SA 3.0
+7. Doerun Pitcherplant Bog gated road.jpg, CC BY-SA 4.0 / Pinus palustris Ocala USDAFS.jpg, PD
+8. 2025-09-13 15 31 18 Spanish moss on a Live Oak near 40-Acre Lake within Brazos Bend State Park in Fort Bend County, Texas.jpg, CC BY-SA 4.0
+9. Old Growth Forest along US 101 in Washington.jpg, CC BY 2.0
+10. Rice Paddy P6240056.jpg (Arkansas), CC BY-SA 4.0 / NRCSCA02110 - California (917)(NRCS Photo Gallery).jpg, PD
+11. Cotton field and boll weevil trap, Brooks County.JPG / Cotton field, Ware County, GA, US.jpg, CC BY-SA 4.0
+12. Canyon Road, Santa Fe, New Mexico, USA - panoramio (3).jpg, CC BY 3.0 / Canyon Road in Santa Fe, New Mexico, USA (53).jpg, CC BY-SA 4.0
+13. 35 Beaver St, Worcester MA.jpg, CC BY-SA 3.0 / Triple-decker porches on Rosseter Street, Dorchester, July 2013.JPG, CC BY-SA 4.0
+14. 217 N Gayoso.jpg, CC BY 2.0 / 1715 Feliciana Street New Orleans.jpg, CC BY-SA 2.0
+15. Main Street, New Ipswich NH.jpg, CC BY-SA 4.0 / Connecticut State Route 169 - Neatly-laid Stone Wall alongside SR-169 - NARA - 7717754.jpg, PD
+16. Missouri Supplemental Routes B and FF, Nodaway County.jpg, CC BY-SA 3.0
+17. Corn Fields, Iowa Farm 7-13 (15277889101).jpg, CC BY-SA 2.0 / Clayton Township farmstead with soybeans.jpg, PD
+18. US 220 US Route 220 - Virginia (13906925389).jpg, CC BY-SA 2.0 / Southern, VA, USA - panoramio (3).jpg, CC BY-SA 3.0
+19. Auld Lang Syne in Siasconset village in Nantucket Massachusetts MA one of the oldest houses on Nantucket.jpg, CC BY-SA 4.0
+20. MSU 2014 Buses Crosswalk.jpg, CC BY-SA 2.5
+21. Oil Pump North Dakota.jpg, CC BY-SA 2.5
+
+Weaker photos: 6 (dull light, the dunes are low), 7 (a park track and a forest, no road), 15 (the wall is at the edge of the first one),
+21 (the pump stands still and upright).
+
+**Left out**
+- **No usable free photo found:** Wisconsin's letter signs and pole plates, California's three yellow bands on poles, South Carolina's black street signs,
+  Oregon's "SPEED" signs, prairie potholes from the road, California's golden oak hills (only green ones, and the guide does not name them),
+  the Texas Hill Country. The furniture has no second source either and is in no tip yet: PR 4 gives it one line in the
+  `vis` tip.
+- **Not tied to a few states:** Spanish Colonial Revival houses (CA, NV, AZ, TX, FL, GA), soybeans, white pine, the Rockies (Relief shows them).
+- **State highway shields:** 48 small designs, a set of their own, not `vis` cues. The training map State Highway Markers drills them.
+- **Kentucky's horse farms:** Wikipedia (Bluegrass region, 1373041131), but the guide does not name them.
+- **Search log:** Commons categories only. Commons text search was too busy and Openverse throttled us (2026-12-30), so Flickr was not searched:
+  try it first for the photos above.
 
 ## 7. Country meta: proposed items
 
@@ -165,7 +241,7 @@ it is Learn-only (M). 5 is left out: one source, no road photo, and the three ne
 | 1 | Add United States | `dep`, Area filter, `city`, outline with `cutLakes`, flag, locator (a North America frame), home map, relief, training maps, Country meta, tips for every later signal | The owner's approval | L |
 | 2 | United States: area codes (built 2026-12-30) | `tel` with 281 exact codes; Area filter for codes-only sets; wrapped code labels | 1 | M |
 | 3 | United States: rivers (built 2026-12-30) | `riv`, 14 border rivers | 1 | M |
-| 4 | United States: visual cues | `vis`, its own brief and gate | 1 | L |
+| 4 | United States: visual cues (list proposed 2026-12-30, §6) | `vis`, 21 cues, its own gate | 1 | L |
 
 **Training maps for PR 1** (checked on GeoGuessr 2026-12-30): USA (official); An Arbitrary United States and A Community USA v2.0 (whole country,
 Plonk It); Plonk It United States; A Learnable USA - Novice and - All; State Highway Markers; License Plates; Learnable Meta USA-Canada Area codes.
