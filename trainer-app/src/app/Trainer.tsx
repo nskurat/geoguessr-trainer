@@ -12,7 +12,7 @@ import { metaView, scriptView, successorView, type CountryIndex } from '../servi
 import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box, type Geometry } from '../services/trainer/geometry';
-import { resolveTouch } from '../services/trainer/hitArea';
+import { resolveTouch, unitsNear } from '../services/trainer/hitArea';
 import { cuesIn, isCueSet, isLandSet, isMetaSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
 import { landTap, zoneItem, zonesAt } from '../services/trainer/landscape';
 import { photoUrl } from '../services/trainer/photos';
@@ -205,7 +205,8 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
       return { unit: nearestWithin(dots, { x: p.clientX, y: p.clientY }, 22) };
     }
     const el = document.elementFromPoint(p.clientX, p.clientY);
-    let department = el?.closest<SVGElement>('.dep, .pin')?.dataset.code;
+    const unitOf = (e: Element | null) => e?.closest<SVGElement>('.dep, .pin')?.dataset.code;
+    let department = unitOf(el);
     const m = p.pointerType === 'touch' && settings.set !== 'riv' ? svg.getScreenCTM() : null;
     if (m) {
       const screenBoxes = Object.entries(geometry.boxes).map(([code, b]) => ({
@@ -215,7 +216,9 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
         w: m.a * b.w,
         h: m.d * b.h,
       }));
-      const touch = resolveTouch(department, { x: p.clientX, y: p.clientY }, screenBoxes);
+      const point = { x: p.clientX, y: p.clientY };
+      const near = unitsNear(point, (x, y) => unitOf(document.elementFromPoint(x, y)));
+      const touch = resolveTouch(department, point, screenBoxes, near);
       if ('zoom' in touch) return touch;
       department = touch.unit;
     }

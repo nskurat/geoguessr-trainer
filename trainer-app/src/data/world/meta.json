@@ -487,7 +487,8 @@
       "GTM",
       "BRA",
       "THA",
-      "KEN"
+      "KEN",
+      "USA"
     ],
     "also": [
       "VNM",
@@ -519,14 +520,15 @@
     "id": "ec-chevrons",
     "category": "signs",
     "name": "Rows of yellow chevron signs on curves",
-    "look": "Square yellow signs with a black chevron, placed one after another all the way round a bend, often five or more in view at once. Neighbouring countries use the same sign but far more sparingly; a curve lined with them points here.",
+    "look": "Square yellow signs with a black chevron, placed one after another all the way round a bend, often five or more in view at once. Other countries in the Americas use much the same sign but more sparingly; a curve lined with them points here.",
     "alt": "A mountain road curving left, lined with a row of yellow signs with black chevrons",
     "core": [
       "ECU"
     ],
     "also": [
       "PER",
-      "GTM"
+      "GTM",
+      "USA"
     ],
     "confidence": "H",
     "photos": [
@@ -1114,6 +1116,84 @@
         "author": "flightlog",
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "us-speed-limit",
+    "category": "signs",
+    "name": "White SPEED LIMIT board",
+    "look": "An upright white rectangle with the words SPEED LIMIT above a large black number, in miles per hour and always a multiple of five. There is no red ring: the trainer’s other countries show the limit in a red circle.",
+    "alt": "A two-lane road with an upright white board reading SPEED LIMIT and a number on the right",
+    "core": [
+      "USA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "2014-06-13 13 51 54 View east along Nevada State Route 227 (Lamoille Highway) entering Lamoille, Nevada.JPG",
+        "author": "Famartin",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "2014-05-31 13 40 20 View north from the south end of Nevada State Route 306 in Lander County, Nevada.JPG",
+        "author": "Famartin",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "2014-06-22 08 44 56 View north along U.S. Route 93 about 87 miles north of the White Pine County Line in Elko County, Nevada.JPG",
+        "author": "Famartin",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "us-route-shield",
+    "category": "signs",
+    "name": "White route shield on a black square",
+    "look": "The number of a US route stands in black on a white shield, on a black square plate, often with a small NORTH, SOUTH, EAST or WEST plate above. Interstates have a blue shield with a red top; state roads have a shape of their own in each state.",
+    "alt": "A black square plate with a white shield and a road number, on a post beside the road",
+    "core": [
+      "USA"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "2016-08-23 17 23 38 View north along U.S. Route 11 (Main Street) at Reliance Road in Middletown, Frederick County, Virginia.jpg",
+        "author": "Famartin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "US166 US400 East Signs.jpg",
+        "author": "formulanone",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "us-no-passing-zone",
+    "category": "signs",
+    "name": "Yellow NO PASSING ZONE pennant",
+    "look": "A yellow triangle lying on its side, its point to the right, with NO PASSING ZONE in black. It stands on the left side of the road, where a stretch with no overtaking begins. Not every state uses it often.",
+    "alt": "A yellow sideways pennant with a black border and the words NO PASSING ZONE",
+    "core": [
+      "USA"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "MUTCD W14-3.svg",
+        "author": "Federal Highway Administration – United States Department of Transportation",
+        "licence": "Public domain",
+        "diagram": true
       }
     ]
   }

@@ -1,0 +1,11 @@
+[
+  {"id": "usa", "name": "USA", "by": "GeoGuessr", "size": "10K+", "group": "whole", "about": "official"},
+  {"id": "61dfb63654e4730001e8faf5", "name": "An Arbitrary United States", "by": "John Harvey Kellogg", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "672532f6414ef3effe689e07", "name": "A Community USA v2.0 (ACUSA)", "by": "UltraTech66", "size": "50K+", "group": "whole", "about": "picked"},
+  {"id": "6495f7a1ef438efc9b7480ea", "name": "Plonk It United States", "by": "AlexYP", "size": "500+", "group": "clues", "about": "guide"},
+  {"id": "675de699d65a0013685f1fab", "name": "A Learnable USA - Novice", "by": "Vincent Skerved", "size": "250+", "group": "clues", "about": "first", "learnable": true},
+  {"id": "675dda62d4778cbeacd16ed2", "name": "A Learnable USA - All", "by": "Vincent Skerved", "size": "500+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "6a1b2dab1e43d71c9e8baab8", "name": "Learnable Meta USA-Canada Area codes", "by": "SandyDesert129", "size": "225", "group": "topic", "about": "areaCodes", "learnable": true},
+  {"id": "686e95740a49da9bb6e00510", "name": "A Learnable Meta - USA State Highway Markers", "by": "Safti", "size": "250+", "group": "topic", "about": "roads", "learnable": true},
+  {"id": "676c62e2f11f44713bb8a065", "name": "A Learnable USA - License Plates", "by": "Vincent Skerved", "size": "250+", "group": "topic", "about": "plates", "learnable": true}
+]
