@@ -150,9 +150,6 @@ cheap win to slot in between if a small PR is wanted.
   codes-only sets and code labels that wrap), **border rivers** (PR 3), **visual cues** (PR 4, own brief and gate). Alaska and Hawaii
   wait for inset frames. Country meta wants a road photo of the NO PASSING ZONE pennant (`us-no-passing-zone` is Learn-only without one)
   and a comparison of the wooden transformer poles with Guatemala, Ecuador and Peru.
-- **A tiny unit's touch target takes taps from a big neighbour** (`services/trainer/hitArea.ts`, seen 2026-12-30): at 390 px a tap about 15 px
-  inside eastern New York answers Connecticut, in Practice too. Let the big unit win when the finger is well inside it, and re-check the
-  small units of every country. Delaware sits under the zoom buttons once zoomed (the phone layout item above).
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
   built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: `ke-pole` is M (compare with the other countries' poles); move Kenya to `core` of `pe-yellow-centre-line` (Commons
@@ -325,6 +322,7 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - The smoke test does not exercise touch: the small-unit touch targets and cluster zoom
   (`services/trainer/hitArea.ts`) are covered by unit tests and a manual probe only. A
   touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them.
+  A probe of all 561 units at 390 px (2026-12-30) leaves 10 not answering: under the zoom buttons (Corsica's two, Puno, Kenya's county 21, Espírito Santo, Delaware), too small to hit (ACT, Puducherry, Lakshadweep), and Sulawesi Tengah, which answers Sulawesi Barat.
 - Home page: Thailand's name label overlaps Vietnam's pin when pointed at; the map has no
   zoom, so Europe's and Southeast Asia's countries sit close (the cards below are the
   fallback).

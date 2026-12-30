@@ -74,8 +74,9 @@ Plonk It links, Google Maps itself.
   fraction of the map. They get a tip line. The alternative, inset frames, is an engine job already in the backlog: it touches the
   projection, distance scoring, relief and zoom.
 - **Small units:** DC is about 2 units wide, Rhode Island and Delaware under 10. On a phone a tap there zooms first (`hitArea.ts`). All 49
-  tapped at 390 px (2026-12-30): 47 answer; Delaware's middle lies under the zoom buttons after the zoom, and a tap in eastern New York answers
-  Connecticut in the full view, because a tiny unit's 32 px target reaches over its big neighbour (backlog).
+  tapped at 390 px (2026-12-30): 48 answer; Delaware's middle lies under the zoom buttons after the zoom (backlog). Eastern New York answered
+  Connecticut at first: fixed in the shared tap code in the same PR (owner, 2026-12-30), a tiny unit now reaches
+  into a big one only as far as it lacks to 32 px, at most 10 px from its shape.
 - The Florida Keys are partly dropped as tiny islands: a Key West dot would stand in the sea.
 
 ## 5. Area codes (PR 2)
