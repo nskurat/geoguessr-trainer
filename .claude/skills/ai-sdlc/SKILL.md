@@ -72,6 +72,8 @@ context are done inline. Parallel tasks only when their files do not overlap.
     `git worktree add $S/main-wt origin/main && cd $S/main-wt && npm ci && npm run build &&
     npm run smoke -- --snapshot $S/main.json`; then on the branch `npm run build && npm run smoke
     -- --compare $S/main.json`. Remove the worktree after.
+    While the branch still equals `origin/main`, build in place and copy `dist` aside instead. Smoke runs in under a minute as three
+    parallel groups of country ids, one snapshot file each.
   - CI (`ci.yml`, job `smoke`) runs the same on every PR for France and India only, with
     `--compare` against the base branch and screenshots as the `smoke-shots` artifact: the
     all-countries regression above stays local (owner, 2026-12-18).
