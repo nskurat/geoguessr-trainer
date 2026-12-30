@@ -173,7 +173,7 @@ Recommended: **1 and 2**, and 3 only if the comparison shows it differs. The yel
 its `also` until a second source confirms it, and the item's text gains Kenya. Item 2 is Learn-only. `validate:data` will therefore
 warn "little listed yet" for Kenya, with a backlog entry for what is missing.
 
-Built (2026-12-29): item 1 as `also`, item 2 as `ke-pole`. The "L" is the profile of the steel bar, which is level on two braces, not a bar
+Built (2026-12-29): item 1 as `also`, item 2 as `ke-pole`. Update 2026-12-30: item 1 moved to `core` (Road Design Manual part 5b, `data/world/RESEARCH.md` batch 3). The "L" is the profile of the steel bar, which is level on two braces, not a bar
 set off to one side. For item 1, Commons photos of the A2 in Samburu, the Narok–Mai Mahiu road and the Nairobi–Nakuru highway show the
 yellow centre line with solid white edges: evidence for moving Kenya to `core`, which needs the owner's word.
 
