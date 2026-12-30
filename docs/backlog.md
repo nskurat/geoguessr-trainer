@@ -279,15 +279,16 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Interface languages follow-ups
 
-- Russian (`ru`) text has had one review pass but no native read; worth a skim of the tips.
+- **Texts no native speaker has read** (the one list; add to it, don't repeat it in reports). Belarusian was checked against
+  dictionaries (`src/i18n/README.md`), Russian had one review pass. Everything is unread; newest first, as the likeliest to have mistakes:
+  Slovakia's area-code tip (be, ru), Kenya (be, ru: all texts, postcodes included), the Country meta items changed in December 2026 (be, ru),
+  then the other countries' tips and name-pattern texts.
 - France's r8 `flowsInto` is the English exonym 'Rhine' in en/be/ru copies; by the
   place-name rule it should be 'Rhin' (or 'Rhein', as Germany uses).
 - Guatemala `copy.be.ts` dep tip says «трысняг» where en has sugar cane (цукровы трыснёг).
 
 - Taraškievica (`be-tarask`) as a separate language variant; the current Belarusian is the
   official orthography. Needs its own catalogue and copies (дэпартамэнт, ідэнтычнасьць…).
-- Belarusian text was checked against dictionaries (`src/i18n/README.md`), not by a native
-  reviewer; a native read of the tips and name-pattern texts is worth doing.
 - After a live language switch, the feedback line of the question on screen stays in the
   previous language until the next question (it is computed when answering).
 - Optional Belarusian exonyms for well-known places (Парыж, Луара) as a learner aid; place
@@ -316,15 +317,13 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   edges, greedy colouring).
 - The distance-answer mark's target circle (`DistanceMark` in `components/map/MapView.tsx`)
   has no stroke width, so its outline scales with zoom (ported as is from the artifact).
-- The smoke test does not exercise touch: the small-unit touch targets and cluster zoom
-  (`services/trainer/hitArea.ts`) are covered by unit tests and a manual probe only. A
-  touch pass in `scripts/smoke.ts` (tap near Paris, Berlin) would guard them.
-  A probe of all 561 units at 390 px (2026-12-30) leaves 10 not answering: under the zoom buttons (Corsica's two, Puno, Kenya's county 21, Espírito Santo, Delaware), too small to hit (ACT, Puducherry, Lakshadweep), and Sulawesi Tengah, which answers Sulawesi Barat.
+- **Units a phone tap does not reach** (`npm run smoke:tap`, all 561 units, 2026-12-30). Under or beside the zoom buttons: Corsica's two,
+  Alpes-Maritimes, the District of Columbia, Delaware, New Jersey (the phone map layout item above). No visible point: ACT, Puducherry,
+  Lakshadweep, Papua. Sulawesi Tengah answers Sulawesi Barat. Fix or accept each, then run the pass in CI: it fails on five of them today.
 - Home page: Thailand's name label overlaps Vietnam's pin when pointed at; the map has no
   zoom, so Europe's and Southeast Asia's countries sit close (the cards below are the
   fallback).
-- The smoke test's `--compare` skips snapshot keys missing from the new build, so a removed
-  set passes silently; list removed and added keys in its output.
+- CI's `smoke --compare` skips snapshot keys missing from the new build, so a removed set passes silently there (`smoke:main` fails on it).
 - Browser checks in CI, later steps: the `smoke` job runs on every PR since 2026-12-18 for France and
   India only (owner: one or two complex countries in CI, the all-countries regression stays local
   in QA). Next: pixel diffs of a fixed set of views (`toHaveScreenshot`, which needs
@@ -334,19 +333,15 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   hand from the skills, cheaper as scripts that print pass or the differences only. After each, cut
   the matching manual steps from the skills. Judgement (wording, sets, sources, photo choice, UX)
   stays in the skills. In priority order:
-  1. `npm run smoke:main`: the `ai-sdlc` QA `main` snapshot (worktree, `npm ci`, build, snapshot,
-     compare, clean-up), cached per `main` commit.
-  2. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
+  1. `validate:data` rules from `review-agent-pr` §8: `lengthIsTotal` on a river that stays inside
      the country, copy that names a set the country lacks, a `Term.counted` missing a CLDR plural
      form, an enclosed unit's label without `departmentLabelOffsets`.
-  3. `npm run review:pr -- <n>`: worktree, `npm ci`, `check` and item 1, the shared-code files changed,
+  2. `npm run review:pr -- <n>`: worktree, `npm ci`, `check` and `smoke:main`, the shared-code files changed,
      and the new sources and dependencies to licence-check.
-  4. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
+  3. Every unit capital in `cities.json` tested against its polygon (an option of `build:outline`),
      instead of the dozen hand-picked `checks` and ad-hoc probes.
-  5. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
-  6. `npm run photos:find -- <country> <category>`: Commons category counts and top files before
-     `photo`.
-  7. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
+  4. `npm run wiki -- "<Page>" [--table <heading>] [--before <date>]`: wikitext tables via the API.
+  5. Registration completeness in `validate:data`: registry entry with flag and a Plonkit page that
      loads, `validate-content.ts`, `countryIso.ts`, `FRAMES`, world copy names.
 
 ## Settled decisions

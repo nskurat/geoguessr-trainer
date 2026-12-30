@@ -75,6 +75,26 @@ interface ApiResult {
   };
 }
 
+/** A Commons category's files (titles without "File:") and subcategories, up to 500 of each. */
+export async function categoryMembers(category: string): Promise<{ files: string[]; subcategories: string[] }> {
+  const list = async (type: 'file' | 'subcat') => {
+    const params = new URLSearchParams({
+      action: 'query',
+      format: 'json',
+      formatversion: '2',
+      list: 'categorymembers',
+      cmtitle: `Category:${category.replace(/^Category:/, '')}`,
+      cmtype: type,
+      cmlimit: '500',
+    });
+    const res = await commonsFetch(`${API}?${params}`);
+    if (!res.ok) throw new Error(`Commons API: HTTP ${res.status}`);
+    const found = ((await res.json()) as { query?: { categorymembers?: { title: string }[] } }).query?.categorymembers ?? [];
+    return found.map((m) => m.title.replace(/^[^:]+:/, ''));
+  };
+  return { files: await list('file'), subcategories: await list('subcat') };
+}
+
 /** Licence, author and size of Commons files (titles without "File:"), in input order. */
 export async function photoInfo(files: string[]): Promise<PhotoInfo[]> {
   const out: PhotoInfo[] = [];
