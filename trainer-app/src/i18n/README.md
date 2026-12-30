@@ -169,6 +169,8 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | sign design (an official diagram, not a photo) | «Малюнак знака» (ru «Рисунок знака») | own wording, not looked up |
 | standard in (a design used across a country) | «Стандарт у» (ru «Стандарт в»), followed by country chips | own wording; chips avoid declining country names |
 | trident pole top; angled km stone; town code (Country meta) | верх-трызубец (ru верх-трезубец); кіламетровы камень вуглом да дарогі (ru километровый камень углом к дороге); код горада (ru код города) | own wording, not looked up |
+| sagebrush; adobe; shingle; dune; cotton; pine (United States cues) | палын; саман, саманны; гонт; выдма; бавоўнік (ru полынь; саман; гонт; дюна; хлопок); хвоя (ru сосна) | verbum.by (headwords, 2026-12-30) |
+| saguaro; shotgun house; three-decker; pumpjack; mesa (United States cues) | кактус сагуара (ru сагуаро); дом «шотган»; трохпавярховы драўляны дом (ru трёхэтажный деревянный дом); нафтавая качалка (ru нефтяная качалка); сталовая гара (ru столовая гора) | own wording, not looked up |
 
 ## The language switch (UX)
 

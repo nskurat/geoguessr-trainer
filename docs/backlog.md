@@ -144,7 +144,8 @@ cheap win to slot in between if a small PR is wanted.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
 - **United States** (`data/usa/RESEARCH.md` §8–9; owner gate 2026-12-30): "Add United States" built 2026-12-30 (states, cities, Area filter,
-  Country meta); **area codes** (PR 2, §5) and **border rivers** (PR 3, §5a) built the same day. Next **visual cues** (PR 4): the list of 21 is proposed in §6 and waits for the owner. Alaska and Hawaii
+  Country meta); **area codes** (PR 2, §5) and **border rivers** (PR 3, §5a) built the same day. **Visual cues** (PR 4, §6): 21 cues, built 2026-12-30; search Flickr (blocked that day) for better photos of the grassy dunes, southern
+  pines from a road, a wall beside a road and a pumpjack, and for a legible Wisconsin letter sign, which would make it a cue of its own. Alaska and Hawaii
   wait for inset frames. Country meta wants a road photo of the NO PASSING ZONE pennant (`us-no-passing-zone` is Learn-only without one)
   and a comparison of the wooden transformer poles with Guatemala, Ecuador and Peru.
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
@@ -317,6 +318,7 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   edges, greedy colouring).
 - The distance-answer mark's target circle (`DistanceMark` in `components/map/MapView.tsx`)
   has no stroke width, so its outline scales with zoom (ported as is from the artifact).
+- Learn, visual cues (United States QA, 2026-12-30): the last row of cue chips touches the "How to use" box below it; it wants a gap.
 - **Units a phone tap does not reach** (`npm run smoke:tap`, all 561 units, 2026-12-30). Under or beside the zoom buttons: Corsica's two,
   Alpes-Maritimes, the District of Columbia, Delaware, New Jersey (the phone map layout item above). No visible point: ACT, Puducherry,
   Lakshadweep, Papua. Sulawesi Tengah answers Sulawesi Barat. Fix or accept each, then run the pass in CI: it fails on five of them today.

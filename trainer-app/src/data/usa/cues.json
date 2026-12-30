@@ -1,0 +1,620 @@
+[
+  {
+    "id": "saguaro",
+    "category": "plants",
+    "name": "Saguaro cactus",
+    "look": "Cacti as tall as a tree: a thick ribbed column, often with a few arms bent upwards. They grow in the Sonoran Desert, in southern Arizona around Tucson and Phoenix; a few stand just across the border in California.",
+    "alt": "Tall columnar cacti with arms in a green, shrubby desert",
+    "core": [
+      "AZ"
+    ],
+    "also": [
+      "CA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Carnegiea gigantea in Saguaro National Park near Tucson, Arizona during November (06).jpg",
+        "author": "WClarke",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Carnegiea gigantea in Saguaro National Park near Tucson, Arizona during November (41).jpg",
+        "author": "WClarke",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "sagebrush",
+    "category": "plants",
+    "name": "Sagebrush",
+    "look": "Low, rounded, grey-green bushes cover a wide dry basin, with bare mountains behind and hardly a tree. The Great Basin and the country around it: Nevada, Utah, southern Idaho, Wyoming and eastern Oregon.",
+    "alt": "Low grey-green bushes on a wide dry plain with mountains behind",
+    "core": [
+      "NV",
+      "UT",
+      "ID",
+      "WY",
+      "OR"
+    ],
+    "also": [
+      "WA",
+      "CO",
+      "CA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "U.S. Route 50.jpg",
+        "author": "User:AjRagno",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "file": "Sage steppe at Arapaho National Wildlife Refuge (48714200878).jpg",
+        "author": "USFWS Mountain Prairie",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "red-mesas",
+    "category": "landscape",
+    "name": "Red mesas",
+    "look": "Flat-topped mountains and cliffs of red rock in bare layers, with red soil by the road. The Colorado Plateau: southern and eastern Utah and northern Arizona, and also north-western New Mexico and western Colorado.",
+    "alt": "A road past a flat-topped mountain of red layered rock",
+    "core": [
+      "UT",
+      "AZ"
+    ],
+    "also": [
+      "NM",
+      "CO"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Monument Valley, Az Hwy 163N (5947488782).jpg",
+        "author": "inkknife_2000 (7.5 million views +)",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "file": "163fls.jpg",
+        "author": "Smithfl",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "wheat-hills",
+    "category": "landscape",
+    "name": "Rolling wheat hills",
+    "look": "Smooth, steep little hills one after another, all sown with wheat right over the top: green in spring, gold in summer, no fences and few trees. The Palouse: south-eastern Washington and the edge of Idaho, with similar fields in north-eastern Oregon.",
+    "alt": "A road among smooth golden hills of wheat",
+    "core": [
+      "WA"
+    ],
+    "also": [
+      "ID",
+      "OR"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Idaho Palouse (10489966005).jpg",
+        "author": "Robert Ashworth from Bellingham, WA., USA",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "Palouse (10490072573).jpg",
+        "author": "Robert Ashworth from Bellingham, WA., USA",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "open-plains",
+    "category": "landscape",
+    "name": "Open plains",
+    "look": "Grass or huge fields to the horizon, a straight road and hardly a tree. The Great Plains: the Dakotas, Nebraska and Kansas, and the eastern side of Montana, Wyoming, Colorado and New Mexico, with western Oklahoma and northern Texas.",
+    "alt": "A straight road across open grassland with almost no trees",
+    "core": [
+      "ND",
+      "SD",
+      "NE",
+      "KS"
+    ],
+    "also": [
+      "MT",
+      "WY",
+      "CO",
+      "OK",
+      "TX",
+      "NM"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Oklahoma Panhandle Road.jpg",
+        "author": "Dennis Yang",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "Lower brule reservation1 sd.jpg",
+        "author": "Dk4hb",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "id": "grass-dunes",
+    "category": "landscape",
+    "name": "Grass-covered dunes",
+    "look": "The ground is never flat: low, uneven sand hills under prairie grass, with small lakes and wet hollows between them, cattle and no crops. The Sandhills, in north-central Nebraska. The plains around them are flat and ploughed.",
+    "alt": "Low, uneven hills covered in grass beside an old road",
+    "core": [
+      "NE"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Sand Hills Nebraska.jpg",
+        "author": "Pfly",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "id": "southern-pines",
+    "category": "plants",
+    "name": "Southern pines",
+    "look": "Tall, straight pines with bare trunks and fluffy bunches of long needles at the top, often in even rows, on flat ground. Loblolly and longleaf pines: the whole South-East from Louisiana to North Carolina, and also eastern Texas, Arkansas and Virginia.",
+    "alt": "Tall straight pines with bare trunks on flat ground",
+    "core": [
+      "GA",
+      "AL",
+      "MS",
+      "LA",
+      "FL",
+      "SC",
+      "NC"
+    ],
+    "also": [
+      "TX",
+      "AR",
+      "VA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Doerun Pitcherplant Bog gated road.jpg",
+        "author": "Michael Rivera",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Pinus palustris Ocala USDAFS.jpg",
+        "author": "Bill Lea",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "spanish-moss",
+    "category": "plants",
+    "name": "Spanish moss",
+    "look": "Grey, hair-like strands hang from the branches of big old trees, mostly live oaks. The warm, damp lowlands of the Deep South: Louisiana, Florida and the coasts of Georgia and South Carolina; less often in the states around them.",
+    "alt": "Grey hair-like strands hanging from the branches of a big tree",
+    "core": [
+      "LA",
+      "FL",
+      "GA",
+      "SC"
+    ],
+    "also": [
+      "AL",
+      "MS",
+      "TX",
+      "NC",
+      "AR",
+      "VA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "2025-09-13 15 31 18 Spanish moss on a Live Oak near 40-Acre Lake within Brazos Bend State Park in Fort Bend County, Texas.jpg",
+        "author": "Famartin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "wet-conifers",
+    "category": "landscape",
+    "name": "Wet conifer forest",
+    "look": "A dark wall of huge firs, spruces and cedars on both sides of a wet road, with ferns and moss below. The Pacific side of Washington and Oregon, and also northern California. East of the Cascades the same states are dry.",
+    "alt": "A wet road between dark walls of tall conifers in fog",
+    "core": [
+      "WA",
+      "OR"
+    ],
+    "also": [
+      "CA"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Old Growth Forest along US 101 in Washington.jpg",
+        "author": "Sam Beebe",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "id": "rice-fields",
+    "category": "plants",
+    "name": "Rice fields",
+    "look": "Dead-flat fields of dense grass-like rice, bright green, then yellow, often standing in water behind low earth banks, with pumps and ditches. Eastern Arkansas and south-western Louisiana first; also Mississippi, the Texas coast, south-eastern Missouri and the Sacramento Valley in California.",
+    "alt": "A flat field of dense bright-green plants standing in water",
+    "core": [
+      "AR",
+      "LA"
+    ],
+    "also": [
+      "MS",
+      "TX",
+      "CA",
+      "MO"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Rice Paddy P6240056.jpg",
+        "author": "Chris Light",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "NRCSCA02110 - California (917)(NRCS Photo Gallery).jpg",
+        "author": "Photo by Gary Kramer, USDA Natural Resources Conservation Service.",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "cotton-fields",
+    "category": "plants",
+    "name": "Cotton fields",
+    "look": "Knee-high to waist-high bushes in rows, covered in white fluff in autumn; before that, plain dark-green bushes. Western Texas, Georgia and the lower Mississippi valley; also most other southern states, and parts of Arizona and California.",
+    "alt": "A field of low bushes covered in white cotton",
+    "core": [
+      "TX",
+      "GA",
+      "MS",
+      "AR"
+    ],
+    "also": [
+      "AL",
+      "NC",
+      "SC",
+      "TN",
+      "MO",
+      "OK",
+      "CA",
+      "AZ"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Cotton field and boll weevil trap, Brooks County.JPG",
+        "author": "Michael Rivera",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Cotton field, Ware County, GA, US.jpg",
+        "author": "Bubba73 (Jud McCranie)",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "adobe-houses",
+    "category": "houses",
+    "name": "Adobe houses",
+    "look": "Low houses the colour of clay, with a flat roof, rounded corners and often the ends of round wooden beams sticking out of the wall. Pueblo style: above all New Mexico, around Santa Fe, Taos and Albuquerque; less often Arizona and Colorado.",
+    "alt": "A low clay-coloured house with a flat roof and rounded corners",
+    "core": [
+      "NM"
+    ],
+    "also": [
+      "AZ",
+      "CO"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Canyon Road, Santa Fe, New Mexico, USA - panoramio (3).jpg",
+        "author": "MARELBU",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "file": "Canyon Road in Santa Fe, New Mexico, USA (53).jpg",
+        "author": "M.Bucka",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "three-deckers",
+    "category": "houses",
+    "name": "Three-deckers",
+    "look": "Wooden houses of three equal floors, one flat on each, standing close together, often with a porch on every floor. Working-class streets in the cities of Massachusetts and Rhode Island, such as Boston, Worcester and Providence; also Connecticut and New York.",
+    "alt": "Three-storey wooden houses with a porch on every floor",
+    "core": [
+      "MA",
+      "RI"
+    ],
+    "also": [
+      "CT",
+      "NY"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "35 Beaver St, Worcester MA.jpg",
+        "author": "John Phelan",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Triple-decker porches on Rosseter Street, Dorchester, July 2013.JPG",
+        "author": "Pi.1415926535",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "shotgun-houses",
+    "category": "houses",
+    "name": "Shotgun houses",
+    "look": "Very narrow one-storey wooden houses, one room wide and several rooms deep, with a porch and a gable facing the street. Street after street of them in New Orleans, many brightly painted; also in Mississippi, Louisville in Kentucky and Houston in Texas.",
+    "alt": "A very narrow one-storey wooden house with a porch",
+    "core": [
+      "LA"
+    ],
+    "also": [
+      "MS",
+      "KY",
+      "TX"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "217 N Gayoso.jpg",
+        "author": "Editor B",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "file": "1715 Feliciana Street New Orleans.jpg",
+        "author": "Karen Apricot",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "stone-walls",
+    "category": "roadside",
+    "name": "Dry stone walls",
+    "look": "Low walls of grey field stones, laid without mortar, run along the road or into the woods. Rural southern New England: Connecticut, Rhode Island, Massachusetts and New Hampshire. Rarer in the states around, and also in the horse country of Kentucky.",
+    "alt": "A low wall of grey stones laid without mortar beside a green field",
+    "core": [
+      "MA",
+      "CT",
+      "RI",
+      "NH"
+    ],
+    "also": [
+      "VT",
+      "ME",
+      "NY",
+      "NJ",
+      "PA",
+      "KY"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Connecticut State Route 169 - Neatly-laid Stone Wall alongside SR-169 - NARA - 7717754.jpg",
+        "author": "Unknown author",
+        "licence": "Public domain"
+      },
+      {
+        "file": "Main Street, New Ipswich NH.jpg",
+        "author": "John Phelan",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "lettered-roads",
+    "category": "roadside",
+    "name": "Roads named with letters",
+    "look": "Small road signs show a letter or two, such as B or FF, instead of a number. A white square with only the letter is Missouri; with the word COUNTY above the letter it is Wisconsin. No other state names its roads this way.",
+    "alt": "A country road with small square signs showing letters",
+    "core": [
+      "MO"
+    ],
+    "also": [
+      "WI"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Missouri Supplemental Routes B and FF, Nodaway County.jpg",
+        "author": "Brandonrush",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "corn-farmsteads",
+    "category": "plants",
+    "name": "Corn and farmsteads",
+    "look": "Endless rows of corn, taking turns with low, dark-green soybeans, and every so often a farm with barns, silos and a clump of trees. The Corn Belt: Iowa, Illinois and Indiana above all, and the states around them. Corn grows elsewhere too: it is the fields without a break that count.",
+    "alt": "Rows of green corn with a farm among trees behind",
+    "core": [
+      "IA",
+      "IL",
+      "IN"
+    ],
+    "also": [
+      "NE",
+      "MN",
+      "OH",
+      "MO",
+      "MI",
+      "KS",
+      "SD",
+      "WI"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Corn Fields, Iowa Farm 7-13 (15277889101).jpg",
+        "author": "inkknife_2000 (7.5 million views +)",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "file": "Clayton Township farmstead with soybeans.jpg",
+        "author": "Nyttend",
+        "licence": "Public domain"
+      }
+    ]
+  },
+  {
+    "id": "ridge-valleys",
+    "category": "landscape",
+    "name": "Valleys between ridges",
+    "look": "A flat green valley with farms, and along it a long, even, wooded ridge, often with another behind it. The ridges run south-west to north-east. The Appalachians: Pennsylvania, western Virginia and eastern West Virginia, and on in both directions from New York to Alabama.",
+    "alt": "A green farming valley below a long wooded ridge",
+    "core": [
+      "PA",
+      "VA",
+      "WV"
+    ],
+    "also": [
+      "NY",
+      "NJ",
+      "MD",
+      "KY",
+      "TN",
+      "GA",
+      "AL"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "US 220 US Route 220 - Virginia (13906925389).jpg",
+        "author": "Doug Kerr from Albany, NY, United States",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "file": "Southern, VA, USA - panoramio (3).jpg",
+        "author": "Idawriter",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "id": "shingle-walls",
+    "category": "houses",
+    "name": "Grey shingle walls",
+    "look": "The walls, not only the roof, are covered in small overlapping wooden tiles, weathered to grey. The coast of New England, most of all Cape Cod and the islands in Massachusetts.",
+    "alt": "A small old house with walls of weathered grey wooden shingles",
+    "core": [
+      "MA"
+    ],
+    "also": [
+      "RI",
+      "CT",
+      "ME",
+      "NH"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Auld Lang Syne in Siasconset village in Nantucket Massachusetts MA one of the oldest houses on Nantucket.jpg",
+        "author": "Swampyank",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "span-wire-signals",
+    "category": "roadside",
+    "name": "Traffic signals on wires",
+    "look": "Over a big junction the traffic lights and signs hang from wires stretched between poles, not from a metal arm. Many large junctions in Michigan have them, often with yellow boxes. Other states hang signals on wires too, so take it as a hint.",
+    "alt": "Traffic lights hanging from a wire above a wide junction",
+    "core": [
+      "MI"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "MSU 2014 Buses Crosswalk.jpg",
+        "author": "Infrogmation of New Orleans",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    ]
+  },
+  {
+    "id": "pumpjacks",
+    "category": "roadside",
+    "name": "Oil pumpjacks",
+    "look": "A metal beam on a stand nods up and down over an oil well, often many of them in open fields. Most common in western Texas, eastern New Mexico and western North Dakota, but other oil states have them too.",
+    "alt": "A metal oil pump on bare red ground among green hills",
+    "core": [
+      "TX",
+      "ND",
+      "NM"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Oil Pump North Dakota.jpg",
+        "author": "Spencer",
+        "licence": "CC BY-SA 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    ]
+  }
+]

@@ -23,10 +23,10 @@ Plonk It links, Google Maps itself.
 |---|---|---|---|---|
 | 1 | **Two-letter state code** after a town ("Austin, TX") on trucks, shop signs and billboards | One state | `dep`, codes shown | H (codes: ISO, USPS), M (how often) |
 | 2 | **Area code** on shop signs, vans and "for sale" boards | One state, usually a part of it | `tel`, exact codes (§5) | H (codes) |
-| 3 | **State highway shield**: each state has its own | One state | Tip; `vis` later (§6) | M (Plonk It) |
+| 3 | **State highway shield**: each state has its own | One state | Tip (§6: not a cue) | M (Plonk It) |
 | 4 | **Interstate and US route numbers** | A band of the country | Tip in `city` | H (Plonk It, Wikipedia) |
-| 5 | **Landscape and plants**: Great Plains, Rockies, sagebrush, saguaro (Arizona), southern pines, Spanish moss, mesas | A group of states | `vis` later; Relief now | M (Plonk It) |
-| 6 | **Roadside furniture by state**: California's three yellow bands on poles, Wisconsin's pole plates, South Carolina's black street signs, bollards out west | One to three states | `vis` (`roadside`) later | M (Plonk It) |
+| 5 | **Landscape and plants**: Great Plains, Rockies, sagebrush, saguaro (Arizona), southern pines, Spanish moss, mesas | A group of states | `vis` (§6), Relief | H and M (§6) |
+| 6 | **Roadside furniture by state**: California's three yellow bands on poles, Wisconsin's pole plates, South Carolina's black street signs, bollards out west | One to three states | `vis` tip; three cues (§6) | M (Plonk It) |
 | 7 | **Border rivers**: Mississippi, Ohio, Missouri, Delaware, Savannah, Colorado, Rio Grande | A border | `riv` (§5a) | H (geography), L (how often signs name them) |
 | 8 | **Plates**: a design per state; about half the states need no front plate | One state, when not blurred | Tip | M (Plonk It) |
 | 9 | Shop chains (H-E-B Texas, Publix Florida and the Deep South) | A few states | No: chains change (reshoot test) | M |
@@ -50,7 +50,7 @@ Plonk It links, Google Maps itself.
 | `city` | **Enable**: 100 towns, every capital, 18 in tier 1 | Town names are on every guide sign, and several capitals are small and little known |
 | `tel` | **Enabled in PR 2**: exact codes, no zones (§5) | The best drill in the country: each code names one state |
 | `riv` | **Enabled in PR 3**: 14 border rivers (§5a) | Passes the rivers test only as "pins a border". Rejected for now: rivers inside one state |
-| `vis` | **PR 4**, its own brief and gate (§6) | Passes on paper; photos and second sources are a research load of their own |
+| `vis` | **Enabled in PR 4**: 21 cues (§6) | 18 with two sources; works on an empty road, where no code shows |
 | `nom` | **Skip** | Endings such as -ville and -burg are nationwide (**L**) |
 | `land` | **Skip** | Relief and `vis` cover it |
 | `suc`, `scr` | Not applicable | No reform; one script |
@@ -140,7 +140,7 @@ Built 2026-12-30: 14 rivers, each a state border (or, for the Rio Grande, the bo
 
 ## 6. Visual cues (`cues.json`, PR 4, 2026-12-30)
 
-Status: **proposed**, waits for the owner. Nothing is built.
+Status: **approved** (owner, 2026-12-30: all 21 cues) and **built** the same day.
 
 Verdict: **Build.** 18 cues have two sources (H), so Practice can ask them; 3 are Learn-only (M). They split the country into far more than
 three areas and add what `tel` and `dep` cannot: a guess on an empty road with no sign. In the table, `core` units are right answers and
@@ -206,18 +206,20 @@ three areas and add what `tel` and `dep` cannot: a guess on an empty road with n
 20. MSU 2014 Buses Crosswalk.jpg, CC BY-SA 2.5
 21. Oil Pump North Dakota.jpg, CC BY-SA 2.5
 
+`photos:recheck` prints one known difference: Commons doubles the text "Unknown author" on the Connecticut wall (15).
+
 Weaker photos: 6 (dull light, the dunes are low), 7 (a park track and a forest, no road), 15 (the wall is at the edge of the first one),
 21 (the pump stands still and upright).
 
 **Left out**
 - **No usable free photo found:** Wisconsin's letter signs and pole plates, California's three yellow bands on poles, South Carolina's black street signs,
   Oregon's "SPEED" signs, prairie potholes from the road, California's golden oak hills (only green ones, and the guide does not name them),
-  the Texas Hill Country. The furniture has no second source either and is in no tip yet: PR 4 gives it one line in the
-  `vis` tip.
+  the Texas Hill Country. The furniture has no second source either and the `vis` tip names three of
+  them, marked as known only from the guide.
 - **Not tied to a few states:** Spanish Colonial Revival houses (CA, NV, AZ, TX, FL, GA), soybeans, white pine, the Rockies (Relief shows them).
 - **State highway shields:** 48 small designs, a set of their own, not `vis` cues. The training map State Highway Markers drills them.
 - **Kentucky's horse farms:** Wikipedia (Bluegrass region, 1373041131), but the guide does not name them.
-- **Search log:** Commons categories only. Commons text search was too busy and Openverse throttled us (2026-12-30), so Flickr was not searched:
+- **Search log:** Commons categories only. Commons text search was too busy and Openverse throttled us (2026-12-30, twice), so Flickr was not searched:
   try it first for the photos above.
 
 ## 7. Country meta: proposed items
@@ -241,7 +243,7 @@ it is Learn-only (M). 5 is left out: one source, no road photo, and the three ne
 | 1 | Add United States | `dep`, Area filter, `city`, outline with `cutLakes`, flag, locator (a North America frame), home map, relief, training maps, Country meta, tips for every later signal | The owner's approval | L |
 | 2 | United States: area codes (built 2026-12-30) | `tel` with 281 exact codes; Area filter for codes-only sets; wrapped code labels | 1 | M |
 | 3 | United States: rivers (built 2026-12-30) | `riv`, 14 border rivers | 1 | M |
-| 4 | United States: visual cues (list proposed 2026-12-30, §6) | `vis`, 21 cues, its own gate | 1 | L |
+| 4 | United States: visual cues (built 2026-12-30) | `vis`, 21 cues (§6) | 1 | L |
 
 **Training maps for PR 1** (checked on GeoGuessr 2026-12-30): USA (official); An Arbitrary United States and A Community USA v2.0 (whole country,
 Plonk It); Plonk It United States; A Learnable USA - Novice and - All; State Highway Markers; License Plates; Learnable Meta USA-Canada Area codes.

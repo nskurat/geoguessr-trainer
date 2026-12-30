@@ -19,6 +19,8 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
    category (`landscape`, `plants`, `houses`, `roofs`, `roadside` only for furniture that differs by
    unit), `core` / `also` units, confidence, and the second source. **H needs two sources** (Plonk It
    plus Wikipedia or an official page); Plonk It alone is M and Learn-only. Practice needs ≥ 4 H cues.
+   Before the gate, check every state or province in `core` and `also` against the source's text (count its name in the wikitext): the
+   United States draft had four with no source. Where a source names only a region, say that the split into units is ours.
 3. List what was left out and why (no free photo, national not regional, outside the scope).
    Read the Plonk It guide in a browser (`get_page_text`): it renders with JavaScript, so a plain fetch
    gets an empty page. Survey photos **before** the gate for `roadside` cues: small details (insulators,
