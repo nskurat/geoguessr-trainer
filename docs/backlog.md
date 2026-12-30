@@ -20,8 +20,6 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo; Slovakia Liptov-/Orav-/Šariš-).
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
-- **Slovakia's area codes** (stage 2, approved): the codes-only `tel` they needed is built (`docs/specs/codes-only.md`, 2026-12-29, Kenya's
-  postcodes); what is missing is a sourced code → town list. The United States can use the mode too.
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
@@ -140,9 +138,9 @@ cheap win to slot in between if a small PR is wanted.
   set) and powiat plate codes (the first letter is shown per voivodeship in `plate`; the 2–3
   letter county codes need powiat outlines). Also the 2022 extra first letters (V, J, A, Y, X, I)
   should be re-checked against the Ministry regulation when isap.sejm.gov.pl is reachable.
-- **Slovakia: area codes** (stage 2, approved 2026-12-18; `data/slovakia/RESEARCH.md` §4, §9): a `tel` set that asks exact
-  codes only, because Trenčiansky mixes the 03x and 04x zones. The engine has that since 2026-12-29 (`docs/specs/codes-only.md`);
-  it still needs a sourced code → town list. Until then the region tip carries the codes.
+- **Slovakia: area codes** built 2026-12-30 (`data/slovakia/RESEARCH.md` §4), on the codes-only `tel` (`docs/specs/codes-only.md`). The United States can use
+  that mode too. Small (QA 2026-12-30): the Learn list's rows of eight codes wrap 7 + 1, at 1280 and at 390 px; at 390 px the zoom buttons cover part of
+  Košický's codes and the longest labels run over their borders until zoomed in (the phone map layout item above).
 - Slovakia at 390 px, full view (QA 2026-12-18): Bratislava's name goes left of its dot and off the map's edge, and Nitra's and
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's

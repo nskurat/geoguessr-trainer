@@ -2,13 +2,14 @@
 
 **Status:** proposed 2026-12-18; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied;
 approved by the owner, 2026-12-18 (§10, all three decisions as recommended); built 2026-12-18 (PR 94, "Add Slovakia").
+Area codes (§4) built 2026-12-30.
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source; **L** = memory or community meta, unverified.
 
 Reached while compiling (2026-12-18): Natural Earth, GeoNames `SK.zip`, libphonenumber, geoBoundaries' API, en/sk/cs/de
 Wikipedia, Plonk It (browser), Google Maps (browser, a glance only), Commons. **Not reached:** the text of decree 30/2020
-(road signs) and 286/2022 (numbering plan), the road administration's TP 105 (bollards), the geodesy office's download page.
+(road signs), the road administration's TP 105 (bollards), the geodesy office's download page.
 
 ## 1. Coverage and guess map
 
@@ -23,7 +24,7 @@ Wikipedia, Plonk It (browser), Google Maps (browser, a glance only), Commons. **
 | # | Signal | Narrows to | In the trainer | Conf. |
 |---|---|---|---|---|
 | 1 | Town names on direction and town signs | Tens of km | `city` | M |
-| 2 | Landline code on shop signs and vans: 25 areas, each named after one town (02 Bratislava, 041 Žilina, 055 Košice) | Part of a kraj | Tip now, set later (§4) | H (codes), M (how often seen) |
+| 2 | Landline code on shop signs and vans: 25 areas, each named after one town (02 Bratislava, 041 Žilina, 055 Košice) | Part of a kraj | `tel` (§4) | H (codes), M (how often seen) |
 | 3 | River in the town's name ("nad Váhom", "nad Hronom") and the valley the road follows | One valley | `riv` | H (counts, §6) |
 | 4 | Old region in the name: Liptovský/-á, Oravský/-á, Spišský/-á, Turčiansky, Kysucký | One corner of a kraj | Tip (engine gap: prefixes, §5) | H (counts) |
 | 5 | Hungarian second name on town and street signs | The southern strip, from Dunajská Streda to the south-east | Tip | M (Plonk It; seen on Commons photos) |
@@ -47,7 +48,7 @@ Wikipedia, Plonk It (browser), Google Maps (browser, a glance only), Commons. **
 | `dep` | **Enabled**: 8 kraje (term "Region", kraj), capital as seat, codes hidden | The only units that are official, drawn on Google Maps and available with an allowed outline. Their ISO codes appear nowhere on the road, so they stay hidden |
 | `city` | **Enabled**: about 70 towns, about 14 in tier 1 | Carries most of the learning: with 8 units the skill is knowing towns inside a kraj |
 | `riv` | **Enabled**: 9 rivers (§6) | Passes the rivers test: names carry the river, and the valleys carry the main roads |
-| `tel` | **Deferred** to a follow-up (§4) | The best clue after town names, but the engine can't ask it correctly yet |
+| `tel` | **Enabled** 2026-12-30: 25 area codes, exact codes only (§4) | The best clue after town names |
 | `reg` | **Skipped**, no grouping, no Area filter | 8 units need none; the west / centre / east statistical groups are on neither map |
 | `nom` | **Skipped** (§5) | Endings don't split the country; the good signal is prefixes |
 | `vis` | **Skipped: Tip** | Test fails on 1: fewer than 4 regional cues rated H (yellow pole circles, yellow-and-blue lamp posts in the east, Čičmany's painted houses: one source each, some rare). Landscape is covered by Relief |
@@ -61,20 +62,58 @@ make a richer map, France-like, and phone codes would sit on them better. Reject
   office's own dataset is the other possible source; its licence could not be confirmed;
 - Google Maps showed no okres borders at country zoom, and okresy are named after towns the `city` set already teaches.
 
-## 4. `tel`: why it waits
+## 4. `tel`: area codes
 
-- 25 primary areas: 02; 031–038; 041–048; 051–058 (libphonenumber `421.txt`, en and sk Wikipedia agree: **H**).
-- By the area's **main town only** (not a full mapping): BL 02 · TA 031, 033, 034 · TC 032, 042, 046 · NI 035–038 ·
-  ZI 041, 043, 044 · BC 045, 047, 048 · PV 051, 052, 054, 057 · KI 053, 055, 056, 058. **H** (town by point-in-polygon)
-- **The engine needs one zone (first digit) per unit, and Trenčiansky kraj has two:** 032 Trenčín, but 042 Považská
-  Bystrica and 046 Prievidza. One zone per kraj would teach a wrong answer. `localPrefixes` hang on the zone, so 042 and 046
-  can't even be listed.
-- Areas also cross kraj borders. Bánovce nad Bebravou and Partizánske (Trenčiansky) use 038, the Topoľčany code (town-hall
-  listings, **M**), so that kraj has at least 032, 038, 042 and 046. Probably also Pezinok 033, Malacky and Myjava 034,
-  Revúca 058 (**L**). The shared-code rule (`docs/specs/area-codes.md`) handles this once a town list is sourced.
-- What it needs: a `tel` set with exact codes only, no zones. **The United States, first in the backlog's ranking, needs the
-  same** ("codes as Code → map only"), so it is one engine change for both.
-- Until then a tip: 02 Bratislava, 03x west, 04x centre, 05x east, with the 042 / 046 exception named.
+A codes-only set (`docs/specs/codes-only.md`): exact codes, no first-digit zones, because Trenčiansky mixes 03x and 04x.
+**Status:** codes and kraje sourced, the rule approved by the owner and the set built, 2026-12-30 (`areaCodes.json`).
+
+**Codes.** 25 primary areas, 02, 031–038, 041–048, 051–058, each named after its main town: decree 286/2022, annex 2 (**H**). The decree
+does not list the towns inside an area.
+
+**Sources for the kraj, compared over all 2,888 municipalities** (kraj from the municipality's okres, never from a map point):
+- **Wikidata** (P473, dialling code): 2,887 have one. sk Wikipedia's infobox code agrees for 2,837 of 2,853, but the two probably
+  share an origin, so they count as one source.
+- **Town halls' own numbers** (sk Wikipedia's infobox, "Telefón"): 1,157 give a full number with its code, and 1,148 match
+  Wikidata. The nine others are single wrong entries (Lipany is 051 and Lúčky 045, Wikidata is wrong). None adds a kraj to a code.
+
+**Rule (owner, 2026-12-30).** Main: a town of our towns set uses the code there, or it is the code's only kraj. "Also": only villages do. Kenya's "two
+offices make it main" was rejected: it would turn five villages into a right answer.
+
+| Code | Town | Main (towns that decide it) | Also (municipalities) |
+|---|---|---|---|
+| 02 | Bratislava | Bratislavský | |
+| 031 | Dunajská Streda | Trnavský, Nitriansky (Šaľa) | |
+| 032 | Trenčín | Trenčiansky | |
+| 033 | Trnava | Trnavský, Bratislavský (Pezinok) | Trenčiansky (5: Lúka, Modrová, Modrovka, Nová Lehota, Stará Lehota) |
+| 034 | Senica | Trnavský, Bratislavský (Malacky), Trenčiansky (Myjava) | |
+| 035 | Nové Zámky | Nitriansky | |
+| 036 | Levice | Nitriansky | |
+| 037 | Nitra | Nitriansky | |
+| 038 | Topoľčany | Nitriansky, Trenčiansky (Partizánske, Bánovce nad Bebravou) | |
+| 041 | Žilina | Žilinský | |
+| 042 | Považská Bystrica | Trenčiansky | |
+| 043 | Martin | Žilinský | |
+| 044 | Liptovský Mikuláš | Žilinský | |
+| 045 | Zvolen | Banskobystrický | Nitriansky (1: Tekovské Nemce) |
+| 046 | Prievidza | Trenčiansky | |
+| 047 | Lučenec | Banskobystrický | Košický (2: Bretka, Gemerská Panica) |
+| 048 | Banská Bystrica | Banskobystrický | |
+| 051 | Prešov | Prešovský | |
+| 052 | Poprad | Prešovský | |
+| 053 | Spišská Nová Ves | Košický, Prešovský (Levoča) | |
+| 054 | Bardejov | Prešovský | |
+| 055 | Košice | Košický | |
+| 056 | Michalovce | Košický | |
+| 057 | Humenné | Prešovský | |
+| 058 | Rožňava | Košický, Banskobystrický (Revúca) | |
+
+25 codes, 32 main pairs, 3 "also"; 19 codes have one main kraj. All pairs are **H**: Wikidata and at least one town hall's number
+agree, for Bánovce by the town-hall listings read 2026-12-18, for Bretka and Tekovské Nemce also by e-obce.sk.
+
+Traps:
+- Wikidata gives Matejovce nad Hornádom (Košický) 052; its infobox has 053 and a number in the Spišská Nová Ves range. Left out.
+- An okres can use two codes: Senec and Malacky 02 with 033 / 034, Revúca 058 with 047 (Tornaľa), Šaľa 031 with 037, Nové Zámky
+  035 with 036 (Štúrovo).
 
 ## 5. Endings (why no `nom`)
 
@@ -173,7 +212,7 @@ round); thin sign borders and blue direction signs (a difference of detail: a li
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
 | 1 | Add Slovakia | `dep`, `city`, `riv`, Country meta, tips for every deferred signal | Owner's approval | M, built 2026-12-18 |
-| 2 | Slovakia: area codes | `tel`, exact codes only | The codes-only `tel` engine change (shared with the United States) and a sourced town list | M |
+| 2 | Slovakia: area codes | `tel`, exact codes only | The codes-only `tel` mode (Kenya's PR) and a sourced town list | S, built 2026-12-30 |
 | — | Later, not planned | Districts as units; `nom` prefixes | An allowed boundary source; the prefix kind | — |
 
 Shared files with the Czechia PR: the second to land merges `main`, keeps both entries and regenerates the generated files.
@@ -192,6 +231,10 @@ Shared files with the Czechia PR: the second to land merges `main`, keeps both e
 |---|---|---|---|
 | Natural Earth 1:10m admin-1, `rivers_lake_centerlines`, `rivers_europe` | Outline, river courses | Public domain | 2026-12-18 |
 | GeoNames `SK.zip` (download.geonames.org) | Towns, name counts, outline test | CC BY 4.0: credit in every copy | 2026-12-18 |
+| Wikidata (P473, P131), query service | Code and okres of every municipality | CC0 | 2026-12-30 |
+| sk Wikipedia, infoboxes of the 2,888 municipalities | Town halls' phone numbers, codes: facts only | CC BY-SA, nothing copied | 2026-12-30 |
+| [Decree 286/2022](https://static.slov-lex.sk/static/SK/ZZ/2022/286/20230401.html), annex 2 | The 25 codes and their main towns | Facts only | 2026-12-30 |
+| e-obce.sk, sita.sk | Phone numbers of single town halls | Facts only | 2026-12-30 |
 | libphonenumber `geocoding/en/421.txt` | Area-code list (not bundled) | Apache 2.0 | 2026-12-18 |
 | en Wikipedia: Telephone numbers in, Vehicle registration plates of, Regions of, Road signs in, List of rivers of Slovakia; sk: Slovenské telefónne predvoľby; cs: Směrový sloupek; de: Leitpfosten | Facts only | CC BY-SA, nothing copied | 2026-12-18 |
 | geoBoundaries API, SVK ADM1 and ADM2 | Licence check: ODbL, **not used** | ODbL | 2026-12-18 |

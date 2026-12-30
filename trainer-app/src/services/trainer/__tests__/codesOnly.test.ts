@@ -20,7 +20,6 @@ const quiz = (kind: 'find' | 'name') => settingsOf({ set: 'tel', mode: 'practice
 const units = slovakia.departments.map((d) => d.code);
 const skCountry: Country = {
   ...slovakia,
-  sets: [...slovakia.sets, 'tel'],
   phone: {
     zones: [],
     zoneByDepartement: {},
@@ -55,6 +54,13 @@ describe('codes-only set (docs/specs/codes-only.md)', () => {
     expect(zoneOf(ke, 'k:104')).toContain(laikipia);
     expect(zoneOf(ke, 'k:203')).toContain(laikipia);
     expect(tipText(ke, 'tel', laikipia)).toBe('Laikipia → 104, 203');
+  });
+
+  it('gives a Slovak kraj codes of two first digits, and its villages-only code as an edge one', () => {
+    const real = indexCountry(slovakia, 'en');
+    expect(Object.keys(real.departmentsOfCode)).toHaveLength(25);
+    expect(real.codesOfDepartment.TC).toEqual(['032', '034', '038', '042', '046']);
+    expect(alsoCodesOf(real, 'TC')).toEqual(['033']);
   });
 
   it('keeps edge counties apart from the right answers', () => {
