@@ -39,13 +39,16 @@ From the repo root (no nested `package.json`).
 | `npm run build:world` | Home page world map, `data/world.json` (Natural Earth; codes in `scripts/lib/countryIso.ts`) |
 | `npm run render:outline -- <id>` | PNG of outline, rivers and city dots (`.cache/render/<id>.png`) |
 | `npm run photo -- "<File>" "<Flickr page>" […]` | Commons or Flickr lookup: paste-ready `CuePhoto` JSON (or a licence/missing problem) + preview in `.cache/photos/` |
-| `npm run photos:find -- "<query>" [--source flickr\|wikimedia]` | Search Flickr and Commons (Openverse, allowed licences incl. NC): numbered list + contact sheet in `.cache/find/` |
+| `npm run photos:find -- "<query>" [--source flickr\|wikimedia]` | Search Flickr and Commons (Openverse, allowed licences incl. NC): numbered list + contact sheet in `.cache/find/`; `--category "<name>"` browses a Commons category |
+| `npm run pdf:text -- <file> [first] [last] [langs]` | Text of a PDF, scans included (macOS OCR); `--png` renders a page |
 | `npm run photos:recheck [-- <country>…]` | Every linked photo against Commons or Flickr: missing, licence or author changed (prints differences) |
 | `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
 | `npm run photos:summary -- <country>` | A photo PR's numbers as Markdown: items per category, photo counts, licences, hosts, items with an NC photo |
 | `npm run maps:check [-- <country>…]` | Every linked GeoGuessr training map: gone, renamed, author or size changed (prints differences) |
-| `npm run land -- <PR>` | On the owner's word: wait for checks, merge, update `main`, remove the worktree and branch |
+| `npm run land -- <PR> [--keep]` | On the owner's word: wait for checks, merge, update `main`, wait for the deploy, remove the worktree and branch (`--keep`: leave them) |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff. CI runs it on every PR for France and India |
+| `npm run smoke:main [-- id…] [--shots id]` | Builds, smoke-tests every country in parallel, compares Learn with the branch's base on `main` (cached): prints only differences |
+| `npm run smoke:tap [-- id…]` | After `build`: taps every unit on a phone and compares the card with the unit |
 | `npm run test:coverage` | Coverage report |
 
 ## Layout

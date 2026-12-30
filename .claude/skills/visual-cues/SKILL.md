@@ -32,7 +32,7 @@ untouched (a new country's cues): spec in RESEARCH.md, owner gate, then data inl
   panorama over landmarks and close-ups. One or two photos per cue; a cue with no usable photo may have a
   Street View spot instead (M, Learn-only; rules and the by-eye check: `docs/specs/street-view-links.md` §4).
 - Flickr is a second source, and the larger one since NC is allowed (most Flickr CC photos are NC) ([photo-sources](../../../docs/specs/photo-sources.md)): find candidates in
-  both with `npm run photos:find -- "<query>"` (a numbered contact sheet in `.cache/find/`).
+  both with `npm run photos:find -- "<query>"` (a numbered contact sheet in `.cache/find/`), or a Commons category with `--category "<name>"`.
 - **Use the script:** `npm run photo -- "<File>" "<Flickr page>" […]` reads author and licence from the API,
   checks the licence, prints the paste-ready `photos` entry and saves a 500 px preview in
   `.cache/photos/` to look at; `npm run photos:contact -- <country> [category]` renders the

@@ -96,8 +96,8 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
   finds missing heads, wrong lines and towns that stand on another arm. A river whose two arms share its name
   ("nad Orlicí") can be one course drawn down one arm, up and back down the other (Czechia's Orlice).
 - `course` in `rivers.json` is appended after NE's in some countries and prepended in others (a missing head): set it in `index.ts`.
-- Tiny units must stay clickable: tap **every** unit at 390 px by script, not a sample, and compare the card with the unit (Kenya: Kisii
-  answered Nyamira, a fault in shared code no other check saw). Log the hard ones in the backlog.
+- Tiny units must stay clickable: `npm run smoke:tap -- <id>` (after a build) taps **every** unit on a phone and compares the card with
+  the unit (Kenya: Kisii answered Nyamira, a fault in shared code no other check saw). Log the hard ones in the backlog.
 - `checks` points need to be ~10 km inside their unit: twin towns across a border (Porto União and
   União da Vitória, Juazeiro and Petrolina) fail at the simplified outline's resolution, and so do
   coastal city centres. Move the point, with a comment, rather than loosen the outline.
@@ -182,7 +182,7 @@ not the validator.
 ## 6. Browser check
 
 The `ai-sdlc` QA stage: the checks, `smoke --shots` (it includes the picker in every language),
-`--compare` against a `main` snapshot, and the shot list through the `ux-expert` routine. For a
+`smoke:main`, `smoke:tap -- <id>`, and the shot list through the `ux-expert` routine. For a
 country the list adds Relief on (mountains where the outline says) and the smallest units tapped.
 
 ## 7. PR
@@ -194,6 +194,8 @@ Title "Add <Country>", or "<Country>: <set>" for a follow-up stage. The body has
 - what was left out and why;
 - uncertain facts with their confidence;
 - the screenshots checked;
+- texts no native speaker has read: add them to the one list in `docs/backlog.md` (Interface languages) and link it, instead of
+  repeating the caveat in every report;
 - the backlog entries added, and for a split country the stages still to come.
 
 Comment on the issue in the requester's language with a summary and the link. Merge only on the

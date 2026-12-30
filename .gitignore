@@ -30,5 +30,8 @@ coverage/
 # Agent worktrees
 .claude/worktrees/
 
+# Another tool's generated copy of .claude/skills
+.agents/
+
 # Downloaded source data, screenshots and local implementation plans (.cache/plans/)
 .cache/

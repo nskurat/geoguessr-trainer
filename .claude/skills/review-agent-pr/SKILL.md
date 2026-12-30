@@ -17,8 +17,7 @@ plain words.
 2. **Check out the branch in a worktree** (never on top of your own work):
    `git fetch origin <branch> && git worktree add -B <branch> <scratch>/wt origin/<branch>`,
    then `npm ci` there.
-3. **Run the `ai-sdlc` QA commands** (checks, `smoke --shots` for the country, `--compare`
-   against a `main` snapshot) and look at the screenshots yourself: labels readable, rivers on
+3. **Run the `ai-sdlc` QA commands** (`check`, `smoke:main -- --shots <country>`, `smoke:tap`) and look at the screenshots yourself: labels readable, rivers on
    their courses, dots on the right side of borders, small units reachable, Cyrillic text fits.
    Explain every snapshot difference (intended or a regression).
 4. **Read shared-code changes line by line** (`app/`, `services/`, `scripts/`, `types/`). Agents

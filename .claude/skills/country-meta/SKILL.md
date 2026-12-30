@@ -60,16 +60,17 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
   local-language words and places ("Leitpfosten", "poste de luz", "tiang listrik"). About 8
   queries per item, then record "photo: none found" ([photo-sources](../../../docs/specs/photo-sources.md)).
 - **When Openverse throttles** (anonymous use: 20 a page, then a block of up to 24 h, seen
-  2026-12-17), search Commons directly: `list=search&srnamespace=6` with `intitle:"…"`, one
+  2026-12-17), browse categories (next point), or search Commons directly: `list=search&srnamespace=6` with `intitle:"…"`, one
   request every few seconds (a burst gets HTTP 429), then a contact sheet of
   `Special:FilePath/<file>?width=500` thumbnails. Road-survey imports are the best road views:
   Brazil's CNT survey ("<State> - <road> (sinalização|geometria|pavimento)", CC BY 2.0, every state).
-- **Browse Commons by category, not by search** (2026-12-29: search was down, categories gave every new photo): `Roads in
-  <province or state>`, `Road signs in <country>` as contact sheets, then the rest of a good photographer's road series.
+- **Browse Commons by category, not by search** (2026-12-29: search was down, categories gave every new photo):
+  `npm run photos:find -- --category "Road signs in <country>" [--offset 20]` lists the subcategories and a contact sheet of 20 files.
+  Try `Roads in <province or state>`, then the rest of a good photographer's road series.
   Agents share one Openverse quota: about 7 queries in all, then a 24 h block.
 - **Judge a photo at tile size** (`photos:contact`): if the object vanishes there, an H item's question can't be answered.
-- **Standards decide H.** Look for the road agency's drawings and annexes, not only its sign manual; scanned PDFs can be read
-  with macOS PDFKit and Vision (Thai, Indonesian and Hindi included) or rendered to PNG and Read. For poles, the grid operator's field
+- **Standards decide H.** Look for the road agency's drawings and annexes, not only its sign manual; read PDFs, scans
+  included, with `npm run pdf:text -- <file> [first] [last] [languages]` (`th-TH,en-US`; macOS), and a drawing with its `--png`, then Read it. For poles, the grid operator's field
   guides and the makers' drawings do the same job (2026-12-30: France, Poland). A standard also corrects `look`: compare its numbers and
   options with what the text claims about other countries.
 - **Commons categories that exist** (API check, 2026-12-13), by `<country>`:

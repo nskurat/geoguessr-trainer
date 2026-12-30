@@ -25,6 +25,12 @@
  *                        and fail on differences: proves a change left other countries alone
  *   --snapshot-only      with --snapshot: only open Learn and record the snapshot, no checks
  *                        (CI uses it for the base branch's build)
+ *   --lang <code>        only this interface language (smoke-main.ts splits its jobs by it)
+ *   --skip-home          leave out the home page (scripts/smoke-main.ts checks it once, not per country)
+ *   --tap                only the touch pass (`npm run smoke:tap`): on a phone, taps every unit of the departments
+ *                        set at its roomiest visible point and compares Learn's card with the unit. A dense cluster
+ *                        may need up to four taps (each zooms in). Fails on a wrong or missing card; lists the
+ *                        units with no point to tap (under the zoom buttons or a neighbour).
  *
  * Chromium: uses $PLAYWRIGHT_CHROMIUM or /opt/pw-browsers/chromium when present (Claude Code
  * cloud sessions), otherwise Playwright's own browser (`npx playwright install chromium`).
@@ -32,6 +38,7 @@
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { availableParallelism } from 'node:os';
 import { extname, join, normalize, resolve } from 'node:path';
 import { chromium, devices, type Browser, type Page } from 'playwright';
 import { COUNTRIES, TRAINER_COUNTRIES, WORLD } from '../trainer-app/src/data/countries';
@@ -71,8 +78,10 @@ const option = (name: string) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const optionValues = new Set([option('--snapshot'), option('--compare')]);
+const optionValues = new Set([option('--snapshot'), option('--compare'), option('--lang')]);
 const snapshotOnly = flag('--snapshot-only');
+const onlyLang = option('--lang');
+const langs = LANGS.filter((l) => !onlyLang || l === onlyLang);
 const wanted = args.filter((a) => !a.startsWith('--') && !optionValues.has(a));
 
 /** Serves dist/ under BASE, like GitHub Pages. */
@@ -263,25 +272,108 @@ async function checkHome(browser: Browser, siteUrl: string, errors: string[], sh
   }
 }
 
+/** In the page: the unit's point with the most room around it that a finger can reach, or null. A string, as SNAPSHOT_SCRIPT. */
+const tapPointScript = (code: string) => `(() => {
+  const unit = document.querySelector('path.dep[data-code=${JSON.stringify(code)}]');
+  if (!unit) return null;
+  document.getElementById('box').scrollIntoView({ block: 'center', behavior: 'instant' });
+  const inverse = unit.getScreenCTM().inverse();
+  const r = unit.getBoundingClientRect();
+  const inside = (x, y) => unit.isPointInFill(new DOMPoint(x, y).matrixTransform(inverse));
+  let best = null;
+  let most = -1;
+  for (let i = 1; i < 20; i++)
+    for (let j = 1; j < 20; j++) {
+      const x = r.x + (r.width * i) / 20;
+      const y = r.y + (r.height * j) / 20;
+      if (!inside(x, y)) continue;
+      const top = document.elementFromPoint(x, y);
+      if (!top || !top.closest('#map')) continue;
+      let room = 0;
+      while (room < 40 && inside(x + room, y) && inside(x - room, y) && inside(x, y + room) && inside(x, y - room)) room++;
+      if (room > most) { most = room; best = [x, y]; }
+    }
+  return best;
+})()`;
+
+const MAX_TAPS = 4;
+
+/** Pages tapping at once: mostly waiting, so more than the cores would suggest, but bounded. */
+const TAP_PAGES = Math.max(4, Math.min(12, availableParallelism()));
+
+/** The touch pass (`--tap`): every unit of every wanted country, from one queue shared by TAP_PAGES pages. */
+async function tapUnits(browser: Browser, siteUrl: string, entries: typeof COUNTRIES, errors: string[]): Promise<void> {
+  const loaded = await Promise.all(entries.filter((e) => e.kind !== 'world').map((e) => e.load()));
+  const countries = loaded.filter((c) => c.sets.includes('dep')).map((country) => ({ country, zoomed: 0, wrong: 0, hidden: [] as string[] }));
+  const queue = countries.flatMap((tally) => tally.country.departments.map((unit) => ({ tally, unit })));
+  const settings = countries.map(({ country }) => [`geotrainer_${country.id}_settings`, JSON.stringify({ set: 'dep', mode: 'learn' })]);
+  const work = async () => {
+    const context = await browser.newContext({ ...devices['iPhone 13'] });
+    await context.addInitScript((all) => all.forEach(([k, v]) => localStorage.setItem(k, v)), settings);
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(`tap, ${page.url()}: ${e.message}`));
+    await page.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const { tally, unit } = next;
+      const id = tally.country.id;
+      // A fresh page per unit: a pick scrolls the page and a zoom moves the map.
+      await page.goto(`${siteUrl}?country=${id}&lang=en`);
+      await page.waitForSelector('path.dep');
+      await page.waitForTimeout(120);
+      const label = `${unit.name} (${unit.code})`;
+      let card = '';
+      let taps = 0;
+      let reachable = true;
+      while (!card && taps < MAX_TAPS) {
+        const point = (await page.evaluate(tapPointScript(unit.code))) as [number, number] | null;
+        if (!point) {
+          reachable = false;
+          break;
+        }
+        await page.touchscreen.tap(point[0], point[1]);
+        taps++;
+        // The card, or the end of the cluster's zoom.
+        await page.waitForSelector('.card.info h3', { timeout: 450 }).catch(() => undefined);
+        card = (await page.evaluate(`document.querySelector('.card.info h3')?.textContent ?? ''`)) as string;
+      }
+      if (!reachable) tally.hidden.push(label);
+      else if (!card.includes(unit.name)) {
+        tally.wrong++;
+        errors.push(`${id}/tap: ${label} answers ${card ? `"${card}"` : `nothing after ${taps} taps`}`);
+      } else if (taps > 1) tally.zoomed++;
+    }
+    await context.close();
+  };
+  await Promise.all(Array.from({ length: TAP_PAGES }, work));
+  for (const { country, zoomed, wrong, hidden } of countries)
+    console.log(
+      `${country.id}: ${country.departments.length} units, ${wrong} wrong, ${zoomed} after a zoom` +
+        (hidden.length ? `, no point to tap: ${hidden.join(', ')}` : ''),
+    );
+}
+
 async function main(): Promise<void> {
+  const unknown = wanted.filter((id) => !COUNTRIES.some((c) => c.id === id));
+  if (unknown.length) throw new Error(`Unknown country: ${unknown.join(', ')}`);
   const countries = COUNTRIES.filter((c) => !wanted.length || wanted.includes(c.id));
-  if (!countries.length) throw new Error(`Unknown country: ${wanted.join(', ')}`);
+  if (!langs.length) throw new Error(`Unknown language: ${onlyLang}`);
   const site = await serve();
   const browser = await launch();
   const errors: string[] = [];
   const snapshot: Record<string, unknown> = {};
 
   try {
+    if (flag('--tap')) await tapUnits(browser, site.url, countries, errors);
     const homeShots = flag('--shots') ? join('.cache', 'smoke') : null;
     if (homeShots) mkdirSync(homeShots, { recursive: true });
-    if (!snapshotOnly) await checkHome(browser, site.url, errors, homeShots);
-    for (const entry of countries) {
+    if (!snapshotOnly && !flag('--skip-home') && !flag('--tap')) await checkHome(browser, site.url, errors, homeShots);
+    for (const entry of flag('--tap') ? [] : countries) {
       const country = await entry.load();
       const shotsDir = join('.cache', 'smoke', country.id);
       if (flag('--shots')) mkdirSync(shotsDir, { recursive: true });
       const key = `geotrainer_${country.id}_settings`;
 
-      for (const lang of LANGS) {
+      for (const lang of langs) {
         const url = `${site.url}?country=${country.id}&lang=${lang}`;
 
         // Learn mode: snapshot and screenshots.
@@ -420,7 +512,7 @@ async function main(): Promise<void> {
     console.error(`\n${errors.length} problem(s):\n- ${errors.join('\n- ')}`);
     process.exit(1);
   }
-  console.log('\nSmoke test passed.');
+  console.log(flag('--tap') ? '\nTouch pass passed.' : '\nSmoke test passed.');
 }
 
 main().catch((e) => {

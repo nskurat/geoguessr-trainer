@@ -55,7 +55,10 @@ question, and QA reporting "pass" on a check that cannot see the problem.
 
 Implementation starts only after the owner approves the spec or their decisions. If you ask one
 decision and assume the rest, say so in the question; never record an approval the owner did not
-see. Write each answer into the spec as soon as it is given (the decision and its date). When the
+see. Write each answer into the spec as soon as it is given (the decision and its date).
+Approval covers the whole build of what was approved: implement, check, commit, push, open the PR and turn on
+Auto-fix, without asking again (owner, 2026-12-30). Only merging waits for the owner's word; something the
+build turns up that the owner did not see goes in the PR and the report, or back to them if it changes a decision. When the
 owner says to pause after the spec, stop there; resume in the same checkout, where the local plan is.
 
 ### 2 · Implementation
@@ -66,14 +69,13 @@ context are done inline. Parallel tasks only when their files do not overlap.
 
 ### 3 · QA (Sonnet)
 
-- **Run:** `npm run check` (typecheck, lint, test, `validate:data`, build), then `smoke` on all countries
-  with `--compare` against a `main` snapshot, plus `--shots` for the changed country.
-  - The `main` snapshot, taken once per branch in a throwaway worktree (`$S` = scratchpad):
-    `git worktree add $S/main-wt origin/main && cd $S/main-wt && npm ci && npm run build &&
-    npm run smoke -- --snapshot $S/main.json`; then on the branch `npm run build && npm run smoke
-    -- --compare $S/main.json`. Remove the worktree after.
-    While the branch still equals `origin/main`, build in place and copy `dist` aside instead. Smoke runs in under a minute as three
-    parallel groups of country ids, one snapshot file each.
+- **Run:** `npm run check` (typecheck, lint, test, `validate:data`, build), then
+  `npm run smoke:main -- --shots <country>`: it builds the branch, smoke-tests every country and compares
+  Learn with the commit the branch left `main` at (that baseline is built once and cached for every
+  worktree). About two minutes: name the affected countries while iterating, run it whole once before the PR.
+  Explain every changed or removed set it prints. For a new country, or a change to the map or to touch,
+  also `npm run smoke:tap [-- <id>]`: taps every unit on a phone and checks the card.
+  - Run them one after the other: `check`, `smoke:main` and any build rewrite `dist/`, which `smoke` and `smoke:tap` read.
   - CI (`ci.yml`, job `smoke`) runs the same on every PR for France and India only, with
     `--compare` against the base branch and screenshots as the `smoke-shots` artifact: the
     all-countries regression above stays local (owner, 2026-12-18).
@@ -81,11 +83,11 @@ context are done inline. Parallel tasks only when their files do not overlap.
   shot list: the 8–10 risky screens in the states the change affects, always including the
   densest area, the phone layout, the longest language, dark, and the smallest units tapped.
 - **Look at every screenshot you report on**, or list the ones you did not.
-- **For each automated check, say what it cannot detect** (e.g. `smoke --compare` reads
+- **For each automated check, say what it cannot detect** (e.g. `smoke:main` reads
   `display`, so an opacity-hidden or overlapping label passes).
 - **A probe that finds nothing proves nothing** until it has found a known case (an overlap
   probe with a wrong selector reports "no overlaps").
-- Keep the `main` snapshot and the Playwright script in the scratchpad for the re-check.
+- Keep the Playwright script in the scratchpad for the re-check.
 - Report in one page: pass or fail per command, findings each with a screenshot, what was not
   checked. Fix nothing.
 
@@ -110,9 +112,22 @@ uncommitted changes in the tree (they move with you); do branch work in a worktr
 Commit in logical steps, open the PR with the body the feature's skill asks for, and turn on
 Auto-fix. Merge only on the owner's word: "merge it if green" covers that PR, data PRs
 included (owner, 2026-12-03); then **`npm run land -- <PR>`** does the rest in one step: waits for
-the checks, merges, fast-forwards the root checkout's `main` when it is clean, removes the PR's
-worktree and deletes the branch (gh calls have timeouts: `gh pr view` once hung after a merge).
+the checks, merges the commit they passed on, fast-forwards the root checkout's `main` when it is clean, waits for
+the Pages deploy, removes the PR's worktree and deletes the branch. Run it in the background, and never merge by hand instead:
+a session that goes on with more batches in the same worktree adds `--keep`. Without `--keep` your shell's folder
+is gone afterwards, so do the close-out steps below first.
 If auto mode blocks Auto-fix or the merge, do not retry or work around it: hand it to the owner.
+
+### Close-out
+
+When the owner says to land and close, or asks whether anything is left (owner, 2026-12-30), in this order:
+1. `git status --short` and `git log origin/main..HEAD`: commit what is useful, name what is not.
+2. What would be lost with the session: an undecided idea or question goes to the backlog or project memory, a helper
+   script worth keeping into `scripts/`, plans and outputs in `.cache/` only if someone will need them.
+3. `npm run land -- <PR>`; report its merge and deploy lines.
+4. Say in a few lines what is left and where it is recorded, then archive the session if the owner asked for that.
+
+`.agents/` is another tool's copy of these skills, ignored by git: not yours to read, compare or commit.
 
 ## Long jobs and shared checkouts
 
