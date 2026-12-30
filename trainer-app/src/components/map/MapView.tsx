@@ -5,8 +5,8 @@ import { reliefMatrix } from '../../services/geo/relief';
 import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/geometry';
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
-import { codesOnly, groupAnswers, isCueSet, isGroupSet } from '../../services/trainer/items';
-import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels } from '../../services/trainer/labelCollision';
+import { codesOnly, groupAnswers, isCueSet, isGroupSet, scopeCodes } from '../../services/trainer/items';
+import { dotNamesOnLeft, estimateLabelSize, estimateLinesSize, fitCodeLines, LABEL_LINE_EM, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
@@ -281,7 +281,7 @@ export function MapView(props: Props) {
   // Phone-zone labels and local-prefix labels share one pass (zones first): the bigger unit on
   // screen keeps its spot, the others move inside their own area or fade out until zoomed in.
   const telLabelPlacement = useMemo(() => {
-    if (!geometry || set !== 'tel') return { hidden: new Set<string>(), moved: {} };
+    if (!geometry || set !== 'tel') return { hidden: new Set<string>(), moved: {}, linesOf: {} as Record<string, string[]> };
     const zoneFont = ix.phoneZones.length <= 8 ? 30 : 15;
     const prefixFont = codesOnly(ix) ? 10.5 : 8;
     const inBox = (b: { x: number; y: number; w: number; h: number }, px: number, py: number) =>
@@ -300,12 +300,27 @@ export function MapView(props: Props) {
         alternatives: nudges({ x, y, ...size }, (px, py) => boxes.some((b) => inBox(b, px, py))),
       };
     });
+    const off = new Set<string>();
+    const linesOf: Record<string, string[]> = {};
+    const codes = scopeCodes(ix, state.settings);
+    const scope = codes && new Set(codes);
     const prefixes = geometry.prefixLabels.flatMap((l) => {
       const b = geometry.boxes[l.code];
       if (!b) return [];
+      if (scope && !scope.has(l.code)) {
+        off.add(`p:${l.code}`);
+        return [];
+      }
       const x = l.x * z;
       const y = l.y * z;
-      const size = estimateLabelSize(l.text, prefixFont);
+      // Codes lying over a neighbour would name them there: fit them into the unit, or wait for the zoom.
+      const lines = codesOnly(ix) ? fitCodeLines(l.codes, { width: b.w * z, height: b.h * z }, prefixFont) : [l.codes.join(' ')];
+      if (!lines) {
+        off.add(`p:${l.code}`);
+        return [];
+      }
+      linesOf[l.code] = lines;
+      const size = estimateLinesSize(lines, prefixFont);
       return [
         {
           key: `p:${l.code}`,
@@ -317,8 +332,9 @@ export function MapView(props: Props) {
         },
       ];
     });
-    return placeLabels([...zones, ...prefixes]);
-  }, [geometry, set, ix, z]);
+    const placement = placeLabels([...zones, ...prefixes]);
+    return { ...placement, hidden: new Set([...placement.hidden, ...off]), linesOf };
+  }, [geometry, set, ix, z, state.settings]);
 
   const rivers = useMemo(() => {
     if (!geometry) return [];
@@ -551,16 +567,26 @@ export function MapView(props: Props) {
           strokeWidth={2.5 / z}
           style={hidden(layers.prefixes)}
         >
-          {geometry?.prefixLabels.map((l) => (
-            <text
-              key={l.code}
-              className={telLabelPlacement.hidden.has(`p:${l.code}`) ? 'collide' : undefined}
-              x={l.x + (telLabelPlacement.moved[`p:${l.code}`]?.dx ?? 0) / z}
-              y={l.y + (telLabelPlacement.moved[`p:${l.code}`]?.dy ?? 0) / z}
-            >
-              {l.text}
-            </text>
-          ))}
+          {geometry?.prefixLabels.map((l) => {
+            const lines = telLabelPlacement.linesOf[l.code] ?? [l.codes.join(' ')];
+            const x = l.x + (telLabelPlacement.moved[`p:${l.code}`]?.dx ?? 0) / z;
+            return (
+              <text
+                key={l.code}
+                className={telLabelPlacement.hidden.has(`p:${l.code}`) ? 'collide' : undefined}
+                x={x}
+                y={l.y + (telLabelPlacement.moved[`p:${l.code}`]?.dy ?? 0) / z}
+              >
+                {lines.length === 1
+                  ? lines[0]
+                  : lines.map((line, i) => (
+                      <tspan key={line} x={x} dy={`${i ? LABEL_LINE_EM : (-(lines.length - 1) / 2) * LABEL_LINE_EM}em`}>
+                        {line}
+                      </tspan>
+                    ))}
+              </text>
+            );
+          })}
         </g>
         <g id="nx" className="lab cty" fontSize={12 / z} strokeWidth={3 / z} style={hidden(layers.nameTowns)}>
           {geometry &&

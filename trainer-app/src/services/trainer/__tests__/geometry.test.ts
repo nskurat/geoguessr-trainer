@@ -63,4 +63,3 @@ describe('buildGeometry', () => {
     expect(at(c).x - at(buildGeometry(ixPlain, fakeBoxes(ixPlain))).x).toBeCloseTo(54);
   });
 });
-

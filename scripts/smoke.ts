@@ -9,7 +9,7 @@
  *   - opens Learn mode for each offered study set and records a text snapshot of the page
  *     (prompt, visible map labels): deterministic, so two builds can be compared; the saved
  *     settings name an area that does not exist (normalised to the whole country), and the
- *     Area filter must show exactly for the departments and cities of a country with regions;
+ *     Area filter must show exactly for the departments, cities and codes-only `tel` of a country with regions;
  *     the country's plate beside the title (locator map, labelled, with the flag on its corner)
  *     and its guide and maps button, whose popup lists the guide and every map and closes with Escape;
  *     the map's Relief button (countries with a relief layer) draws a decodable image and its
@@ -326,7 +326,7 @@ async function main(): Promise<void> {
             const width = page.viewportSize()?.width ?? 0;
             if (scrollWidth > width) errors.push(`${country.id}/${lang}/${set}/${view}: horizontal scroll`);
             if (view === 'desktop') {
-              const areaFilter = (country.regions?.length ?? 0) > 0 && (set === 'dep' || set === 'city');
+              const areaFilter = (country.regions?.length ?? 0) > 0 && (set === 'dep' || set === 'city' || (set === 'tel' && !!country.phone.codes));
               if ((await page.locator('#scopeL').isVisible()) !== areaFilter)
                 errors.push(`${country.id}/${lang}/${set}: Area filter should be ${areaFilter ? 'shown' : 'hidden'}`);
               const footer = page.locator('#credits');

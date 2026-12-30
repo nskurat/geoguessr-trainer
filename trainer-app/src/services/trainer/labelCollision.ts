@@ -30,6 +30,30 @@ export function estimateLabelSize(text: string, fontSize: number): { width: numb
   return { width: text.length * fontSize * 0.52, height: fontSize * 1.15 };
 }
 
+/** Line height of a wrapped label, in em. */
+export const LABEL_LINE_EM = 1.15;
+
+/** Approximate box of a label of several centred lines. */
+export function estimateLinesSize(lines: string[], fontSize: number): { width: number; height: number } {
+  const sizes = lines.map((l) => estimateLabelSize(l, fontSize));
+  return { width: Math.max(...sizes.map((s) => s.width)), height: lines.length * fontSize * LABEL_LINE_EM };
+}
+
+/**
+ * A unit's codes in the fewest lines (up to six codes each) that fit its box on screen, or null when none do. One code
+ * always stands: it is no wider than a unit's name.
+ */
+export function fitCodeLines(codes: string[], box: { width: number; height: number }, fontSize: number): string[] | null {
+  if (codes.length === 1) return codes;
+  for (let perLine = Math.min(6, codes.length); perLine > 0; perLine--) {
+    const lines: string[] = [];
+    for (let i = 0; i < codes.length; i += perLine) lines.push(codes.slice(i, i + perLine).join(' '));
+    const size = estimateLinesSize(lines, fontSize);
+    if (size.width <= box.width && size.height <= box.height) return lines;
+  }
+  return null;
+}
+
 type Rect = { x: number; y: number; width: number; height: number };
 const overlap = (a: Rect, b: Rect, gap: number) =>
   Math.abs(a.x - b.x) * 2 < a.width + b.width + 2 * gap && Math.abs(a.y - b.y) * 2 < a.height + b.height + 2 * gap;

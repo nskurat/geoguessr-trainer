@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox } from '../labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox, fitCodeLines } from '../labelCollision';
 
 const label = (key: string, x: number, y: number, priority: number, extra: Partial<LabelBox> = {}): LabelBox => ({
   key,
@@ -117,5 +117,18 @@ describe('dotNamesOnLeft, a name that comes later', () => {
     ];
     const dots = [{ x: 100, y: 0 }, { x: 0, y: 0 }, { x: 140, y: 0 }];
     expect(dotNamesOnLeft(names, dots, 12, 7, 4).has('c')).toBe(false);
+  });
+});
+
+describe('fitCodeLines', () => {
+  const codes = ['225', '318', '337', '504', '985'];
+  // At 10 px a code is about 16 px wide, five on a line 99 px; a line is 11.5 px tall.
+  it('takes the fewest lines that fit the unit', () => {
+    expect(fitCodeLines(codes, { width: 120, height: 60 }, 10)).toEqual(['225 318 337 504 985']);
+    expect(fitCodeLines(codes, { width: 60, height: 60 }, 10)).toEqual(['225 318 337', '504 985']);
+  });
+  it('gives up when nothing fits, but always keeps a single code', () => {
+    expect(fitCodeLines(codes, { width: 20, height: 30 }, 10)).toBeNull();
+    expect(fitCodeLines(['302'], { width: 4, height: 4 }, 10)).toEqual(['302']);
   });
 });

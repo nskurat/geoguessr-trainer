@@ -48,7 +48,7 @@ Plonk It links, Google Maps itself.
 | `dep` | **Enable**: 48 states and the District of Columbia, codes shown, capital as seat | The code is on signs and trucks. DC is its own unit because it has its own code and area code |
 | Grouping | **Area filter only**: the eight regions of the Bureau of Economic Analysis | Official, 4 to 12 states each, names players know. Not a `reg` set: neither map shows them. Rejected: four Census regions (up to 17 states each), nine Census divisions (names like "East North Central") |
 | `city` | **Enable**: 100 towns, every capital, 18 in tier 1 | Town names are on every guide sign, and several capitals are small and little known |
-| `tel` | **Enable in PR 2**: exact codes, no zones (§5) | The best drill in the country, but it needs an engine change |
+| `tel` | **Enabled in PR 2**: exact codes, no zones (§5) | The best drill in the country: each code names one state |
 | `riv` | **PR 3**, about 12 border rivers | Passes the rivers test only as "pins a border". Rejected for now: rivers inside one state |
 | `vis` | **PR 4**, its own brief and gate (§6) | Passes on paper; photos and second sources are a research load of their own |
 | `nom` | **Skip** | Endings such as -ville and -burg are nationwide (**L**) |
@@ -100,10 +100,12 @@ Plonk It links, Google Maps itself.
 | Rocky Mountain | 10 | CO 4 |
 | Far West | 40 | CA 30 |
 
-- **Engine change:** the Area filter has to work for codes-only sets, because 281 codes in one pool is too many. Kenya's postcodes would
-  gain the filter as well (its spec left that open).
-- **Learn:** a state's codes are one label on one line today. Texas has 24, so the label must wrap, and hide while it does not fit. Exact rules go
-  into `docs/specs/codes-only.md` before PR 2 is built.
+- **Built 2026-12-30** (`areaCodes.json`): 281 codes, one state each. The Area filter now works for codes-only sets, and a state's codes wrap;
+  the rules are in `docs/specs/codes-only.md`.
+- **Each code names one town** as a memory aid (not an answer). Taken in this order: a town of our towns set that libphonenumber puts in the code
+  (112); the largest town that both libphonenumber and Wikipedia's area description name (126); for an overlay, the older code's town; else the largest
+  town libphonenumber lists there (**M**). Set by hand, each named by at least one of the two sources: 336 Greensboro, 516 Hempstead, 320 St. Cloud,
+  845 Poughkeepsie, 310 and 424 Santa Monica, 909 San Bernardino, and overlays 331, 351, 442, 551, 774, 947 after their older code.
 
 ## 6. Visual cues (PR 4): first look
 
@@ -130,7 +132,7 @@ it is Learn-only (M). 5 is left out: one source, no road photo, and the three ne
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
 | 1 | Add United States | `dep`, Area filter, `city`, outline with `cutLakes`, flag, locator (a North America frame), home map, relief, training maps, Country meta, tips for every later signal | The owner's approval | L |
-| 2 | United States: area codes | `tel` with 281 exact codes; Area filter for codes-only sets; wrapped code labels | 1 | M |
+| 2 | United States: area codes (built 2026-12-30) | `tel` with 281 exact codes; Area filter for codes-only sets; wrapped code labels | 1 | M |
 | 3 | United States: rivers | `riv`, about 12 border rivers | 1 | M |
 | 4 | United States: visual cues | `vis`, its own brief and gate | 1 | L |
 

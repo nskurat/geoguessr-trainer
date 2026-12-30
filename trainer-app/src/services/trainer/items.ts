@@ -105,9 +105,15 @@ export function codeWithTown(ix: CountryIndex, code: string): string {
   return town ? `${code} · ${town}` : code;
 }
 
+/** The codes with a main department in the Area filter's region (all of them without one). */
+export const codesInScope = (ix: CountryIndex, scope: string): string[] =>
+  Object.keys(ix.departmentsOfCode).filter(
+    (c) => scope === 'all' || ix.departmentsOfCode[c].some((d) => ix.departmentByCode[d].region === scope),
+  );
+
 /** Codes in rows by the first digit that differs between them (Kenya "2…", Slovakia "03…"), rows and codes ascending. */
-export function codeRows(ix: CountryIndex): string[][] {
-  const codes = Object.keys(ix.departmentsOfCode).sort();
+export function codeRows(ix: CountryIndex, scope = 'all'): string[][] {
+  const codes = codesInScope(ix, scope).sort();
   let n = 0;
   while (codes.every((c) => c.length > n && c[n] === codes[0][n]) && codes.length > 1) n++;
   const rows = new Map<string, string[]>();
@@ -272,12 +278,14 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
       : [0, 1, 2].flatMap((n) => ix.landZones.map((z) => 'g:' + z.id + '#' + n));
   }
   if (set === 'tel') {
-    if (mode === 'learn' && codesOnly(ix)) return Object.keys(ix.departmentsOfCode).map((c) => 'k:' + c);
+    if (mode === 'learn' && codesOnly(ix)) return codesInScope(ix, settings.scope).map((c) => 'k:' + c);
     if (mode === 'learn') return ix.phoneZones.map((z) => z.zone);
     if (exactQuiz(ix, settings))
       return kind === 'name'
-        ? placedDepartments(ix, placed).filter((d) => ix.codesOfDepartment[d.code]).map((d) => 'q:' + d.code)
-        : Object.keys(ix.departmentsOfCode)
+        ? placedDepartments(ix, placed)
+            .filter((d) => ix.codesOfDepartment[d.code] && (!codesOnly(ix) || settings.scope === 'all' || d.region === settings.scope))
+            .map((d) => 'q:' + d.code)
+        : (codesOnly(ix) ? codesInScope(ix, settings.scope) : Object.keys(ix.departmentsOfCode))
             .filter((c) => ix.departmentsOfCode[c].some((d) => placed.has(d)))
             .map((c) => 'k:' + c);
     return kind === 'name'
@@ -311,15 +319,17 @@ export function pool(ix: CountryIndex, settings: Settings, placed: ReadonlySet<s
   return ix.cities.filter(inScope).map((c) => c.id);
 }
 
+/** Sets the Area filter leaves alone: groups, rivers, zones (but not a codes-only `tel`) and landscape. */
+const ignoresArea = (ix: CountryIndex, set: StudySet) =>
+  isGroupSet(set) || set === 'riv' || (isZoneSet(set) && !(set === 'tel' && codesOnly(ix))) || isLandSet(set);
+
 /** The departments of the Area filter, or null for the whole country (and sets it does not apply to). */
 export const scopeCodes = (ix: CountryIndex, s: Settings): string[] | null =>
-  s.scope === 'all' || isGroupSet(s.set) || s.set === 'riv' || isZoneSet(s.set) || isLandSet(s.set)
-    ? null
-    : ix.regionByKey[s.scope].codes;
+  s.scope === 'all' || ignoresArea(ix, s.set) ? null : ix.regionByKey[s.scope].codes;
 
 /** Whether the Area filter applies: the country has regions and the set is filtered by area. */
 export const areaFilterShown = (ix: CountryIndex, set: StudySet) =>
-  ix.regions.length > 0 && !(isGroupSet(set) || set === 'riv' || isZoneSet(set) || isLandSet(set));
+  ix.regions.length > 0 && !ignoresArea(ix, set);
 
 /** What is under the pointer: the nearest visible city dot (city set), else the river or department element. */
 export interface MapHit {
@@ -335,6 +345,8 @@ export function unitFromHit(ix: CountryIndex, settings: Settings, hit: MapHit): 
   if (set === 'riv') return hit.river ?? null;
   const code = hit.department;
   if (!code) return null;
+  if (set === 'tel' && codesOnly(ix))
+    return settings.scope === 'all' || ix.departmentByCode[code].region === settings.scope ? code : null;
   if (isZoneSet(set) || oldOnNew(settings)) return code;
   if (isGroupSet(set)) return ix.departmentByCode[code].region ?? null;
   if (set === 'dep') {
