@@ -1,6 +1,7 @@
 # Codes-only `tel` set: exact codes without zones, and Kenya's postcodes
 
-**Status:** built 2026-12-29 for Kenya (PR "Kenya: postcodes"); approved by the owner the same day, all four decisions as recommended (below). Slovakia's data is a later PR.
+**Status:** built 2026-12-29 for Kenya (PR "Kenya: postcodes"); approved by the owner the same day, all four decisions as recommended (below). Slovakia's area codes
+built 2026-12-30 (PR "Slovakia: area codes").
 Extends [area-codes.md](area-codes.md), which stays as it is for Brazil, Vietnam and France.
 
 ## Why (geoguessr-pro)
@@ -9,7 +10,7 @@ Extends [area-codes.md](area-codes.md), which stays as it is for Brazil, Vietnam
   the first three (201) point to one head office, here Nakuru, and usually to one county.
 - The `tel` set can't ask this. It gives each unit exactly one zone, the first digit, and builds every code on it. Eight
   counties have postcodes with two first digits (Laikipia 104 and 203), so a zone question would mark right answers wrong.
-- Slovakia has the same problem: Trenčiansky kraj has 032, but also 042 and 046. Its stage 2 is approved and waits for this.
+- Slovakia has the same problem: Trenčiansky kraj has 032, but also 042 and 046. Its area codes are the second set on this mode.
 - The set also says "area code" and "landlines", which is wrong for a postcode.
 
 Data behind it: Kenya's [RESEARCH.md §4](../../trainer-app/src/data/kenya/RESEARCH.md).
@@ -83,7 +84,7 @@ Data behind it: Kenya's [RESEARCH.md §4](../../trainer-app/src/data/kenya/RESEA
 
 1. **"Kenya: postcodes"**: the mode and Kenya's data. A test fixture shaped like Slovakia (leading zeros, no study groups, one unit
    with codes of two first digits) shows that the mode serves it.
-2. **"Slovakia: area codes"**, a later PR: data only, once its code → town list is sourced (Slovakia RESEARCH.md §4).
+2. **"Slovakia: area codes"**: data only (Slovakia RESEARCH.md §4). Its main / "also" rule goes by towns, not by the number of places (owner, 2026-12-30).
 
 The United States can use the mode too, but some 300 codes on small eastern states need their own look at Learn.
 
