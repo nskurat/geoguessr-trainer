@@ -87,7 +87,8 @@ cheap win to slot in between if a small PR is wanted.
     taken along a given road), which is how the missing poles and guardrails could be found. It needs
     a free API key from the owner's Flickr account, kept out of the repository (an environment
     variable for the scripts only; the app never calls the API).
-  - **Little listed yet:** Kenya (`ke-pole` is M). Thailand, Indonesia and India left the list 2026-12-29 (fourth
+  - **Little listed yet:** Kenya: 1 H item (`pe-yellow-centre-line`, 2026-12-30); it needs a second, best the green direction sign with
+    a yellow route number (official design found; no photo without place names yet). `ke-pole` stays M, too ordinary. Thailand, Indonesia and India left the list 2026-12-29 (fourth
     Asia pass). Still wanted there: a road-view photo of
     Indonesia's km stone and a standard for it, a second trident pole, a second source for `in-milestone` as a
     clue, a free photo of the Thai km post, and Permenhub 48/2023 (it may replace PM 82/2018).
@@ -96,13 +97,10 @@ cheap win to slot in between if a small PR is wanted.
   - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
     and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
     family; one-photo items: `de-town-sign`, `vn-bollard`, `au-bollard`, `id-bollard`, `in-trident-pole`.
-  - **M items to promote** with a second source: `pl-pole`, `pl-double-line`, `pe-pare-sign`,
-    `vn-yellow-dashes`, `id-waystone`, `in-milestone`,
-    `au-chevron`, `fr-pole-ladder`, `gt-pole-paint`, `br-km-sign`, `vn-red-white-barrier`, `czsk-pole`,
-    `sk-street-plate`; Slovakia joins `pl-chevron` once a second source confirms its red-on-white boards (the
-    official Slovak sign drawing would do; a merge had added it without one, taken out 2026-12-20).
-  - **`sk-crossing-sign`:** not yet compared with the official drawings of Peru, Ecuador, Guatemala, Brazil, Thailand,
-    Indonesia and Australia; an identical one joins `core`.
+  - **M items still without a second source** (batch 3, 2026-12-30, promoted five; what was searched is in RESEARCH.md):
+    `id-waystone`, `in-milestone`, `gt-pole-paint`, `czsk-pole`, `sk-street-plate`, `ke-pole`; `au-chevron` needs a white-on-black
+    road photo; `vn-yellow-dashes` and `vn-red-white-barrier` stay M (not distinctive or not frequent enough).
+  - **Poles in "Country → photo":** 3 H items (`fr-pole-ladder`, `pl-pole`, `in-trident-pole`); the kind needs a fourth.
   - `photos:recheck` will always report the two Aktron photos of `czsk-bollard` as changed (the API returns the author's
     template, not the credit it asks for): let the script accept a recorded exception.
   - **UX (QA 2026-12-15):** at 390 px the world map fills about half its frame and the European pins
@@ -148,8 +146,8 @@ cheap win to slot in between if a small PR is wanted.
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
   built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Visual cues** (`vis`, PR 3, §6): own brief and
-  gate. Country meta: `ke-pole` is M (compare with the other countries' poles); move Kenya to `core` of `pe-yellow-centre-line` (Commons
-  photos agree with Plonk It; owner's word needed); photos wanted for the green direction sign and the DANGER / HATARI plate. At 390 px Mandera's
+  gate. Country meta: in `core` of `pe-yellow-centre-line` since 2026-12-30; `ke-pole` stays M; photos wanted for the green
+  direction sign (no place names) and the DANGER / HATARI plate. At 390 px Mandera's
   name runs off the map's right edge (as Slovakia's Bratislava).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.

@@ -666,3 +666,42 @@ Searched: Openverse blocked after 7 queries in all (HTTP 429), so Flickr is stil
 down; browsing categories found everything: Roads in <province or state>, Road signs in Thailand (page 1), Milestones in India,
 Utility poles in India. The road series by Ms Sarah Welch (India), Firzafp (Indonesia) and CHAMRAT CHAROENKHET
 (Thailand) are the best sources.
+
+## Batch 3: M items to promote, and Kenya (2026-12-30; owner approved all, built the same day)
+
+Three Sonnet agents looked for a second source beside Plonk It; the lead checked every source marked ✓ and every photo at tile size.
+
+| item id | change | second source |
+|---|---|---|
+| fr-pole-ladder | M → **H**; `also` gains BRA | ✓ Enedis guide MOP-RES_010E (2024), p. 37, https://enedis.fr/media/4053/download: "Les supports béton ont en général des alvéoles, de 50 cm de haut" (count them to measure height). BRA: Plonk It, Brazil's common poles look like a ladder in the lower part |
+| pl-pole | M → **H**; `also` gains VNM, IND | ✓ ŻN-10 drawing, a row of slots that stops short of the foot, http://eurotel.krakow.pl/slupy/slup-zelbetowy-energetyczny-zn-10-m.html (a seller); ✓ Energa-Operator standard, annex 8, §3.4.1 permits "żerdzi żelbetowych typu ŻN". Neither says how common it is: that is Plonk It. VNM and Gujarat have holey poles (Plonk It) |
+| pl-double-line | M → **H**; `also` gains DEU, CZE, SVK | ✓ Dz.U. 2019 poz. 2311, annex 2, §2.2.1.6 and 2.2.1.10, https://www.gov.pl/attachment/ddbf1145-32e1-45db-8237-15caf5630c8c: the single solid line P-2a parts lanes in the same direction, the double P-4 parts opposite directions. Elsewhere one solid line is the norm and a double one is allowed: CZ TP 133 §3.2, DE StVO Z 295, SK mark 601, FR IISR part 7 (single) |
+| br-km-sign | M → **H**; text corrected; photo "Pará - BR-010" out | ✓ Manual Brasileiro de Sinalização, vol. III, §5.1.5, p. 30, https://www.mobilize.org.br/midias/pesquisas/manual-brasileiro-de-sinalizacao-vol-iii-projeto.pdf (project draft): blue ground, white text, km and number required; direction, route or state optional |
+| pe-pare-sign | M → **H**; new first photo | Wikipedia "Stop sign"; Brazil MBST vol. I, R-1, p. 43; Ecuador RTE INEN 004-1 §6.5.1, p. 16; Peru MTC R-1 (official diagram). No Plonk It line |
+| pe-yellow-centre-line | KEN `also` → **`core`**; new first photo, "Road to Patulul" out | ✓ Kenya Road Design Manual part 5b (2009, draft), PDF p. 11 and 29, https://transport.go.ke/sites/default/files/2023-07/Part%205b%20-%20Road%20Markings.pdf: "YELLOW colour is used as demarcation between opposing traffic flows"; the edge "must be marked by a continuous white line" |
+| pl-chevron | SVK joins **`core`** | ✓ Decree 30/2020, traffic devices, 705 "Smerovacia tabuľa", https://static.slov-lex.sk/pdf/prilohy/SK/ZZ/2020/30/20240331_5227691-2.pdf: red chevron on white |
+| in-trident-pole | `also` gains CZE, SVK | Plonk It: concrete poles with trident tops there, the least common type |
+
+New photos: "Untitled - panoramio - robertoadolfo (21).jpg" (CC BY-SA 3.0; whole PARE sign from the road, 2005 date stamp in the corner) and
+"A2 Road passing around Mount Ololokwe in Samburu County, Northern Kenya (2023).jpg" (Ninara, CC BY 2.0; wide yellow dashes, white edges).
+
+Text only, stay M:
+- `au-chevron`: black on yellow is also the official design in Peru, Guatemala, Thailand, Indonesia, Vietnam and India, so only white on black tells
+  Australia apart (Wikipedia "Road signs in Australia", D4-1), and both photos are black on yellow. H needs a white-on-black road photo.
+- `vn-yellow-dashes`: drop "mostly paint longer dashes". The 2026 draft of QCVN 41 (app. G, p. 141) gives dash and gap 1/2, 2/4, 3/6 m, the same
+  as Brazil's; Kenya's 3/9 and Ecuador's 3/9 have longer gaps.
+
+Stay M, nothing to change:
+- `czsk-pole`: ZSD (Slovakia) prefers concrete supports, but nothing on the round shape, the metal bars or Czechia.
+- `gt-pole-paint`: no second source; the one new photo has party lettering on the pole.
+- `ke-pole`: KPLC specifies round concrete poles, no drawing of the top. India, Peru and Australia have similar level bars with upright insulators, so it can't
+  name Kenya reliably in one frame.
+- `sk-street-plate`: decree 31/2003 sets no colours; one draft town ordinance (Hnúšťa) and one tender give the design, another town uses a blue frame.
+- `vn-red-white-barrier`: QCVN 41 does not make it the general design; "somewhat common on mountain roads" fails national and frequent.
+- Not looked at again: `id-waystone`, `in-milestone` (searched 2026-12-29).
+
+`sk-crossing-sign` compared with the drawings of Thailand, Indonesia, India, Ecuador, Guatemala, Peru, Brazil and Australia: none identical (Thailand, Indonesia and
+India are close: no belt, another walker). Kenya's drawing was not found. Core stays SVK, DEU.
+
+**Kenya stays "Little listed yet"** with 1 H item. Its green trunk-road sign has an official design (part 5a §1.3.1, table 2.1: white text and border,
+yellow route number), but every photo shows readable place names, and Australia's may look alike (not compared in full).

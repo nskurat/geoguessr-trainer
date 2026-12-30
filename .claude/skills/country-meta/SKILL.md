@@ -69,7 +69,9 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
   Agents share one Openverse quota: about 7 queries in all, then a 24 h block.
 - **Judge a photo at tile size** (`photos:contact`): if the object vanishes there, an H item's question can't be answered.
 - **Standards decide H.** Look for the road agency's drawings and annexes, not only its sign manual; scanned PDFs can be read
-  with macOS PDFKit and Vision (Thai, Indonesian and Hindi included) or rendered to PNG and Read.
+  with macOS PDFKit and Vision (Thai, Indonesian and Hindi included) or rendered to PNG and Read. For poles, the grid operator's field
+  guides and the makers' drawings do the same job (2026-12-30: France, Poland). A standard also corrects `look`: compare its numbers and
+  options with what the text claims about other countries.
 - **Commons categories that exist** (API check, 2026-12-13), by `<country>`:
   `Delineators in <country>` (all under `Delineators by country`; France's are under
   `J6 (road sign, France)`), `Utility poles in <country>`, `Crash barriers in <country>` /
