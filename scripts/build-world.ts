@@ -90,7 +90,7 @@ const isoOf = (props: Record<string, unknown> | null) => String(props?.ISO_A3 ==
 const ours = new Map(Object.entries(ISO_A3).map(([id, iso]) => [iso, id]));
 
 /** Each trainer country's English name as Natural Earth has it, except where the trainer uses the short form. */
-const ENGLISH_NAMES: Record<string, string> = { czechia: 'Czechia' };
+const ENGLISH_NAMES: Record<string, string> = { czechia: 'Czechia', usa: 'United States' };
 const ENGLISH: Record<string, string> = {};
 const countries: Record<string, { d: string; x: number; y: number; lat: number; lon: number }> = {};
 for (const [id, iso] of Object.entries(ISO_A3)) {

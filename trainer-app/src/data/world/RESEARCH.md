@@ -569,6 +569,24 @@ Brief and what was left out: `data/kenya/RESEARCH.md` §8. Commons roads and str
   other countries were not compared one by one. Compare them before promoting it.
 - Wanted: the green direction sign, the white DANGER / HATARI plate (`docs/backlog.md`).
 
+## United States (2026-12-30; approved by the owner the same day)
+
+Brief: `data/usa/RESEARCH.md` §7. MUTCD = the Federal Highway Administration's Manual on Uniform Traffic Control Devices, 2009
+edition with revisions 1 and 2 (mutcd.fhwa.dot.gov), read 2026-12-30.
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| pe-yellow-centre-line | markings | USA joins `core` | H | Plonk It; MUTCD §3B.01 (centre lines "shall be yellow") | none added |
+| ec-chevrons | signs | USA joins `also` | H (item) | Plonk It | none added |
+| us-speed-limit | signs | USA / - | H | Plonk It; MUTCD §2B.13 (R2-1) | three Nevada roads, Famartin |
+| us-route-shield | signs | USA / - | H | Plonk It; MUTCD §2D.11 (M1-4) | US 11 in Virginia, Famartin; US 166 and US 400, formulanone |
+| us-no-passing-zone | signs | USA / - | M | Plonk It; MUTCD §2B.28 (W14-3) | official diagram only |
+
+- `us-no-passing-zone` has two sources but no road photo, so it stays Learn-only. Searched 2026-12-30: Commons search and categories for
+  "no passing zone", W14-3, pennant and no-overtaking signs; Flickr through `photos:find` "no passing zone sign". Promote it with a photo.
+- Left out: the wooden pole with a grey cylinder transformer. One source, the only free photo looks up at the pole with no road in it,
+  and Guatemala's, Ecuador's and Peru's poles were not compared.
+
 ## Third pass, batch: Asia (2026-12-20; approved by the owner 2026-12-29)
 
 Goal: two H items with photos for each "Little listed yet" country (Thailand, Indonesia, India). Research by three

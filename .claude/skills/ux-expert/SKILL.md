@@ -61,7 +61,7 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
     (`collide`, opacity 0, kept for screen readers) until zoomed in.
   - Dot names sit in one layer above all dots.
   - Check label density at the full view for ~40+ units or long names, in every language.
-- **Touch:** units under 32 px get a 32 px invisible target taken from big neighbours. A tap
+- **Touch:** units under 32 px get a 32 px invisible target taken from big neighbours, only as deep as the unit lacks to 32 px (at most 10 px from its shape). A tap
   inside two or more such targets zooms in and costs no attempt (`hitArea.ts`). Mouse hits stay exact.
 - **Enclosed units** (Berlin): nudge the enclosing label with `departmentLabelOffsets`.
 - **Regions are optional:**

@@ -79,6 +79,8 @@ Look before building: `npm run render:outline -- <id>`, then Read the PNG. Pitfa
   PE): point-test offshore islands with coverage too. No option moves one polygon to another
   unit: drop it (`dropEastOf` keeps a polygon if any point lies at or west of the value) with a
   tip line, or use a `unitSource`; an owner decision.
+- NE's ordinary admin-1 layer gives a unit its share of a big lake (Michigan lost its shape to the Great Lakes): `cutLakes: true`
+  takes the layer with lakes cut out. Small islands vanish in the outline (Key West): no dot there.
 - Wrong or missing units: NE admin-1 can be off by 10+ km (Vietnam's Cần Thơ) or miss a unit
   created since. Test every unit capital by point-in-polygon (the build's `checks` cover a
   dozen). If NE is wrong, use `unitSource` (a pinned snapshot; check licence and year) and

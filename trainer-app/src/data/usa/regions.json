@@ -1,0 +1,115 @@
+[
+  {
+    "key": "ne",
+    "name": "New England",
+    "capital": "Boston",
+    "hue": 200,
+    "codes": [
+      "CT",
+      "ME",
+      "MA",
+      "NH",
+      "RI",
+      "VT"
+    ]
+  },
+  {
+    "key": "ma",
+    "name": "Mid-Atlantic",
+    "capital": "New York",
+    "hue": 30,
+    "codes": [
+      "DE",
+      "DC",
+      "MD",
+      "NJ",
+      "NY",
+      "PA"
+    ]
+  },
+  {
+    "key": "gl",
+    "name": "Great Lakes",
+    "capital": "Chicago",
+    "hue": 270,
+    "codes": [
+      "IL",
+      "IN",
+      "MI",
+      "OH",
+      "WI"
+    ]
+  },
+  {
+    "key": "pl",
+    "name": "Plains",
+    "capital": "Minneapolis",
+    "hue": 90,
+    "codes": [
+      "IA",
+      "KS",
+      "MN",
+      "MO",
+      "NE",
+      "ND",
+      "SD"
+    ]
+  },
+  {
+    "key": "se",
+    "name": "Southeast",
+    "capital": "Atlanta",
+    "hue": 150,
+    "codes": [
+      "AL",
+      "AR",
+      "FL",
+      "GA",
+      "KY",
+      "LA",
+      "MS",
+      "NC",
+      "SC",
+      "TN",
+      "VA",
+      "WV"
+    ]
+  },
+  {
+    "key": "sw",
+    "name": "Southwest",
+    "capital": "Houston",
+    "hue": 20,
+    "codes": [
+      "AZ",
+      "NM",
+      "OK",
+      "TX"
+    ]
+  },
+  {
+    "key": "rm",
+    "name": "Rocky Mountain",
+    "capital": "Denver",
+    "hue": 220,
+    "codes": [
+      "CO",
+      "ID",
+      "MT",
+      "UT",
+      "WY"
+    ]
+  },
+  {
+    "key": "fw",
+    "name": "Far West",
+    "capital": "Los Angeles",
+    "hue": 330,
+    "codes": [
+      "CA",
+      "NV",
+      "OR",
+      "WA"
+    ]
+  }
+]
