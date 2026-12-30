@@ -83,6 +83,8 @@ interface CountryConfig {
    * code (an island group published apart) become one unit; `expectedUnits` counts units.
    */
   unitSource?: UnitSource;
+  /** Natural Earth's admin-1 layer with big lakes cut out: without it the states on the Great Lakes own the water. */
+  cutLakes?: boolean;
   /** Drop polygons lying wholly east of this longitude (remote island groups with no coverage). */
   dropEastOf?: number;
   /**
@@ -714,6 +716,72 @@ const COUNTRIES: Record<string, CountryConfig> = {
       { name: 'Florianópolis (island north)', lat: -27.5, lon: -48.5, id: 'SC' },
     ],
   },
+  usa: {
+    adm0: 'USA',
+    isoPrefix: 'US-',
+    cutLakes: true,
+    expectedUnits: 49,
+    // Drawn, Alaska and Hawaii would shrink the other states to a third of the map; the two are a tip
+    // (data/usa/RESEARCH.md §4).
+    excludeUnits: ['AK', 'HI'],
+    rivers: [],
+    checks: [
+      { name: 'Montgomery', lat: 32.367, lon: -86.3, id: 'AL' },
+      { name: 'Phoenix', lat: 33.448, lon: -112.074, id: 'AZ' },
+      { name: 'Little Rock', lat: 34.746, lon: -92.29, id: 'AR' },
+      { name: 'Sacramento', lat: 38.582, lon: -121.494, id: 'CA' },
+      { name: 'Denver', lat: 39.739, lon: -104.985, id: 'CO' },
+      { name: 'Hartford', lat: 41.764, lon: -72.685, id: 'CT' },
+      { name: 'Washington', lat: 38.905, lon: -77.016, id: 'DC' },
+      { name: 'Dover', lat: 39.158, lon: -75.524, id: 'DE' },
+      { name: 'Tallahassee', lat: 30.438, lon: -84.281, id: 'FL' },
+      { name: 'Atlanta', lat: 33.749, lon: -84.388, id: 'GA' },
+      { name: 'Boise', lat: 43.614, lon: -116.203, id: 'ID' },
+      { name: 'Springfield', lat: 39.802, lon: -89.644, id: 'IL' },
+      { name: 'Indianapolis', lat: 39.768, lon: -86.158, id: 'IN' },
+      { name: 'Des Moines', lat: 41.601, lon: -93.609, id: 'IA' },
+      { name: 'Topeka', lat: 39.048, lon: -95.678, id: 'KS' },
+      { name: 'Frankfort', lat: 38.201, lon: -84.873, id: 'KY' },
+      { name: 'Baton Rouge', lat: 30.443, lon: -91.187, id: 'LA' },
+      { name: 'Augusta', lat: 44.311, lon: -69.779, id: 'ME' },
+      { name: 'Annapolis', lat: 38.979, lon: -76.492, id: 'MD' },
+      { name: 'Boston', lat: 42.358, lon: -71.06, id: 'MA' },
+      { name: 'Lansing', lat: 42.733, lon: -84.556, id: 'MI' },
+      { name: 'Saint Paul', lat: 44.944, lon: -93.094, id: 'MN' },
+      { name: 'Jackson', lat: 32.299, lon: -90.185, id: 'MS' },
+      { name: 'Jefferson City', lat: 38.577, lon: -92.174, id: 'MO' },
+      { name: 'Helena', lat: 46.593, lon: -112.036, id: 'MT' },
+      { name: 'Lincoln', lat: 40.8, lon: -96.667, id: 'NE' },
+      { name: 'Carson City', lat: 39.164, lon: -119.767, id: 'NV' },
+      { name: 'Concord', lat: 43.208, lon: -71.538, id: 'NH' },
+      { name: 'Trenton', lat: 40.217, lon: -74.743, id: 'NJ' },
+      { name: 'Santa Fe', lat: 35.687, lon: -105.938, id: 'NM' },
+      { name: 'Albany', lat: 42.653, lon: -73.756, id: 'NY' },
+      { name: 'Raleigh', lat: 35.772, lon: -78.639, id: 'NC' },
+      { name: 'Bismarck', lat: 46.808, lon: -100.784, id: 'ND' },
+      { name: 'Columbus', lat: 39.961, lon: -82.999, id: 'OH' },
+      { name: 'Oklahoma City', lat: 35.468, lon: -97.516, id: 'OK' },
+      { name: 'Salem', lat: 44.943, lon: -123.035, id: 'OR' },
+      { name: 'Harrisburg', lat: 40.274, lon: -76.884, id: 'PA' },
+      { name: 'Providence', lat: 41.824, lon: -71.413, id: 'RI' },
+      { name: 'Columbia', lat: 34.001, lon: -81.035, id: 'SC' },
+      { name: 'Pierre', lat: 44.368, lon: -100.351, id: 'SD' },
+      { name: 'Nashville', lat: 36.166, lon: -86.784, id: 'TN' },
+      { name: 'Austin', lat: 30.267, lon: -97.743, id: 'TX' },
+      { name: 'Salt Lake City', lat: 40.761, lon: -111.891, id: 'UT' },
+      { name: 'Montpelier', lat: 44.26, lon: -72.576, id: 'VT' },
+      { name: 'Richmond', lat: 37.554, lon: -77.46, id: 'VA' },
+      { name: 'Olympia', lat: 47.038, lon: -122.901, id: 'WA' },
+      { name: 'Charleston', lat: 38.35, lon: -81.633, id: 'WV' },
+      { name: 'Madison', lat: 43.073, lon: -89.401, id: 'WI' },
+      { name: 'Cheyenne', lat: 41.14, lon: -104.82, id: 'WY' },
+      { name: 'Key Largo', lat: 25.1, lon: -80.43, id: 'FL' },
+      { name: 'Homestead', lat: 25.469, lon: -80.478, id: 'FL' },
+      { name: 'Marquette', lat: 46.544, lon: -87.395, id: 'MI' },
+      { name: 'El Paso', lat: 31.759, lon: -106.487, id: 'TX' },
+      { name: 'Brownsville', lat: 25.902, lon: -97.497, id: 'TX' },
+    ],
+  },
 };
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -982,7 +1050,7 @@ async function main() {
 
   // Admin-1 units
   const src = cfg.unitSource;
-  const admin1 = src ? await loadCached(src.url, src.file, src.zipEntry) : await loadNE('admin_1_states_provinces');
+  const admin1 = src ? await loadCached(src.url, src.file, src.zipEntry) : await loadNE(`admin_1_states_provinces${cfg.cutLakes ? '_lakes' : ''}`);
   const raw = admin1.features
     .filter((f) => src || f.properties?.adm0_a3 === cfg.adm0)
     .map((f) => {

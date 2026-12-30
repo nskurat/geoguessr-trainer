@@ -25,7 +25,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
 - **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
-  Australia, Kenya: most of Lamu, Malindi's and Mombasa's names) and wide countries waste the box (Indonesia, Slovakia); size the box to the outline and move or
+  Australia, the United States: Delaware; Kenya: most of Lamu, Malindi's and Mombasa's names) and wide countries waste the box (Indonesia, Slovakia, the United States, whose coast city names are also cut at the edge); size the box to the outline and move or
   split the stack.
 - **A native Belarusian read** of tips and texts (the community's language; Interface languages below).
 - **Community request forms** (planned below): lets the community ask for countries directly.
@@ -51,7 +51,6 @@ country distribution) before the owner gate.
 
 | # | Country | Rounds × area | What the engine can drill | Size | Notes |
 |---|---|---|---|---|---|
-| 1 | **United States** | the largest share of world-map rounds; huge | 50 states (`dep`), area codes always inside one state (H) for `tel` and Code → map; cities; rivers (Mississippi, Missouri); state route shields and sign posts as `vis` | L, staged | the most points lost inside one country; 300+ codes: zones by first digit fail, so codes as Code → map only |
 | 2 | **Russia** | large community-map share; the largest country | 80+ federal subjects; landline codes mostly one per subject (495/499 Moscow, 812 St Petersburg); rivers pass the test (Volga, Ob, Yenisei towns); Cyrillic reads natively for the community | L, staged | coverage frozen since about 2021 but still played; check which maps include it; Crimea as Google Maps draws it is an owner decision |
 | 3 | **Japan** | very frequent; long country | 47 prefectures; area codes regional but not prefecture-aligned (tip, not `tel`); utility-pole and manhole cues by region as `vis` | M–L | high demand among players; codes need care (the granularity rule) |
 | 4 | **Mexico** | frequent; big | 32 states; LADA codes mostly inside states; plates by state (blurred); landscape (desert north, jungle south) | M | check LADA vs state borders |
@@ -62,7 +61,7 @@ country distribution) before the owner gate.
 | 9 | **South Africa** | frequent; big | 9 provinces; plate suffixes by province (GP, CA…); landscape | S–M | |
 
 Skipped: China and Belarus (no general coverage); the Baltics and small European countries (few
-rounds, little area to lose). Recommendation: **United States**, then **Russia**; **Canada** is the
+rounds, little area to lose). Recommendation (the United States is built): **Russia**; **Canada** is the
 cheap win to slot in between if a small PR is wanted.
 
 ## Multi-country follow-ups
@@ -148,6 +147,14 @@ cheap win to slot in between if a small PR is wanted.
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
+- **United States** (`data/usa/RESEARCH.md` §8–9; owner gate 2026-12-30): "Add United States" built 2026-12-30 (states, cities, Area filter,
+  Country meta); the owner tries it before the next stage. Then **area codes** (PR 2, §5: 281 exact codes; engine: an Area filter for
+  codes-only sets and code labels that wrap), **border rivers** (PR 3), **visual cues** (PR 4, own brief and gate). Alaska and Hawaii
+  wait for inset frames. Country meta wants a road photo of the NO PASSING ZONE pennant (`us-no-passing-zone` is Learn-only without one)
+  and a comparison of the wooden transformer poles with Guatemala, Ecuador and Peru.
+- **A tiny unit's touch target takes taps from a big neighbour** (`services/trainer/hitArea.ts`, seen 2026-12-30): at 390 px a tap about 15 px
+  inside eastern New York answers Connecticut, in Practice too. Let the big unit win when the finger is well inside it, and re-check the
+  small units of every country. Delaware sits under the zoom buttons once zoomed (the phone layout item above).
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
   built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: `ke-pole` is M (compare with the other countries' poles); move Kenya to `core` of `pe-yellow-centre-line` (Commons

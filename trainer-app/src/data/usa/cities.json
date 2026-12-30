@@ -1,0 +1,802 @@
+[
+  {
+    "id": "c0",
+    "name": "Albany",
+    "code": "NY",
+    "lat": 42.653,
+    "lon": -73.756,
+    "tier": 2
+  },
+  {
+    "id": "c1",
+    "name": "Albuquerque",
+    "code": "NM",
+    "lat": 35.084,
+    "lon": -106.651,
+    "tier": 1
+  },
+  {
+    "id": "c2",
+    "name": "Amarillo",
+    "code": "TX",
+    "lat": 35.222,
+    "lon": -101.831,
+    "tier": 2
+  },
+  {
+    "id": "c3",
+    "name": "Annapolis",
+    "code": "MD",
+    "lat": 38.979,
+    "lon": -76.492,
+    "tier": 2
+  },
+  {
+    "id": "c4",
+    "name": "Atlanta",
+    "code": "GA",
+    "lat": 33.749,
+    "lon": -84.388,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Augusta",
+    "code": "ME",
+    "lat": 44.311,
+    "lon": -69.779,
+    "tier": 2
+  },
+  {
+    "id": "c6",
+    "name": "Austin",
+    "code": "TX",
+    "lat": 30.267,
+    "lon": -97.743,
+    "tier": 2
+  },
+  {
+    "id": "c7",
+    "name": "Baltimore",
+    "code": "MD",
+    "lat": 39.29,
+    "lon": -76.612,
+    "tier": 2
+  },
+  {
+    "id": "c8",
+    "name": "Baton Rouge",
+    "code": "LA",
+    "lat": 30.443,
+    "lon": -91.187,
+    "tier": 2
+  },
+  {
+    "id": "c9",
+    "name": "Billings",
+    "code": "MT",
+    "lat": 45.783,
+    "lon": -108.501,
+    "tier": 1
+  },
+  {
+    "id": "c10",
+    "name": "Birmingham",
+    "code": "AL",
+    "lat": 33.521,
+    "lon": -86.802,
+    "tier": 2
+  },
+  {
+    "id": "c11",
+    "name": "Bismarck",
+    "code": "ND",
+    "lat": 46.808,
+    "lon": -100.784,
+    "tier": 2
+  },
+  {
+    "id": "c12",
+    "name": "Boise",
+    "code": "ID",
+    "lat": 43.614,
+    "lon": -116.203,
+    "tier": 2
+  },
+  {
+    "id": "c13",
+    "name": "Boston",
+    "code": "MA",
+    "lat": 42.358,
+    "lon": -71.06,
+    "tier": 1
+  },
+  {
+    "id": "c14",
+    "name": "Buffalo",
+    "code": "NY",
+    "lat": 42.886,
+    "lon": -78.878,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Carson City",
+    "code": "NV",
+    "lat": 39.164,
+    "lon": -119.767,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Casper",
+    "code": "WY",
+    "lat": 42.867,
+    "lon": -106.313,
+    "tier": 2
+  },
+  {
+    "id": "c17",
+    "name": "Charleston",
+    "code": "WV",
+    "lat": 38.35,
+    "lon": -81.633,
+    "tier": 2
+  },
+  {
+    "id": "c18",
+    "name": "Charlotte",
+    "code": "NC",
+    "lat": 35.227,
+    "lon": -80.843,
+    "tier": 2
+  },
+  {
+    "id": "c19",
+    "name": "Cheyenne",
+    "code": "WY",
+    "lat": 41.14,
+    "lon": -104.82,
+    "tier": 2
+  },
+  {
+    "id": "c20",
+    "name": "Chicago",
+    "code": "IL",
+    "lat": 41.85,
+    "lon": -87.65,
+    "tier": 1
+  },
+  {
+    "id": "c21",
+    "name": "Cleveland",
+    "code": "OH",
+    "lat": 41.499,
+    "lon": -81.695,
+    "tier": 2
+  },
+  {
+    "id": "c22",
+    "name": "Columbia",
+    "code": "SC",
+    "lat": 34.001,
+    "lon": -81.035,
+    "tier": 2
+  },
+  {
+    "id": "c23",
+    "name": "Columbus",
+    "code": "OH",
+    "lat": 39.961,
+    "lon": -82.999,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Concord",
+    "code": "NH",
+    "lat": 43.208,
+    "lon": -71.538,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Dallas",
+    "code": "TX",
+    "lat": 32.783,
+    "lon": -96.807,
+    "tier": 1
+  },
+  {
+    "id": "c26",
+    "name": "Denver",
+    "code": "CO",
+    "lat": 39.739,
+    "lon": -104.985,
+    "tier": 1
+  },
+  {
+    "id": "c27",
+    "name": "Des Moines",
+    "code": "IA",
+    "lat": 41.601,
+    "lon": -93.609,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Detroit",
+    "code": "MI",
+    "lat": 42.331,
+    "lon": -83.046,
+    "tier": 1
+  },
+  {
+    "id": "c29",
+    "name": "Dover",
+    "code": "DE",
+    "lat": 39.158,
+    "lon": -75.524,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Duluth",
+    "code": "MN",
+    "lat": 46.783,
+    "lon": -92.107,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "El Paso",
+    "code": "TX",
+    "lat": 31.759,
+    "lon": -106.487,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Fargo",
+    "code": "ND",
+    "lat": 46.877,
+    "lon": -96.79,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Flagstaff",
+    "code": "AZ",
+    "lat": 35.198,
+    "lon": -111.651,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Frankfort",
+    "code": "KY",
+    "lat": 38.201,
+    "lon": -84.873,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Grand Junction",
+    "code": "CO",
+    "lat": 39.064,
+    "lon": -108.551,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Harrisburg",
+    "code": "PA",
+    "lat": 40.274,
+    "lon": -76.884,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Hartford",
+    "code": "CT",
+    "lat": 41.764,
+    "lon": -72.685,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Helena",
+    "code": "MT",
+    "lat": 46.593,
+    "lon": -112.036,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Houston",
+    "code": "TX",
+    "lat": 29.763,
+    "lon": -95.363,
+    "tier": 1
+  },
+  {
+    "id": "c40",
+    "name": "Indianapolis",
+    "code": "IN",
+    "lat": 39.768,
+    "lon": -86.158,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Jackson",
+    "code": "MS",
+    "lat": 32.299,
+    "lon": -90.185,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Jefferson City",
+    "code": "MO",
+    "lat": 38.577,
+    "lon": -92.174,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Kansas City",
+    "code": "MO",
+    "lat": 39.1,
+    "lon": -94.579,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Knoxville",
+    "code": "TN",
+    "lat": 35.961,
+    "lon": -83.921,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Lansing",
+    "code": "MI",
+    "lat": 42.733,
+    "lon": -84.556,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Las Vegas",
+    "code": "NV",
+    "lat": 36.175,
+    "lon": -115.137,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Lincoln",
+    "code": "NE",
+    "lat": 40.8,
+    "lon": -96.667,
+    "tier": 2
+  },
+  {
+    "id": "c48",
+    "name": "Little Rock",
+    "code": "AR",
+    "lat": 34.746,
+    "lon": -92.29,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Los Angeles",
+    "code": "CA",
+    "lat": 34.052,
+    "lon": -118.244,
+    "tier": 1
+  },
+  {
+    "id": "c50",
+    "name": "Louisville",
+    "code": "KY",
+    "lat": 38.254,
+    "lon": -85.759,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Madison",
+    "code": "WI",
+    "lat": 43.073,
+    "lon": -89.401,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Marquette",
+    "code": "MI",
+    "lat": 46.544,
+    "lon": -87.395,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Memphis",
+    "code": "TN",
+    "lat": 35.15,
+    "lon": -90.049,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Miami",
+    "code": "FL",
+    "lat": 25.774,
+    "lon": -80.194,
+    "tier": 1
+  },
+  {
+    "id": "c55",
+    "name": "Milwaukee",
+    "code": "WI",
+    "lat": 43.039,
+    "lon": -87.906,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Minneapolis",
+    "code": "MN",
+    "lat": 44.98,
+    "lon": -93.264,
+    "tier": 1
+  },
+  {
+    "id": "c57",
+    "name": "Missoula",
+    "code": "MT",
+    "lat": 46.872,
+    "lon": -113.994,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Moab",
+    "code": "UT",
+    "lat": 38.573,
+    "lon": -109.55,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Montgomery",
+    "code": "AL",
+    "lat": 32.367,
+    "lon": -86.3,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Montpelier",
+    "code": "VT",
+    "lat": 44.26,
+    "lon": -72.575,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Nashville",
+    "code": "TN",
+    "lat": 36.166,
+    "lon": -86.784,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "New Orleans",
+    "code": "LA",
+    "lat": 29.955,
+    "lon": -90.075,
+    "tier": 1
+  },
+  {
+    "id": "c63",
+    "name": "New York",
+    "code": "NY",
+    "lat": 40.714,
+    "lon": -74.006,
+    "tier": 1
+  },
+  {
+    "id": "c64",
+    "name": "Norfolk",
+    "code": "VA",
+    "lat": 36.847,
+    "lon": -76.285,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Oklahoma City",
+    "code": "OK",
+    "lat": 35.468,
+    "lon": -97.516,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Olympia",
+    "code": "WA",
+    "lat": 47.045,
+    "lon": -122.902,
+    "tier": 2
+  },
+  {
+    "id": "c67",
+    "name": "Omaha",
+    "code": "NE",
+    "lat": 41.256,
+    "lon": -95.94,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Philadelphia",
+    "code": "PA",
+    "lat": 39.952,
+    "lon": -75.164,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Phoenix",
+    "code": "AZ",
+    "lat": 33.448,
+    "lon": -112.074,
+    "tier": 1
+  },
+  {
+    "id": "c70",
+    "name": "Pierre",
+    "code": "SD",
+    "lat": 44.368,
+    "lon": -100.351,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Pittsburgh",
+    "code": "PA",
+    "lat": 40.441,
+    "lon": -79.996,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Portland",
+    "code": "OR",
+    "lat": 45.523,
+    "lon": -122.676,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Providence",
+    "code": "RI",
+    "lat": 41.824,
+    "lon": -71.413,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Raleigh",
+    "code": "NC",
+    "lat": 35.772,
+    "lon": -78.639,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Rapid City",
+    "code": "SD",
+    "lat": 44.081,
+    "lon": -103.231,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Reno",
+    "code": "NV",
+    "lat": 39.53,
+    "lon": -119.814,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "Richmond",
+    "code": "VA",
+    "lat": 37.554,
+    "lon": -77.46,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "Sacramento",
+    "code": "CA",
+    "lat": 38.582,
+    "lon": -121.494,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Salem",
+    "code": "OR",
+    "lat": 44.943,
+    "lon": -123.035,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Salt Lake City",
+    "code": "UT",
+    "lat": 40.761,
+    "lon": -111.891,
+    "tier": 1
+  },
+  {
+    "id": "c81",
+    "name": "San Antonio",
+    "code": "TX",
+    "lat": 29.424,
+    "lon": -98.494,
+    "tier": 2
+  },
+  {
+    "id": "c82",
+    "name": "San Diego",
+    "code": "CA",
+    "lat": 32.716,
+    "lon": -117.165,
+    "tier": 2
+  },
+  {
+    "id": "c83",
+    "name": "San Francisco",
+    "code": "CA",
+    "lat": 37.775,
+    "lon": -122.419,
+    "tier": 1
+  },
+  {
+    "id": "c84",
+    "name": "Santa Fe",
+    "code": "NM",
+    "lat": 35.687,
+    "lon": -105.938,
+    "tier": 2
+  },
+  {
+    "id": "c85",
+    "name": "Savannah",
+    "code": "GA",
+    "lat": 32.084,
+    "lon": -81.1,
+    "tier": 2
+  },
+  {
+    "id": "c86",
+    "name": "Seattle",
+    "code": "WA",
+    "lat": 47.606,
+    "lon": -122.332,
+    "tier": 1
+  },
+  {
+    "id": "c87",
+    "name": "Sioux Falls",
+    "code": "SD",
+    "lat": 43.544,
+    "lon": -96.728,
+    "tier": 2
+  },
+  {
+    "id": "c88",
+    "name": "Spokane",
+    "code": "WA",
+    "lat": 47.66,
+    "lon": -117.429,
+    "tier": 2
+  },
+  {
+    "id": "c89",
+    "name": "Springfield",
+    "code": "IL",
+    "lat": 39.802,
+    "lon": -89.644,
+    "tier": 2
+  },
+  {
+    "id": "c90",
+    "name": "St. Louis",
+    "code": "MO",
+    "lat": 38.627,
+    "lon": -90.198,
+    "tier": 2
+  },
+  {
+    "id": "c91",
+    "name": "St. Paul",
+    "code": "MN",
+    "lat": 44.944,
+    "lon": -93.093,
+    "tier": 2
+  },
+  {
+    "id": "c92",
+    "name": "Tallahassee",
+    "code": "FL",
+    "lat": 30.438,
+    "lon": -84.281,
+    "tier": 2
+  },
+  {
+    "id": "c93",
+    "name": "Tampa",
+    "code": "FL",
+    "lat": 27.948,
+    "lon": -82.458,
+    "tier": 2
+  },
+  {
+    "id": "c94",
+    "name": "Topeka",
+    "code": "KS",
+    "lat": 39.048,
+    "lon": -95.678,
+    "tier": 2
+  },
+  {
+    "id": "c95",
+    "name": "Trenton",
+    "code": "NJ",
+    "lat": 40.217,
+    "lon": -74.743,
+    "tier": 2
+  },
+  {
+    "id": "c96",
+    "name": "Tucson",
+    "code": "AZ",
+    "lat": 32.222,
+    "lon": -110.926,
+    "tier": 2
+  },
+  {
+    "id": "c97",
+    "name": "Tulsa",
+    "code": "OK",
+    "lat": 36.154,
+    "lon": -95.993,
+    "tier": 2
+  },
+  {
+    "id": "c98",
+    "name": "Washington",
+    "code": "DC",
+    "lat": 38.895,
+    "lon": -77.036,
+    "tier": 2
+  },
+  {
+    "id": "c99",
+    "name": "Wichita",
+    "code": "KS",
+    "lat": 37.692,
+    "lon": -97.338,
+    "tier": 2
+  }
+]

@@ -1,0 +1,345 @@
+[
+  {
+    "code": "AL",
+    "name": "Alabama",
+    "prefecture": "Montgomery",
+    "lat": 32.367,
+    "lon": -86.3
+  },
+  {
+    "code": "AZ",
+    "name": "Arizona",
+    "prefecture": "Phoenix",
+    "lat": 33.448,
+    "lon": -112.074
+  },
+  {
+    "code": "AR",
+    "name": "Arkansas",
+    "prefecture": "Little Rock",
+    "lat": 34.746,
+    "lon": -92.29
+  },
+  {
+    "code": "CA",
+    "name": "California",
+    "prefecture": "Sacramento",
+    "lat": 38.582,
+    "lon": -121.494
+  },
+  {
+    "code": "CO",
+    "name": "Colorado",
+    "prefecture": "Denver",
+    "lat": 39.739,
+    "lon": -104.985
+  },
+  {
+    "code": "CT",
+    "name": "Connecticut",
+    "prefecture": "Hartford",
+    "lat": 41.764,
+    "lon": -72.685
+  },
+  {
+    "code": "DE",
+    "name": "Delaware",
+    "prefecture": "Dover",
+    "lat": 39.158,
+    "lon": -75.524
+  },
+  {
+    "code": "DC",
+    "name": "District of Columbia",
+    "prefecture": "Washington",
+    "lat": 38.895,
+    "lon": -77.036
+  },
+  {
+    "code": "FL",
+    "name": "Florida",
+    "prefecture": "Tallahassee",
+    "lat": 30.438,
+    "lon": -84.281
+  },
+  {
+    "code": "GA",
+    "name": "Georgia",
+    "prefecture": "Atlanta",
+    "lat": 33.749,
+    "lon": -84.388
+  },
+  {
+    "code": "ID",
+    "name": "Idaho",
+    "prefecture": "Boise",
+    "lat": 43.614,
+    "lon": -116.203
+  },
+  {
+    "code": "IL",
+    "name": "Illinois",
+    "prefecture": "Springfield",
+    "lat": 39.802,
+    "lon": -89.644
+  },
+  {
+    "code": "IN",
+    "name": "Indiana",
+    "prefecture": "Indianapolis",
+    "lat": 39.768,
+    "lon": -86.158
+  },
+  {
+    "code": "IA",
+    "name": "Iowa",
+    "prefecture": "Des Moines",
+    "lat": 41.601,
+    "lon": -93.609
+  },
+  {
+    "code": "KS",
+    "name": "Kansas",
+    "prefecture": "Topeka",
+    "lat": 39.048,
+    "lon": -95.678
+  },
+  {
+    "code": "KY",
+    "name": "Kentucky",
+    "prefecture": "Frankfort",
+    "lat": 38.201,
+    "lon": -84.873
+  },
+  {
+    "code": "LA",
+    "name": "Louisiana",
+    "prefecture": "Baton Rouge",
+    "lat": 30.443,
+    "lon": -91.187
+  },
+  {
+    "code": "ME",
+    "name": "Maine",
+    "prefecture": "Augusta",
+    "lat": 44.311,
+    "lon": -69.779
+  },
+  {
+    "code": "MD",
+    "name": "Maryland",
+    "prefecture": "Annapolis",
+    "lat": 38.979,
+    "lon": -76.492
+  },
+  {
+    "code": "MA",
+    "name": "Massachusetts",
+    "prefecture": "Boston",
+    "lat": 42.358,
+    "lon": -71.06
+  },
+  {
+    "code": "MI",
+    "name": "Michigan",
+    "prefecture": "Lansing",
+    "lat": 42.733,
+    "lon": -84.556
+  },
+  {
+    "code": "MN",
+    "name": "Minnesota",
+    "prefecture": "St. Paul",
+    "lat": 44.944,
+    "lon": -93.093
+  },
+  {
+    "code": "MS",
+    "name": "Mississippi",
+    "prefecture": "Jackson",
+    "lat": 32.299,
+    "lon": -90.185
+  },
+  {
+    "code": "MO",
+    "name": "Missouri",
+    "prefecture": "Jefferson City",
+    "lat": 38.577,
+    "lon": -92.174
+  },
+  {
+    "code": "MT",
+    "name": "Montana",
+    "prefecture": "Helena",
+    "lat": 46.593,
+    "lon": -112.036
+  },
+  {
+    "code": "NE",
+    "name": "Nebraska",
+    "prefecture": "Lincoln",
+    "lat": 40.8,
+    "lon": -96.667
+  },
+  {
+    "code": "NV",
+    "name": "Nevada",
+    "prefecture": "Carson City",
+    "lat": 39.164,
+    "lon": -119.767
+  },
+  {
+    "code": "NH",
+    "name": "New Hampshire",
+    "prefecture": "Concord",
+    "lat": 43.208,
+    "lon": -71.538
+  },
+  {
+    "code": "NJ",
+    "name": "New Jersey",
+    "prefecture": "Trenton",
+    "lat": 40.217,
+    "lon": -74.743
+  },
+  {
+    "code": "NM",
+    "name": "New Mexico",
+    "prefecture": "Santa Fe",
+    "lat": 35.687,
+    "lon": -105.938
+  },
+  {
+    "code": "NY",
+    "name": "New York",
+    "prefecture": "Albany",
+    "lat": 42.653,
+    "lon": -73.756
+  },
+  {
+    "code": "NC",
+    "name": "North Carolina",
+    "prefecture": "Raleigh",
+    "lat": 35.772,
+    "lon": -78.639
+  },
+  {
+    "code": "ND",
+    "name": "North Dakota",
+    "prefecture": "Bismarck",
+    "lat": 46.808,
+    "lon": -100.784
+  },
+  {
+    "code": "OH",
+    "name": "Ohio",
+    "prefecture": "Columbus",
+    "lat": 39.961,
+    "lon": -82.999
+  },
+  {
+    "code": "OK",
+    "name": "Oklahoma",
+    "prefecture": "Oklahoma City",
+    "lat": 35.468,
+    "lon": -97.516
+  },
+  {
+    "code": "OR",
+    "name": "Oregon",
+    "prefecture": "Salem",
+    "lat": 44.943,
+    "lon": -123.035
+  },
+  {
+    "code": "PA",
+    "name": "Pennsylvania",
+    "prefecture": "Harrisburg",
+    "lat": 40.274,
+    "lon": -76.884
+  },
+  {
+    "code": "RI",
+    "name": "Rhode Island",
+    "prefecture": "Providence",
+    "lat": 41.824,
+    "lon": -71.413
+  },
+  {
+    "code": "SC",
+    "name": "South Carolina",
+    "prefecture": "Columbia",
+    "lat": 34.001,
+    "lon": -81.035
+  },
+  {
+    "code": "SD",
+    "name": "South Dakota",
+    "prefecture": "Pierre",
+    "lat": 44.368,
+    "lon": -100.351
+  },
+  {
+    "code": "TN",
+    "name": "Tennessee",
+    "prefecture": "Nashville",
+    "lat": 36.166,
+    "lon": -86.784
+  },
+  {
+    "code": "TX",
+    "name": "Texas",
+    "prefecture": "Austin",
+    "lat": 30.267,
+    "lon": -97.743
+  },
+  {
+    "code": "UT",
+    "name": "Utah",
+    "prefecture": "Salt Lake City",
+    "lat": 40.761,
+    "lon": -111.891
+  },
+  {
+    "code": "VT",
+    "name": "Vermont",
+    "prefecture": "Montpelier",
+    "lat": 44.26,
+    "lon": -72.575
+  },
+  {
+    "code": "VA",
+    "name": "Virginia",
+    "prefecture": "Richmond",
+    "lat": 37.554,
+    "lon": -77.46
+  },
+  {
+    "code": "WA",
+    "name": "Washington",
+    "prefecture": "Olympia",
+    "lat": 47.045,
+    "lon": -122.902
+  },
+  {
+    "code": "WV",
+    "name": "West Virginia",
+    "prefecture": "Charleston",
+    "lat": 38.35,
+    "lon": -81.633
+  },
+  {
+    "code": "WI",
+    "name": "Wisconsin",
+    "prefecture": "Madison",
+    "lat": 43.073,
+    "lon": -89.401
+  },
+  {
+    "code": "WY",
+    "name": "Wyoming",
+    "prefecture": "Cheyenne",
+    "lat": 41.14,
+    "lon": -104.82
+  }
+]

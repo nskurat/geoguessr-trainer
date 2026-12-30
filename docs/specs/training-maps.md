@@ -293,6 +293,24 @@ No balanced whole-country map is on the sources' lists. Left out: the two "road 
 Left out: "Kenya counties" (46 places, 2023; the learnable one covers it), "Getting better in Kenya with city names" (30 places,
 114 plays), the national parks map (few roads a normal round shows).
 
+### United States
+
+Plays were not recorded (2026-12-30).
+
+| Map | For | By | Locations | Notes script |
+|---|---|---|---|---|
+| [USA](https://www.geoguessr.com/maps/usa) | Official | GeoGuessr | 10K+ |  |
+| [An Arbitrary United States](https://www.geoguessr.com/maps/61dfb63654e4730001e8faf5) | Balanced | John Harvey Kellogg | 100K+ |  |
+| [A Community USA v2.0 (ACUSA)](https://www.geoguessr.com/maps/672532f6414ef3effe689e07) | Picked by hand | UltraTech66 | 50K+ |  |
+| [Plonk It United States](https://www.geoguessr.com/maps/6495f7a1ef438efc9b7480ea) | Guide clues | AlexYP | 500+ |  |
+| [A Learnable USA - Novice](https://www.geoguessr.com/maps/675de699d65a0013685f1fab) | Learnable, start here | Vincent Skerved | 250+ | yes |
+| [A Learnable USA - All](https://www.geoguessr.com/maps/675dda62d4778cbeacd16ed2) | Learnable, mixed | Vincent Skerved | 500+ | yes |
+| [Learnable Meta USA-Canada Area codes](https://www.geoguessr.com/maps/6a1b2dab1e43d71c9e8baab8) | Topic: area codes, with Canada | SandyDesert129 | 225 | yes |
+| [A Learnable Meta - USA State Highway Markers](https://www.geoguessr.com/maps/686e95740a49da9bb6e00510) | Topic: state road shields | Safti | 250+ | yes |
+| [A Learnable USA - License Plates](https://www.geoguessr.com/maps/676c62e2f11f44713bb8a065) | Topic: plates | Vincent Skerved | 250+ | yes |
+
+Left out: "A Major Bajor USA (learnable)" and "USA BOLLARDS / REFLECTORS ALM" (nine maps is the limit).
+
 ## 6. Later
 
 The map for the current set offered at the end of a Practice round ("Now play it: Brazil Phone Codes"); the

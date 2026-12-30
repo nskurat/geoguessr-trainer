@@ -15,4 +15,5 @@ export const ISO_A3: Record<string, string> = {
   brazil: 'BRA',
   slovakia: 'SVK',
   kenya: 'KEN',
+  usa: 'USA',
 };
