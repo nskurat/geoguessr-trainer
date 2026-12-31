@@ -1,0 +1,217 @@
+# Bangladesh: country brief and data notes
+
+**Status:** proposed 2026-12-31; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied. The owner chose the country that
+day; the decisions in §10 are theirs and still open. Nothing is built.
+
+Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
+agree; **M** = one secondary source, or several that may share an origin; **L** = memory or inference, unverified.
+
+Reached while compiling (2026-12-31): Plonk It and Google Maps (browser), three community documents Plonk It links (read for facts,
+nothing copied), OCHA COD-AB, geoBoundaries, Natural Earth, GeoNames (places and postcodes), libphonenumber, the Bangladesh Road Transport
+Authority's Traffic Signs Manual volume 1 (2000), en Wikipedia, Commons.
+**Not reached:** Traffic Signs Manual volume 2 (mounting posts), RMRG's region-guessing guide (linked by Plonk It), half of radu's document, the Roads and Highways Department's own copy of volume 1 (no answer; read
+from a local-government copy). **Not done:** no Street View panorama was opened, so how often a clue is seen rests on the guides.
+
+## 1. Coverage and guess map
+
+- 98.4 % Generation 4, 0.6 % Generation 3, 1 % low-quality camera (the chart at the top of Plonk It's page, a picture, not in its text).
+  The low-quality part is in and around Dhaka. **M** (Plonk It)
+- Every division has Generation 4 coverage. Coverage per district was not checked. **M**
+- **Guess map:** Google Maps labels towns in Latin **and** Bengali script, with the post-2018 spellings (Chattogram, Cumilla, Bogura,
+  Jashore, Barishal). It draws the **divisions** as thin dotted lines, without names at zoom 8–10, and does **not** draw district borders.
+  It shows N, R and Z road numbers. **H** (seen 2026-12-31, zooms 8, 9 and 10)
+- So the clue and the guess differ: signs name the **district**, the map draws the **division** and labels the **town**. District and seat
+  share one name almost everywhere, which is the bridge.
+- **Reform watch:** two more divisions, Cumilla and Faridpur, have been recommended since December 2024 and announced politically; no notice
+  creating them was found on 2026-12-31. The same report moves
+  Tangail and Kishoreganj to Mymensingh. All of it moves whole districts, so only the grouping would change. No `suc`. **M**
+
+## 2. Regional signals, ranked
+
+| # | Signal | Narrows to | In the trainer | Conf. |
+|---|---|---|---|---|
+| 1 | **District name in Bengali**, the last word of an address on shop signs, posters and banners | One district of 64 | `dep` with the Bengali name on the card; reading it as a question: PR 2 (§4) | M (two community guides) |
+| 2 | Town (upazila) name just before it | Tens of km | `city` | M (same) |
+| 3 | Route signs on national highways: Bangla above English, white on green | A town, readable in Latin | `city` | H (sign manual) for the design, L for how often |
+| 4 | Tin roofs: a hip meeting in a point (west) or a small triangle under the ridge (east) | Point: Khulna, Rajshahi, most of Dhaka. Triangle: Sylhet, Mymensingh, northern Dhaka. Mixed: Rangpur, Chattogram, Barishal | Tip, then `vis` (§6) | M (Plonk It and two documents, probably not independent) |
+| 5 | Hills: forested in the south-east, a ridge on the horizon in the north-east; the rest is flat | A few districts | Relief, tip, then `vis` | H for the relief |
+| 6 | Tea, eucalyptus, casuarina on the coast, open wetland | A few districts | Tip, then `vis` | M |
+| 7 | National road number, N1 to N8 and branches: the first digit follows the trunk road | A side of the country | Tip (§5) | H for the pattern, L for how often |
+| 8 | Postcode (first two digits) and old landline code | One district | **No** (§5) | H for the codes, L for how often |
+| 9 | Plate: city name in Bengali | — | **No**: blurred | M |
+
+**Myths and pitfalls**
+- **Bengali script alone is not Bangladesh:** West Bengal and Tripura use it too. §8 lists what separates them.
+- **A village name proves nothing.** GeoNames has 118 places called Durgapur in 40 districts and 92 called Lakshmipur in 40. Read the last
+  word of the address, not the first. **H** (counted)
+- **Town names repeat too:** Kaliganj is an upazila in four districts; Durgapur, Shibganj, Daulatpur, Sreepur, Companiganj, Lohagara, Kachua
+  and Pirganj in two each. **H** (COD-AB)
+- **The district is sometimes missing** from an address; in a seat town the upazila may be left out instead. **M** (community guide)
+- **Twin names:** Sherpur is a district, and also a town in Bogura; Nawabganj near Dhaka is not Chapai Nawabganj.
+- **Not reshoot-proof, so left out:** copyright year, camera and car, smoky haze, blossom, and the rice stage, although guides lean on them.
+  Canola and jute depend on the month of shooting and are left out for the same reason.
+- Mobile numbers (01…) carry the operator, not a region. **M** (Wikipedia)
+
+## 3. Study sets
+
+| Set | Decision | Why |
+|---|---|---|
+| `dep` | **Enable**: 64 districts, seat on the card, ISO codes hidden | The unit addresses name. Divisions never appear in addresses (**M**, community guide) |
+| `reg` | **Enable**: the 8 divisions, also the Area filter | The guess map draws their borders, and every regional clue in the guides is given by division. This passes the "visible on one of the two maps" rule that Brazil's regions failed |
+| `city` | **Enable**: about 100 places: the 64 seats and about 40 upazila towns on main roads | The map labels towns. The seats repeat `dep`; the extra towns are what it can't teach, so there are more than usual and the main-road ones go in tier 1 (Saidpur, Sreemangal, Bhairab, Benapole, Mongla, Teknaf…) |
+| Reading Bengali | **PR 2**, new question kind, spec first (§4) | The top clue; no set asks it today |
+| `vis` | **PR 3**, own brief and gate (§6) | Promising, but second sources and photos are a research load |
+| `tel` | **Skip**, one tip line (§5; owner question 5) | The codes fit the districts; no source shows that players see them |
+| `nom` | **Skip for now**, one tip line (§5) | Five endings pass the count, but signs write them in Bengali and the engine asks them in Latin: reconsider with PR 2 |
+| `riv` | **Skip**, one tip line | Fails the rivers test: names don't carry the river and the plains look alike. The big rivers divide the divisions, which Learn's map can say in a tip |
+| `land` | **Skip** | Almost all one plain; relief and tips cover the hills |
+| `scr` | **Skip** | One script in the whole country |
+| `suc` | Not applicable | No reform in force |
+
+**Divisions or districts?** Both. Districts are the answer an address gives; divisions are what players guess from landscape and roofs.
+Districts are large enough for a phone: the smallest, Narayanganj, Jhalokati and Meherpur, are about 24 units across on a map 441 units
+wide, so about 20 px at 390 px. `npm run smoke:tap` must confirm it in the build. **H** for the size, unverified for the tap.
+
+## 4. Reading Bengali
+
+- **Now, without engine work (PR 1):** each district card shows its Bengali name, as Thailand's cards do in Thai (`plate` with the label
+  "In Bengali"). The city tip explains the address order: local place, upazila, district. The `dep` tip teaches a few recurring endings:
+  -পুর (-pur), -গঞ্জ (-ganj), বাজার (bazar), সদর (sadar, the district's own town). In this PR: check that phones draw the Bengali letters, and
+  that the card marks the text as Bengali (`InfoCard` prints `plate` without a `lang` attribute today).
+- **PR 2, a question kind in `dep`:** "Sign → map" shows কুষ্টিয়া and the player clicks Kushtia; "Map → sign" rings a district and offers
+  four Bengali names. It needs a spec (`docs/specs/`), a field of its own rather than `plate`, distractors that look alike (the many -পুর
+  and -গঞ্জ names). Thailand could use it later.
+- Rejected: one `scr` item per district. That set teaches which script is written where, its rules forbid place names, and Bangladesh has one script.
+- The 64 Bengali names are read from en Wikipedia's ISO 3166-2:BD table. Before they ship each needs a second source (the district's own
+  portal or Bengali Wikipedia). **M** until then.
+
+**Spelling:** the government changed five English spellings in April 2018: Chattogram, Cumilla, Barishal, Jashore, Bogura (**H**, press and
+Google Maps). They are used as names, and the old ones, still on older signs, go in the tip. Four names vary between sources (Chapai Nawabganj /
+Chapainababganj, Jhalokati / Jhalakathi, Netrokona / Netrakona, Khagrachhari / Khagrachari): the build takes the district portal's form.
+
+## 5. Codes, roads and name endings: why only tips
+
+- **Landlines:** 0 plus two or three digits, one main code per district outside Dhaka's 02 (libphonenumber from the ITU plan, and Wikipedia).
+  They fit the districts, unlike Poland's or India's. But the operator has been moving numbers to a new plan under 02 with five zones
+  (Wikipedia, **M**), so the old codes are going stale. Barguna shares 0448 in libphonenumber and is missing from
+  Wikipedia; Gopalganj is 0668 in one and 02 in the other. No guide mentions a
+  landline, as far as read (radu's document: four of its eight tabs).
+- **Postcodes:** four digits, and the first two give exactly one district; Dhaka, Chattogram, Rajshahi and Khulna have several pairs.
+  Wikipedia's list and GeoNames' 1,349 rows agree, except 6 stray rows. **H**. The reason to skip is
+  missing evidence: no guide read mentions postcodes, while for Kenya Plonk It did. The case for them: "Cumilla-3500" helps a player who can't read
+  the name but knows ten digits, and a codes-only set is cheap. Question 5 in §10; a look at about 20 panoramas would also settle it.
+- **Roads:** numbers branch from the trunk: N1 Dhaka–Chattogram–Teknaf, N2 Sylhet, N3 Mymensingh, N4 Tangail–Jamalpur, N5 the north-west,
+  N6 Rajshahi, N7 Khulna, N8 Barishal; branches begin with the same digit (N102, R140). **H** (Wikipedia's route list, and the numbers on Google Maps).
+  The manual puts only national numbers on route signs, so the tip is about N. Commons shows one more place for them: a round yellow kilometre
+  disc with "N8".
+- **Name endings**, `npm run names:count` on 48,646 GeoNames places in the draft outline:
+
+| Ending | Inside its best area | Verdict |
+|---|---|---|
+| -bunia | 98 % of 161, Barishal's south and Khulna's coast | Passes; no towns |
+| -pukur | 89 % of 133, Rajshahi and Rangpur divisions | Passes; no towns |
+| -kati, -kathi | 85 % of 321, Barishal and the south-west | Passes; no towns |
+| -gachh | 85 % of 91, the far north-west | Passes; no towns |
+| -chhari, -chari | 89 % of 192, the Hill Tracts, Chattogram, Cox's Bazar | Passes; two towns, and ten upazilas there against one elsewhere (Fulchhari, Gaibandha) |
+| -chara added to it | 69 % of 353 | Fails |
+| -khali | 63 % of 712, the coast | Fails |
+| -danga 51 %, -kandi 49 %, -gaon 26 %, -bari 20 %, -para 7 %, -ganj 6 % | | Fail |
+
+  "Towns" are places with a population of 1,000 or more in GeoNames, which knows few here; hamlet-only patterns are allowed by the rules. GeoNames is
+  uneven: 412 places in Sylhet division against 9,231 in Dhaka. So a set would pass `docs/specs/name-patterns.md`. It waits because the signs are in
+  Bengali: after PR 2 the same endings could be asked as they are written (-ছড়ি, -পুকুর). Until then one tip line: -chhari is the Hill Tracts, -kati
+  and -bunia the south.
+
+## 6. Visual cues: a brief of their own
+
+Candidates that survive a reshoot, all **M** today: pointed hip roofs (Khulna, Rajshahi, most of Dhaka) against roofs with a triangle (Sylhet,
+Mymensingh, northern Dhaka); fruit orchards along the Indian border (Rajshahi, Rangpur); two-storey houses with a roof
+over each storey (Barishal); timber-framed walls (south of Dhaka, north of Barishal); clay tiles (Khulna's border); forested hills
+(Khagrachhari, Rangamati, Bandarban); tea; open wetland, the haor (Sunamganj, Netrakona, Kishoreganj); eucalyptus rows (north); casuarina (the coast).
+
+Against the test: more than four candidates and at least three areas, and they add what an address can't when no sign is in view. Missing: second
+sources for the houses and roofs, and road-level photos of them. Commons is good for tea (18 files and three subcategories) and roads, thin for
+roofs (17 files, mostly rooftops in towns). One correction already: Commons has tea gardens in Panchagarh, which Plonk It does not list.
+Verdict: **probably Build, as PR 3**.
+
+## 7. Outline, cities, flag
+
+- **Natural Earth can't be used:** seven divisions (no Mymensingh, split off in 2015) and no districts. **H**
+- **OCHA COD-AB** (Bangladesh Bureau of Statistics, reviewed June 2025, published 2026-12-18): 8 divisions, 64 districts, new spellings.
+  Licence CC BY-IGO: **needs the owner's approval**, as for Indonesia and Kenya. geoBoundaries' district layer is the same bureau's data
+  under the same licence, so it is no way round. Its division layer is CC0 but has no districts.
+- **Draft built and looked at:** 64 units, shapes right, 143 KB with `minTriangleArea` 0.15 (276 KB at 0.03, because of the Sundarbans'
+  channels). Portrait, 441 × 617: good on a phone. Ids are the ISO 3166-2 numbers, assigned by name.
+- **Seats:** 58 of 64 seats found in GeoNames fall inside their own district. The other six are GeoNames faults, not the outline's:
+  Gopalganj is misplaced by about 35 km, into Madaripur; the search for Munshiganj, Rajbari, Chuadanga, Meherpur and Kurigram finds only
+  namesakes. Their coordinates come from a second source in the build, and every name is looked up for duplicates.
+- The border with India after the 2015 exchange of enclaves is as the source draws it; not checked in detail. **L**
+- **Flag:** flag-icons `4x3/bd.svg` (MIT). **Locator:** India's South Asia frame.
+- **Maps:** the official one, "A Balanced Bangladesh" and Plonk It's own practice map; the others are searched for in the build.
+
+## 8. Country meta, and Bangladesh against India
+
+**What tells it from West Bengal** (tips and Country meta):
+
+| | Bangladesh | West Bengal |
+|---|---|---|
+| Script on signs | Bengali almost alone; English on route signs | Bengali with much English, Hindi on national signs (**L**) |
+| Roadside posts | Rows of posts in red and white bands (**M**) | Not listed for India (**M**, its Plonk It page) |
+| Road numbers | N, R, Z | NH, SH (**H**) |
+| Plates | Bengali letters and digits (**H**) | WB in Latin letters (**H**) |
+
+Proposed items:
+
+| # | Item | Category | Shared with | Conf. | Photos |
+|---|---|---|---|---|---|
+| 1 | **New `bd-bollard`:** concrete posts, round or square, painted in red and white bands over their full height, in rows | bollards | None among bollards: Vietnam's is white with only a red top. Near: `vn-red-white-barrier` (parapets, painted post tops) and the red-and-white sign post in `vn-warning-sign` | M: Plonk It ("throughout the whole country") and two Commons photos | `All weather Road, Kishorganj.jpg`, `Beautiful Nature (Nondonpur) in 2022.01.jpg` (both CC BY-SA 4.0) |
+| 2 | **Join `in-signpost`:** sign posts in black and white bands | signs | India (core) | M for Bangladesh: Plonk It and Commons photos | `Road sign of union level road in Bangladesh indicating "Mosque ahead".jpg` (CC0), Bengali text on the plate |
+
+- `look` for item 1 must say how it differs from Vietnam: free-standing posts in rows, banded down to the ground, not a parapet or a sign's post. Some rows
+  have yellow or orange caps (the Kishoreganj photo).
+- **The national standard disagrees with item 1.** The manual's delineator (B56) is white with **black** stripes and a reflector, red on the left side of the road and white on the right. So the red
+  and white posts are common practice, not the standard, and stay M (Learn only) unless a second source turns up. Do not cite the manual for them.
+- Item 2 changes an H item that Practice already asks: Bangladesh goes in `also`, so a tap there costs no try, and `look` names it. The photo is a close-up with Bengali text, so it can't come first. Peru's `pe-signpost` has the same
+  bands: compare the two texts.
+- With no H item of its own, Bangladesh starts as "Little listed yet", as Kenya did, with a backlog entry.
+- Left out: green auto-rickshaws and turquoise plates (vehicles; plates are parked), tree trunks painted white (also India), kilometre stones
+  with a yellow top (close to India's; two photos only), poles (no recognisable design found).
+
+## 9. Delivery split
+
+| # | PR | Sets | Depends on | Size |
+|---|---|---|---|---|
+| 1 | Add Bangladesh | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | The owner's approval | L |
+| 2 | Reading Bengali district names | A new question kind in `dep` | Its own spec and gate; PR 1 | M |
+| 3 | Bangladesh: visual cues | `vis` | Its own brief and gate; PR 1 | M–L |
+
+PR 2 before PR 3: it drills the stronger clue.
+
+## 10. Decisions for the owner (open)
+
+1. **District outlines from OCHA COD-AB under CC BY-IGO** (§7), a new exception in `docs/licensing.md`. Recommended: approve. The alternative is no
+   districts at all.
+2. **Sets of PR 1** (§3): 8 divisions as a set and filter, 64 districts, about 100 towns; no phone codes, postcodes, rivers or name endings. Recommended: yes.
+3. **Bengali names** (§4): on the cards in PR 1, a new question kind in PR 2. Recommended: yes; PR 2's spec comes back for approval.
+4. **Country meta** (§8): the two items, not quizzed for Bangladesh, with the "little listed yet" note. Recommended: yes.
+5. **Do players see postcodes on signs** ("Cumilla-3500", "৩৫০০")? If the owner knows they do, a codes-only set like Kenya's becomes a cheap fourth
+   PR. Recommended: skip unless seen.
+
+Name endings are left out for now and reconsidered with PR 2's spec.
+
+## 11. Sources and licences
+
+| Source | Used for | Licence | Checked |
+|---|---|---|---|
+| [OCHA COD-AB Bangladesh, HDX](https://data.humdata.org/dataset/cod-ab-bgd) | District outlines | CC BY-IGO: approval pending | 2026-12-31 |
+| [geoBoundaries API, BGD](https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/) | Comparison only | ADM2 CC BY 3.0 IGO, ADM1 CC0 | 2026-12-31 |
+| Natural Earth 1:10m | Checked, not used for units; later locator and relief | Public domain | 2026-12-31 |
+| GeoNames `BD.zip`, places and postcodes | Towns, name counts, postcode check | CC BY 4.0: credit in every copy | 2026-12-31 |
+| libphonenumber `geocoding/en/880.txt` | Landline codes (not bundled) | Apache 2.0 | 2026-12-31 |
+| [BRTA Traffic Signs Manual, vol. 1, 2000](https://rhd.gov.bd/Documents/ConvDocs/Road%20Sign%20Manual%20Volume-1.pdf) | Route signs, delineator B56 | Facts only | 2026-12-31 |
+| en Wikipedia: Districts, Divisions, Telephone numbers, Postal codes, Road signs, List of roads (Bangladesh), ISO 3166-2:BD | Facts only | CC BY-SA, nothing copied | 2026-12-31 |
+| [Daily Star on the new divisions](https://www.thedailystar.net/news/bangladesh/news/faridpur-cumilla-divisions-works-3995601) | Reform watch | Facts only (read as a search summary) | 2026-12-31 |
+| [bdnews24 on the five spellings](https://bdnews24.com/bangladesh/bangladesh-changes-english-spellings-of-five-districts) | Spellings | Facts only (read as a search summary) | 2026-12-31 |
+| [Plonk It, Bangladesh](https://www.plonkit.net/bangladesh), and the community documents by antidotes, radu and gweilowizard it links | Facts only | Nothing copied | 2026-12-31 |
+| Google Maps | Glance at what the guess map draws | Nothing copied | 2026-12-31 |
+| Wikimedia Commons | Photo candidates, licences checked with `npm run photo` | Per file | 2026-12-31 |
