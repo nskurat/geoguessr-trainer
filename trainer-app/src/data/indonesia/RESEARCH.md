@@ -206,7 +206,7 @@ and Timor interior, Lombok). Capitals Banjarbaru, Sofifi and Tanjung Selor confi
 - Fixed after QA: five tier-1 cities to tier 2 (Java's labels ran together); Kepulauan Riau's and Maluku's
   labels moved from open sea onto Bintan and Seram (`departmentLabelOffsets`).
 - Open (backlog): on a phone the map box is portrait, so the 3:1 country fills only ~150 px of a 490 px box
-  and an Area scope such as Jawa leaves sea above and below; the zoom stack covers Papua's south coast.
+  and an Area scope such as Jawa leaves sea above and below (fixed 2026-12-31, `docs/specs/phone-map.md`).
 - Not checked: a real phone; Practice in every language × width × theme beyond smoke's coverage.
 
 ## 13. Visual cues (`cues.json`, geoguessr-pro, 2026-12-09)
