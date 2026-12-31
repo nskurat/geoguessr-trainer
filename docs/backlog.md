@@ -17,7 +17,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 
 **P2, soon (engine work that serves several countries)**
 - **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
-  Thailand and Vietnam built; next Kenya. Slovakia later; Guatemala stays a tip; Brazil's Nova/Novo dropped.
+  Thailand, Vietnam and Kenya built. Slovakia later; Guatemala stays a tip; Brazil's Nova/Novo dropped.
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
@@ -145,7 +145,7 @@ cheap win to slot in between if a small PR is wanted.
   wait for inset frames. Country meta wants a road photo of the NO PASSING ZONE pennant (`us-no-passing-zone` is Learn-only without one)
   and a comparison of the wooden transformer poles with Guatemala, Ecuador and Peru.
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
-  built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Visual cues** (`vis`, PR 3, §6): own brief and
+  built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Name beginnings** built 2026-12-31 (§5); weakest: the origin of Mwa-, known for Taita names only. **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: in `core` of `pe-yellow-centre-line` since 2026-12-30; `ke-pole` stays M; photos wanted for the green
   direction sign (no place names) and the DANGER / HATARI plate. At 390 px Mandera's
   name runs off the map's right edge (as Slovakia's Bratislava).

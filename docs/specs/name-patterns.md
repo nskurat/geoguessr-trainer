@@ -1,6 +1,6 @@
 # Name patterns: beginnings of place names in the `nom` set
 
-**Status:** approved by the owner 2026-12-31. PR 1 (wording, `names:count`, Indonesia) and PR 2 (Thailand, Vietnam) built the same day; Kenya to come.
+**Status:** approved by the owner 2026-12-31. All three PRs built the same day: wording, `names:count` and Indonesia; Thailand and Vietnam; Kenya.
 
 ## Why (geoguessr-pro)
 
