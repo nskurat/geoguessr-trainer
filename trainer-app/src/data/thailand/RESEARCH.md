@@ -45,7 +45,7 @@ be.wikipedia for the Belarusian terms. Overpass was not tried (no road data).
 | `city` | **Enabled**: 98 places (§7) | Signs name the next town; all 77 capitals plus border, resort and junction towns |
 | `tel` | **Enabled**: 21 zones (§5) | Plonk It lists area codes as a regional clue; each zone is a group of whole provinces, so it passes the unit-granularity rule (only four districts follow a neighbour's code) |
 | `riv` | **Skipped** | Rivers must help place a panorama. Thai town names do not carry river names (no "-sur-Seine"); bridge signs name rivers mostly in Thai; the Chao Phraya, Ping and Nan cross plains that look alike for hundreds of km, so knowing the river does not narrow the position. The one useful river fact, the Mekong as the Laos border, is a single tip. Natural Earth is also weak here: it labels the Nan "Yom" and has no Yom, Wang, Pa Sak or peninsula rivers (notes in `scripts/build-outline.ts`) |
-| `nom` | **Skipped** | The real patterns are **prefixes** (Mae- north, Nong- Isan, Bang-/Khlong- central plain, Ban- everywhere), and the engine drills endings. -buri / -thani endings are spread nationwide. Backlog: prefix pattern kind (also wanted by Guatemala) |
+| `nom` | **Enabled** (2026-12-31): 4 name beginnings (§10) | Mae north, Non Isan, Khuan south, Kampong the Malay south. Nong, Bang and Khlong failed the count; -buri / -thani endings are spread nationwide |
 | `road` | **None** | The road-number set was dropped for every country on 2026-12-08 (`docs/specs/roads.md`); the first-digit rule is tip material (§8) |
 
 ## 4. Grouping: the six official regions, Area filter only
@@ -124,3 +124,26 @@ Hua Hin – Chumphon – Ranong – Krabi – Trang – Hat Yai – Sadao), two-
 - Province names overlapped at the full view (77 units): fixed in the engine by running department
   labels through the same collision pass as region labels.
 - Not checked: a real iPhone, and the Practice question kinds beyond what the smoke test plays.
+
+## 10. Name beginnings (`placeNames.json`, 2026-12-31)
+
+Rules and wording: `docs/specs/name-patterns.md`. Counted with `npm run names:count -- thailand --strip Ban`: 86,035 GeoNames
+populated places put in provinces by our outline; Ban ("village") is skipped. **H** for the counts.
+
+| Beginning | Names | In its area | Per 1,000 places, in / out | Origin (source, confidence) |
+|---|---|---|---|---|
+| Mae …, San …, Sop … | 1,992 | 89 % north with Tak | 155 / 3.0 | River ([Thai place names](https://www.thailandstarterkit.com/learn-thai/thai-language-thai-culture-thai-place-names/)), H; raised dry ground ([San Pa Tong](https://www.sanpatong.info/history-sanpatong/), [San Pa Bong](https://wikicommunity.sac.or.th/community/990)), M; where two rivers meet ([Sop Pong](https://wikicommunity.sac.or.th/community/1977)), H |
+| Non …, Kham …, Phon … | 3,939 | 94 % Isan | 122 / 4.2 | High ground ([Isan dictionary](https://esan108.com/dict/view/%E0%B9%82%E0%B8%99%E0%B8%99)), H; a place with water ([Udon Thani culture office](https://udonthani.m-culture.go.th/web-upload/migrate/udonthani/files/bannamuang/Home_Bandung.pdf)), M; a termite mound or one like it ([Isan words](https://www.gotoknow.org/posts/31662)), M |
+| Khuan … | 575 | 95 % south, Chumphon to Satun | 52 / 0.4 | Low hill, southern dialect ([Royal Institute dictionary](https://dictionary.sanook.com/search/dict-th-th-royal-institute/%E0%B8%84%E0%B8%A7%E0%B8%99)), H |
+| Kampong … | 145 | 98 % Pattani, Yala, Narathiwat | 39 / 0.0 | Malay, village ([Silpa Wattanatham](https://www.silpa-mag.com/?p=86030)), H |
+
+The north needs Tak (112 such names per 1,000 places): without it the share is 84 %. Uttaradit (30) stays out.
+**Changed from the approved list: Ba … and Bue … are dropped.** They are not words but syllables that GeoNames writes apart
+(Ba Cho, Bue Mang); the official subdistrict names are joined (Bacho, Buemang, Buere). Read joined, Bue- is 27 % inside
+(Bueng, "swamp", is everywhere) and Ba- meets every Bang. Ba … alone was 78 %, and neither has a meaning to source.
+**Warnings in the tip**: Nong is 50 % Isan (218 per 1,000 places in Nakhon Sawan, 265 in Chon Buri); Bang and Khlong run on south and east.
+
+Sources were read as search extracts, not in full. **Towns**: 45 examples, 14 for practice only. Coordinates are GeoNames' district
+seats, districts, subdistricts or villages, each checked to lie in its pattern's provinces. The Kampong examples are villages in the joined
+form of official names (Kampong Baru; GeoNames: Kampong Ba Ru); several share one name.
+**Not checked**: how often each name stands on a covered road, and whether the Kampong villages' own signs carry Latin letters.

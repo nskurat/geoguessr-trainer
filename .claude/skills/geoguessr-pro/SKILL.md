@@ -102,9 +102,9 @@ Calibration:
 - Germany: rivers and endings; no phone or plates (zones cut across Länder).
 - Peru: rivers only as road valleys; no endings (Quechua everywhere).
 - Poland: no `tel` (zones finer than voivodeships).
-- Thailand: `tel` (codes group whole provinces); no rivers; name beginnings approved, not built (Mae, Khuan, Non; never Nong).
+- Thailand: `tel` (codes group whole provinces); no rivers; `nom` (Mae, Non, Khuan, Kampong; never Nong).
 - Vietnam: the 63 pre-2025 provinces, the 34 since 2025 as `suc`, a 10-zone `tel`, plate codes
-  on the card.
+  on the card, `nom` (Plei / Kon / Đắk, Buôn, Ấp, Bản / Nà, Giồng).
 - Indonesia: `vis` (15 cues: roofs, houses, crops, landscape across islands with weak other
   signals). Peru: `land` (costa / sierra / selva) plus 13 cues inside the zones. Australia: `vis`
   with `roadside` (state poles and sign posts). Poland: no `vis` (uniform; one tip).

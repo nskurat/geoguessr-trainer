@@ -1,0 +1,397 @@
+[
+  {
+    "id": "p0",
+    "label": "Mae …, San …, Sop …",
+    "where": "The north, down to Mae Sot in Tak",
+    "origin": "From Northern Thai: mae is a river, sop the place where two streams meet, san raised dry ground",
+    "codes": [
+      "50",
+      "51",
+      "52",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "63"
+    ],
+    "towns": [
+      {
+        "id": "n0",
+        "name": "Mae Sai",
+        "lat": 20.434,
+        "lon": 99.876,
+        "extra": false
+      },
+      {
+        "id": "n1",
+        "name": "Mae Sot",
+        "lat": 16.717,
+        "lon": 98.567,
+        "extra": false
+      },
+      {
+        "id": "n2",
+        "name": "Mae Hong Son",
+        "lat": 19.3,
+        "lon": 97.969,
+        "extra": false
+      },
+      {
+        "id": "n3",
+        "name": "San Kamphaeng",
+        "lat": 18.745,
+        "lon": 99.12,
+        "extra": false
+      },
+      {
+        "id": "n4",
+        "name": "San Pa Tong",
+        "lat": 18.628,
+        "lon": 98.896,
+        "extra": false
+      },
+      {
+        "id": "n5",
+        "name": "Sop Prap",
+        "lat": 17.881,
+        "lon": 99.337,
+        "extra": false
+      },
+      {
+        "id": "n6",
+        "name": "Sop Moei",
+        "lat": 17.962,
+        "lon": 97.933,
+        "extra": false
+      },
+      {
+        "id": "n7",
+        "name": "Mae Charim",
+        "lat": 18.706,
+        "lon": 101.006,
+        "extra": false
+      },
+      {
+        "id": "n8",
+        "name": "Mae Chan",
+        "lat": 20.147,
+        "lon": 99.853,
+        "extra": true
+      },
+      {
+        "id": "n9",
+        "name": "San Sai",
+        "lat": 18.848,
+        "lon": 99.045,
+        "extra": true
+      },
+      {
+        "id": "n10",
+        "name": "Mae Mo",
+        "lat": 18.276,
+        "lon": 99.65,
+        "extra": true
+      },
+      {
+        "id": "n11",
+        "name": "Mae Chaem",
+        "lat": 18.499,
+        "lon": 98.365,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p1",
+    "label": "Non …, Kham …, Phon …",
+    "where": "Isan, the north-east",
+    "origin": "From Isan speech: non is raised ground, phon a mound, kham a place with water",
+    "codes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49"
+    ],
+    "towns": [
+      {
+        "id": "n12",
+        "name": "Non Sung",
+        "lat": 15.18,
+        "lon": 102.257,
+        "extra": false
+      },
+      {
+        "id": "n13",
+        "name": "Non Sang",
+        "lat": 16.869,
+        "lon": 102.566,
+        "extra": false
+      },
+      {
+        "id": "n14",
+        "name": "Non Sa-at",
+        "lat": 16.979,
+        "lon": 102.894,
+        "extra": false
+      },
+      {
+        "id": "n15",
+        "name": "Kham Khuean Kaeo",
+        "lat": 15.652,
+        "lon": 104.309,
+        "extra": false
+      },
+      {
+        "id": "n16",
+        "name": "Kham Ta Kla",
+        "lat": 17.852,
+        "lon": 103.757,
+        "extra": false
+      },
+      {
+        "id": "n17",
+        "name": "Phon Phisai",
+        "lat": 18.021,
+        "lon": 103.077,
+        "extra": false
+      },
+      {
+        "id": "n18",
+        "name": "Phon Thong",
+        "lat": 16.289,
+        "lon": 103.964,
+        "extra": false
+      },
+      {
+        "id": "n19",
+        "name": "Phon Sawan",
+        "lat": 17.45,
+        "lon": 104.45,
+        "extra": false
+      },
+      {
+        "id": "n20",
+        "name": "Non Thai",
+        "lat": 15.196,
+        "lon": 102.071,
+        "extra": true
+      },
+      {
+        "id": "n21",
+        "name": "Kham Muang",
+        "lat": 16.929,
+        "lon": 103.635,
+        "extra": true
+      },
+      {
+        "id": "n22",
+        "name": "Phon Charoen",
+        "lat": 18.031,
+        "lon": 103.71,
+        "extra": true
+      },
+      {
+        "id": "n23",
+        "name": "Non Din Daeng",
+        "lat": 14.314,
+        "lon": 102.748,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "label": "Khuan …",
+    "where": "The peninsula, from Chumphon to Songkhla and Satun",
+    "origin": "Southern Thai khuan, a low hill",
+    "codes": [
+      "80",
+      "81",
+      "84",
+      "86",
+      "90",
+      "91",
+      "92",
+      "93"
+    ],
+    "towns": [
+      {
+        "id": "n24",
+        "name": "Khuan Khanun",
+        "lat": 7.735,
+        "lon": 100.009,
+        "extra": false
+      },
+      {
+        "id": "n25",
+        "name": "Khuan Niang",
+        "lat": 7.191,
+        "lon": 100.354,
+        "extra": false
+      },
+      {
+        "id": "n26",
+        "name": "Khuan Don",
+        "lat": 6.788,
+        "lon": 100.078,
+        "extra": false
+      },
+      {
+        "id": "n27",
+        "name": "Khuan Lang",
+        "lat": 6.989,
+        "lon": 100.41,
+        "extra": false
+      },
+      {
+        "id": "n28",
+        "name": "Khuan Thong",
+        "lat": 9.234,
+        "lon": 99.772,
+        "extra": false
+      },
+      {
+        "id": "n29",
+        "name": "Khuan Mao",
+        "lat": 7.971,
+        "lon": 99.609,
+        "extra": false
+      },
+      {
+        "id": "n30",
+        "name": "Khuan Suban",
+        "lat": 8.874,
+        "lon": 99.368,
+        "extra": false
+      },
+      {
+        "id": "n31",
+        "name": "Khuan Kalong",
+        "lat": 6.845,
+        "lon": 100.071,
+        "extra": true
+      },
+      {
+        "id": "n32",
+        "name": "Khuan Pring",
+        "lat": 7.531,
+        "lon": 99.576,
+        "extra": true
+      },
+      {
+        "id": "n33",
+        "name": "Khuan Phang",
+        "lat": 8.15,
+        "lon": 99.933,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "label": "Kampong …",
+    "where": "The Malay-speaking far south: Pattani, Yala and Narathiwat",
+    "origin": "Malay kampong, a village",
+    "codes": [
+      "94",
+      "95",
+      "96"
+    ],
+    "towns": [
+      {
+        "id": "n34",
+        "name": "Kampong Baru",
+        "lat": 6.444,
+        "lon": 101.82,
+        "extra": false
+      },
+      {
+        "id": "n35",
+        "name": "Kampong Tan",
+        "lat": 6.835,
+        "lon": 101.313,
+        "extra": false
+      },
+      {
+        "id": "n36",
+        "name": "Kampong Bala",
+        "lat": 6.834,
+        "lon": 101.207,
+        "extra": false
+      },
+      {
+        "id": "n37",
+        "name": "Kampong Pao",
+        "lat": 6.457,
+        "lon": 101.461,
+        "extra": false
+      },
+      {
+        "id": "n38",
+        "name": "Kampong Ngae",
+        "lat": 6.493,
+        "lon": 101.253,
+        "extra": false
+      },
+      {
+        "id": "n39",
+        "name": "Kampong Buke",
+        "lat": 5.844,
+        "lon": 101.868,
+        "extra": false
+      },
+      {
+        "id": "n40",
+        "name": "Kampong Phichae",
+        "lat": 6.425,
+        "lon": 101.697,
+        "extra": false
+      },
+      {
+        "id": "n41",
+        "name": "Kampong Yo",
+        "lat": 6.083,
+        "lon": 101.283,
+        "extra": false
+      },
+      {
+        "id": "n42",
+        "name": "Kampong Tarong",
+        "lat": 6.854,
+        "lon": 101.29,
+        "extra": true
+      },
+      {
+        "id": "n43",
+        "name": "Kampong Sato",
+        "lat": 6.714,
+        "lon": 101.612,
+        "extra": true
+      },
+      {
+        "id": "n44",
+        "name": "Kampong Pare",
+        "lat": 6.33,
+        "lon": 101.65,
+        "extra": true
+      }
+    ]
+  }
+]
