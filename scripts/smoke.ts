@@ -22,7 +22,9 @@
  *                        .cache/smoke/<country>/ (git-ignored)
  *   --snapshot <file>    write the Learn-mode text snapshot to <file> (JSON)
  *   --compare <file>     compare against a snapshot written earlier, e.g. from a main build,
- *                        and fail on differences: proves a change left other countries alone
+ *                        and fail on differences: proves a change left other countries alone. A set the pull
+ *                        request's description ($PR_BODY) names on a "Learn changes: france/nom" line may
+ *                        differ (the difference is printed), and must
  *   --snapshot-only      with --snapshot: only open Learn and record the snapshot, no checks
  *                        (CI uses it for the base branch's build)
  *   --lang <code>        only this interface language (smoke-main.ts splits its jobs by it)
@@ -45,6 +47,7 @@ import { COUNTRIES, TRAINER_COUNTRIES, WORLD } from '../trainer-app/src/data/cou
 import type { Country } from '../trainer-app/src/types/geo';
 import type { StudySet } from '../trainer-app/src/types/trainer';
 import { LANGS } from '../trainer-app/src/types/i18n';
+import { changedLines, compareLearn, namedChanges } from './lib/learnChanges';
 
 const BASE = '/geoguessr-trainer/';
 const DIST = resolve('dist');
@@ -502,10 +505,10 @@ async function main(): Promise<void> {
   const compareFile = option('--compare');
   if (compareFile) {
     const before = JSON.parse(readFileSync(compareFile, 'utf8')) as Record<string, unknown>;
-    for (const [k, v] of Object.entries(before)) {
-      if (!(k in snapshot)) continue; // a country not checked this run
-      if (JSON.stringify(v) !== JSON.stringify(snapshot[k])) errors.push(`${k}: Learn snapshot differs from ${compareFile}`);
-    }
+    const named = namedChanges(process.env.PR_BODY ?? '');
+    const { problems, intended } = compareLearn(before, snapshot, named.sets);
+    errors.push(...named.problems, ...problems);
+    for (const k of intended) console.log(`\nintended change ${k}\n  ${changedLines(before[k], snapshot[k], 60, 2000).join('\n  ')}`);
   }
 
   if (errors.length) {

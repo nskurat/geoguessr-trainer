@@ -94,6 +94,7 @@ jobs:
           npm run build
           cp scripts/smoke.ts "$RUNNER_TEMP/base-smoke.ts"
           cp ../scripts/smoke.ts scripts/smoke.ts
+          cp ../scripts/lib/learnChanges.ts scripts/lib/learnChanges.ts
           npx tsx scripts/smoke.ts $COUNTRIES --snapshot-only --snapshot "$OUT" || true
           if [ ! -s "$OUT" ]; then
             echo "This PR's smoke.ts did not run on the base code; trying the base's own."
@@ -108,7 +109,10 @@ jobs:
       - name: Build site
         run: npm run build
 
+      # A set the description names on a "Learn changes: france/nom" line may differ from the base.
       - name: Smoke test
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: npm run smoke -- $COUNTRIES --shots --compare "$RUNNER_TEMP/base.json"
 
       - name: Keep screenshots
