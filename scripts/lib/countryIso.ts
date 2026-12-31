@@ -17,3 +17,23 @@ export const ISO_A3: Record<string, string> = {
   kenya: 'KEN',
   usa: 'USA',
 };
+
+/** Registry country id → ISO 3166 alpha-2, the name of its GeoNames dump. */
+export const ISO_A2: Record<string, string> = {
+  france: 'FR',
+  germany: 'DE',
+  poland: 'PL',
+  czechia: 'CZ',
+  peru: 'PE',
+  ecuador: 'EC',
+  guatemala: 'GT',
+  thailand: 'TH',
+  vietnam: 'VN',
+  indonesia: 'ID',
+  australia: 'AU',
+  india: 'IN',
+  brazil: 'BR',
+  slovakia: 'SK',
+  kenya: 'KE',
+  usa: 'US',
+};
