@@ -1,0 +1,797 @@
+[
+  {
+    "id": "p0",
+    "label": "Ci-",
+    "where": "West Java and Banten, the Sundanese-speaking west of Java",
+    "origin": "Sundanese ci, short for cai, “water” or “river”: many such places are named after a stream",
+    "codes": [
+      "BT",
+      "JB"
+    ],
+    "towns": [
+      {
+        "id": "n0",
+        "name": "Cimahi",
+        "lat": -6.872,
+        "lon": 107.543,
+        "extra": false
+      },
+      {
+        "id": "n1",
+        "name": "Cianjur",
+        "lat": -6.822,
+        "lon": 107.139,
+        "extra": false
+      },
+      {
+        "id": "n2",
+        "name": "Cirebon",
+        "lat": -6.706,
+        "lon": 108.557,
+        "extra": false
+      },
+      {
+        "id": "n3",
+        "name": "Ciamis",
+        "lat": -7.326,
+        "lon": 108.353,
+        "extra": false
+      },
+      {
+        "id": "n4",
+        "name": "Cilegon",
+        "lat": -6.014,
+        "lon": 106.054,
+        "extra": false
+      },
+      {
+        "id": "n5",
+        "name": "Ciputat",
+        "lat": -6.237,
+        "lon": 106.696,
+        "extra": false
+      },
+      {
+        "id": "n6",
+        "name": "Cikampek",
+        "lat": -6.42,
+        "lon": 107.456,
+        "extra": false
+      },
+      {
+        "id": "n7",
+        "name": "Cibinong",
+        "lat": -6.482,
+        "lon": 106.854,
+        "extra": true
+      },
+      {
+        "id": "n8",
+        "name": "Cikupa",
+        "lat": -6.236,
+        "lon": 106.508,
+        "extra": true
+      },
+      {
+        "id": "n9",
+        "name": "Cileunyi",
+        "lat": -6.939,
+        "lon": 107.753,
+        "extra": true
+      },
+      {
+        "id": "n10",
+        "name": "Cicurug",
+        "lat": -6.781,
+        "lon": 106.782,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p1",
+    "label": "Oe-",
+    "where": "Nusa Tenggara Timur: western Timor and Rote",
+    "origin": "Oe is “water” in western Timor: villages named after their source of fresh water",
+    "codes": [
+      "NT"
+    ],
+    "towns": [
+      {
+        "id": "n11",
+        "name": "Oesapa",
+        "lat": -10.149,
+        "lon": 123.647,
+        "extra": false
+      },
+      {
+        "id": "n12",
+        "name": "Oelamasi",
+        "lat": -10.064,
+        "lon": 123.879,
+        "extra": false
+      },
+      {
+        "id": "n13",
+        "name": "Oesao",
+        "lat": -10.12,
+        "lon": 123.811,
+        "extra": false
+      },
+      {
+        "id": "n14",
+        "name": "Oekabiti",
+        "lat": -10.215,
+        "lon": 123.825,
+        "extra": false
+      },
+      {
+        "id": "n15",
+        "name": "Oelaba",
+        "lat": -10.754,
+        "lon": 122.912,
+        "extra": false
+      },
+      {
+        "id": "n16",
+        "name": "Oetuke",
+        "lat": -9.991,
+        "lon": 124.554,
+        "extra": false
+      },
+      {
+        "id": "n17",
+        "name": "Oebelo",
+        "lat": -10.11,
+        "lon": 123.753,
+        "extra": true
+      },
+      {
+        "id": "n18",
+        "name": "Oenesu",
+        "lat": -10.262,
+        "lon": 123.568,
+        "extra": true
+      },
+      {
+        "id": "n19",
+        "name": "Oemofa",
+        "lat": -10.088,
+        "lon": 124.115,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "label": "Meunasah-, Blang-",
+    "where": "Aceh, the northern tip of Sumatra",
+    "origin": "Acehnese: a meunasah is the village prayer and meeting hall, a blang is open land or rice fields",
+    "codes": [
+      "AC"
+    ],
+    "towns": [
+      {
+        "id": "n20",
+        "name": "Blangpidie",
+        "lat": 3.74,
+        "lon": 96.836,
+        "extra": false
+      },
+      {
+        "id": "n21",
+        "name": "Blangkejeren",
+        "lat": 3.997,
+        "lon": 97.338,
+        "extra": false
+      },
+      {
+        "id": "n22",
+        "name": "Blang Mane",
+        "lat": 5.017,
+        "lon": 96.772,
+        "extra": false
+      },
+      {
+        "id": "n23",
+        "name": "Blang Ara",
+        "lat": 5.111,
+        "lon": 97.03,
+        "extra": false
+      },
+      {
+        "id": "n24",
+        "name": "Meunasah Krueng",
+        "lat": 5.529,
+        "lon": 95.361,
+        "extra": false
+      },
+      {
+        "id": "n25",
+        "name": "Meunasah Tutong",
+        "lat": 5.522,
+        "lon": 95.369,
+        "extra": false
+      },
+      {
+        "id": "n26",
+        "name": "Meunasah Papeun",
+        "lat": 5.199,
+        "lon": 96.357,
+        "extra": false
+      },
+      {
+        "id": "n27",
+        "name": "Blangmangat",
+        "lat": 5.099,
+        "lon": 97.19,
+        "extra": true
+      },
+      {
+        "id": "n28",
+        "name": "Meunasah Reudeup",
+        "lat": 5.186,
+        "lon": 96.459,
+        "extra": true
+      },
+      {
+        "id": "n29",
+        "name": "Meunasah Manyang Lancok",
+        "lat": 5.228,
+        "lon": 96.259,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "label": "Lumban-, Huta-",
+    "where": "The Batak lands of Sumatera Utara, thickest around Lake Toba",
+    "origin": "Batak: a huta is a village, a lumban a newer one founded from it; a clan name often follows",
+    "codes": [
+      "SU"
+    ],
+    "towns": [
+      {
+        "id": "n30",
+        "name": "Lumban Julu",
+        "lat": 2.56,
+        "lon": 99.044,
+        "extra": false
+      },
+      {
+        "id": "n31",
+        "name": "Hutabayu",
+        "lat": 2.981,
+        "lon": 99.279,
+        "extra": false
+      },
+      {
+        "id": "n32",
+        "name": "Huta Bargot",
+        "lat": 0.869,
+        "lon": 99.454,
+        "extra": false
+      },
+      {
+        "id": "n33",
+        "name": "Huta Raja",
+        "lat": 2.673,
+        "lon": 98.69,
+        "extra": false
+      },
+      {
+        "id": "n34",
+        "name": "Lumban Silintong",
+        "lat": 2.339,
+        "lon": 99.052,
+        "extra": false
+      },
+      {
+        "id": "n35",
+        "name": "Lumban Gaol",
+        "lat": 2.351,
+        "lon": 99.085,
+        "extra": false
+      },
+      {
+        "id": "n36",
+        "name": "Hutagalung",
+        "lat": 1.997,
+        "lon": 98.984,
+        "extra": false
+      },
+      {
+        "id": "n37",
+        "name": "Huta Ginjang",
+        "lat": 2.838,
+        "lon": 99.18,
+        "extra": true
+      },
+      {
+        "id": "n38",
+        "name": "Lumban Tobing",
+        "lat": 2.246,
+        "lon": 98.926,
+        "extra": true
+      },
+      {
+        "id": "n39",
+        "name": "Hutabalang",
+        "lat": 1.599,
+        "lon": 98.868,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "label": "Talang-",
+    "where": "Southern Sumatra: Jambi, Sumatera Selatan, Bengkulu and Lampung",
+    "origin": "A talang was a garden clearing on higher ground, away from the main village, that grew into a hamlet",
+    "codes": [
+      "BE",
+      "JA",
+      "LA",
+      "SS"
+    ],
+    "towns": [
+      {
+        "id": "n40",
+        "name": "Talang Ubi",
+        "lat": -3.266,
+        "lon": 103.825,
+        "extra": false
+      },
+      {
+        "id": "n41",
+        "name": "Talang Padang",
+        "lat": -5.364,
+        "lon": 104.783,
+        "extra": false
+      },
+      {
+        "id": "n42",
+        "name": "Talang Betutu",
+        "lat": -2.882,
+        "lon": 104.694,
+        "extra": false
+      },
+      {
+        "id": "n43",
+        "name": "Talang Kelapa",
+        "lat": -2.943,
+        "lon": 104.686,
+        "extra": false
+      },
+      {
+        "id": "n44",
+        "name": "Talang Empat",
+        "lat": -3.809,
+        "lon": 102.364,
+        "extra": false
+      },
+      {
+        "id": "n45",
+        "name": "Talang Akar",
+        "lat": -3.857,
+        "lon": 103.583,
+        "extra": false
+      },
+      {
+        "id": "n46",
+        "name": "Talang Babat",
+        "lat": -3.482,
+        "lon": 104.182,
+        "extra": true
+      },
+      {
+        "id": "n47",
+        "name": "Talang Rimbo",
+        "lat": -3.483,
+        "lon": 102.531,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "label": "Parit-",
+    "where": "The flat coast of Riau and Jambi",
+    "origin": "Parit is a ditch or canal: villages strung along the drainage canals of the coconut coast, often simply numbered",
+    "codes": [
+      "JA",
+      "RI"
+    ],
+    "towns": [
+      {
+        "id": "n48",
+        "name": "Parit Aman",
+        "lat": 2.2,
+        "lon": 100.813,
+        "extra": false
+      },
+      {
+        "id": "n49",
+        "name": "Parit Baru",
+        "lat": -0.411,
+        "lon": 103.313,
+        "extra": false
+      },
+      {
+        "id": "n50",
+        "name": "Parit Lima",
+        "lat": 0.498,
+        "lon": 103.394,
+        "extra": false
+      },
+      {
+        "id": "n51",
+        "name": "Parit Haji Saleh",
+        "lat": -0.512,
+        "lon": 102.819,
+        "extra": false
+      },
+      {
+        "id": "n52",
+        "name": "Parit Deli",
+        "lat": -0.904,
+        "lon": 103.479,
+        "extra": false
+      },
+      {
+        "id": "n53",
+        "name": "Parit Teluk Sabak",
+        "lat": 0.136,
+        "lon": 103.472,
+        "extra": false
+      },
+      {
+        "id": "n54",
+        "name": "Parit Sembilan",
+        "lat": 1.958,
+        "lon": 100.903,
+        "extra": false
+      },
+      {
+        "id": "n55",
+        "name": "Parit Enam",
+        "lat": 1.972,
+        "lon": 100.896,
+        "extra": true
+      },
+      {
+        "id": "n56",
+        "name": "Parit Saman",
+        "lat": -0.855,
+        "lon": 103.367,
+        "extra": true
+      },
+      {
+        "id": "n57",
+        "name": "Parit Air Hitam",
+        "lat": -0.132,
+        "lon": 103.413,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p6",
+    "label": "Banjar …",
+    "where": "Bali",
+    "origin": "A banjar is the Balinese neighbourhood community, with its own meeting hall",
+    "codes": [
+      "BA"
+    ],
+    "towns": [
+      {
+        "id": "n58",
+        "name": "Banjar Ubud",
+        "lat": -8.476,
+        "lon": 115.293,
+        "extra": false
+      },
+      {
+        "id": "n59",
+        "name": "Banjar Bugbug",
+        "lat": -8.489,
+        "lon": 115.594,
+        "extra": false
+      },
+      {
+        "id": "n60",
+        "name": "Banjar Pelaga",
+        "lat": -8.293,
+        "lon": 115.225,
+        "extra": false
+      },
+      {
+        "id": "n61",
+        "name": "Banjar Tegallalang",
+        "lat": -8.46,
+        "lon": 115.361,
+        "extra": false
+      },
+      {
+        "id": "n62",
+        "name": "Banjar Munduk",
+        "lat": -8.149,
+        "lon": 115.043,
+        "extra": false
+      },
+      {
+        "id": "n63",
+        "name": "Banjar Bonyoh",
+        "lat": -8.31,
+        "lon": 115.323,
+        "extra": false
+      },
+      {
+        "id": "n64",
+        "name": "Banjar Pakisan",
+        "lat": -8.152,
+        "lon": 115.21,
+        "extra": false
+      },
+      {
+        "id": "n65",
+        "name": "Banjar Angseri",
+        "lat": -8.358,
+        "lon": 115.164,
+        "extra": true
+      },
+      {
+        "id": "n66",
+        "name": "Banjar Belok",
+        "lat": -8.286,
+        "lon": 115.243,
+        "extra": true
+      },
+      {
+        "id": "n67",
+        "name": "Banjar Ambengan",
+        "lat": -8.169,
+        "lon": 115.119,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p7",
+    "label": "Dasan-",
+    "where": "Lombok, the west of Nusa Tenggara Barat",
+    "origin": "Sasak, the language of Lombok: a dasan is a hamlet",
+    "codes": [
+      "NB"
+    ],
+    "towns": [
+      {
+        "id": "n68",
+        "name": "Dasan Geria",
+        "lat": -8.556,
+        "lon": 116.148,
+        "extra": false
+      },
+      {
+        "id": "n69",
+        "name": "Dasan Tereng",
+        "lat": -8.603,
+        "lon": 116.177,
+        "extra": false
+      },
+      {
+        "id": "n70",
+        "name": "Dasan Lekong",
+        "lat": -8.645,
+        "lon": 116.327,
+        "extra": false
+      },
+      {
+        "id": "n71",
+        "name": "Dasan Tapen",
+        "lat": -8.702,
+        "lon": 116.094,
+        "extra": false
+      },
+      {
+        "id": "n72",
+        "name": "Dasan Borok",
+        "lat": -8.613,
+        "lon": 116.54,
+        "extra": false
+      },
+      {
+        "id": "n73",
+        "name": "Dasan Agung",
+        "lat": -8.582,
+        "lon": 116.295,
+        "extra": false
+      },
+      {
+        "id": "n74",
+        "name": "Dasan Cermen",
+        "lat": -8.592,
+        "lon": 116.284,
+        "extra": true
+      },
+      {
+        "id": "n75",
+        "name": "Dasan Tinggi",
+        "lat": -8.377,
+        "lon": 116.686,
+        "extra": true
+      },
+      {
+        "id": "n76",
+        "name": "Dasan Baru",
+        "lat": -8.766,
+        "lon": 116.187,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p8",
+    "label": "Long …",
+    "where": "Inland Kalimantan Timur and Kalimantan Utara, along the upper rivers",
+    "origin": "Village names of the Kayan, Kenyah and other Dayak peoples; such villages often stand where a stream joins a bigger river and take its name",
+    "codes": [
+      "KI",
+      "KU"
+    ],
+    "towns": [
+      {
+        "id": "n77",
+        "name": "Long Ikis",
+        "lat": -1.583,
+        "lon": 116.206,
+        "extra": false
+      },
+      {
+        "id": "n78",
+        "name": "Long Kali",
+        "lat": -1.522,
+        "lon": 116.32,
+        "extra": false
+      },
+      {
+        "id": "n79",
+        "name": "Long Iram",
+        "lat": -0.033,
+        "lon": 115.633,
+        "extra": false
+      },
+      {
+        "id": "n80",
+        "name": "Long Bagun",
+        "lat": 0.683,
+        "lon": 115.211,
+        "extra": false
+      },
+      {
+        "id": "n81",
+        "name": "Long Pujungan",
+        "lat": 2.588,
+        "lon": 115.795,
+        "extra": false
+      },
+      {
+        "id": "n82",
+        "name": "Long Nawang",
+        "lat": 1.789,
+        "lon": 114.901,
+        "extra": false
+      },
+      {
+        "id": "n83",
+        "name": "Long Bawan",
+        "lat": 3.899,
+        "lon": 115.675,
+        "extra": false
+      },
+      {
+        "id": "n84",
+        "name": "Long Peso",
+        "lat": 2.69,
+        "lon": 116.785,
+        "extra": true
+      },
+      {
+        "id": "n85",
+        "name": "Long Loreh",
+        "lat": 3.168,
+        "lon": 116.47,
+        "extra": true
+      },
+      {
+        "id": "n86",
+        "name": "Long Hubung",
+        "lat": 0.3,
+        "lon": 115.4,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p9",
+    "label": "Bonto-",
+    "where": "The south-western tip of Sulawesi Selatan, from Maros to Selayar",
+    "origin": "Makassarese, usually explained as raised ground or a hill",
+    "codes": [
+      "SN"
+    ],
+    "towns": [
+      {
+        "id": "n87",
+        "name": "Bontonompo",
+        "lat": -5.353,
+        "lon": 119.434,
+        "extra": false
+      },
+      {
+        "id": "n88",
+        "name": "Bontoramba",
+        "lat": -5.567,
+        "lon": 119.685,
+        "extra": false
+      },
+      {
+        "id": "n89",
+        "name": "Bontosunggu",
+        "lat": -5.677,
+        "lon": 119.741,
+        "extra": false
+      },
+      {
+        "id": "n90",
+        "name": "Bonto Bahari",
+        "lat": -5.545,
+        "lon": 120.405,
+        "extra": false
+      },
+      {
+        "id": "n91",
+        "name": "Bontotiro",
+        "lat": -5.469,
+        "lon": 120.389,
+        "extra": false
+      },
+      {
+        "id": "n92",
+        "name": "Bontosikuyu",
+        "lat": -6.308,
+        "lon": 120.504,
+        "extra": false
+      },
+      {
+        "id": "n93",
+        "name": "Bontocani",
+        "lat": -5.037,
+        "lon": 119.972,
+        "extra": false
+      },
+      {
+        "id": "n94",
+        "name": "Bontolempangan",
+        "lat": -5.38,
+        "lon": 119.823,
+        "extra": true
+      },
+      {
+        "id": "n95",
+        "name": "Bontomarannu",
+        "lat": -5.263,
+        "lon": 119.533,
+        "extra": true
+      },
+      {
+        "id": "n96",
+        "name": "Bontomanai",
+        "lat": -6.053,
+        "lon": 120.513,
+        "extra": true
+      }
+    ]
+  }
+]

@@ -150,7 +150,7 @@ export function PracticePrompt(p: PanelProps) {
       sub = r.waiting ? t('sub.pattern', { label: ix.patternById[town.pattern].label }) : t('sub.nomTown');
     } else {
       target = t('target.blueArea');
-      sub = p.touchOnly ? t('sub.pickEndingTouch') : t('sub.pickEnding');
+      sub = p.touchOnly ? t('sub.pickNamePartTouch') : t('sub.pickNamePart');
     }
   } else if (kind === 'town') {
     const town = ix.riverTownById[cur];

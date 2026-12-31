@@ -23,6 +23,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { COUNTRIES } from '../trainer-app/src/data/countries';
 import { LANGS } from '../trainer-app/src/types/i18n';
+import { changedLines } from './lib/learnChanges';
 
 /** Jobs at once: each is a browser that mostly waits, but a loaded machine makes its timings flaky. */
 const JOBS = Math.max(3, Math.min(10, availableParallelism() - 1, Math.floor(totalmem() / 2 ** 30 / 1.5)));
@@ -113,23 +114,6 @@ async function baseline(sha: string, tmp: string): Promise<Snapshot> {
   }
 }
 
-/** The lines that differ between two values, removed ones first. */
-function changes(before: unknown, after: unknown): string[] {
-  const lines = (v: unknown) => JSON.stringify(v, null, 1).split('\n').map((l) => l.trim().replace(/,$/, ''));
-  const minus = (a: string[], b: string[]) => {
-    const left = [...b];
-    return a.filter((l) => {
-      const i = left.indexOf(l);
-      if (i >= 0) left.splice(i, 1);
-      return i < 0;
-    });
-  };
-  const [a, b] = [lines(before), lines(after)];
-  const out = [...minus(a, b).map((l) => `- ${l}`), ...minus(b, a).map((l) => `+ ${l}`)].map((l) => l.slice(0, 200));
-  if (!out.length) return ['same lines in another order'];
-  return out.length > 12 ? [...out.slice(0, 12), `… ${out.length - 12} more`] : out;
-}
-
 const started = Date.now();
 const tmp = mkdtempSync(join(tmpdir(), 'smoke-main-'));
 try {
@@ -149,7 +133,7 @@ try {
   const added = Object.keys(after).filter((k) => !(k in before));
 
   for (const f of failures) console.log(`\nFAILED ${f}`);
-  for (const k of changed) console.log(`\nchanged ${k}\n  ${changes(before[k], after[k]).join('\n  ')}`);
+  for (const k of changed) console.log(`\nchanged ${k}\n  ${changedLines(before[k], after[k]).join('\n  ')}`);
   if (removed.length) console.log(`\nremoved: ${removed.join(', ')}`);
   if (added.length) console.log(`\nnew: ${added.join(', ')}`);
   console.log(

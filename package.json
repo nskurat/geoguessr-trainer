@@ -30,6 +30,7 @@
     "photos:find": "tsx scripts/photos-find.ts",
     "photos:summary": "tsx scripts/photos-summary.ts",
     "maps:check": "tsx scripts/maps-check.ts",
+    "names:count": "tsx scripts/names-count.ts",
     "pdf:text": "swift scripts/pdf-text.swift",
     "land": "bash scripts/land-pr.sh"
   },

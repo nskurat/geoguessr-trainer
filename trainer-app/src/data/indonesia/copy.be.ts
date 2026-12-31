@@ -8,11 +8,12 @@ import type { CountryCopy } from '../../types/geo';
 export const copyBe: CountryCopy = {
   countryName: 'Інданезія',
   area: 'Паўднёва-Усходняя Азія',
-  subtitle: 'Правінцыі, гарады, тэлефонныя коды і візуальныя прыкметы: вывучыце іх, а потым трэніруйцеся, пакуль не запомніце.',
+  subtitle: 'Правінцыі, гарады, тэлефонныя коды, пачаткі назваў і візуальныя прыкметы: вывучыце іх, а потым трэніруйцеся, пакуль не запомніце.',
   setLabels: {
     dep: 'Правінцыі',
     city: 'Гарады',
     tel: 'Тэлефонныя коды',
+    nom: 'Пачаткі назваў',
     vis: 'Візуальныя прыкметы',
   },
   regionTerm: {
@@ -33,6 +34,7 @@ export const copyBe: CountryCopy = {
     dep: 'Шыльды і білборды называюць правінцыю і, часцей, акругу («Kab. Garut»). Utara — поўнач, Selatan — поўдзень, Timur — усход, Barat — захад, Tengah — цэнтр, Tenggara — паўднёвы ўсход, таму назва правінцыі падказвае і кірунак. Вучыце па адной групе астравоў з фільтрам «Тэрыторыя»: Sumatera (алейныя пальмы, бляшаныя дахі; рагатыя дахі ў Sumatera Barat, дахі батакаў каля возера Toba), Jawa (дахі з дахоўкі, рысавыя палі; яванскае пісьмо на шыльдах у Yogyakarta і Surakarta, сунданскае ў Jawa Barat), Bali–Nusa Tenggara (храмавыя брамы і балійскае пісьмо на Bali, далей на ўсход — больш сухія астравы з кустоўем), Kalimantan (алейныя пальмы, мала панарам), Sulawesi (белыя платы з сінімі або чырвонымі палосамі, дамы бугаў на поўдні, седлападобныя дахі тараджа каля Rantepao, круглыя ўзгоркі з кукурузай у Gorontalo) і Maluku. У Papua і Papua Barat няма Street View; іх падзел на шэсць правінцый у 2022 годзе ў гульні нічога не мяняе. Хрысціянскія храмы падказваюць хрысціянскія раёны: Sulawesi Utara, Nusa Tenggara Timur, землі тараджа і батакаў.',
     city: 'Пачніце з Явы ад Jakarta да Surabaya (Bandung, Semarang, Yogyakarta, Malang), потым — буйныя гарады кожнага вострава: Medan, Padang і Palembang на Суматры; Pontianak, Banjarmasin і Balikpapan на Калімантане; Makassar, Palu і Manado на Сулавесі; Denpasar, Mataram і Kupang уздоўж Nusa Tenggara. Жоўтыя слупкі ля дарогі называюць тры гарады скарочана, найбуйнейшы зверху: шукайце іх сярод гэтых назваў. Баджай азначае Jakarta, бечак з матацыклам збоку — Medan.',
     tel: 'Большасць нумароў на шыльдах — мабільныя («HP» або «WA», пачынаюцца з 08): не звяртайце на іх увагі. Стацыянарны нумар пачынаецца з групы астравоў: 02 захад і цэнтр Явы, 03 Усходняя Ява, Bali і Nusa Tenggara, 04 Сулавесі, 05 Калімантан, 06 Aceh і поўнач Суматры, 07 астатняя Суматра, 09 Maluku і Papua. Наступная лічба звужае да правінцыі (пстрыкніце па ёй), таму вывучыце частыя коды: 021 Jakarta, 022 Bandung, 024 Semarang, 0274 Yogyakarta, 031 Surabaya, 036 Bali, 037 Lombok і Sumbawa, 038 Nusa Tenggara Timur, 041 Makassar, 043 Manado, 061 Medan, 075 Padang, 076 Pekanbaru. Паштовыя індэксы ў адрасах таксама пачынаюцца з лічбы рэгіёна: ад 1 (Jakarta) да 9 (Maluku і Papua).',
+    nom: 'Пачатак назвы вёскі часта выдае правінцыю. Пачніце з Ci-, самага карыснага: Cianjur, Cikampek або Cilegon на шыльдзе — гэта Jawa Barat або Banten, зрэдку захад Jawa Tengah (Cilacap). Потым — ускраіны: Blang- і Meunasah- у Aceh, Lumban- і Huta- каля возера Toba, Oe- на Тыморы, Dasan- на Lombok, Bonto- на паўднёвым канцы Сулавесі. «Ci-» значыць, што назва так пачынаецца, разам або асобна; «Banjar …» — асобнае слова: Banjarmasin і Banjarbaru знаходзяцца ў Kalimantan Selatan, а не на Bali. Заканчэнні дапамагаюць менш: яванскія -rejo, -harjo і -mulyo разам з перасяленцамі трапілі на Суматру, Калімантан і Сулавесі.',
     vis: 'Тут — прыкметы, якія з панарамы падказваюць частку краіны, а не ўсю краіну: дахі, тыпы дамоў, расліны і ландшафт. Выберыце прыкмету, каб убачыць, дзе яна тыповая (заліўка) і дзе сустракаецца таксама (штрыхоўка); навядзіце на правінцыю, каб убачыць яе прыкметы з фота. Межы прыблізныя. Самыя моцныя: рагатыя дахі ў Sumatera Barat, дахі батакаў каля возера Toba, тангконан каля Rantepao, дамы бугаў на поўдні Сулавесі, брамы Bali і сухія астравы на ўсход ад Lombok. Глыбей — у гайдзе Plonk It.',
   },
   credits:
@@ -46,6 +48,18 @@ export const copyBe: CountryCopy = {
       '06': { name: 'Aceh і поўнач Суматры', description: 'Sumatera Utara, Aceh.' },
       '07': { name: 'Цэнтр і поўдзень Суматры', description: 'Sumatera Selatan, Bangka Belitung, Bengkulu, Lampung, Jambi, Sumatera Barat, Riau, Kepulauan Riau.' },
       '09': { name: 'Maluku і Papua', description: 'Maluku, Maluku Utara, Papua, Papua Barat.' },
+    },
+    namePatterns: {
+      p0: { where: 'Jawa Barat і Banten, сунданскі захад Явы', origin: 'Сунданскае ci, скарочанае cai, — «вада» або «рака»: многія такія месцы названы паводле ручая' },
+      p1: { where: 'Nusa Tenggara Timur: захад Тымора і Rote', origin: 'Oe на захадзе Тымора — «вада»: вёскі названы паводле крыніцы прэснай вады' },
+      p2: { where: 'Aceh, паўночны край Суматры', origin: 'З ачэхскай: meunasah — вясковы дом малітвы і сходаў, blang — адкрытая зямля або рысавыя палі' },
+      p3: { where: 'Землі батакаў у Sumatera Utara, найгусцей каля возера Toba', origin: 'З батакскай: huta — вёска, lumban — навейшая вёска, заснаваная з яе; далей часта ідзе назва роду' },
+      p4: { where: 'Поўдзень Суматры: Jambi, Sumatera Selatan, Bengkulu і Lampung', origin: 'Talang — расчышчаны пад сад участак на ўзвышшы, далёка ад галоўнай вёскі, які вырас у пасёлак' },
+      p5: { where: 'Плоскае ўзбярэжжа Riau і Jambi', origin: 'Parit — роў або канал: вёскі ўздоўж асушальных каналаў какосавага ўзбярэжжа, часта проста пад нумарамі' },
+      p6: { where: 'Bali', origin: 'Banjar — балійская суседская абшчына з уласным домам сходаў' },
+      p7: { where: 'Lombok, захад Nusa Tenggara Barat', origin: 'З сасакскай, мовы Lombok: dasan — невялікая вёска' },
+      p8: { where: 'Глыб Kalimantan Timur і Kalimantan Utara, уздоўж верхніх цячэнняў рэк', origin: 'Назвы вёсак каянаў, кеньяхаў і іншых даякаў; такія вёскі часта стаяць там, дзе ручай упадае ў большую раку, і носяць яго назву' },
+      p9: { where: 'Паўднёва-заходні край Sulawesi Selatan, ад Maros да Selayar', origin: 'З макасарскай; звычайна тлумачаць як «узвышша» або «пагорак»' },
     },
     cues: {
       'nusa-dry': {

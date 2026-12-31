@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox, fitCodeLines } from '../labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox, fitCodeLines, fitDotNames } from '../labelCollision';
 
 const label = (key: string, x: number, y: number, priority: number, extra: Partial<LabelBox> = {}): LabelBox => ({
   key,
@@ -130,5 +130,26 @@ describe('fitCodeLines', () => {
   it('gives up when nothing fits, but always keeps a single code', () => {
     expect(fitCodeLines(codes, { width: 20, height: 30 }, 10)).toBeNull();
     expect(fitCodeLines(['302'], { width: 4, height: 4 }, 10)).toEqual(['302']);
+  });
+});
+
+describe('fitDotNames', () => {
+  const name = (key: string, x: number, y = 100) => ({ key, x, y, text: 'Cikampek' });
+  const fit = (names: ReturnType<typeof name>[], onLeft: string[] = [], minX = 0) => {
+    const r = fitDotNames(names, new Set(onLeft), 12, 7, minX);
+    return { left: [...r.left], hidden: [...r.hidden] };
+  };
+
+  it('moves the second of two overlapping names left, and hides the third', () => {
+    expect(fit([name('a', 200), name('b', 202), name('c', 204)])).toEqual({ left: ['b'], hidden: ['c'] });
+  });
+
+  it('keeps the sides already chosen when nothing overlaps', () => {
+    expect(fit([name('a', 200), name('b', 200, 140)], ['b'])).toEqual({ left: ['b'], hidden: [] });
+  });
+
+  it('never goes left past the edge of the map', () => {
+    expect(fit([name('a', 20)], ['a'])).toEqual({ left: [], hidden: [] });
+    expect(fit([name('a', 20), name('b', 22)])).toEqual({ left: [], hidden: ['b'] });
   });
 });

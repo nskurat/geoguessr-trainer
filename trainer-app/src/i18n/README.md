@@ -50,7 +50,7 @@ Keys used with `th()` are trusted HTML (`<b>`, `<span>` only); their parameters 
 - Counts after numerals use `Term.counted`: 1 дэпартамент, 3 дэпартаменты, 13
   дэпартаментаў. Ordinals: «з 2-й спробы» (= другой).
 - UI labels quoted in tips must match the controls: «Тэрыторыя», «Рака», «Пытаць: Нумар»,
-  «Якая зона?», «Размясціць гарады», «Заканчэнне → мясцовасць», «Сапраўдныя назвы».
+  «Якая зона?», «Размясціць гарады», «Частка назвы → мясцовасць», «Сапраўдныя назвы».
 
 ## Terms and dictionary checks
 
@@ -78,6 +78,7 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | phone code, prefix | тэлефонны код; прэфікс (м., Р. прэфікса) | skarnik/slounik: префикс → прэфікс |
 | area (locality), Area filter | мясцовасць; «Тэрыторыя» | skarnik: местность → мясцовасць, территория → тэрыторыя |
 | place-name ending | заканчэнне (назвы) | slounik/skarnik: заканчэнне; канчатак is the grammatical inflection, wrong for -ac or -ville |
+| name part (a beginning or an ending of a place name) | частка назвы, мн. часткі назваў | skarnik: часть → частка, название → назва; covers both, so one wording fits every country (docs/specs/name-patterns.md) |
 | (shop) sign | шыльда | skarnik: вывеска → шыльда |
 | hint, clue | падказка | slounik |
 | map labels | подпісы | skarnik: подпись → подпіс (м.) |

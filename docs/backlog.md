@@ -16,8 +16,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 2. **The next country** (ranking below): the owner picks one; `add-country`, staged.
 
 **P2, soon (engine work that serves several countries)**
-- **Prefix pattern kind for `nom`:** seven countries wait for it (Kenya Kap-/Kip-/Chep-, Gi-, Nya-, Mwa-; Guatemala Xe-/Chi-, El/La/Los;
-  Thailand Mae-/Nong-/Bang-; Vietnam; Indonesia Ci-/Suka-; Brazil Nova/Novo; Slovakia Liptov-/Orav-/Šariš-).
+- **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count` and Indonesia built;
+  next Thailand and Vietnam in one PR, then Kenya. Slovakia later; Guatemala stays a tip; Brazil's Nova/Novo dropped.
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
@@ -160,14 +160,12 @@ cheap win to slot in between if a small PR is wanted.
   Maya dress by municipality. **Street View coverage** of Petén and the Franja Transversal del
   Norte, and the GeoGuessr-meta claims, are unverified (plonkit and geohints were unreachable):
   check them in the game. **Phone** exchange blocks (77xx / 78xx / 79xx) may loosely follow regions,
-  unverified; the plan has no area codes, so `tel` stays off. **Name patterns**: the engine drills
-  endings only, but Guatemala's useful signals are prefixes (Xe-/Chi- highlands, El/La/Los east)
-  and -tenango: a prefix/infix pattern kind would let `nom` be enabled. **Rivers**: the Samalá,
+  unverified; the plan has no area codes, so `tel` stays off. **Name patterns** stay a tip
+  (counted 2026-12-31, `docs/specs/name-patterns.md`). **Rivers**: the Samalá,
   Suchiate (Pacific slope) and Cahabón are not in Natural Earth 1:10m and not drawn (the Cuilco and
   Sarstún are, but were left out: no length source, sparse course); the Chixoy and Usumacinta river-town lists are short and the Paz's Zapotitlán is low confidence.
-- Thailand (see `data/thailand/RESEARCH.md`): **Name patterns** — Mae- (north), Nong- (Isan),
-  Bang-/Khlong- (central plain) are prefixes; with Guatemala's Xe-/Chi- and El/La/Los this is the second
-  country that needs a prefix pattern kind for `nom`. **Sign code field** — the rural-road prefix
+- Thailand (see `data/thailand/RESEARCH.md`): **Name patterns**: approved, next PR
+  (`docs/specs/name-patterns.md`). **Sign code field** — the rural-road prefix
   (ชม. for Chiang Mai) is stored in `plate` with the Thai name; a dedicated `signCode` field and label
   would be cleaner. **Visual meta** the engine can't express: landscape and crop zones (rubber and oil palm
   south, red soil Isan, pine and teak north), insulator and crossbar types (one insulator south of
@@ -179,8 +177,7 @@ cheap win to slot in between if a small PR is wanted.
   province; France's numbers would use it too) and the **exact area-code quiz** (0214 → Lào Cai: built
   2026-12-17, `docs/specs/area-codes.md`). **Successors** (the `suc` set, done 2026-12-05): the Name-it distractors are random new
   provinces; neighbours would be more confusable. The Learn tooltip names only the new province, not the
-  old one under the pointer. **Name patterns** are prefixes: the third country (after Guatemala and
-  Thailand) that needs a prefix pattern kind. **Visual meta**: poles by region, Red River vs Mekong houses,
+  old one under the pointer. **Name patterns**: approved, next PR (`docs/specs/name-patterns.md`). **Visual meta**: poles by region, Red River vs Mekong houses,
   roof spires (north only), crops (tea, coffee, pepper, rubber, dragonfruit), Khasi pines, wind farms.
   **Area codes** may converge after the merger
   (MST 2784/BKHCN-CVT): re-check yearly. **Pre-2017 area codes** per province (tip only today).
@@ -202,8 +199,7 @@ cheap win to slot in between if a small PR is wanted.
 - Indonesia (see `data/indonesia/RESEARCH.md` §9): **kabupaten** (~417 covered regencies, the strongest
   regional clue on signs) as a second-level set, from COD-AB admin-2 (CC BY-IGO, approved for outlines);
   a **no-coverage flag** (`Department.coverage: 'none'`: drawn and in Learn, card says so, left out of
-  Practice) for Papua and Papua Barat, also Peru's and Guatemala's gaps; Ci- / Suka- for the **prefix**
-  pattern kind (with Guatemala, Thailand, Vietnam); **visual meta**: poles by region, roof types (tiles vs
+  Practice) for Papua and Papua Barat, also Peru's and Guatemala's gaps; **visual meta**: poles by region, roof types (tiles vs
   metal, Minang, Batak, Toraja, Bugis, Bali), oil palm vs rice, dry Nusa Tenggara; postal-code first digit.
   **Guess map** (the two-maps check of 2026-12-05): Google Maps draws Papua split into six provinces
   (2022). A split needs finer units than `suc` (unions of whole provinces) and Papua has almost no
@@ -223,8 +219,7 @@ cheap win to slot in between if a small PR is wanted.
   zone label would fix it for every country. All nine rivers are in the south-east, so on a 390 px phone the
   "All rivers" labels overlap (the River filter zooms in and is fine).
 - India (see `data/india/RESEARCH.md` §10; owner gate 2026-12-12): three follow-up PRs after "Add India".
-  **Endings** (`nom`) built in task 2 (six patterns, RESEARCH.md §12); the full view of a small pattern area
-  (Telangana, Jharkhand) draws overlapping example labels, as Germany's endings do, until the player zooms in.
+  **Endings** (`nom`) built in task 2 (six patterns, RESEARCH.md §12).
   **Visual cues** (`vis`) built in task 3 (11 cues, RESEARCH.md §13). Still open: **pole cues** by state
   (holey concrete in Gujarat, two-section poles in Andhra Pradesh and Telangana, Bihar's four stripes), which
   need free photos tagged by state; euphorbia hedges and gurdwaras, which need road-level photos.
@@ -252,7 +247,7 @@ cheap win to slot in between if a small PR is wanted.
   (`docs/specs/area-codes.md`; Brazil, Vietnam and France). **Endings** (PR 5): skipped (owner, 2026-12-17): the
   states' area codes already pin them; -ândia/-ópolis and d'Oeste stay a tip line. Open: the CEP first-digit table against Correios, then a
   tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps
-  it in Pernambuco; Nova/Novo for the prefix pattern kind.
+  it in Pernambuco.
 
 ## Community requests (planned, not built)
 

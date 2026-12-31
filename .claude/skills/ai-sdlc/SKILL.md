@@ -79,6 +79,9 @@ context are done inline. Parallel tasks only when their files do not overlap.
   - CI (`ci.yml`, job `smoke`) runs the same on every PR for France and India only, with
     `--compare` against the base branch and screenshots as the `smoke-shots` artifact: the
     all-countries regression above stays local (owner, 2026-12-18).
+  - An intended Learn change in France or India fails that job unless the PR description has a line
+    `Learn changes: france/nom` (comma-separated `<country>/<set>`; owner, 2026-12-31). Write it before the push: a re-run
+    keeps the old description. A named set that did not change fails too. CI prints each named difference: read it before merging.
 - **Shoot:** `smoke --shots` covers every set × language × width. Playwright adds the brief's
   shot list: the 8–10 risky screens in the states the change affects, always including the
   densest area, the phone layout, the longest language, dark, and the smallest units tapped.
