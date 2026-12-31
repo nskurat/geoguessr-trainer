@@ -2,7 +2,7 @@
 
 **Status:** proposed 2026-12-29; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied; approved by the owner
 2026-12-29 (§10, all four as recommended). PR 1 "Add Kenya" built 2026-12-29. PR 2, postcodes, built 2026-12-29
-(`docs/specs/codes-only.md`, approved the same day). PR 3 open (§9).
+(`docs/specs/codes-only.md`, approved the same day). Name beginnings built 2026-12-31 (§5). Visual cues open (§9).
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source; **L** = memory or community meta, unverified.
@@ -31,7 +31,7 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 | 3 | Town name, often right after the P.O. Box | Tens of km | `city` | M (Plonk It) |
 | 4 | Landscape: flat dry east and north, green farmed west, coconut palms on the coast | Broad | Relief, tips; `vis` later (§6) | M (Plonk It) |
 | 5 | Houses: red brick in the west and east of Nairobi; pale blocks with thick mortar on the coast; mud and sticks in both | Broad | Tip | M (Plonk It) |
-| 6 | Place-name beginnings: Kap-/Kip-/Chep-, Gi-, Nya-, Mwa- | A group of counties | Tip (engine gap: prefixes, §5) | H (counts) |
+| 6 | Place-name beginnings: Kap-/Kip-/Chep-, Git-/Gat-, Ky-/Kith-, Nya-, Ol-, Mwa- | A group of counties | `nom` (§5) | H (counts) |
 | 7 | Landline code (051 Nakuru, 041 Mombasa) | Several counties | **No** (§4) | H (codes) |
 | 8 | Plate | — | **No**: one national series since 1980 | M (Wikipedia) |
 
@@ -51,7 +51,7 @@ documents Plonk It links, Kenya Gazette Supplement 4 of 2016 (road numbers), a n
 | `vis` | **Deferred to PR 3**, its own brief first (§6) | Promising; the photos and second sources are a research load of their own |
 | Grouping | **Area filter only**: seven study groups, names ours (below) | Each group shares landscape and mostly its postcode digits. Rejected: the eight former provinces, because Rift Valley and Eastern each mix dry north with farmed south |
 | `riv` | **Skip** | Fails the rivers test: town names don't carry the river. The Tana gets one tip line |
-| `nom` | **Skip** (§5) | The signal is at the start of names; the engine asks endings |
+| `nom` | **Enable** (§5), built 2026-12-31 | Six beginnings that keep to their areas |
 | `land` | **Skip** | Relief and tips say it; reconsider with `vis` |
 | `suc`, `scr` | Not applicable | No reform since coverage began; one script |
 
@@ -110,21 +110,36 @@ Never place a postcode by its map point: many of Posta's are a namesake or a def
 **Landlines** (libphonenumber, 27 codes): one code covers up to four counties (046 = Garissa, Wajir, Mandera and Hola), and
 signs mostly show mobiles (**L**). Postcodes do the same job better: no landline set.
 
-## 5. Place-name beginnings (why no `nom`)
+## 5. Name beginnings (`placeNames.json`, 2026-12-31)
 
-GeoNames populated places by county. **H** (counted 2026-12-29)
+Rules and wording: `docs/specs/name-patterns.md`. Counted with `npm run names:count -- kenya`: 6,612 GeoNames populated places put in
+the 47 counties by our outline. **H** for the counts, but they are small: 64 to 198 names per pattern.
 
-| Beginning | Places | Where |
-|---|---|---|
-| Kap- | 100 | Nandi 20 %, Kericho 18, Elgeyo-Marakwet 14, Baringo 13, Bomet 7 |
-| Kip- | 53 | Bomet 15 %, Nandi 13, Baringo 11, Uasin Gishu 11 |
-| Chep- | 47 | Nandi 23 %, Kericho 17, West Pokot 17, Uasin Gishu 13 |
-| Gi- | 154 | Kiambu 28 %, Murang'a 24, Nyeri 16 |
-| Nya- | 199 | Kisii 24 %, Siaya 14, Homa Bay 12, Nyamira 12, Migori 10 |
-| Mwa- | 70 | Kwale 33 %, Kilifi 19, Taita Taveta 13 |
+| Beginning | Names | In its area | Per 1,000 places, in / out | Origin (source, confidence) |
+|---|---|---|---|---|
+| Kap-, Kip-, Chep- | 198 | 81 % Nandi, Kericho, Bomet, Baringo, Uasin Gishu, Elgeyo-Marakwet, West Pokot | 209 / 6.5 | Kap-: homestead, "the place of" ([Paukwa](https://www.paukwa.or.ke/story-series/mijiyetu/10-towns-in-kenyas-north-rift-region-with-unique-names/)), M; Kip-, Chep- also begin men's and women's names ([Wikipedia](https://en.wikipedia.org/wiki/Kalenjin_name)), M |
+| Git-, Gat- | 185 | 87 % Kiambu, Murang'a, Nyeri, Kirinyaga, Embu | 130 / 4.5 | Prefixes kĩ- (class 7) and ka- (class 12); k becomes g before t, k, c, th: Dahl's law ([Gĩkũyũ sketch grammar](https://www.ruf.rice.edu/~reng/kik/sketch.pdf) §1.5.1), H |
+| Ky-, Kith- | 78 | 86 % Machakos, Makueni, Kitui | 79 / 1.9 | Kamba keeps kĩ- before th: kĩthĩo ([Peace Corps manual](https://www.livelingua.com/peace-corps/Kikamba/Kikamba%20manual.pdf)), M; a vowel becomes a glide before a vowel ([Odden's Kamba example](https://almerja.com/more.php?PageSpeed=noscript&idm=170582)), so kĩ- gives ky-: our inference, M |
+| Nya- | 196 | 81 % Kisii, Nyamira, Homa Bay, Migori, Siaya, Kisumu | 138 / 6.9 | Gusii: Nyamache, full of water; Nyabioto, many frogs ([Ekegusii place names](https://distantreader.org/stacks/journals-ojs/lc/lc-31253.pdf)), M. Luo names: no meaning claimed |
+| Ol- | 64 | 78 % Kajiado, Narok, Laikipia, Nyandarua | 145 / 2.2 | Masculine prefix of Maasai nouns, ol-doinyo, mountain ([Payne, Maa morphology](https://pages.uoregon.edu/dlpayne/maasai/mamorph.htm)), H |
+| Mwa- | 68 | 72 % Kwale, Kilifi, Mombasa, Taita Taveta | 76 / 3.2 | Taita personal names: "child of" ([a blog on Taita names](https://chawah.substack.com/p/sound-lineage-and-belonging)), L to M. No source for the Mijikenda names of Kwale and Kilifi, so the text claims Taita only |
 
-Sharp enough for a tip: Kap-/Kip-/Chep- is the western Rift Valley, Gi- the highlands north of Nairobi, Nya- the south-west, Mwa- the
-south coast. Kenya joins the backlog's list for the prefix kind.
+**Below 80 %** (allowed with an origin and named outliers): Ol- and Mwa-. Mwa- has the weakest origin of the six. Ol- leans on repeats: GeoNames
+lists Ol Kalou eight times, mostly settlement schemes; counted once it is 75 %.
+**Parts alone:** Ky- 98 % of 51, but Kith- only 63 % of 27 (Meru has 6); Kip- 75 % of 52; Kap- 81 %, Chep- 89 %, Git- 83 %, Gat- 91 %. Kith- stays
+in the approved pair, with Meru named on the card.
+**Second count, OpenStreetMap** (9,732 named places, 2026-12-31; compared only, nothing copied): the raw shares are far lower (Kap-/Kip-/Chep- 20 %, Git-/Gat-
+15 %, Ol- 45 %, Nya- 55 %, Mwa- 63 %, Ky-/Kith- 87 %), because 3,414 of its places are in Nakuru county alone. Per 1,000 places, each beginning is still 5 to
+180 times commoner in its area than outside. What it does show: **Nakuru mixes** Kap- (287 of the three) with Git-/Gat- (78), which GeoNames, with some 160 places
+there, hides. The tip says so.
+**Outliers in the tip or on the cards:** Mount Elgon (Bungoma) and Trans Nzoia, where Kap- and Chep- are as common as in the area (not added: the area is the one approved);
+Kipini; Kith- in Meru; Nyahururu and Nyandarua; Olenguruone; Ol Donyo Sabuk; Mwala.
+**Area → name part:** no county is in two patterns, so every question has four options and one right answer (checked by script).
+**Towns:** 65 examples, 18 for practice only; GeoNames coordinates, each checked to lie in its pattern's counties. 35 also appear in
+OpenStreetMap within about 5 km, partly the same source data. Namesakes: Githunguri and Gatundu are the Kiambu towns, Nyamira the county town, Nyandiwa the one on
+the lake. Ololulunga is GeoNames' "Olulung'a". Loitokitok is left out: GeoNames has "Oloitokitok", signs mostly not.
+**Not checked:** how often each name stands on a covered road; the spelling of the smaller villages on signs (Ol Kimanjoi has no second source).
+Sources were read as extracts, not in full.
 
 ## 6. Visual cues: a brief of their own
 

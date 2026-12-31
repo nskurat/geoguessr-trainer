@@ -105,6 +105,7 @@ Calibration:
 - Thailand: `tel` (codes group whole provinces); no rivers; `nom` (Mae, Non, Khuan, Kampong; never Nong).
 - Vietnam: the 63 pre-2025 provinces, the 34 since 2025 as `suc`, a 10-zone `tel`, plate codes
   on the card, `nom` (Plei / Kon / Đắk, Buôn, Ấp, Bản / Nà, Giồng).
+- Kenya: 47 counties, postcodes as `tel`, `nom` (Kap / Kip / Chep, Git / Gat, Ky / Kith, Nya, Ol, Mwa); Nakuru mixes them.
 - Indonesia: `vis` (15 cues: roofs, houses, crops, landscape across islands with weak other
   signals). Peru: `land` (costa / sierra / selva) plus 13 cues inside the zones. Australia: `vis`
   with `roadside` (state poles and sign posts). Poland: no `vis` (uniform; one tip).

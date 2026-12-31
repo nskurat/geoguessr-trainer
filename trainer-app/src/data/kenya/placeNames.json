@@ -1,0 +1,546 @@
+[
+  {
+    "id": "p0",
+    "label": "Kap-, Kip-, Chep-",
+    "where": "The western highlands: Nandi, Kericho, Bomet, Baringo, Uasin Gishu, Elgeyo-Marakwet and West Pokot",
+    "origin": "Kalenjin: kap- is “the place of”, a homestead. Kip- and chep- also begin many men’s and women’s names",
+    "codes": [
+      "01",
+      "02",
+      "05",
+      "12",
+      "32",
+      "44",
+      "47"
+    ],
+    "towns": [
+      {
+        "id": "n0",
+        "name": "Kapsabet",
+        "lat": 0.201,
+        "lon": 35.098,
+        "extra": false
+      },
+      {
+        "id": "n1",
+        "name": "Kapenguria",
+        "lat": 1.239,
+        "lon": 35.112,
+        "extra": false
+      },
+      {
+        "id": "n2",
+        "name": "Kapsowar",
+        "lat": 0.979,
+        "lon": 35.559,
+        "extra": false
+      },
+      {
+        "id": "n3",
+        "name": "Kapkatet",
+        "lat": -0.63,
+        "lon": 35.194,
+        "extra": false
+      },
+      {
+        "id": "n4",
+        "name": "Kipkelion",
+        "lat": -0.2,
+        "lon": 35.467,
+        "extra": false
+      },
+      {
+        "id": "n5",
+        "name": "Kipkabus",
+        "lat": 0.299,
+        "lon": 35.5,
+        "extra": false
+      },
+      {
+        "id": "n6",
+        "name": "Chepareria",
+        "lat": 1.306,
+        "lon": 35.204,
+        "extra": false
+      },
+      {
+        "id": "n7",
+        "name": "Chepkorio",
+        "lat": 0.379,
+        "lon": 35.541,
+        "extra": false
+      },
+      {
+        "id": "n8",
+        "name": "Kaplong",
+        "lat": -0.678,
+        "lon": 35.139,
+        "extra": true
+      },
+      {
+        "id": "n9",
+        "name": "Cheploch",
+        "lat": 0.399,
+        "lon": 36.076,
+        "extra": true
+      },
+      {
+        "id": "n10",
+        "name": "Chepterit",
+        "lat": 0.235,
+        "lon": 35.133,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p1",
+    "label": "Git-, Gat-",
+    "where": "The central highlands, from Kiambu through Murang'a, Nyeri and Kirinyaga to Embu",
+    "origin": "Two Kikuyu prefixes, kĩ- and ka-: their k turns into g before t and th",
+    "codes": [
+      "13",
+      "29",
+      "36",
+      "15",
+      "06"
+    ],
+    "towns": [
+      {
+        "id": "n11",
+        "name": "Githunguri",
+        "lat": -1.058,
+        "lon": 36.776,
+        "extra": false
+      },
+      {
+        "id": "n12",
+        "name": "Gatundu",
+        "lat": -1.014,
+        "lon": 36.907,
+        "extra": false
+      },
+      {
+        "id": "n13",
+        "name": "Gitaru",
+        "lat": -1.233,
+        "lon": 36.683,
+        "extra": false
+      },
+      {
+        "id": "n14",
+        "name": "Gatanga",
+        "lat": -0.94,
+        "lon": 36.967,
+        "extra": false
+      },
+      {
+        "id": "n15",
+        "name": "Gatura",
+        "lat": -0.864,
+        "lon": 36.863,
+        "extra": false
+      },
+      {
+        "id": "n16",
+        "name": "Gatarakwa",
+        "lat": -0.228,
+        "lon": 36.73,
+        "extra": false
+      },
+      {
+        "id": "n17",
+        "name": "Gatithi",
+        "lat": -0.583,
+        "lon": 37.2,
+        "extra": false
+      },
+      {
+        "id": "n18",
+        "name": "Gategi",
+        "lat": -0.751,
+        "lon": 37.426,
+        "extra": false
+      },
+      {
+        "id": "n19",
+        "name": "Githumu",
+        "lat": -0.83,
+        "lon": 36.916,
+        "extra": true
+      },
+      {
+        "id": "n20",
+        "name": "Githure",
+        "lat": -0.444,
+        "lon": 37.411,
+        "extra": true
+      },
+      {
+        "id": "n21",
+        "name": "Gatunduri",
+        "lat": -0.483,
+        "lon": 37.477,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "label": "Ky-, Kith-",
+    "where": "Ukambani, south-east of Nairobi: Machakos, Makueni and Kitui",
+    "origin": "The Kamba prefix kĩ-, which becomes ky- before a vowel. Kamba keeps the k that Kikuyu turns into g: Kith-, not Gith-. Kith- is found in Meru too",
+    "codes": [
+      "22",
+      "18",
+      "23"
+    ],
+    "towns": [
+      {
+        "id": "n22",
+        "name": "Kyuso",
+        "lat": -0.556,
+        "lon": 38.213,
+        "extra": false
+      },
+      {
+        "id": "n23",
+        "name": "Kyumbe",
+        "lat": -1.933,
+        "lon": 37.45,
+        "extra": false
+      },
+      {
+        "id": "n24",
+        "name": "Kyatune",
+        "lat": -1.77,
+        "lon": 38.116,
+        "extra": false
+      },
+      {
+        "id": "n25",
+        "name": "Kyangala",
+        "lat": -1.821,
+        "lon": 37.316,
+        "extra": false
+      },
+      {
+        "id": "n26",
+        "name": "Kithimani",
+        "lat": -1.185,
+        "lon": 37.447,
+        "extra": false
+      },
+      {
+        "id": "n27",
+        "name": "Kithyoko",
+        "lat": -1.048,
+        "lon": 37.84,
+        "extra": false
+      },
+      {
+        "id": "n28",
+        "name": "Kithii",
+        "lat": -1.399,
+        "lon": 37.314,
+        "extra": false
+      },
+      {
+        "id": "n29",
+        "name": "Kithungo",
+        "lat": -1.662,
+        "lon": 37.506,
+        "extra": false
+      },
+      {
+        "id": "n30",
+        "name": "Kyamatu",
+        "lat": -1.566,
+        "lon": 38.348,
+        "extra": true
+      },
+      {
+        "id": "n31",
+        "name": "Kyambeke",
+        "lat": -1.849,
+        "lon": 37.421,
+        "extra": true
+      },
+      {
+        "id": "n32",
+        "name": "Kithumula",
+        "lat": -1.25,
+        "lon": 37.942,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "label": "Nya-",
+    "where": "The south-west: Kisii, Nyamira and the counties around Lake Victoria",
+    "origin": "In Gusii names nya- marks a place with something: Nyamache is full of water. Many names in the Luo counties begin so too",
+    "codes": [
+      "16",
+      "34",
+      "08",
+      "27",
+      "38",
+      "17"
+    ],
+    "towns": [
+      {
+        "id": "n33",
+        "name": "Nyamira",
+        "lat": -0.563,
+        "lon": 34.936,
+        "extra": false
+      },
+      {
+        "id": "n34",
+        "name": "Nyansiongo",
+        "lat": -0.76,
+        "lon": 35.015,
+        "extra": false
+      },
+      {
+        "id": "n35",
+        "name": "Nyamache",
+        "lat": -0.855,
+        "lon": 34.829,
+        "extra": false
+      },
+      {
+        "id": "n36",
+        "name": "Nyamarambe",
+        "lat": -0.81,
+        "lon": 34.628,
+        "extra": false
+      },
+      {
+        "id": "n37",
+        "name": "Nyandiwa",
+        "lat": -0.723,
+        "lon": 34.059,
+        "extra": false
+      },
+      {
+        "id": "n38",
+        "name": "Nyadorera",
+        "lat": 0.117,
+        "lon": 34.1,
+        "extra": false
+      },
+      {
+        "id": "n39",
+        "name": "Nyabondo",
+        "lat": -0.382,
+        "lon": 34.979,
+        "extra": false
+      },
+      {
+        "id": "n40",
+        "name": "Nyangweso",
+        "lat": -0.479,
+        "lon": 34.546,
+        "extra": false
+      },
+      {
+        "id": "n41",
+        "name": "Nyaramba",
+        "lat": -0.562,
+        "lon": 34.975,
+        "extra": true
+      },
+      {
+        "id": "n42",
+        "name": "Nyamasaria",
+        "lat": -0.116,
+        "lon": 34.784,
+        "extra": true
+      },
+      {
+        "id": "n43",
+        "name": "Nyacheki",
+        "lat": -0.893,
+        "lon": 34.881,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "label": "Ol-",
+    "where": "Maasai country in the south, Kajiado and Narok, and the plateau of Laikipia and Nyandarua",
+    "origin": "The masculine prefix of Maasai nouns, as in ol-doinyo, mountain. Outside the area: Olenguruone in Nakuru, Ol Donyo Sabuk in Machakos",
+    "codes": [
+      "10",
+      "33",
+      "20",
+      "35"
+    ],
+    "towns": [
+      {
+        "id": "n44",
+        "name": "Ol Kalou",
+        "lat": -0.271,
+        "lon": 36.379,
+        "extra": false
+      },
+      {
+        "id": "n45",
+        "name": "Ol Joro Orok",
+        "lat": -0.075,
+        "lon": 36.363,
+        "extra": false
+      },
+      {
+        "id": "n46",
+        "name": "Ololulunga",
+        "lat": -1.003,
+        "lon": 35.663,
+        "extra": false
+      },
+      {
+        "id": "n47",
+        "name": "Olokurto",
+        "lat": -0.592,
+        "lon": 35.837,
+        "extra": false
+      },
+      {
+        "id": "n48",
+        "name": "Ol Tukai",
+        "lat": -2.666,
+        "lon": 37.28,
+        "extra": false
+      },
+      {
+        "id": "n49",
+        "name": "Oltepesi",
+        "lat": -1.563,
+        "lon": 36.471,
+        "extra": false
+      },
+      {
+        "id": "n50",
+        "name": "Olepolos",
+        "lat": -1.475,
+        "lon": 36.629,
+        "extra": false
+      },
+      {
+        "id": "n51",
+        "name": "Ol Kimanjoi",
+        "lat": 0.484,
+        "lon": 37.01,
+        "extra": true
+      },
+      {
+        "id": "n52",
+        "name": "Olmesutye",
+        "lat": -1.9,
+        "lon": 35.755,
+        "extra": true
+      },
+      {
+        "id": "n53",
+        "name": "Olorropil",
+        "lat": -0.749,
+        "lon": 35.982,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "label": "Mwa-",
+    "where": "The coast and the Taita Hills: Kwale, Kilifi, Mombasa and Taita Taveta",
+    "origin": "In Taita personal names mwa- means “child of”. Outside the area: Mwala in Machakos",
+    "codes": [
+      "19",
+      "14",
+      "39",
+      "28"
+    ],
+    "towns": [
+      {
+        "id": "n54",
+        "name": "Mwatate",
+        "lat": -3.505,
+        "lon": 38.377,
+        "extra": false
+      },
+      {
+        "id": "n55",
+        "name": "Mwanda",
+        "lat": -3.413,
+        "lon": 38.292,
+        "extra": false
+      },
+      {
+        "id": "n56",
+        "name": "Mwarakaya",
+        "lat": -3.799,
+        "lon": 39.693,
+        "extra": false
+      },
+      {
+        "id": "n57",
+        "name": "Mwabungu",
+        "lat": -4.346,
+        "lon": 39.537,
+        "extra": false
+      },
+      {
+        "id": "n58",
+        "name": "Mwangulu",
+        "lat": -4.411,
+        "lon": 39.128,
+        "extra": false
+      },
+      {
+        "id": "n59",
+        "name": "Mwaluvanga",
+        "lat": -4.425,
+        "lon": 39.35,
+        "extra": false
+      },
+      {
+        "id": "n60",
+        "name": "Mwananyamala",
+        "lat": -4.419,
+        "lon": 39.26,
+        "extra": false
+      },
+      {
+        "id": "n61",
+        "name": "Mwakirunge",
+        "lat": -3.953,
+        "lon": 39.668,
+        "extra": false
+      },
+      {
+        "id": "n62",
+        "name": "Mwachande",
+        "lat": -4.462,
+        "lon": 39.378,
+        "extra": true
+      },
+      {
+        "id": "n63",
+        "name": "Mwaembe",
+        "lat": -4.493,
+        "lon": 39.465,
+        "extra": true
+      },
+      {
+        "id": "n64",
+        "name": "Mwapala",
+        "lat": -4.341,
+        "lon": 39.455,
+        "extra": true
+      }
+    ]
+  }
+]
