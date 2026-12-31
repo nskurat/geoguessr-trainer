@@ -1,4 +1,4 @@
-import { memo, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { memo, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { isWorld } from '../../data/countries';
 import { t } from '../../i18n';
 import { reliefMatrix } from '../../services/geo/relief';
@@ -64,6 +64,8 @@ interface Props {
   groups: LandGroup[];
   geometry: Geometry | null;
   view: ViewBox;
+  /** The view the filters set: its proportions size the box on phones. */
+  framed: ViewBox;
   hovered: string | null;
   flash: string | null;
   tip: Tip | null;
@@ -103,7 +105,7 @@ const RED = 'var(--red)';
  * the zoom so they keep their on-screen size.
  */
 export function MapView(props: Props) {
-  const { state, groups, geometry, view, hovered, flash, tip, svgRef, boxRef } = props;
+  const { state, groups, geometry, view, framed, hovered, flash, tip, svgRef, boxRef } = props;
   const { ix, settings, round, z } = state;
   const { set } = settings;
   /** Answers and hover are whole groups (regions, or successors except "Old on new map"). */
@@ -409,7 +411,7 @@ export function MapView(props: Props) {
   };
 
   return (
-    <div className="mapbox" id="box" ref={boxRef}>
+    <div className="mapbox" id="box" ref={boxRef} style={{ '--frame': framed.w / framed.h } as CSSProperties}>
       <svg
         id="map"
         ref={svgRef}

@@ -70,7 +70,7 @@ Decisions P1–P12, approved by the owner on 2026-12-11:
    Excluded until checked: Köppen–Geiger, WWF ecoregions, ESA WorldCover. Bake through `build:relief`,
    tint multiplied with the relief, then the myth checks (sierra as barren? farmland as desert?
    plantations as forest?). Green is not covered (Amazon, Petén): say it in text. UX: one Landscape
-   button with a small menu rather than a second button (the zoom stack is crowded on phones).
+   button with a small menu rather than a second button (the button strip is narrow on phones).
    **Owner decision D2 (open):** may `land` use a colour raster as an unlabelled backdrop?
 4. **A sourced "Landscape:" line** on region and city cards, in every copy; never from raster pixels.
 5. **Terrain → place** questions in `land`.

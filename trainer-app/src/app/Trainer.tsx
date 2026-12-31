@@ -142,11 +142,11 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     if (s.set === 'riv' && river !== 'all' && (s.mode === 'learn' || s.kind === 'town')) {
       const line = svgRef.current?.querySelector<SVGPathElement>(`.rv[data-rv="${river}"] .ln`);
       if (line) {
-        mapView.show(fitRiver(line.getBBox()));
+        mapView.frame(fitRiver(line.getBBox()));
         return;
       }
     }
-    mapView.show(fitDepartments(geometry.boxes, scopeCodes(ix, s), full));
+    mapView.frame(fitDepartments(geometry.boxes, scopeCodes(ix, s), full));
   };
 
   /** Once the map is built: frame it, and start a round if the trainer opens in practice. */
@@ -256,7 +256,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   };
 
   const tipAt = (u: string, p: ScreenPoint, hideAfter?: number) => {
-    const r = boxRef.current!.getBoundingClientRect();
+    const r = svgRef.current!.getBoundingClientRect();
     const top = p.clientY - r.top;
     // Visual cues, pointing with a mouse: the province's cues with thumbnails (a finger would cover them).
     if (isCueSet(settings.set) && hideAfter === undefined && ix.departmentByCode[u]) {
@@ -435,6 +435,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
           groups={groups}
           geometry={geometry}
           view={mapView.view}
+          framed={mapView.framed}
           hovered={hovered}
           flash={practice.flash}
           tip={tip && tip.lang === lang ? tip : null}

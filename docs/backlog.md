@@ -22,9 +22,6 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   the area-code quiz just built (`docs/specs/area-codes.md`).
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
   24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
-- **Phone map layout, one fix for all:** the zoom stack covers coasts (Brazil, India, Indonesia,
-  Australia, the United States: Delaware; Kenya: most of Lamu, Malindi's and Mombasa's names) and wide countries waste the box (Indonesia, Slovakia, the United States, whose coast city names are also cut at the edge); size the box to the outline and move or
-  split the stack.
 - **A native Belarusian read** of tips and texts (the community's language; Interface languages below).
 - **Community request forms** (planned below): lets the community ask for countries directly.
 
@@ -102,7 +99,7 @@ cheap win to slot in between if a small PR is wanted.
   - **Poles in "Country → photo":** 3 H items (`fr-pole-ladder`, `pl-pole`, `in-trident-pole`); the kind needs a fourth.
   - `photos:recheck` will always report the two Aktron photos of `czsk-bollard` as changed (the API returns the author's
     template, not the credit it asks for): let the script accept a recorded exception.
-  - **UX (QA 2026-12-15):** at 390 px the world map fills about half its frame and the European pins
+  - **UX (QA 2026-12-15):** at 390 px the European pins
     sit 6–8 px apart, so the first tap zooms (by design) with no hint; the Learn category buttons wrap
     to two rows in be and ru at 1280 px; the hover tip (about 300 × 400 px) covers the map east of the
     country.
@@ -115,9 +112,8 @@ cheap win to slot in between if a small PR is wanted.
   GPU, two-finger pinch), contrast for countries other than Peru and France, and the `.webp` files
   churning when a `sharp` upgrade changes libwebp. Green / dry colour stays with the `land` set
   (landscape roadmap, D2).
-- Phones (iPhone SE / 13): on first load the map's zoom stack, now with the Relief button last,
-  can sit at the bottom edge of the viewport, and 1–2 labels (France "Corse", south Peru) sit under
-  the stack. Consider a two-column stack or moving it to the top right on small screens.
+- Phone map layout ([spec](specs/phone-map.md), built 2026-12-31): check on a real iPhone (Safari's `vh`). Left for later: names cut
+  at the map's side edges (US coast cities, Bratislava, Mandera); the dot-name side rule could know the edge.
 - Peru department route prefixes (AR-, CU-…): tip material at most, once the full list is
   verified (the road set was dropped, see Settled decisions).
 - Peru signals the engine can't express yet (see `data/peru/RESEARCH.md` §8): landscape
@@ -137,8 +133,8 @@ cheap win to slot in between if a small PR is wanted.
   letter county codes need powiat outlines). Also the 2022 extra first letters (V, J, A, Y, X, I)
   should be re-checked against the Ministry regulation when isap.sejm.gov.pl is reachable.
 - **Slovakia: area codes** built 2026-12-30 (`data/slovakia/RESEARCH.md` §4), on the codes-only `tel` (`docs/specs/codes-only.md`). The United States can use
-  that mode too. Small (QA 2026-12-30): the Learn list's rows of eight codes wrap 7 + 1, at 1280 and at 390 px; at 390 px the zoom buttons cover part of
-  Košický's codes and the longest labels run over their borders until zoomed in (the phone map layout item above).
+  that mode too. Small (QA 2026-12-30): the Learn list's rows of eight codes wrap 7 + 1, at 1280 and at 390 px; at 390 px
+  the longest labels run over their borders until zoomed in.
 - Slovakia at 390 px, full view (QA 2026-12-18): Bratislava's name goes left of its dot and off the map's edge, and Nitra's and
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
@@ -225,7 +221,7 @@ cheap win to slot in between if a small PR is wanted.
   **Map layout**: the `tel` first-digit labels sit on each unit's box centre, so Queensland's (3 4 5) and New South
   Wales's (4 6 8 9) hide under their zone's label (the card still shows them); a nudge or a placement that avoids the
   zone label would fix it for every country. All nine rivers are in the south-east, so on a 390 px phone the
-  "All rivers" labels overlap and run under the zoom stack (the River filter zooms in and is fine).
+  "All rivers" labels overlap (the River filter zooms in and is fine).
 - India (see `data/india/RESEARCH.md` §10; owner gate 2026-12-12): three follow-up PRs after "Add India".
   **Endings** (`nom`) built in task 2 (six patterns, RESEARCH.md §12); the full view of a small pattern area
   (Telangana, Jharkhand) draws overlapping example labels, as Germany's endings do, until the player zooms in.
@@ -234,8 +230,7 @@ cheap win to slot in between if a small PR is wanted.
   need free photos tagged by state; euphorbia hedges and gurdwaras, which need road-level photos.
   **Scripts**: built (2026-12-12), the `scr` set (`docs/specs/scripts.md` §11). Open: a native reader for
   the sample lines; more Meitei and Latin-local lines once Wiktionary or a reader confirms them.
-  **Map layout**: on a 390 px phone the zoom stack covers the Andaman and Nicobar Islands and their label
-  (the same issue as Indonesia's Papua coast, below). Touch taps on the Chandigarh and Delhi clusters were
+  Touch taps on the Chandigarh and Delhi clusters were
   not checked on a real phone (the browser pane sends mouse clicks).
   **Regression review 2026-12-13** (left for later): Bihar, Jharkhand, Haryana, Delhi and Chandigarh still have
   no core `vis` cue (brick kilns, the wheat plain, sal forest and the Bihar poles were looked at and lack a second
@@ -247,8 +242,7 @@ cheap win to slot in between if a small PR is wanted.
   PR 2, small): half-timbered houses, northern log houses, Moravian rows with gates, folk baroque, vineyards, street-plate
   colours; each needs a second source beside Plonk It, and a free photo (§6). Country meta: `czsk-pole` is M (second source wanted);
   photo wanted for `cz-direction-sign` (solid white arrow tip, the best tell against Slovakia): all found show place
-  names; a Street View spot would do once `MetaItem` supports it. On a 390 px phone the zoom stack covers Ostrava and Zlín (as for
-  other countries).
+  names; a Street View spot would do once `MetaItem` supports it.
 - Brazil (see `data/brazil/RESEARCH.md` §10; owner gate 2026-12-15): four follow-up PRs after "Add Brazil".
   **Visual cues** (`vis`, PR 2): built 2026-12-16 (§12); M cues to promote with a second source: Acre's grassy hills,
   the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
@@ -258,12 +252,7 @@ cheap win to slot in between if a small PR is wanted.
   (`docs/specs/area-codes.md`; Brazil, Vietnam and France). **Endings** (PR 5): skipped (owner, 2026-12-17): the
   states' area codes already pin them; -ândia/-ópolis and d'Oeste stay a tip line. Open: the CEP first-digit table against Correios, then a
   tip; Rio Negro's area code (48 per Wikipedia) against Anatel; Fernando de Noronha would need an outline that keeps
-  it in Pernambuco; on a 390 px phone the zoom stack covers Espírito Santo and the Rio coast (as for other countries,
-  below); Nova/Novo for the prefix pattern kind.
-- Wide countries on phones (Indonesia, 3:1): the map box keeps its portrait height, so at 390 px the
-  whole country is a ~150 px strip in a 490 px box and an Area scope (Jawa) leaves sea above and below; the
-  zoom stack covers Papua's south coast. Consider sizing the box to the outline's aspect (with a minimum
-  height) or fitting the scope with less padding; check every country, it changes all layouts.
+  it in Pernambuco; Nova/Novo for the prefix pattern kind.
 
 ## Community requests (planned, not built)
 
@@ -319,9 +308,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - The distance-answer mark's target circle (`DistanceMark` in `components/map/MapView.tsx`)
   has no stroke width, so its outline scales with zoom (ported as is from the artifact).
 - Learn, visual cues (United States QA, 2026-12-30): the last row of cue chips touches the "How to use" box below it; it wants a gap.
-- **Units a phone tap does not reach** (`npm run smoke:tap`, all 561 units, 2026-12-30). Under or beside the zoom buttons: Corsica's two,
-  Alpes-Maritimes, the District of Columbia, Delaware, New Jersey (the phone map layout item above). No visible point: ACT, Puducherry,
-  Lakshadweep, Papua. Sulawesi Tengah answers Sulawesi Barat. Fix or accept each, then run the pass in CI: it fails on five of them today.
+- **Units a phone tap does not reach** (`npm run smoke:tap`, all 561 units, 2026-12-31, after the phone map layout). No visible point: Puducherry, Lakshadweep.
+  Sulawesi Tengah answers Sulawesi Barat. Haryana answers Delhi at the pass's one point: a tap in Haryana answers it about half the time
+  (49 % before the new layout, 51 % after), as Delhi's and Chandigarh's targets take the rest. Fix (`hitArea.ts`) or accept each, then run the pass in CI: it fails on two today.
 - Home page: Thailand's name label overlaps Vietnam's pin when pointed at; the map has no
   zoom, so Europe's and Southeast Asia's countries sit close (the cards below are the
   fallback).

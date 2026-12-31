@@ -53,6 +53,8 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
 - **Phones (≤ 880 px):**
   - Practice scrolls the prompt into view when a question starts; Learn shows the map first,
     the card below.
+  - The map's buttons sit in a strip under it, never over it, and the box is as tall as the view the Area or River filter
+    frames, so check a layout change with an Area chosen too, not only the whole country (`docs/specs/phone-map.md`).
   - Tap targets are 40 px or more. Keyboard hints are hidden on touch-only devices (`sub.*Touch`
     keys, `kbd` hidden by `(hover: none) and (pointer: coarse)`).
 - **Labels** (`services/trainer/labelCollision.ts`): region, department and phone-zone /
@@ -113,7 +115,7 @@ are the trainer's countries, a same-category photo grid to compare, and wrong-an
 - **Learn:** info card, tooltips, selection highlight, legends; explorable without quiz chrome.
 - **Multi-country:** terms from `copy`; a control bar with no empty slots or orphaned filters
   when a country offers fewer sets.
-- **Mobile (390 px):** thumb reach, the map height vs the prompt (58 vh under 600 px), wrapping,
+- **Mobile (390 px):** thumb reach, the map height vs the prompt (`docs/specs/phone-map.md`), wrapping,
   no horizontal scroll, and a sticky prompt only when it earns the space.
 - **Accessibility:**
   - WCAG 2.2 AA contrast in both themes, including map fills and outcome colours on `--land`.

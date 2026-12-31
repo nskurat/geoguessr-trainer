@@ -30,7 +30,7 @@
  *   --tap                only the touch pass (`npm run smoke:tap`): on a phone, taps every unit of the departments
  *                        set at its roomiest visible point and compares Learn's card with the unit. A dense cluster
  *                        may need up to four taps (each zooms in). Fails on a wrong or missing card; lists the
- *                        units with no point to tap (under the zoom buttons or a neighbour).
+ *                        units with no point to tap (under a neighbour, or too small).
  *
  * Chromium: uses $PLAYWRIGHT_CHROMIUM or /opt/pw-browsers/chromium when present (Claude Code
  * cloud sessions), otherwise Playwright's own browser (`npx playwright install chromium`).

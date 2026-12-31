@@ -1088,9 +1088,6 @@ kbd {
   .app.tiled {
     grid-template-areas: "prompt" "choices" "map" "more";
   }
-  .app.tiled .mapbox {
-    height: 64vh;
-  }
   #choices .choices.tiles {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
@@ -1102,12 +1099,37 @@ kbd {
   .app.learning {
     grid-template-areas: "map" "detail" "prompt";
   }
-  .app.learning .mapbox {
-    height: 64vh;
+  /* The map is as tall as the framed view needs, with the buttons in a strip under it, never over it
+     (docs/specs/phone-map.md): 300 px to max(64vh, 360px) in all. --frame: the view's width ÷ height. */
+  .mapbox,
+  .app.learning .mapbox,
+  .app.tiled .mapbox {
+    --strip: 56px;
+    height: auto;
+    min-height: 300px;
+    padding-bottom: var(--strip);
+    /* The strip scrolls the page; only the map keeps its gestures. */
+    touch-action: auto;
   }
-  .mapbox {
-    height: 64vh;
-    min-height: 360px;
+  #map {
+    position: relative;
+    height: auto;
+    aspect-ratio: var(--frame, 1);
+    min-height: calc(300px - var(--strip));
+    max-height: calc(max(64vh, 360px) - var(--strip));
+    touch-action: none;
+  }
+  .tools {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--strip);
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 6px;
+    border-top: 1px solid var(--line);
+    touch-action: manipulation;
   }
 }
 @media (max-width: 600px) {
@@ -1196,9 +1218,6 @@ kbd {
   }
   .app {
     gap: 10px;
-  }
-  .mapbox {
-    height: 58vh !important;
   }
   .fb {
     min-height: 0;
