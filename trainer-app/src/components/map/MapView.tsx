@@ -6,7 +6,7 @@ import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/g
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
 import { codesOnly, groupAnswers, isCueSet, isGroupSet, scopeCodes } from '../../services/trainer/items';
-import { dotNamesOnLeft, estimateLabelSize, estimateLinesSize, fitCodeLines, LABEL_LINE_EM, nudges, placeLabels } from '../../services/trainer/labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, estimateLinesSize, fitCodeLines, fitDotNames, LABEL_LINE_EM, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
@@ -398,11 +398,23 @@ export function MapView(props: Props) {
         4,
       )
     : new Set<string>();
+  // A name pattern's examples crowd its area: those that still overlap wait for a zoom.
+  const exampleNames = geometry
+    ? fitDotNames(
+        dotNames
+          .filter((n) => n.show && ix.nameTownById[n.id])
+          .map((n) => ({ key: n.id, x: geometry.pos[n.id][0] * z, y: geometry.pos[n.id][1] * z, text: n.name })),
+        dotNameSides,
+        12,
+        7,
+        0,
+      )
+    : null;
   /** A dot's name, drawn in the label layer above every dot: right of it, or left of it (`left`). */
   const dotLabel = (n: DotNameEntry) => {
     const [x, y] = geometry!.pos[n.id];
-    const left = dotNameSides.has(n.id);
-    const className = [n.className, left && 'left'].filter(Boolean).join(' ') || undefined;
+    const left = ix.nameTownById[n.id] ? exampleNames!.left.has(n.id) : dotNameSides.has(n.id);
+    const className = [n.className, left && 'left', exampleNames!.hidden.has(n.id) && 'collide'].filter(Boolean).join(' ') || undefined;
     return (
       <text key={n.id} data-l={n.id} x={x} y={y} dx={(left ? -7 : 7) / z} className={className} style={hidden(n.show)}>
         {n.name}

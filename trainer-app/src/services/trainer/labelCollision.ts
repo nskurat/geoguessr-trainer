@@ -150,3 +150,41 @@ export function dotNamesOnLeft(
   }
   return new Set(names.filter((_, i) => onLeft[i]).map((n) => n.key));
 }
+
+/**
+ * Dot names that must not cover each other (a pattern's examples crowd one province): each stays
+ * on its side (`onLeft`, from `dotNamesOnLeft`), else takes the other, else is hidden until a
+ * zoom makes room; earlier names win. A name never goes left past `minX`, the map's edge.
+ */
+export function fitDotNames(
+  names: DotName[],
+  onLeft: Set<string>,
+  fontSize: number,
+  offset: number,
+  minX: number,
+): { left: Set<string>; hidden: Set<string> } {
+  const sideX = (n: DotName, left: boolean) => {
+    const w = estimateLabelSize(n.text, fontSize).width;
+    return left ? n.x - offset - w / 2 : n.x + offset + w / 2;
+  };
+  const starts = new Map<string, boolean>();
+  const { hidden, moved } = placeLabels(
+    names.map((n, i) => {
+      const size = estimateLabelSize(n.text, fontSize);
+      const leftFits = n.x - offset - size.width >= minX;
+      const left = onLeft.has(n.key) && leftFits;
+      starts.set(n.key, left);
+      const other = sideX(n, !left) - sideX(n, left);
+      return {
+        key: n.key,
+        x: sideX(n, left),
+        y: n.y,
+        ...size,
+        priority: -i,
+        alternatives: left || leftFits ? [{ dx: other, dy: 0 }] : [],
+      };
+    }),
+    1,
+  );
+  return { left: new Set(names.filter((n) => starts.get(n.key) !== (n.key in moved)).map((n) => n.key)), hidden };
+}
