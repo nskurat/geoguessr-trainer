@@ -5,7 +5,7 @@
 🔗 **Live Site**: [https://nskurat.github.io/geoguessr-trainer/](https://nskurat.github.io/geoguessr-trainer/)
 
 An interactive map trainer for GeoGuessr-style geography, starting with **France**:
-regions, départements, cities, rivers, landline phone zones and place-name endings.
+regions, départements, cities, rivers, landline phone zones and place-name patterns.
 Every topic has a **Learn** mode (explore the map) and a **Practice** mode (several
 question types, rounds, and spaced repetition in a Leitner system kept in your
 browser's localStorage). It runs entirely in the browser — no backend.

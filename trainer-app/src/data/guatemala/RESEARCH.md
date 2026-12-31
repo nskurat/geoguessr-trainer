@@ -111,7 +111,8 @@ IZ) are placed by their main landscape; the names are ours and Spanish, like Per
 ## 5. Name patterns: checked, not enabled
 
 GeoNames `GT.txt` (CC BY 4.0): 16,981 populated places, 320 of them municipal seats (PPLA/PPLA2).
-The engine's `nom` set drills *endings* ("Ending → area", "Which ending is typical here?") and
+(The engine takes beginnings too, and the wording is neutral since 2026-12-31: `docs/specs/name-patterns.md`, which
+keeps Guatemala's as a tip.) The engine's `nom` set drills *endings* ("Ending → area", "Which ending is typical here?") and
 needs several endings whose areas differ.
 
 | Candidate | Result | Verdict |

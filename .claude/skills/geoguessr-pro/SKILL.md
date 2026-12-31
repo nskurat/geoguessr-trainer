@@ -15,7 +15,7 @@ what to drill, what to skip, why.
 1. Read `AGENTS.md`, `docs/backlog.md` (settled decisions) and the country's folder if it exists.
 2. Know what the engine expresses: `types/geo.ts`, `types/trainer.ts`. Sets: `reg` (optional
    top-level groups), `dep`, `suc` (units after a reform: `docs/specs/successors.md`), `city`,
-   `riv`, `tel`, `nom` (endings), `vis` (visual cues with linked photos:
+   `riv`, `tel`, `nom` (name beginnings and endings that pass `npm run names:count`, `docs/specs/name-patterns.md`), `vis` (visual cues with linked photos:
    `docs/specs/visual-cues.md`), `land` (landscape zones: `docs/specs/landscape.md`), `scr`
    (scripts, India). Kinds: find on map, name it, place towns by distance, pick the dot. A
    country offers only the sets in its `sets`.
@@ -102,7 +102,7 @@ Calibration:
 - Germany: rivers and endings; no phone or plates (zones cut across Länder).
 - Peru: rivers only as road valleys; no endings (Quechua everywhere).
 - Poland: no `tel` (zones finer than voivodeships).
-- Thailand: `tel` (codes group whole provinces); no rivers; no endings (its patterns are prefixes).
+- Thailand: `tel` (codes group whole provinces); no rivers; name beginnings approved, not built (Mae, Khuan, Non; never Nong).
 - Vietnam: the 63 pre-2025 provinces, the 34 since 2025 as `suc`, a 10-zone `tel`, plate codes
   on the card.
 - Indonesia: `vis` (15 cues: roofs, houses, crops, landscape across islands with weak other

@@ -7,7 +7,7 @@ in one place; this file points to the skills and docs that own the details.
 
 A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, Czechia, Guatemala,
 Thailand, Vietnam, Indonesia, Ecuador, Australia, India, Brazil, Slovakia, Kenya and the United States: regions, departments, units after a reform (Vietnam's 34 provinces,
-`docs/specs/successors.md`), cities, rivers, landline zones or exact codes (Kenya: postcodes; the United States: area codes, `docs/specs/codes-only.md`), place-name endings, regional visual cues with linked photos
+`docs/specs/successors.md`), cities, rivers, landline zones or exact codes (Kenya: postcodes; the United States: area codes, `docs/specs/codes-only.md`), place-name beginnings and endings (`docs/specs/name-patterns.md`), regional visual cues with linked photos
 (`docs/specs/visual-cues.md`) or a Street View panorama (`docs/specs/street-view-links.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/landscape.md`)
 and, in a header popup, the Plonkit guide and GeoGuessr maps to play (`docs/specs/training-maps.md`)
 (each country offers only the sets worth drilling; a road-number set was tried and dropped,
@@ -45,6 +45,7 @@ From the repo root (no nested `package.json`).
 | `npm run photos:contact -- <country> [category]` | Contact-sheet PNG of a country's photos, one row per category (`.cache/contact/`) |
 | `npm run photos:summary -- <country>` | A photo PR's numbers as Markdown: items per category, photo counts, licences, hosts, items with an NC photo |
 | `npm run maps:check [-- <country>…]` | Every linked GeoGuessr training map: gone, renamed, author or size changed (prints differences) |
+| `npm run names:count -- <country> ["Ci-" JB,BT \| --find]` | How well name patterns keep to their areas (GeoNames); or try one, or find candidates |
 | `npm run land -- <PR> [--keep]` | On the owner's word: wait for checks, merge, update `main`, wait for the deploy, remove the worktree and branch (`--keep`: leave them) |
 | `npm run smoke -- [id…] [--shots] [--snapshot f] [--compare f]` | After `build`: browser smoke of every set, language and kind; screenshots; Learn snapshot diff. CI runs it on every PR for France and India |
 | `npm run smoke:main [-- id…] [--shots id]` | Builds, smoke-tests every country in parallel, compares Learn with the branch's base on `main` (cached): prints only differences |

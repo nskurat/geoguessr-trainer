@@ -106,7 +106,7 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
     return card(
       <>
         <h3>{nameOf(ix, d.code, 'full')}</h3>
-        <p>{ps.length ? t('info.typicalEndings') : t('info.noPatterns')}</p>
+        <p>{ps.length ? t('info.typicalNameParts') : t('info.noPatterns')}</p>
         <div className="chips">{ps.map((p) => chip(p.id, p.label))}</div>
       </>,
     );
