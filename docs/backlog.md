@@ -13,8 +13,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    2026-12-18): existing cues of Indonesia, Peru, Australia, India and Brazil, then the "photos wanted" lists
    below, then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
-2. **Bangladesh** (owner's pick, 2026-12-31): proposal in `trainer-app/src/data/bangladesh/RESEARCH.md`, waiting for the owner's
-   decisions (its §10). Three PRs: the base, reading Bengali district names, visual cues. Name endings (five pass the count)
+2. **Bangladesh** (owner's pick, 2026-12-31): spec in `trainer-app/src/data/bangladesh/RESEARCH.md`, approved 2026-12-31, not
+   built; the owner starts it later. Three PRs: the base, reading Bengali district names, visual cues. Name endings (five pass the count)
    wait for the second. After it, the ranking below.
 
 **P2, soon (engine work that serves several countries)**

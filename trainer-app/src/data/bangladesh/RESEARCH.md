@@ -1,7 +1,6 @@
 # Bangladesh: country brief and data notes
 
-**Status:** proposed 2026-12-31; reviewed by a fresh-context `geoguessr-pro` the same day, fixes applied. The owner chose the country that
-day; the decisions in §10 are theirs and still open. Nothing is built.
+**Status:** approved (owner, 2026-12-31), after a fresh-context `geoguessr-pro` review the same day. Not built: the owner starts PR 1 later.
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source, or several that may share an origin; **L** = memory or inference, unverified.
@@ -138,7 +137,7 @@ Verdict: **probably Build, as PR 3**.
 
 - **Natural Earth can't be used:** seven divisions (no Mymensingh, split off in 2015) and no districts. **H**
 - **OCHA COD-AB** (Bangladesh Bureau of Statistics, reviewed June 2025, published 2026-12-18): 8 divisions, 64 districts, new spellings.
-  Licence CC BY-IGO: **needs the owner's approval**, as for Indonesia and Kenya. geoBoundaries' district layer is the same bureau's data
+  Licence CC BY-IGO: approved by the owner 2026-12-31, as for Indonesia and Kenya. geoBoundaries' district layer is the same bureau's data
   under the same licence, so it is no way round. Its division layer is CC0 but has no districts.
 - **Draft built and looked at:** 64 units, shapes right, 143 KB with `minTriangleArea` 0.15 (276 KB at 0.03, because of the Sundarbans'
   channels). Portrait, 441 × 617: good on a phone. Ids are the ISO 3166-2 numbers, assigned by name.
@@ -181,21 +180,23 @@ Proposed items:
 
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
-| 1 | Add Bangladesh | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | The owner's approval | L |
+| 1 | Add Bangladesh | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | — (approved 2026-12-31) | L |
 | 2 | Reading Bengali district names | A new question kind in `dep` | Its own spec and gate; PR 1 | M |
 | 3 | Bangladesh: visual cues | `vis` | Its own brief and gate; PR 1 | M–L |
 
 PR 2 before PR 3: it drills the stronger clue.
 
-## 10. Decisions for the owner (open)
+## 10. Owner decisions
 
-1. **District outlines from OCHA COD-AB under CC BY-IGO** (§7), a new exception in `docs/licensing.md`. Recommended: approve. The alternative is no
+All five approved as recommended (owner, 2026-12-31).
+
+1. **District outlines from OCHA COD-AB under CC BY-IGO** (§7), an exception in `docs/licensing.md`: approved. The alternative was no
    districts at all.
-2. **Sets of PR 1** (§3): 8 divisions as a set and filter, 64 districts, about 100 towns; no phone codes, postcodes, rivers or name endings. Recommended: yes.
-3. **Bengali names** (§4): on the cards in PR 1, a new question kind in PR 2. Recommended: yes; PR 2's spec comes back for approval.
-4. **Country meta** (§8): the two items, not quizzed for Bangladesh, with the "little listed yet" note. Recommended: yes.
-5. **Do players see postcodes on signs** ("Cumilla-3500", "৩৫০০")? If the owner knows they do, a codes-only set like Kenya's becomes a cheap fourth
-   PR. Recommended: skip unless seen.
+2. **Sets of PR 1** (§3): 8 divisions as a set and filter, 64 districts, about 100 towns; no phone codes, postcodes, rivers or name endings: approved.
+3. **Bengali names** (§4): on the cards in PR 1, a new question kind in PR 2: approved; PR 2's spec comes back for approval.
+4. **Country meta** (§8): the two items, not quizzed for Bangladesh, with the "little listed yet" note: approved.
+5. **Postcodes on signs** ("Cumilla-3500", "৩৫০০"): skipped unless players see them. If they turn up, a codes-only
+   set like Kenya's is a cheap fourth PR.
 
 Name endings are left out for now and reconsidered with PR 2's spec.
 
@@ -203,7 +204,7 @@ Name endings are left out for now and reconsidered with PR 2's spec.
 
 | Source | Used for | Licence | Checked |
 |---|---|---|---|
-| [OCHA COD-AB Bangladesh, HDX](https://data.humdata.org/dataset/cod-ab-bgd) | District outlines | CC BY-IGO: approval pending | 2026-12-31 |
+| [OCHA COD-AB Bangladesh, HDX](https://data.humdata.org/dataset/cod-ab-bgd) | District outlines | CC BY-IGO: approved by the owner 2026-12-31 | 2026-12-31 |
 | [geoBoundaries API, BGD](https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/) | Comparison only | ADM2 CC BY 3.0 IGO, ADM1 CC0 | 2026-12-31 |
 | Natural Earth 1:10m | Checked, not used for units; later locator and relief | Public domain | 2026-12-31 |
 | GeoNames `BD.zip`, places and postcodes | Towns, name counts, postcode check | CC BY 4.0: credit in every copy | 2026-12-31 |
