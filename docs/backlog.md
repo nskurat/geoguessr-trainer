@@ -16,8 +16,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 2. **The next country** (ranking below): the owner picks one; `add-country`, staged.
 
 **P2, soon (engine work that serves several countries)**
-- **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count` and Indonesia built;
-  next Thailand and Vietnam in one PR, then Kenya. Slovakia later; Guatemala stays a tip; Brazil's Nova/Novo dropped.
+- **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
+  Thailand and Vietnam built; next Kenya. Slovakia later; Guatemala stays a tip; Brazil's Nova/Novo dropped.
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
 - **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
@@ -164,8 +164,7 @@ cheap win to slot in between if a small PR is wanted.
   (counted 2026-12-31, `docs/specs/name-patterns.md`). **Rivers**: the Samalá,
   Suchiate (Pacific slope) and Cahabón are not in Natural Earth 1:10m and not drawn (the Cuilco and
   Sarstún are, but were left out: no length source, sparse course); the Chixoy and Usumacinta river-town lists are short and the Paz's Zapotitlán is low confidence.
-- Thailand (see `data/thailand/RESEARCH.md`): **Name patterns**: approved, next PR
-  (`docs/specs/name-patterns.md`). **Sign code field** — the rural-road prefix
+- Thailand (see `data/thailand/RESEARCH.md`): **Name patterns**: built 2026-12-31 (§10). **Sign code field** — the rural-road prefix
   (ชม. for Chiang Mai) is stored in `plate` with the Thai name; a dedicated `signCode` field and label
   would be cleaner. **Visual meta** the engine can't express: landscape and crop zones (rubber and oil palm
   south, red soil Isan, pine and teak north), insulator and crossbar types (one insulator south of
@@ -177,7 +176,7 @@ cheap win to slot in between if a small PR is wanted.
   province; France's numbers would use it too) and the **exact area-code quiz** (0214 → Lào Cai: built
   2026-12-17, `docs/specs/area-codes.md`). **Successors** (the `suc` set, done 2026-12-05): the Name-it distractors are random new
   provinces; neighbours would be more confusable. The Learn tooltip names only the new province, not the
-  old one under the pointer. **Name patterns**: approved, next PR (`docs/specs/name-patterns.md`). **Visual meta**: poles by region, Red River vs Mekong houses,
+  old one under the pointer. **Name patterns**: built 2026-12-31 (§13). **Visual meta**: poles by region, Red River vs Mekong houses,
   roof spires (north only), crops (tea, coffee, pepper, rubber, dragonfruit), Khasi pines, wind farms.
   **Area codes** may converge after the merger
   (MST 2784/BKHCN-CVT): re-check yearly. **Pre-2017 area codes** per province (tip only today).
@@ -379,7 +378,7 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   department when a country offers `tel`.
 - Thailand: the 77 provinces are the departments, grouped into the six official geographic regions
   (1977 system) as the Area filter only (no `reg` set). Sets `dep`, `city`, `tel` (area codes group whole
-  provinces). No rivers (they fail the rivers test: owner, 2026-12-02) and no name patterns (prefixes).
+  provinces) and `nom` (2026-12-31). No rivers (they fail the rivers test: owner, 2026-12-02).
 - Vietnam: the 63 provinces before the 1 July 2025 merger are the departments (imagery, addresses, area
   and plate codes follow them); each card names its province since 2025. The eight traditional regions
   are the Area filter only (owner, 2026-12-02: the 34 new provinces as the grouping were rejected as a

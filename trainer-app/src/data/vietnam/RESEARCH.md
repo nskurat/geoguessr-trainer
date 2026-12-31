@@ -79,7 +79,7 @@ the 8 traditional regions as the grouping.
 | 4 | **Post-2025 province names** on new signs and newer imagery | New province (1–3 old) | `reg` set (34 new) | H (merger), L (how often seen today) |
 | 5 | **Landscape**: Red River Delta flat fields and tall boxy houses with Greco-Roman details; Mekong Delta canals, linear villages, one-storey houses; Central Highlands red soil, coffee/pepper; tea in the north and around Bảo Lộc; Khasi pines in Lạng Sơn/Quảng Ninh; dragonfruit around Phan Thiết; dry sandy coast NE of Phan Thiết; Đồng Văn karst | Region | Tips; Relief button; `vis` set later | M (Plonk It) |
 | 6 | Poles (full-length holey poles north; triangle/off-centre tops south; A-top centre), roof spires north only, stilt houses north-west | Region | Backlog (visual meta) | M (Plonk It) |
-| 7 | **Regional name prefixes** (Plonk It mentions them) | Region | Backlog: prefix pattern kind (third country after Guatemala, Thailand) | L |
+| 7 | **Regional name prefixes** (Plonk It mentions them) | Region | `nom` set (§13) | H (counts) |
 | 8 | Road numbers on waystones (QL1 along the coast, distances to towns) | Corridor | City tip (the road set was dropped, `docs/specs/roads.md`) | M |
 | 9 | Wind-turbine clusters (SE of Đà Lạt, N of Buôn Ma Thuột, S of Pleiku…), Cyrillic signs at Mũi Né | Spot | Backlog / tip | M |
 
@@ -92,7 +92,7 @@ the 8 traditional regions as the grouping.
 | `city` | **Enabled**: ~90 places | All 63 old capitals plus border, resort and junction towns |
 | `tel` | **Enabled**: 10 zones = the third digit (§5) | Passes the granularity rule (each zone is whole provinces), small legend, and a learnable north → south pattern; the exact code is shown per province, never quizzed (France's local-prefix pattern) |
 | `riv` | **Skipped** | Rivers test fails: town names don't carry river names; the deltas are recognised by landscape, not by the river; the Red River / Mekong facts are tips |
-| `nom` | **Skipped** | Patterns are prefixes (engine drills endings); backlog |
+| `nom` | **Enabled** (2026-12-31): 5 name beginnings (§13) | Plei / Kon / Đắk, Buôn, Ấp, Bản / Nà and Giồng each keep to a part of the country |
 | `road` | **Not now** | QL numbers are on waystones but the numbering has no simple rule beyond QL1 = the coast; the road set was dropped on 2026-12-08 (`docs/specs/roads.md`) |
 
 ## 4. Grouping and the 34 provinces since 2025
@@ -237,7 +237,7 @@ throwaway script from the tables in this file; it is not kept in the repo.
 
 - Plate-code quiz (code → province; several codes per province): Vietnam (and France's numbers).
 - Exact area-code quiz (4-digit code → province) beyond the zone set.
-- Prefix pattern kind for `nom`: now Guatemala, Thailand and Vietnam.
+- Prefix pattern kind for `nom`: now Guatemala, Thailand and Vietnam. Done 2026-12-31 (§13).
 - Visual meta: poles by region, Red River vs Mekong houses, roof spires, crops (tea, coffee,
   pepper, rubber, dragonfruit), Khasi pines, wind farms.
 - Roads: QL numbers on waystones; QL1 coast corridor.
@@ -284,3 +284,30 @@ could not open Plonk It; its claims here were read directly by the spec author (
   Tre, Trà Vinh) are 8–18 px at 390 px: the first tap zooms the cluster, the second opens the right card.
 - Not checked: a real iPhone; the Area filter's eight values one by one; Practice in every language ×
   width × theme (smoke covers each set and kind in all three languages).
+
+## 13. Name beginnings (`placeNames.json`, 2026-12-31)
+
+Rules and wording: `docs/specs/name-patterns.md`. Counted with `npm run names:count -- vietnam`: 40,862 GeoNames populated places
+put in the 63 old provinces by our outline. **H** for the counts.
+
+| Beginning | Names | In its area | Per 1,000 places, in / out | Origin (source, confidence) |
+|---|---|---|---|---|
+| Plei-, Kon …, Đắk … | 790 | 94 % Gia Lai, Kon Tum | 513 / 1.2 | Village names Buôn, Bon, Plei; river names Da, Đăk, Ea, Ia ([VUSTA journal](https://vjol.info.vn/tapchi-VUSTA/article/download/95823/80974/)), H; kon, village ([Kon Rẫy](https://konray.kontum.gov.vn/upload/104895/20230824/Kon_Ray-_Dat_va_nguoi_-_DI_TICH_27bc7.pdf)), H |
+| Buôn … | 485 | 93 % Đắk Lắk, Đắk Nông, Lâm Đồng, Phú Yên | 188 / 0.9 | Village (same journal), H |
+| Ấp … | 2,675 | 91 % south, without Bình Thuận | 355 / 7.3 | Hamlet; the word used from Đồng Nai and TP Hồ Chí Minh southwards ([vi Wikipedia](https://vi.wikipedia.org/wiki/%E1%BA%A4p)), H |
+| Bản …, Nà … | 5,511 | 83 % ten northern mountain provinces | 389 / 31.7 | Village of the northern minorities ([place names of Quảng Bình](https://jst-ud.vn/jst-ud/article/download/3504/3504)), M; rice field: Nà Đin, Nà To ([Tày village names](https://vjol.info.vn/index.php/tnu/article/download/80886/68901/)), M |
+| Giồng … | 78 | 83 % Trà Vinh, Sóc Trăng, Bến Tre, Long An | 37 / 0.3 | High, long, narrow sandy ground, old shorelines, settled because it stays dry ([đất giồng](https://doanhnhansaigon.vn/mon-la-miet-giong-242948.html), [giồng cát](https://baotainguyenmoitruong.vn/dong-bang-song-cuu-long-ung-pho-bdkh-mo-hinh-canh-tac-cho-vung-giong-cat-241033.html)), H |
+
+**Look-alikes** (the count ignores accents): Bàn, Bán, Bẩn and the like are 36 names, next to 4,149 Bản; with Bản and Nà spelled
+exactly the share is 87 %. Another 205 unaccented "Ban" are nearly all in the highlands (Đắk Lắk 109, Gia Lai 55) and look like old
+spellings of a highland word. Áp does not occur; Giòng and Giống are 4 variants.
+**Đắk is the weak word**: 86 % by villages, but of the communes and districts called Đắk … only 65 of 103 are in Gia Lai and Kon Tum, 32 in
+Đắk Nông, and two provinces outside the area carry it in their names. The card and the tip say so.
+**Other outliers**, in the tip: Bản in western Nghệ An (436), Ấp in Bình Thuận (94), Giồng Riềng in Kiên Giang.
+**Overlap**: Giồng's provinces all lie inside Ấp's, so neither is offered as an answer to the other (`pickPatternChoices`); each still
+gets the other three, four options in all.
+
+Sources were read as search extracts, not in full. **Towns**: 53 examples, 15 for practice only. Coordinates are GeoNames' towns,
+districts, communes or villages, each checked to lie in its pattern's provinces. Ấp examples are hamlets with a name of their own:
+most are only numbered (Ấp Một, Ấp 3). Gia Lai writes Đak, Kon Tum Đắk: each name has its local form.
+**Not checked**: how often each name stands on a covered road.

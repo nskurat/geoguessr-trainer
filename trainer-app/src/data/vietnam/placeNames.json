@@ -1,0 +1,462 @@
+[
+  {
+    "id": "p0",
+    "label": "Plei-, Kon …, Đắk …",
+    "where": "Gia Lai and Kon Tum, the northern Central Highlands",
+    "origin": "From the highland peoples’ languages: plei and kon are a village, đắk is water or a river. Đắk also begins many commune names in Đắk Nông",
+    "codes": [
+      "28",
+      "30"
+    ],
+    "towns": [
+      {
+        "id": "n0",
+        "name": "Pleiku",
+        "lat": 13.983,
+        "lon": 108.0,
+        "extra": false
+      },
+      {
+        "id": "n1",
+        "name": "Plei Kần",
+        "lat": 14.705,
+        "lon": 107.686,
+        "extra": false
+      },
+      {
+        "id": "n2",
+        "name": "Kon Tum",
+        "lat": 14.355,
+        "lon": 108.008,
+        "extra": false
+      },
+      {
+        "id": "n3",
+        "name": "Kon Dơng",
+        "lat": 14.039,
+        "lon": 108.25,
+        "extra": false
+      },
+      {
+        "id": "n4",
+        "name": "Kon Rẫy",
+        "lat": 14.533,
+        "lon": 108.171,
+        "extra": false
+      },
+      {
+        "id": "n5",
+        "name": "Đắk Tô",
+        "lat": 14.661,
+        "lon": 107.839,
+        "extra": false
+      },
+      {
+        "id": "n6",
+        "name": "Đắk Glei",
+        "lat": 15.086,
+        "lon": 107.736,
+        "extra": false
+      },
+      {
+        "id": "n7",
+        "name": "Đak Pơ",
+        "lat": 13.921,
+        "lon": 108.612,
+        "extra": false
+      },
+      {
+        "id": "n8",
+        "name": "Đak Đoa",
+        "lat": 14.066,
+        "lon": 108.142,
+        "extra": true
+      },
+      {
+        "id": "n9",
+        "name": "Đắk Hà",
+        "lat": 14.513,
+        "lon": 107.921,
+        "extra": true
+      },
+      {
+        "id": "n10",
+        "name": "Kon Plông",
+        "lat": 14.756,
+        "lon": 108.321,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p1",
+    "label": "Buôn …",
+    "where": "Đắk Lắk and its neighbours: Đắk Nông, Lâm Đồng and inland Phú Yên",
+    "origin": "Buôn is a village of the highland peoples",
+    "codes": [
+      "32",
+      "33",
+      "35",
+      "72"
+    ],
+    "towns": [
+      {
+        "id": "n11",
+        "name": "Buôn Ma Thuột",
+        "lat": 12.667,
+        "lon": 108.038,
+        "extra": false
+      },
+      {
+        "id": "n12",
+        "name": "Buôn Hồ",
+        "lat": 12.916,
+        "lon": 108.261,
+        "extra": false
+      },
+      {
+        "id": "n13",
+        "name": "Buôn Trấp",
+        "lat": 12.485,
+        "lon": 108.03,
+        "extra": false
+      },
+      {
+        "id": "n14",
+        "name": "Buôn Đôn",
+        "lat": 12.892,
+        "lon": 107.82,
+        "extra": false
+      },
+      {
+        "id": "n15",
+        "name": "Buôn Choah",
+        "lat": 12.471,
+        "lon": 107.968,
+        "extra": false
+      },
+      {
+        "id": "n16",
+        "name": "Buôn Đa La",
+        "lat": 12.163,
+        "lon": 108.235,
+        "extra": false
+      },
+      {
+        "id": "n17",
+        "name": "Buôn Thung",
+        "lat": 12.95,
+        "lon": 108.959,
+        "extra": false
+      },
+      {
+        "id": "n18",
+        "name": "Buôn Triết",
+        "lat": 12.38,
+        "lon": 108.05,
+        "extra": true
+      },
+      {
+        "id": "n19",
+        "name": "Buôn Tría",
+        "lat": 12.38,
+        "lon": 108.114,
+        "extra": true
+      },
+      {
+        "id": "n20",
+        "name": "Buôn Rô Men",
+        "lat": 12.083,
+        "lon": 108.194,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "label": "Ấp …",
+    "where": "The south, from Tây Ninh and Đồng Nai to Cà Mau",
+    "origin": "Ấp is a hamlet, the level below a commune; the north and centre say thôn",
+    "codes": [
+      "37",
+      "39",
+      "41",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "49",
+      "50",
+      "51",
+      "52",
+      "55",
+      "57",
+      "58",
+      "59",
+      "73",
+      "CT",
+      "SG"
+    ],
+    "towns": [
+      {
+        "id": "n21",
+        "name": "Ấp Bắc",
+        "lat": 10.424,
+        "lon": 106.203,
+        "extra": false
+      },
+      {
+        "id": "n22",
+        "name": "Ấp Trảng Dầu",
+        "lat": 11.267,
+        "lon": 106.2,
+        "extra": false
+      },
+      {
+        "id": "n23",
+        "name": "Ấp Xa Trạch",
+        "lat": 11.583,
+        "lon": 106.633,
+        "extra": false
+      },
+      {
+        "id": "n24",
+        "name": "Ấp Xuân Sơn",
+        "lat": 10.65,
+        "lon": 107.35,
+        "extra": false
+      },
+      {
+        "id": "n25",
+        "name": "Ấp Tân Mỹ",
+        "lat": 10.617,
+        "lon": 105.517,
+        "extra": false
+      },
+      {
+        "id": "n26",
+        "name": "Ấp Vĩnh Phước",
+        "lat": 9.517,
+        "lon": 105.267,
+        "extra": false
+      },
+      {
+        "id": "n27",
+        "name": "Ấp Thới Thuận",
+        "lat": 9.379,
+        "lon": 105.126,
+        "extra": false
+      },
+      {
+        "id": "n28",
+        "name": "Ấp Long Thọ",
+        "lat": 10.133,
+        "lon": 106.033,
+        "extra": false
+      },
+      {
+        "id": "n29",
+        "name": "Ấp Xẻo Múi",
+        "lat": 9.419,
+        "lon": 105.797,
+        "extra": true
+      },
+      {
+        "id": "n30",
+        "name": "Ấp Trà Cô",
+        "lat": 11.2,
+        "lon": 107.433,
+        "extra": true
+      },
+      {
+        "id": "n31",
+        "name": "Ấp Ngã Cây",
+        "lat": 9.617,
+        "lon": 105.483,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "label": "Bản …, Nà …",
+    "where": "The northern mountains, from Điện Biên to Lạng Sơn",
+    "origin": "Bản is a village; nà is a rice field in Tày names",
+    "codes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "09",
+      "53",
+      "71"
+    ],
+    "towns": [
+      {
+        "id": "n32",
+        "name": "Nà Phặc",
+        "lat": 22.383,
+        "lon": 105.911,
+        "extra": false
+      },
+      {
+        "id": "n33",
+        "name": "Nà Tấu",
+        "lat": 21.506,
+        "lon": 103.118,
+        "extra": false
+      },
+      {
+        "id": "n34",
+        "name": "Nà Mường",
+        "lat": 20.946,
+        "lon": 104.728,
+        "extra": false
+      },
+      {
+        "id": "n35",
+        "name": "Nà Sác",
+        "lat": 22.926,
+        "lon": 106.029,
+        "extra": false
+      },
+      {
+        "id": "n36",
+        "name": "Bản Phiệt",
+        "lat": 22.497,
+        "lon": 104.037,
+        "extra": false
+      },
+      {
+        "id": "n37",
+        "name": "Bản Lang",
+        "lat": 22.603,
+        "lon": 103.417,
+        "extra": false
+      },
+      {
+        "id": "n38",
+        "name": "Bản Máy",
+        "lat": 22.831,
+        "lon": 104.563,
+        "extra": false
+      },
+      {
+        "id": "n39",
+        "name": "Bản Mù",
+        "lat": 21.407,
+        "lon": 104.455,
+        "extra": false
+      },
+      {
+        "id": "n40",
+        "name": "Bản Hồ",
+        "lat": 22.25,
+        "lon": 103.95,
+        "extra": true
+      },
+      {
+        "id": "n41",
+        "name": "Nà Hẩu",
+        "lat": 21.783,
+        "lon": 104.565,
+        "extra": true
+      },
+      {
+        "id": "n42",
+        "name": "Bản Bo",
+        "lat": 22.269,
+        "lon": 103.673,
+        "extra": true
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "label": "Giồng …",
+    "where": "The Mekong coast and its hinterland: Trà Vinh, Sóc Trăng, Bến Tre and Long An",
+    "origin": "Giồng is a long, narrow strip of raised sandy ground, often an old shoreline, where people settled clear of the floods",
+    "codes": [
+      "41",
+      "50",
+      "51",
+      "52"
+    ],
+    "towns": [
+      {
+        "id": "n43",
+        "name": "Giồng Trôm",
+        "lat": 10.15,
+        "lon": 106.506,
+        "extra": false
+      },
+      {
+        "id": "n44",
+        "name": "Giồng Lức",
+        "lat": 9.829,
+        "lon": 106.353,
+        "extra": false
+      },
+      {
+        "id": "n45",
+        "name": "Giồng Bèn",
+        "lat": 9.903,
+        "lon": 106.214,
+        "extra": false
+      },
+      {
+        "id": "n46",
+        "name": "Giồng Thốt Lốt",
+        "lat": 9.635,
+        "lon": 106.334,
+        "extra": false
+      },
+      {
+        "id": "n47",
+        "name": "Giồng Chát",
+        "lat": 9.454,
+        "lon": 106.121,
+        "extra": false
+      },
+      {
+        "id": "n48",
+        "name": "Giồng Dinh",
+        "lat": 10.867,
+        "lon": 106.2,
+        "extra": false
+      },
+      {
+        "id": "n49",
+        "name": "Giồng Chùa",
+        "lat": 9.981,
+        "lon": 106.508,
+        "extra": false
+      },
+      {
+        "id": "n50",
+        "name": "Giồng Có",
+        "lat": 9.527,
+        "lon": 105.962,
+        "extra": true
+      },
+      {
+        "id": "n51",
+        "name": "Giồng Tranh",
+        "lat": 9.842,
+        "lon": 106.264,
+        "extra": true
+      },
+      {
+        "id": "n52",
+        "name": "Giồng Nhỏ",
+        "lat": 10.267,
+        "lon": 106.5,
+        "extra": true
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # Name patterns: beginnings of place names in the `nom` set
 
-**Status:** approved by the owner 2026-12-31. PR 1 (wording, `names:count`, Indonesia) built the same day; Thailand and Vietnam, then Kenya, to come.
+**Status:** approved by the owner 2026-12-31. PR 1 (wording, `names:count`, Indonesia) and PR 2 (Thailand, Vietnam) built the same day; Kenya to come.
 
 ## Why (geoguessr-pro)
 
@@ -36,7 +36,7 @@ label. France has drilled "Plou-, Ker-, Tré-" and "Ll-" from the start. Only th
    | Country | Verdict | Patterns (share of all such names inside the area) |
    |---|---|---|
    | **Indonesia** | **Yes, first** | Ci- (94 %, Jawa Barat, Banten) · Oe- (100 %, Nusa Tenggara Timur) · Meunasah, Blang (98 %, Aceh) · Lumban, Huta (97 %, Sumatera Utara) · Banjar … (94 %, Bali) · Talang (93 %, southern Sumatra) · Parit (87 %, Riau, Jambi) · Long … (99 %, Kalimantan Utara, Timur) · Dasan (98 %, Nusa Tenggara Barat) · Bonto (94 %, Sulawesi Selatan) |
-   | **Thailand** | **Yes** | Mae, San, Sop … (89 %, north) · Non, Kham, Phon … (94 %, Isan) · Khuan … (95 %, south) · Kampong, Ba, Bue … (87 %, Pattani, Yala, Narathiwat) |
+   | **Thailand** | **Yes** | Mae, San, Sop … (89 %, north) · Non, Kham, Phon … (94 %, Isan) · Khuan … (95 %, south) · Kampong … (98 %, Pattani, Yala, Narathiwat; Ba and Bue, approved with it, were dropped in the build: GeoNames' split syllables, joined on signs) |
    | **Vietnam** | **Yes** | Plei, Kon, Đắk (94 %, Gia Lai, Kon Tum) · Buôn … (93 %, Đắk Lắk and neighbours) · Ấp … (91 %, south) · Bản, Nà … (83 %, northern mountains) · Giồng … (83 %, Mekong coast) |
    | **Kenya** | **Yes** | Kap-, Kip-, Chep- (81 %, western Rift) · Git-, Gat- (87 %, Kiambu to Embu) · Ky-, Kith- (86 %, Machakos, Kitui, Makueni) · Nya- (81 %, south-west) · Ol- (78 %, Maasai south and Laikipia) · Mwa- (72 %, coast) |
    | **Slovakia** | Later | Horný, Dolný (99 %) against Vyšný, Nižný (88 %, east and Žilina) is a real split, with Liptov-/Orav- and Šariš-/Spiš-; but eight units and overlapping areas leave two or three options per question |
@@ -59,6 +59,7 @@ label. France has drilled "Plou-, Ker-, Tré-" and "Ll-" from the start. Only th
   (Lumban, Bonto, Kampong): their examples are villages with checked coordinates.
 - On the map, example names that would overlap are hidden until a zoom makes room (`fitDotNames`); the card lists them all.
 - Each pattern's origin has a source besides GeoNames, noted in RESEARCH.md. An unsourced origin is left out, not guessed.
+- A beginning must be a word of its own on signs: GeoNames writes Malay names in Thailand syllable by syllable (Ba Cho), signs join them (Bacho).
 - Spelling and accents are those on local signs. Counts ignore accents, so check look-alikes by hand (Bản and Bàn, Ấp and Áp).
 - Vietnam's areas use the 63 old provinces, like its other sets.
 - GeoNames is credited in each country's footer; saved progress is untouched, because ids and question kinds stay.
