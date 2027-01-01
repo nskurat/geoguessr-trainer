@@ -325,6 +325,28 @@ listed in `landscape.json`; they replaced the drawings of §9.
 | `tarapoto-hills` | H | SAM | AMA | [Riu Huallaga des de la carretera de Sauce04.jpg](https://commons.wikimedia.org/wiki/File:Riu_Huallaga_des_de_la_carretera_de_Sauce04.jpg) (Pitxiquin, CC BY-SA 4.0); [Paisatge des de la carretera 5N a Morales.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_des_de_la_carretera_5N_a_Morales.jpg) (Pitxiquin, CC BY-SA 4.0) |
 | `lowland-wooden-villages` | M | UCA, LOR, MDD | SAM, HUC | [Carretera 5N al districte d'Uchiza02.jpg](https://commons.wikimedia.org/wiki/File:Carretera_5N_al_districte_d'Uchiza02.jpg) (Pitxiquin, CC BY-SA 4.0); [Paisatge al districte d'Uchiza.jpg](https://commons.wikimedia.org/wiki/File:Paisatge_al_districte_d'Uchiza.jpg) (Pitxiquin, CC BY-SA 4.0) |
 
+**Street View links (2027-01-01, `docs/specs/street-view-links.md`).** Panoramas we chose ourselves, beside the photos.
+Every spot was opened through its pinned link and looked at on 2027-01-01:
+
+| Cue | Spot | Imagery | What it shows |
+|---|---|---|---|
+| `tumbes-dry-forest` | TU-105, TUM | Jan 2026 | low grey, leafless dry forest over the hills |
+| `north-desert-scrub` | road 1NJ, Cruz de Caña, PIU | Oct 2025 | an umbrella-shaped algarrobo and low trees on flat sand |
+| `south-bare-desert` | Panamericana (PE-1S), MOQ | Sep 2025 | sand and gravel without a plant to the horizon |
+| `arequipa-volcanoes` | road 34C east of Arequipa, ARE | Apr 2025 | El Misti's whole cone; green scrub below it, not fields |
+| `valley-between-bare-hills` | AR-105, Majes valley, ARE | Jul 2026 | green fields and reeds at the foot of a bare slope |
+| `north-green-mountains` | Chanta Alta road, CAJ | Mar 2026 | green slopes with trees up to the ridge |
+| `north-overhanging-roofs` | 8B through Leimebamba, AMA | May 2026 | whitewashed houses, tiled roofs far over the pavement; on beams here, no posts |
+| `puna-grassland` | road 3N, Junín pampa, JUN | Oct 2025 | flat ichu grassland to a low hill line |
+| `mantaro-valley` | Carretera Central, right bank, north-west of Huancayo, JUN | Apr 2026 | flat green fields with a low ridge behind |
+| `dry-andean-valleys` | Longitudinal de la Sierra Sur, west of Limatambo, CUS | Jul 2026 | a road between steep, dry brown slopes; no terraces |
+| `cloud-forest-roads` | road 18A, HUC | Mar 2026 | a wet road under a densely forested slope, low cloud |
+| `tarapoto-hills` | road 5N near Bellavista, SAM | Mar 2024 | forested hills above a green field; not rice, no river |
+| `lowland-wooden-villages` | Iquitos–Nauta road, LOR | Feb 2014 | wooden houses with metal and thatched roofs; old, but the clearest of those tried |
+
+About a dozen points were opened for the roofs (Chachapoyas, Lámud, Luya, Celendín, Chota) and for the Tarapoto hills; none
+showed the posts, or rice with the hills, clearly.
+
 **Left out.** Red brick and blue glass near Lake Titicaca (Plonk It H; no free photo of a brick
 town found under Juliaca, Ilave, Azángaro or Ayaviri: one tip line); sugarcane around Chiclayo and
 Trujillo (Commons has historic and harvest close-ups only) and olives in Tacna (none): tip line;

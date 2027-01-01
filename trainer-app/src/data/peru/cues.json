@@ -25,7 +25,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "NHB5cCrSMUuuXfbZ8j20dQ",
+      "lat": -3.8807144,
+      "lon": -80.5873926,
+      "heading": 285,
+      "pitch": 0,
+      "fov": 60
+    }
   },
   {
     "id": "north-desert-scrub",
@@ -54,7 +62,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "hOyTDAnl4CaBIZoNLhcQpg",
+      "lat": -5.1465701,
+      "lon": -80.3883282,
+      "heading": 62,
+      "pitch": 2,
+      "fov": 50
+    }
   },
   {
     "id": "south-bare-desert",
@@ -85,7 +101,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "zvzZiEoqXvo6kP4lWqorjA",
+      "lat": -17.5248835,
+      "lon": -71.0724314,
+      "heading": 165,
+      "pitch": 0,
+      "fov": 75
+    }
   },
   {
     "id": "arequipa-volcanoes",
@@ -118,7 +142,15 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "-vUUaL9FU_pq3jtuq46gdQ",
+      "lat": -16.4002024,
+      "lon": -71.4357617,
+      "heading": 13,
+      "pitch": 5,
+      "fov": 45
+    }
   },
   {
     "id": "valley-between-bare-hills",
@@ -148,7 +180,15 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "JztanowEv9ImydHa8nfTVA",
+      "lat": -16.1960134,
+      "lon": -72.4649474,
+      "heading": 318,
+      "pitch": 3,
+      "fov": 60
+    }
   },
   {
     "id": "north-green-mountains",
@@ -179,7 +219,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "gci-C-beu7y6aZJGQhGLdA",
+      "lat": -6.8800036,
+      "lon": -78.5319247,
+      "heading": 350,
+      "pitch": 5,
+      "fov": 75
+    }
   },
   {
     "id": "north-overhanging-roofs",
@@ -210,7 +258,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "dafpIvby1bgAE0c03BBEpQ",
+      "lat": -6.7094482,
+      "lon": -77.8043777,
+      "heading": 328,
+      "pitch": 7,
+      "fov": 75
+    }
   },
   {
     "id": "puna-grassland",
@@ -243,7 +299,15 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "ouh2GFeEUnrZMIII-dA_Lw",
+      "lat": -11.0797093,
+      "lon": -75.9976767,
+      "heading": 255,
+      "pitch": -3,
+      "fov": 50
+    }
   },
   {
     "id": "mantaro-valley",
@@ -273,7 +337,15 @@
         "author": "MI PERÚ",
         "licence": "Public domain"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "-02nPKXqMtT_4t1qsgz52w",
+      "lat": -11.9201891,
+      "lon": -75.3495048,
+      "heading": 290,
+      "pitch": 3,
+      "fov": 45
+    }
   },
   {
     "id": "dry-andean-valleys",
@@ -303,7 +375,15 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "Tgv1JY6aDBX1Mx7RfLWabg",
+      "lat": -13.4991298,
+      "lon": -72.4840196,
+      "heading": 75,
+      "pitch": 7,
+      "fov": 75
+    }
   },
   {
     "id": "cloud-forest-roads",
@@ -335,7 +415,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "b-Xsdo3HCiGJhnngPB2ajQ",
+      "lat": -9.6812687,
+      "lon": -76.0807104,
+      "heading": 335,
+      "pitch": 5,
+      "fov": 75
+    }
   },
   {
     "id": "tarapoto-hills",
@@ -363,7 +451,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "oJPDugTAteusfYz8bLW7pw",
+      "lat": -7.0662042,
+      "lon": -76.6205231,
+      "heading": 305,
+      "pitch": 5,
+      "fov": 60
+    }
   },
   {
     "id": "lowland-wooden-villages",
@@ -394,6 +490,14 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "Qr3oDO97lXKtIkV3mowUTw",
+      "lat": -3.8442256,
+      "lon": -73.3355754,
+      "heading": 158,
+      "pitch": 0,
+      "fov": 60
+    }
   }
 ]
