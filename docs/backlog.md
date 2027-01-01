@@ -18,8 +18,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
-   word. Reading Bengali district names (PR 2) built the same day (`docs/specs/sign-names.md`; name endings stay out, decided there). Next:
-   **visual cues** (PR 3): brief in RESEARCH.md §13, proposed 2027-01-01, waits for the owner. After it, the ranking below.
+   word. Reading Bengali district names (PR 2) built the same day (`docs/specs/sign-names.md`; name endings stay out, decided there).
+   **Visual cues** (PR 3, RESEARCH.md §13) built the same day: 14 cues. Left: the Bangladesh line under the country leftovers. Next, the ranking below.
 
 **P2, soon (engine work that serves several countries)**
 - **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
@@ -154,6 +154,8 @@ cheap win to slot in between if a small PR is wanted.
   Mymensingh (only the grouping changes). Sign names: no one has seen the Bengali letters on a real iPhone or Android phone yet; how often signs use
   another spelling is unverified. Sunamganj's Bengali name wants its portal as a second source. At 390 px the town label
   Cox's Bazar loses its last letter at the map's right edge (as Mandera above).
+  Visual cues: Street View was not searched (Google's robot check, 2027-01-01), so no cue was seen on a panorama; road points are worth trying for the two
+  roof types and casuarinas (a tip today). Photos wanted: a mango orchard (then Practice), a nearer clay-tile roof, casuarinas, a wall of hills seen from a road.
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The

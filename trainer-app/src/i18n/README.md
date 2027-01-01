@@ -136,6 +136,8 @@ blocked and are checked against the official-orthography Hunspell dictionary
 | stilt house | дом на палях | own wording, not looked up: палі (stakes, piles) as in «дом на палях» |
 | regency (Indonesian kabupaten) | акруга (ru округ) | skarnik.by «округ» → акруга |
 | roof tile; tin (roof); saddle-shaped; oil (palm); shrubs | дахоўка; бляшаны; седлападобны; алейная пальма; кустоўе | skarnik.by (черепица, жестяной, седловидный, масличный, кустарник) |
+| eucalyptus; shrimp; brine; roof ridge; haze (Bangladesh cues) | эўкаліпт; крэветка; расол; вільчак; смуга | skarnik.by has each word |
+| haor (wetland); casuarina; sal (tree) | хаор, мн. хаоры; казуарына; дрэва сал (нескл.) (ru хаор; казуарина; дерево сал) | own transliteration, not in skarnik.by (сал not looked up) |
 | bajaj; becak (Indonesian vehicles) | баджай; бечак (ru баджадж; бечак) | own transliteration, not looked up |
 | India; South Asia (locator area) | Індыя (ж.: «Уся Індыя»); Паўднёвая Азія; ru Индия, Южная Азия | not looked up (standard forms) |
 | union territory (India) | саюзная тэрыторыя («Штаты і саюзныя тэрыторыі»); ru союзная территория | skarnik: союзный → саюзны, территория → тэрыторыя; the phrase not looked up |

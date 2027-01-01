@@ -1,0 +1,440 @@
+[
+  {
+    "id": "hill-tracts",
+    "category": "landscape",
+    "name": "Forested hills",
+    "look": "Real hills: steep, green, forested ridges one behind another, and a narrow road that climbs and bends. The Hill Tracts on the eastern border; lower hills in Chattogram and Cox’s Bazar. The rest of the country is flat.",
+    "alt": "Rows of green forested hills under a cloudy sky",
+    "core": [
+      "01",
+      "56",
+      "29"
+    ],
+    "also": [
+      "10",
+      "11"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "flickr:4760/26642968908_7523dda871",
+        "page": "https://www.flickr.com/photos/hossainalwasi/26642968908/",
+        "author": "Hossain Al Wasi",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "file": "Alikodom road.jpg",
+        "author": "Nafis Ehtesham",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "haor",
+    "category": "landscape",
+    "name": "Haor: open wetland",
+    "look": "Nothing stands up to the horizon. In the rains it is one huge lake with villages on mounds; in the dry months, rice and grass with hardly a tree and a low road or track across it.",
+    "alt": "A dirt track across flat green wetland with pools",
+    "core": [
+      "61",
+      "26",
+      "41",
+      "20"
+    ],
+    "also": [
+      "60",
+      "38"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Tanguar Haor, Sunamganj roads.jpg",
+        "author": "Aashaa",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "A small village at Tanguar haor.jpg",
+        "author": "Masum-al-Hasan Rocky",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "northern-ridge",
+    "category": "landscape",
+    "name": "Wall of hills in the north",
+    "look": "Flat fields end at a long dark wall of hills. The plain is Bangladesh; the hills are mostly already in India. They lie to the north, so check the compass. Haze often hides them.",
+    "alt": "Flat dry fields with tracks, ending at a wall of forested hills",
+    "core": [
+      "61",
+      "41"
+    ],
+    "also": [
+      "60",
+      "57"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Garo Hill.jpg",
+        "author": "ImranAvenger",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "shrimp-ponds",
+    "category": "landscape",
+    "name": "Shrimp ponds",
+    "look": "Plot after plot of shallow water between low earth banks, with few trees and the road running along a bank. Often date palms at the edge. The far south-west, towards the Sundarbans.",
+    "alt": "A square pond between low earth banks, more ponds behind it, date palms in front",
+    "core": [
+      "58",
+      "27",
+      "05"
+    ],
+    "also": [
+      "11"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "flickr:5144/5806773369_78777c0f91",
+        "page": "https://www.flickr.com/photos/cpwf/5806773369/",
+        "author": "Water and Food",
+        "licence": "CC BY-NC-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/"
+      }
+    ]
+  },
+  {
+    "id": "salt-fields",
+    "category": "landscape",
+    "name": "Salt fields",
+    "look": "A chessboard of small flat beds by the sea, white with salt or dark with brine, and heaps of salt at the edges. Only in the dry months: in the rains the same beds are ponds, much like shrimp ponds.",
+    "alt": "Small rectangular beds white with salt, seen from above",
+    "core": [
+      "11"
+    ],
+    "also": [
+      "10"
+    ],
+    "anchor": {
+      "name": "Pekua",
+      "lat": 21.8,
+      "lon": 91.95
+    },
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Salt farming in Cox's Bazar.jpg",
+        "author": "Ayman Nakib Badhan",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "tea",
+    "category": "plants",
+    "name": "Tea gardens",
+    "look": "Low bushes clipped to one even height, covering gentle slopes like a carpet, with thin shade trees standing among them. Mostly the hills in the south of Sylhet division; in Panchagarh tea grows on flat land.",
+    "alt": "An even carpet of clipped tea bushes with thin trees at dusk",
+    "core": [
+      "38",
+      "20",
+      "60"
+    ],
+    "also": [
+      "10",
+      "52"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Tea garden in Habiganj, Bangladesh.jpg",
+        "author": "Ridoybd008",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Tea garden in Bahubal Upazila, Habiganj, Bangladesh. (August). .jpg",
+        "author": "Salim_Khandoker",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "sal-forest",
+    "category": "plants",
+    "name": "Sal forest",
+    "look": "A real forest on flat ground, rare in this country: tall trunks close together, large leaves, dry leaves on the ground. The road runs straight through it. North of Dhaka, and in patches further north.",
+    "alt": "A narrow road through a forest of tall dark trunks",
+    "core": [
+      "18",
+      "63"
+    ],
+    "also": [
+      "34",
+      "57",
+      "21",
+      "14",
+      "64"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "A Road of Bhawal Nationa Park, Gazipur.jpg",
+        "author": "Shimul Mohammad",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "eucalyptus",
+    "category": "plants",
+    "name": "Rows of eucalyptus",
+    "look": "Tall, straight, pale trunks with peeling bark, planted in rows along roads and on the banks between fields. Single trees grow in many places; row after row is the north-west.",
+    "alt": "A village road between two dense rows of tall pale trunks",
+    "core": [
+      "14",
+      "64",
+      "52",
+      "55",
+      "46"
+    ],
+    "also": [
+      "32",
+      "28",
+      "19",
+      "24",
+      "03",
+      "48",
+      "54"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Eucalyptus tree lined road in rural Bangladesh 05.jpg",
+        "author": "A S M Jobaer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Eucalyptus tree lined road in rural Bangladesh 01.jpg",
+        "author": "A S M Jobaer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "mango-orchards",
+    "category": "plants",
+    "name": "Mango orchards",
+    "look": "Dark, round, dense crowns on short trunks, planted at even distances, orchard after orchard. Single mango trees grow everywhere; whole orchards are the far west of Rajshahi division.",
+    "alt": "Dark round-crowned trees behind a green rice field",
+    "core": [
+      "45",
+      "54",
+      "48"
+    ],
+    "also": [
+      "14"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Mango orchard beside paddy field.jpg",
+        "author": "SyedAminul",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "mud-houses",
+    "category": "houses",
+    "name": "Mud houses",
+    "look": "Thick smooth walls of grey or yellow-brown earth with small windows, under a tin roof. Two-storey ones, often long, are the strongest sign: Rajshahi division.",
+    "alt": "A long two-storey house with earth walls, small windows and a tin roof",
+    "core": [
+      "48",
+      "54",
+      "45",
+      "03"
+    ],
+    "also": [
+      "14",
+      "49",
+      "30",
+      "22",
+      "10"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Mud house in Naogaon 2.jpg",
+        "author": "Mzz Tanmay",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Mud house of Bangladesh.jpg",
+        "author": "Zaheed Sarwer Khan",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "id": "framed-houses",
+    "category": "houses",
+    "name": "White panels in a dark frame",
+    "look": "Walls split into rectangles by dark wooden beams, with white panels or tin sheets between them, often two storeys and on a raised base or posts. Just south of Dhaka city, before the Padma.",
+    "alt": "A two-storey house with white panels between dark wooden beams",
+    "core": [
+      "35"
+    ],
+    "also": [
+      "13",
+      "40",
+      "62",
+      "36",
+      "15"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "মুন্সীগঞ্জ জেলা কাঠের ঘর ২.jpg",
+        "author": "Md Joni Hossain",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Corrugated iron house in Sreenagar Upazila, Munshiganj 03.jpg",
+        "author": "puthi mara khan bari",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "id": "tile-roofs",
+    "category": "roofs",
+    "name": "Clay-tile roofs",
+    "look": "Low houses under a roof of small orange-brown clay tiles instead of tin. Uncommon, so a strong sign: the south-western border with India, where West Bengal has the same roofs.",
+    "alt": "A low house with an orange-brown tiled roof across a pond",
+    "core": [
+      "58",
+      "22",
+      "23",
+      "12",
+      "39",
+      "30"
+    ],
+    "also": [
+      "27",
+      "03",
+      "49"
+    ],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "flickr:8044/8118909066_cd358738ba",
+        "page": "https://www.flickr.com/photos/cgiarclimate/8118909066/",
+        "author": "CGIAR Climate",
+        "licence": "CC BY-NC-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/"
+      }
+    ]
+  },
+  {
+    "id": "gablet-roofs",
+    "category": "roofs",
+    "name": "Tin roofs with a small triangle",
+    "look": "Look at the end of a tin roof: the end slope stops short of the ridge and leaves a small upright triangle under it. The only kind in Sylhet division; common in Mymensingh.",
+    "alt": "Tin houses by the water; each roof end has a small triangle under the ridge",
+    "core": [
+      "60",
+      "61",
+      "38",
+      "20",
+      "34",
+      "41",
+      "57",
+      "21"
+    ],
+    "also": [
+      "26",
+      "63",
+      "18",
+      "42",
+      "10",
+      "28",
+      "19"
+    ],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "Bangladesh DSC 0257 (3943418463).jpg",
+        "author": "Marufish from Alor Setar, Malaysia",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "id": "hip-roofs",
+    "category": "roofs",
+    "name": "Tin roofs that end in a point",
+    "look": "Look at the end of a tin roof: the end slope runs right up to the ridge, and all the slopes meet in a point, with no triangle. Khulna and Rajshahi divisions and most of Dhaka.",
+    "alt": "A tin shed whose roof slopes all meet in a point",
+    "core": [
+      "58",
+      "22",
+      "23",
+      "12",
+      "39",
+      "30",
+      "37",
+      "43",
+      "27",
+      "05",
+      "54",
+      "48",
+      "45",
+      "24",
+      "03",
+      "49",
+      "44",
+      "59",
+      "33",
+      "53",
+      "15",
+      "17",
+      "36",
+      "62",
+      "35",
+      "13",
+      "40"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "কাচারি ঘর.jpg",
+        "author": "Asivechowdhury",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

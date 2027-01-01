@@ -1,8 +1,9 @@
-import type { City, Country, Department, Region, Relief, TrainingMap } from '../../types/geo';
+import type { City, Country, Cue, Department, Region, Relief, TrainingMap } from '../../types/geo';
 import cities from './cities.json';
 import { copyBe } from './copy.be';
 import { copyEn } from './copy.en';
 import { copyRu } from './copy.ru';
+import cues from './cues.json';
 import departments from './departments.json';
 import locator from './locator.json';
 import maps from './maps.json';
@@ -15,12 +16,12 @@ import relief from './relief.json';
  * the guess map draws: a study set and the Area filter (RESEARCH.md §3). District outlines: Bangladesh Bureau of
  * Statistics via OCHA COD-AB (CC BY-IGO), built by `npm run build:outline -- bangladesh`. Town coordinates: GeoNames
  * (CC BY 4.0). `signName` holds the district's name in Bengali, the last word of an address on signs (§4).
- * No phone codes, postcodes, rivers or name endings (§5). `npm run validate:data` checks this data.
+ * Visual cues with linked photos: §13. No phone codes, postcodes, rivers or name endings (§5). `npm run validate:data` checks this data.
  */
 export const bangladesh: Country = {
   id: 'bangladesh',
   name: 'Bangladesh',
-  sets: ['reg', 'dep', 'city'],
+  sets: ['reg', 'dep', 'city', 'vis'],
   departmentCodes: 'hidden',
   signLang: 'bn',
   projectionRefLat: outline.refLat,
@@ -32,6 +33,7 @@ export const bangladesh: Country = {
   phone: { zones: [], zoneByDepartement: {}, borderDepartements: [] },
   namePatterns: [],
   rivers: { rivers: [], towns: [] },
+  cues: cues as Cue[],
   locator,
   relief: { ...relief, href: new URL('./relief.webp', import.meta.url).href } as Relief,
   maps: maps as TrainingMap[],

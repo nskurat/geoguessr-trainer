@@ -183,7 +183,7 @@ Proposed items:
 |---|---|---|---|---|
 | 1 | Add Bangladesh (built 2027-01-01) | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | — (approved 2026-12-31) | L |
 | 2 | Reading Bengali district names | Two question types in `dep` | `docs/specs/sign-names.md` (approved and built 2027-01-01); PR 1 | M |
-| 3 | Bangladesh: visual cues | `vis` | Its own brief and gate (§13, proposed 2027-01-01); PR 1 | M–L |
+| 3 | Bangladesh: visual cues | `vis` | Its own brief and gate (§13, built 2027-01-01); PR 1 | M–L |
 
 PR 2 before PR 3: it drills the stronger clue.
 
@@ -219,7 +219,7 @@ Name endings are left out for now and reconsidered with PR 2's spec.
 | Wikimedia Commons | Photo candidates, licences checked with `npm run photo` | Per file | 2026-12-31 |
 | RMRG, [Guide to Regionguess Bangladesh](https://www.plonkit.net/bangladesh) (linked there) | Visual cues (§13) | Facts only | 2027-01-01 |
 | [Banglapedia](https://en.banglapedia.org/): Rural House; Architecture, Rural; Haor; Mango; Salt Industry; Prawn; Coastal Aquaculture; Sal Forest; Physiography | Second source for cues (§13) | Facts only | 2027-01-01 |
-| Daily Star: [wooden houses of Munshiganj](https://online-d11.thedailystar.net/supplements/your-property-guru/news/wooden-houses-munshigonj-history-and-pride-4100151), [eucalyptus in the north](https://www.thedailystar.net/news-detail-10752), [casuarinas](https://www.thedailystar.net/node/3948021) | Second source for cues (§13) | Facts only (read as search summaries) | 2027-01-01 |
+| Daily Star: [wooden houses of Munshiganj](https://online-d11.thedailystar.net/supplements/your-property-guru/news/wooden-houses-munshigonj-history-and-pride-4100151), [eucalyptus in the north](https://www.thedailystar.net/news-detail-10752), [casuarinas](https://www.thedailystar.net/node/3948021) | Second source for cues (§13) | Facts only | 2027-01-01 |
 
 ## 12. PR 1 as built (2027-01-01)
 
@@ -262,17 +262,32 @@ and roofs (wooden frames, clay houses, ridge ends, roof features, each with a ma
 **Sources added:** the 64 district portals, Wikidata (CC0), [RMRG's Bangladesh guide](https://rmrg.me/bangladesh/) (facts only, nothing copied), LearnableMeta; all
 2027-01-01.
 
-## 13. Visual cues (`vis`, PR 3): brief
+## 13. Visual cues (`cues.json`, PR 3)
 
-**Status:** proposed 2027-01-01, waits for the owner. Nothing is built.
+**Status:** approved by the owner 2027-01-01, built the same day: **14 cues, 11 for Practice, 20 photos**. What changed against the brief is in "As built" below; where the brief's tables differ, "As built" is right.
+
+### As built (2027-01-01)
+
+- **Practice (11 H):** the brief's list without mango, plus eucalyptus. Eucalyptus moved up because a good photo turned up (A S M Jobaer, Commons); the Daily Star
+  piece names Dinajpur, Thakurgaon, Panchagarh, Rangpur, Nilphamari, Joypurhat, Gaibandha, Kurigram and Bogura. Shrimp ponds are in because a better photo did too (Flickr, Water and Food).
+- **Learn only (3 M):** mango orchards (sources H, photo weak) and the two roof types (guides only).
+- **Casuarinas are a tip line:** no free photo, no Street View spot.
+- **Street View was not searched.** Google Maps answered every request with a robot check on 2027-01-01, before one panorama opened. Both roof types got a Commons photo
+  instead: the triangle from Tanguar Haor, Sunamganj (coordinates on the file), the point from Ghior, Manikganj (description and coordinates). So **no cue has been checked on a panorama**.
+- **Districts of the roof cues are ours**, from the guides' divisions. Triangle, core: Sylhet and Mymensingh divisions; also Kishoreganj, Gazipur, Tangail, Narsingdi (northern Dhaka), Chattogram,
+  Kurigram, Gaibandha (Plonk It: "Chittagong, eastern Rangpur"). Point, core: Khulna and Rajshahi divisions and the rest of Dhaka.
+- **Photos whose place is not stated:** eucalyptus (rural Bangladesh), mango, shrimp ponds ("South of Bangladesh"), mud house 2 ("northern Bangladesh"). They show the cue, not proof of the district.
+- **Rejected:** "Mud house in Naogaon.jpg" (a text sign), "BrahmanBaria Haor.jpg" (open water, no place on the page; Banglapedia's haor list lacks Brahmanbaria), DSC 0309 and DSC 0228 (roof end hidden).
+- "Masum-al-Hasan Rocky" is the credit that photographer asks for on Commons (the author field is a paragraph), so `photos:recheck` will report that photo as changed.
+
+### The brief
 
 **Verdict: Build, 15 cues, 11 of them for Practice.** The test (`geoguessr-pro`): eleven cues with an independent second source; they fall into five areas
 (south-east hills and coast, north-east, north-west, south-west, centre); they work where no sign is in view, which no other set does; nine of the eleven have
 a free photo that shows the cue, the mango and shrimp-pond ones are weak.
 
 Sources: **P** = Plonk It, **R** = RMRG's region guide (not reached for §2–§6, read in full now), **B** = Banglapedia (the national encyclopedia), **W** = en
-Wikipedia, **N** = press. P and R are both player guides, so together they count as one source: **H needs B, W or N as well**. Press was read as search summaries, not opened: open
-each article before its cue ships.
+Wikipedia, **N** = press. P and R are both player guides, so together they count as one source: **H needs B, W or N as well**. The press articles were opened and read on 2027-01-01.
 
 ### Practice (H)
 
@@ -323,8 +338,8 @@ Dinajpur, Pabna, Kushtia, Jashore and the Chattogram region. B says Bogura, not 
 - Commons titles name the place; they show only after the answer, as everywhere.
 - No panorama was opened, so how often a cue is seen rests on the guides.
 
-### Questions for the owner
+### Settled by the owner (2027-01-01)
 
-1. **The list:** 11 cues in Practice and 4 in Learn, as above?
-2. **Weak photos:** ship mango and shrimp ponds in Practice with the best photo found, or keep them in Learn until a better one turns up? Recommended: Learn until then, so Practice starts with 9.
-3. **Roofs:** look for Street View spots for the two roof types (about ten tries each), or leave them as the tip they are now? Recommended: look.
+1. **The list:** 11 cues in Practice and 4 in Learn, as above: yes.
+2. **Weak photos:** mango and shrimp ponds stay in Learn until a better photo turns up. (One did for shrimp ponds, in the build.)
+3. **Roofs:** look for Street View spots for the two roof types, about ten tries each. (Not done: see "As built".)
