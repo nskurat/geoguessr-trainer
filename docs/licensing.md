@@ -98,7 +98,7 @@ allow embedding on a non-commercial website without permission, with the credit 
   organisations with an arbitration clause): approved by the owner on 2026-12-04 for Indonesia's
   province outlines (BPS – Statistics Indonesia via OCHA COD-AB on HDX, `data/indonesia/outline.json`).
   Also approved on 2026-12-29 for Kenya's county outlines (IEBC via OCHA COD-AB on HDX, `data/kenya/outline.json`),
-  and on 2026-12-31 for Bangladesh's district outlines (OCHA COD-AB on HDX, not built yet).
+  and on 2026-12-31 for Bangladesh's district outlines (Bangladesh Bureau of Statistics via OCHA COD-AB on HDX, `data/bangladesh/outline.json`).
   Same obligation as CC BY: the credit line with the licence link in every `copy.<lang>.ts`.
   Other CC BY-IGO data needs its own approval.
 

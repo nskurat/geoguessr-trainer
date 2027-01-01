@@ -1,6 +1,7 @@
 # Bangladesh: country brief and data notes
 
-**Status:** approved (owner, 2026-12-31), after a fresh-context `geoguessr-pro` review the same day. Not built: the owner starts PR 1 later.
+**Status:** approved (owner, 2026-12-31), after a fresh-context `geoguessr-pro` review the same day. PR 1 built 2027-01-01
+(§12: what the build decided and found).
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source, or several that may share an origin; **L** = memory or inference, unverified.
@@ -180,7 +181,7 @@ Proposed items:
 
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
-| 1 | Add Bangladesh | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | — (approved 2026-12-31) | L |
+| 1 | Add Bangladesh (built 2027-01-01) | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | — (approved 2026-12-31) | L |
 | 2 | Reading Bengali district names | A new question kind in `dep` | Its own spec and gate; PR 1 | M |
 | 3 | Bangladesh: visual cues | `vis` | Its own brief and gate; PR 1 | M–L |
 
@@ -216,3 +217,44 @@ Name endings are left out for now and reconsidered with PR 2's spec.
 | [Plonk It, Bangladesh](https://www.plonkit.net/bangladesh), and the community documents by antidotes, radu and gweilowizard it links | Facts only | Nothing copied | 2026-12-31 |
 | Google Maps | Glance at what the guess map draws | Nothing copied | 2026-12-31 |
 | Wikimedia Commons | Photo candidates, licences checked with `npm run photo` | Per file | 2026-12-31 |
+
+## 12. PR 1 as built (2027-01-01)
+
+**Counts:** 8 divisions, 64 districts, 106 towns (the 64 seats and 42 upazila or border towns; 17 in tier 1: Jashore is in tier 2, as its name ran over Benapole's on a phone), 6 training maps, 2 Country
+meta items. No phone codes, postcodes, rivers, name endings or visual cues.
+
+**District names**
+- *Bengali, second source:* 63 of the 64 names were read in the page titles of the districts' own portals (`<name>.gov.bd`): 61 match en Wikipedia's
+  ISO table, Rangamati's adds "Hill" to the same name, Shariatpur's differs (next line). Wikidata agrees with the portals on all 63. **H**
+- *Corrected:* Shariatpur is শরীয়তপুর, as on its portal and in Wikidata; en Wikipedia's ISO table has শরিয়তপুর.
+- *Sunamganj:* its portal did not answer (certificate error), so its second source is Wikidata, which may not be independent. **M**
+- *English, four names that vary:* the spelling follows the portal's address: Netrokona, Jhalakathi, Khagrachhari, Chapai Nawabganj (the
+  portal writes chapainawabganj; two words as in common use). COD-AB writes Netrakona, Jhalokati and Chapainababganj: `nameOverrides`. **M**
+- The letters ড়, ঢ় and য় are stored in Unicode's composed-exclusion (NFC) form, a letter and a dot: PR 2 must compare names after NFC.
+
+**Engine:** `Country.plateLang` ("bn") marks the card's name with its language, for fonts and screen readers. Thailand's cards could use it ("th").
+
+**Towns**
+- Coordinates are GeoNames, each compared with COD-AB's own points for the seats of districts and upazilas. All 64 seats lie in their
+  district and within about 3 km of the COD-AB point, with these choices: Cox's Bazar takes the COD-AB point (GeoNames' is 3 km inland), Khulna keeps
+  GeoNames' city centre (COD-AB's point is 4 km north), Noakhali is Maijdee (GeoNames; COD-AB's point is 5 km south), Gazipur is GeoNames' (COD-AB has only
+  two upazila points). Ramgarh and Chauddagram take COD-AB's point: GeoNames has no town there, or one 2 km off.
+- The six seats §7 could not find are in GeoNames after all, Gopalganj in its right place: the earlier search took namesakes.
+- Benapole, Hili, Tongi, Darshana and Kuakata are not upazilas, so GeoNames alone gives them; Noapara's point is its railway station. **M**
+- Left out as ambiguous: Kaliganj (an upazila in four districts), Sherpur in Bogura (also a district), Madhabpur, Durgapur. Left out as too
+  close to another dot: Ashuganj (Bhairab), Santahar (Naogaon), Chowmuhani (Noakhali), Birampur (Hili).
+
+**Tips:** the landscape facts have a second guide now, RMRG's (§2 lists it as not reached; read 2027-01-01): tea in three areas, the far
+north-west included, the haor, eucalyptus and casuarina. It may share players with the others, so they stay **M**. It is also PR 3's best source for houses
+and roofs (wooden frames, clay houses, ridge ends, roof features, each with a map).
+
+**Country meta**
+- `bd-bollard` as approved, M. RMRG's guide says nothing about posts, so there is still one source beside the photos.
+- `in-signpost`: Bangladesh in `also`, and `look` names it. **The approved photo is left out:** Practice shows an item's photos in turn
+  (`photoAt`), so a sign in Bengali would be asked with India as the right answer. It can join if Bangladesh ever gets an item of its own.
+
+**Outline:** `minTriangleArea` 0.15, 143 KB, 16 check points. **Flag:** flag-icons 7.10.0 `4x3/bd.svg`, unchanged, 2027-01-01.
+**Maps:** found in Plonk It's page and the LearnableMeta catalogue, checked with `maps:check`; `docs/specs/training-maps.md` §5 has the choice.
+
+**Sources added:** the 64 district portals, Wikidata (CC0), [RMRG's Bangladesh guide](https://rmrg.me/bangladesh/) (facts only, nothing copied), LearnableMeta; all
+2027-01-01.

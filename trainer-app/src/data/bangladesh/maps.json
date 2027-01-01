@@ -1,0 +1,8 @@
+[
+  {"id": "bangladesh", "name": "Bangladesh", "by": "GeoGuessr", "size": "1000+", "group": "whole", "about": "official"},
+  {"id": "64db7dec1f789a98ce84a1c1", "name": "A Balanced Bangladesh", "by": "Kodiak", "size": "100K+", "group": "whole", "about": "even"},
+  {"id": "670b031ba3605d70d1bd57b9", "name": "Plonk It Bangladesh", "by": "antidotess", "size": "151", "group": "clues", "about": "guide"},
+  {"id": "68fe5365c05e4aacd5478c3d", "name": "A Learnable Bangladesh - Real-World Metas Only", "by": "stefnej (FreshBread)", "size": "250+", "group": "clues", "about": "mixed", "learnable": true},
+  {"id": "699e180b593fd22dd4eb2548", "name": "A RMRG Learnable Bangladesh - Regionguessing", "by": "stefnej (FreshBread)", "size": "500+", "group": "clues", "about": "regions", "learnable": true},
+  {"id": "6a5f9c00d8434883779a29bd", "name": "Bangladesh districts (bengali script)", "by": "Zorbas", "size": "128", "group": "topic", "about": "districtNames", "learnable": true}
+]

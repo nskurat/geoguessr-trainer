@@ -315,6 +315,7 @@ export const en = {
   'maps.about.vegetation': 'Vegetation',
   'maps.about.counties': 'Counties',
   'maps.about.postcodes': 'Postcodes',
+  'maps.about.districtNames': 'District names in Bengali',
   // Country meta (docs/specs/country-meta.md)
   'app.worldTitle': '{country}: GeoGuessr trainer',
   'app.worldH1': '<span class="country">{country}</span> <span>on the world map</span>',

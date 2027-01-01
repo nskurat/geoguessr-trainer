@@ -316,6 +316,7 @@ export const ru: Messages = {
   'maps.about.vegetation': 'Растительность',
   'maps.about.counties': 'Округа',
   'maps.about.postcodes': 'Почтовые индексы',
+  'maps.about.districtNames': 'Названия округов по-бенгальски',
   // Country meta (docs/specs/country-meta.md)
   'app.worldTitle': '{country}: тренажёр GeoGuessr',
   'app.worldH1': '<span class="country">{country}</span> <span>на карте мира</span>',

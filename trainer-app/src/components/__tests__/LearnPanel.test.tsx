@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { bangladesh } from '../../data/bangladesh';
 import { france } from '../../data/france';
 import { kenya } from '../../data/kenya';
 import { setLanguage } from '../../i18n';
@@ -55,6 +56,12 @@ describe('LearnPrompt', () => {
     expect(card).toContain('29 · Finistère');
     expect(card).toContain('Quimper');
     expect(card).toContain('Bretagne');
+  });
+
+  it('marks a name in another script with its language', () => {
+    const p = { ...props({ set: 'dep' }, '30'), ix: indexCountry(bangladesh, 'en') };
+    const { container } = render(<LearnDetail {...p} />);
+    expect(container.querySelector('[lang="bn"]')!.textContent).toBe('কুষ্টিয়া'.normalize('NFC'));
   });
 
   it('lists the phone zones and starts practice, the department card going below the map', () => {

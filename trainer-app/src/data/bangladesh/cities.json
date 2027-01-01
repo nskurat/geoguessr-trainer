@@ -1,0 +1,850 @@
+[
+  {
+    "id": "c0",
+    "name": "Akhaura",
+    "code": "04",
+    "lat": 23.872,
+    "lon": 91.208,
+    "tier": 2
+  },
+  {
+    "id": "c1",
+    "name": "Bagerhat",
+    "code": "05",
+    "lat": 22.657,
+    "lon": 89.791,
+    "tier": 2
+  },
+  {
+    "id": "c2",
+    "name": "Bandarban",
+    "code": "01",
+    "lat": 22.195,
+    "lon": 92.219,
+    "tier": 2
+  },
+  {
+    "id": "c3",
+    "name": "Barguna",
+    "code": "02",
+    "lat": 22.157,
+    "lon": 90.118,
+    "tier": 2
+  },
+  {
+    "id": "c4",
+    "name": "Barishal",
+    "code": "06",
+    "lat": 22.705,
+    "lon": 90.37,
+    "tier": 1
+  },
+  {
+    "id": "c5",
+    "name": "Benapole",
+    "code": "22",
+    "lat": 23.047,
+    "lon": 88.906,
+    "tier": 1
+  },
+  {
+    "id": "c6",
+    "name": "Bhairab",
+    "code": "26",
+    "lat": 24.052,
+    "lon": 90.976,
+    "tier": 1
+  },
+  {
+    "id": "c7",
+    "name": "Bhaluka",
+    "code": "34",
+    "lat": 24.405,
+    "lon": 90.386,
+    "tier": 2
+  },
+  {
+    "id": "c8",
+    "name": "Bhanga",
+    "code": "15",
+    "lat": 23.392,
+    "lon": 89.984,
+    "tier": 2
+  },
+  {
+    "id": "c9",
+    "name": "Bheramara",
+    "code": "30",
+    "lat": 24.025,
+    "lon": 88.992,
+    "tier": 2
+  },
+  {
+    "id": "c10",
+    "name": "Bhola",
+    "code": "07",
+    "lat": 22.688,
+    "lon": 90.644,
+    "tier": 2
+  },
+  {
+    "id": "c11",
+    "name": "Bogura",
+    "code": "03",
+    "lat": 24.851,
+    "lon": 89.371,
+    "tier": 1
+  },
+  {
+    "id": "c12",
+    "name": "Brahmanbaria",
+    "code": "04",
+    "lat": 23.975,
+    "lon": 91.112,
+    "tier": 2
+  },
+  {
+    "id": "c13",
+    "name": "Chakaria",
+    "code": "11",
+    "lat": 21.765,
+    "lon": 92.076,
+    "tier": 2
+  },
+  {
+    "id": "c14",
+    "name": "Chandpur",
+    "code": "09",
+    "lat": 23.227,
+    "lon": 90.654,
+    "tier": 2
+  },
+  {
+    "id": "c15",
+    "name": "Chapai Nawabganj",
+    "code": "45",
+    "lat": 24.59,
+    "lon": 88.274,
+    "tier": 2
+  },
+  {
+    "id": "c16",
+    "name": "Charfasson",
+    "code": "07",
+    "lat": 22.187,
+    "lon": 90.761,
+    "tier": 2
+  },
+  {
+    "id": "c17",
+    "name": "Chattogram",
+    "code": "10",
+    "lat": 22.338,
+    "lon": 91.832,
+    "tier": 1
+  },
+  {
+    "id": "c18",
+    "name": "Chauddagram",
+    "code": "08",
+    "lat": 23.225,
+    "lon": 91.313,
+    "tier": 2
+  },
+  {
+    "id": "c19",
+    "name": "Chhatak",
+    "code": "61",
+    "lat": 25.039,
+    "lon": 91.67,
+    "tier": 2
+  },
+  {
+    "id": "c20",
+    "name": "Chuadanga",
+    "code": "12",
+    "lat": 23.643,
+    "lon": 88.853,
+    "tier": 2
+  },
+  {
+    "id": "c21",
+    "name": "Cox's Bazar",
+    "code": "11",
+    "lat": 21.442,
+    "lon": 91.981,
+    "tier": 1
+  },
+  {
+    "id": "c22",
+    "name": "Cumilla",
+    "code": "08",
+    "lat": 23.462,
+    "lon": 91.185,
+    "tier": 1
+  },
+  {
+    "id": "c23",
+    "name": "Darshana",
+    "code": "12",
+    "lat": 23.515,
+    "lon": 88.802,
+    "tier": 2
+  },
+  {
+    "id": "c24",
+    "name": "Daudkandi",
+    "code": "08",
+    "lat": 23.535,
+    "lon": 90.713,
+    "tier": 2
+  },
+  {
+    "id": "c25",
+    "name": "Dhaka",
+    "code": "13",
+    "lat": 23.71,
+    "lon": 90.407,
+    "tier": 1
+  },
+  {
+    "id": "c26",
+    "name": "Dinajpur",
+    "code": "14",
+    "lat": 25.627,
+    "lon": 88.638,
+    "tier": 2
+  },
+  {
+    "id": "c27",
+    "name": "Faridpur",
+    "code": "15",
+    "lat": 23.606,
+    "lon": 89.841,
+    "tier": 2
+  },
+  {
+    "id": "c28",
+    "name": "Feni",
+    "code": "16",
+    "lat": 23.014,
+    "lon": 91.397,
+    "tier": 2
+  },
+  {
+    "id": "c29",
+    "name": "Gaibandha",
+    "code": "19",
+    "lat": 25.33,
+    "lon": 89.543,
+    "tier": 2
+  },
+  {
+    "id": "c30",
+    "name": "Gazipur",
+    "code": "18",
+    "lat": 23.998,
+    "lon": 90.422,
+    "tier": 2
+  },
+  {
+    "id": "c31",
+    "name": "Goalanda",
+    "code": "53",
+    "lat": 23.724,
+    "lon": 89.765,
+    "tier": 2
+  },
+  {
+    "id": "c32",
+    "name": "Gobindaganj",
+    "code": "19",
+    "lat": 25.144,
+    "lon": 89.375,
+    "tier": 2
+  },
+  {
+    "id": "c33",
+    "name": "Gopalganj",
+    "code": "17",
+    "lat": 23.01,
+    "lon": 89.833,
+    "tier": 2
+  },
+  {
+    "id": "c34",
+    "name": "Gournadi",
+    "code": "06",
+    "lat": 22.974,
+    "lon": 90.224,
+    "tier": 2
+  },
+  {
+    "id": "c35",
+    "name": "Habiganj",
+    "code": "20",
+    "lat": 24.38,
+    "lon": 91.413,
+    "tier": 2
+  },
+  {
+    "id": "c36",
+    "name": "Haluaghat",
+    "code": "34",
+    "lat": 25.117,
+    "lon": 90.336,
+    "tier": 2
+  },
+  {
+    "id": "c37",
+    "name": "Hili",
+    "code": "14",
+    "lat": 25.281,
+    "lon": 89.008,
+    "tier": 2
+  },
+  {
+    "id": "c38",
+    "name": "Ishwardi",
+    "code": "49",
+    "lat": 24.129,
+    "lon": 89.066,
+    "tier": 2
+  },
+  {
+    "id": "c39",
+    "name": "Jaintapur",
+    "code": "60",
+    "lat": 25.132,
+    "lon": 92.124,
+    "tier": 2
+  },
+  {
+    "id": "c40",
+    "name": "Jamalpur",
+    "code": "21",
+    "lat": 24.92,
+    "lon": 89.948,
+    "tier": 2
+  },
+  {
+    "id": "c41",
+    "name": "Jashore",
+    "code": "22",
+    "lat": 23.17,
+    "lon": 89.214,
+    "tier": 2
+  },
+  {
+    "id": "c42",
+    "name": "Jhalakathi",
+    "code": "25",
+    "lat": 22.643,
+    "lon": 90.201,
+    "tier": 2
+  },
+  {
+    "id": "c43",
+    "name": "Jhenaidah",
+    "code": "23",
+    "lat": 23.542,
+    "lon": 89.183,
+    "tier": 2
+  },
+  {
+    "id": "c44",
+    "name": "Joypurhat",
+    "code": "24",
+    "lat": 25.101,
+    "lon": 89.027,
+    "tier": 2
+  },
+  {
+    "id": "c45",
+    "name": "Kaptai",
+    "code": "56",
+    "lat": 22.494,
+    "lon": 92.221,
+    "tier": 2
+  },
+  {
+    "id": "c46",
+    "name": "Khagrachhari",
+    "code": "29",
+    "lat": 23.108,
+    "lon": 91.97,
+    "tier": 2
+  },
+  {
+    "id": "c47",
+    "name": "Khulna",
+    "code": "27",
+    "lat": 22.81,
+    "lon": 89.564,
+    "tier": 1
+  },
+  {
+    "id": "c48",
+    "name": "Kishoreganj",
+    "code": "26",
+    "lat": 24.439,
+    "lon": 90.783,
+    "tier": 2
+  },
+  {
+    "id": "c49",
+    "name": "Kuakata",
+    "code": "51",
+    "lat": 21.821,
+    "lon": 90.12,
+    "tier": 2
+  },
+  {
+    "id": "c50",
+    "name": "Kulaura",
+    "code": "38",
+    "lat": 24.533,
+    "lon": 92.05,
+    "tier": 2
+  },
+  {
+    "id": "c51",
+    "name": "Kurigram",
+    "code": "28",
+    "lat": 25.812,
+    "lon": 89.643,
+    "tier": 2
+  },
+  {
+    "id": "c52",
+    "name": "Kushtia",
+    "code": "30",
+    "lat": 23.903,
+    "lon": 89.119,
+    "tier": 2
+  },
+  {
+    "id": "c53",
+    "name": "Laksam",
+    "code": "08",
+    "lat": 23.24,
+    "lon": 91.121,
+    "tier": 2
+  },
+  {
+    "id": "c54",
+    "name": "Lakshmipur",
+    "code": "31",
+    "lat": 22.944,
+    "lon": 90.83,
+    "tier": 2
+  },
+  {
+    "id": "c55",
+    "name": "Lalmonirhat",
+    "code": "32",
+    "lat": 25.917,
+    "lon": 89.446,
+    "tier": 2
+  },
+  {
+    "id": "c56",
+    "name": "Madaripur",
+    "code": "36",
+    "lat": 23.171,
+    "lon": 90.209,
+    "tier": 2
+  },
+  {
+    "id": "c57",
+    "name": "Madhupur",
+    "code": "63",
+    "lat": 24.612,
+    "lon": 90.031,
+    "tier": 2
+  },
+  {
+    "id": "c58",
+    "name": "Magura",
+    "code": "37",
+    "lat": 23.487,
+    "lon": 89.416,
+    "tier": 2
+  },
+  {
+    "id": "c59",
+    "name": "Manikganj",
+    "code": "33",
+    "lat": 23.858,
+    "lon": 90.01,
+    "tier": 2
+  },
+  {
+    "id": "c60",
+    "name": "Mathbaria",
+    "code": "50",
+    "lat": 22.286,
+    "lon": 89.959,
+    "tier": 2
+  },
+  {
+    "id": "c61",
+    "name": "Meherpur",
+    "code": "39",
+    "lat": 23.777,
+    "lon": 88.63,
+    "tier": 2
+  },
+  {
+    "id": "c62",
+    "name": "Mohanganj",
+    "code": "41",
+    "lat": 24.876,
+    "lon": 90.978,
+    "tier": 2
+  },
+  {
+    "id": "c63",
+    "name": "Mongla",
+    "code": "05",
+    "lat": 22.472,
+    "lon": 89.611,
+    "tier": 1
+  },
+  {
+    "id": "c64",
+    "name": "Moulvibazar",
+    "code": "38",
+    "lat": 24.489,
+    "lon": 91.771,
+    "tier": 2
+  },
+  {
+    "id": "c65",
+    "name": "Munshiganj",
+    "code": "35",
+    "lat": 23.552,
+    "lon": 90.535,
+    "tier": 2
+  },
+  {
+    "id": "c66",
+    "name": "Mymensingh",
+    "code": "34",
+    "lat": 24.756,
+    "lon": 90.406,
+    "tier": 1
+  },
+  {
+    "id": "c67",
+    "name": "Naogaon",
+    "code": "48",
+    "lat": 24.804,
+    "lon": 88.949,
+    "tier": 2
+  },
+  {
+    "id": "c68",
+    "name": "Narail",
+    "code": "43",
+    "lat": 23.155,
+    "lon": 89.495,
+    "tier": 2
+  },
+  {
+    "id": "c69",
+    "name": "Narayanganj",
+    "code": "40",
+    "lat": 23.614,
+    "lon": 90.503,
+    "tier": 2
+  },
+  {
+    "id": "c70",
+    "name": "Narsingdi",
+    "code": "42",
+    "lat": 23.923,
+    "lon": 90.718,
+    "tier": 2
+  },
+  {
+    "id": "c71",
+    "name": "Natore",
+    "code": "44",
+    "lat": 24.411,
+    "lon": 88.987,
+    "tier": 2
+  },
+  {
+    "id": "c72",
+    "name": "Netrokona",
+    "code": "41",
+    "lat": 24.884,
+    "lon": 90.729,
+    "tier": 2
+  },
+  {
+    "id": "c73",
+    "name": "Nilphamari",
+    "code": "46",
+    "lat": 25.942,
+    "lon": 88.847,
+    "tier": 2
+  },
+  {
+    "id": "c74",
+    "name": "Noakhali",
+    "code": "47",
+    "lat": 22.867,
+    "lon": 91.1,
+    "tier": 2
+  },
+  {
+    "id": "c75",
+    "name": "Noapara",
+    "code": "22",
+    "lat": 23.032,
+    "lon": 89.397,
+    "tier": 2
+  },
+  {
+    "id": "c76",
+    "name": "Pabna",
+    "code": "49",
+    "lat": 24.006,
+    "lon": 89.237,
+    "tier": 2
+  },
+  {
+    "id": "c77",
+    "name": "Panchagarh",
+    "code": "52",
+    "lat": 26.333,
+    "lon": 88.558,
+    "tier": 2
+  },
+  {
+    "id": "c78",
+    "name": "Parbatipur",
+    "code": "14",
+    "lat": 25.664,
+    "lon": 88.931,
+    "tier": 2
+  },
+  {
+    "id": "c79",
+    "name": "Patgram",
+    "code": "32",
+    "lat": 26.349,
+    "lon": 89.035,
+    "tier": 2
+  },
+  {
+    "id": "c80",
+    "name": "Patiya",
+    "code": "10",
+    "lat": 22.295,
+    "lon": 91.979,
+    "tier": 2
+  },
+  {
+    "id": "c81",
+    "name": "Patuakhali",
+    "code": "51",
+    "lat": 22.368,
+    "lon": 90.346,
+    "tier": 2
+  },
+  {
+    "id": "c82",
+    "name": "Pirojpur",
+    "code": "50",
+    "lat": 22.58,
+    "lon": 89.975,
+    "tier": 2
+  },
+  {
+    "id": "c83",
+    "name": "Rajbari",
+    "code": "53",
+    "lat": 23.757,
+    "lon": 89.646,
+    "tier": 2
+  },
+  {
+    "id": "c84",
+    "name": "Rajshahi",
+    "code": "54",
+    "lat": 24.374,
+    "lon": 88.601,
+    "tier": 1
+  },
+  {
+    "id": "c85",
+    "name": "Ramgarh",
+    "code": "29",
+    "lat": 22.996,
+    "lon": 91.738,
+    "tier": 2
+  },
+  {
+    "id": "c86",
+    "name": "Rangamati",
+    "code": "56",
+    "lat": 22.643,
+    "lon": 92.192,
+    "tier": 2
+  },
+  {
+    "id": "c87",
+    "name": "Rangpur",
+    "code": "55",
+    "lat": 25.747,
+    "lon": 89.252,
+    "tier": 1
+  },
+  {
+    "id": "c88",
+    "name": "Saidpur",
+    "code": "46",
+    "lat": 25.778,
+    "lon": 88.892,
+    "tier": 1
+  },
+  {
+    "id": "c89",
+    "name": "Satkhira",
+    "code": "58",
+    "lat": 22.708,
+    "lon": 89.072,
+    "tier": 2
+  },
+  {
+    "id": "c90",
+    "name": "Savar",
+    "code": "13",
+    "lat": 23.849,
+    "lon": 90.25,
+    "tier": 2
+  },
+  {
+    "id": "c91",
+    "name": "Shahjadpur",
+    "code": "59",
+    "lat": 24.177,
+    "lon": 89.599,
+    "tier": 2
+  },
+  {
+    "id": "c92",
+    "name": "Shariatpur",
+    "code": "62",
+    "lat": 23.21,
+    "lon": 90.35,
+    "tier": 2
+  },
+  {
+    "id": "c93",
+    "name": "Shayestaganj",
+    "code": "20",
+    "lat": 24.277,
+    "lon": 91.451,
+    "tier": 2
+  },
+  {
+    "id": "c94",
+    "name": "Sherpur",
+    "code": "57",
+    "lat": 25.019,
+    "lon": 90.018,
+    "tier": 2
+  },
+  {
+    "id": "c95",
+    "name": "Shyamnagar",
+    "code": "58",
+    "lat": 22.341,
+    "lon": 89.118,
+    "tier": 2
+  },
+  {
+    "id": "c96",
+    "name": "Sirajganj",
+    "code": "59",
+    "lat": 24.458,
+    "lon": 89.708,
+    "tier": 2
+  },
+  {
+    "id": "c97",
+    "name": "Sitakunda",
+    "code": "10",
+    "lat": 22.622,
+    "lon": 91.659,
+    "tier": 2
+  },
+  {
+    "id": "c98",
+    "name": "Sreemangal",
+    "code": "38",
+    "lat": 24.307,
+    "lon": 91.73,
+    "tier": 1
+  },
+  {
+    "id": "c99",
+    "name": "Sunamganj",
+    "code": "61",
+    "lat": 25.069,
+    "lon": 91.402,
+    "tier": 2
+  },
+  {
+    "id": "c100",
+    "name": "Sylhet",
+    "code": "60",
+    "lat": 24.899,
+    "lon": 91.872,
+    "tier": 1
+  },
+  {
+    "id": "c101",
+    "name": "Tangail",
+    "code": "63",
+    "lat": 24.25,
+    "lon": 89.917,
+    "tier": 2
+  },
+  {
+    "id": "c102",
+    "name": "Teknaf",
+    "code": "11",
+    "lat": 20.858,
+    "lon": 92.298,
+    "tier": 1
+  },
+  {
+    "id": "c103",
+    "name": "Tentulia",
+    "code": "52",
+    "lat": 26.492,
+    "lon": 88.34,
+    "tier": 2
+  },
+  {
+    "id": "c104",
+    "name": "Thakurgaon",
+    "code": "64",
+    "lat": 26.031,
+    "lon": 88.47,
+    "tier": 2
+  },
+  {
+    "id": "c105",
+    "name": "Tongi",
+    "code": "18",
+    "lat": 23.892,
+    "lon": 90.402,
+    "tier": 2
+  }
+]

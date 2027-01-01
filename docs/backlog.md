@@ -15,9 +15,10 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    be new cues), then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
    New countries wait for this (owner, 2027-01-01).
-2. **Bangladesh** (owner's pick, 2026-12-31): spec in `trainer-app/src/data/bangladesh/RESEARCH.md`, approved 2026-12-31, not
-   built; the owner starts it later. Three PRs: the base, reading Bengali district names, visual cues. Name endings (five pass the count)
-   wait for the second. After it, the ranking below.
+2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
+   word. Next: **reading Bengali district names** (PR 2), a new question kind in `dep`, its own spec and owner gate first; then
+   **visual cues** (PR 3), its own brief and gate (RMRG's guide is the best source for roofs and houses, §12). Name endings (five pass
+   the count) wait for PR 2. After it, the ranking below.
 
 **P2, soon (engine work that serves several countries)**
 - **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
@@ -86,6 +87,7 @@ cheap win to slot in between if a small PR is wanted.
     clue, a free photo of the Thai km post, and Permenhub 48/2023 (it may replace PM 82/2018).
     Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
     still need photos (the CNT road survey on Commons has none).
+    Bangladesh (2027-01-01): no H item; `bd-bollard` needs a second source (the national manual has black and white posts instead).
   - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
     and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
     family; one-photo items: `de-town-sign`, `vn-bollard`, `au-bollard`, `id-bollard`, `in-trident-pole`.
@@ -145,6 +147,10 @@ cheap win to slot in between if a small PR is wanted.
   gate. Country meta: in `core` of `pe-yellow-centre-line` since 2026-12-30; `ke-pole` stays M; photos wanted for the green
   direction sign (no place names) and the DANGER / HATARI plate. At 390 px Mandera's
   name runs off the map's right edge (as Slovakia's Bratislava).
+- **Bangladesh** (`data/bangladesh/RESEARCH.md` §12): postcodes on signs ("Cumilla-3500") are skipped unless players see them; about 20
+  panoramas would settle it, and a codes-only set is cheap. Watch the reform: Cumilla and Faridpur divisions, Tangail and Kishoreganj to
+  Mymensingh (only the grouping changes). Sunamganj's Bengali name wants its portal as a second source. At 390 px the town label
+  Cox's Bazar loses its last letter at the map's right edge (as Mandera above).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The
@@ -260,7 +266,8 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 ## Interface languages follow-ups
 
 - **Russian texts no native speaker has read** (the one list; add to it, don't repeat it in reports). Russian had one review
-  pass. Everything is unread; newest first, as the likeliest to have mistakes: the United States (all texts), Slovakia's
+  pass. Everything is unread; newest first, as the likeliest to have mistakes: Bangladesh (all texts, and its two
+  Country meta items), the United States (all texts), Slovakia's
   area-code tip, Kenya (all texts, postcodes included), the Country meta items changed in December 2026, then the other
   countries' tips and name-pattern texts. Belarusian is not listed: the owner reads it and reports issues (2027-01-01).
 - France's r8 `flowsInto` is the English exonym 'Rhine' in en/be/ru copies; by the

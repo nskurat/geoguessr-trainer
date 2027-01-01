@@ -311,6 +311,21 @@ Plays were not recorded (2026-12-30).
 
 Left out: "A Major Bajor USA (learnable)" and "USA BOLLARDS / REFLECTORS ALM" (nine maps is the limit).
 
+### Bangladesh
+
+Checked 2027-01-01.
+
+| Map | For | By | Locations | Plays | Notes script |
+|---|---|---|---|---|---|
+| [Bangladesh](https://www.geoguessr.com/maps/bangladesh) | Official | GeoGuessr | 1000+ | 114k |  |
+| [A Balanced Bangladesh](https://www.geoguessr.com/maps/64db7dec1f789a98ce84a1c1) | Balanced | Kodiak | 100K+ | 21k |  |
+| [Plonk It Bangladesh](https://www.geoguessr.com/maps/670b031ba3605d70d1bd57b9) | Guide clues | antidotess | 151 | 2.7k |  |
+| [A Learnable Bangladesh - Real-World Metas Only](https://www.geoguessr.com/maps/68fe5365c05e4aacd5478c3d) | Learnable, no car or season clues | stefnej (FreshBread) | 250+ | 1.6k | yes |
+| [A RMRG Learnable Bangladesh - Regionguessing](https://www.geoguessr.com/maps/699e180b593fd22dd4eb2548) | Learnable, regions | stefnej (FreshBread) | 500+ | 1.9k | yes |
+| [Bangladesh districts (bengali script)](https://www.geoguessr.com/maps/6a5f9c00d8434883779a29bd) | Topic: reading the 64 district names | Zorbas | 128 | 351 | yes |
+
+Left out: "ALM Bangladesh" (the same guide's clues as Plonk It's map) and the rickshaw map (vehicles).
+
 ## 6. Later
 
 The map for the current set offered at the end of a Practice round ("Now play it: Brazil Phone Codes"); the

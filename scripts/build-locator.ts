@@ -63,6 +63,7 @@ const FRAMES: Record<string, Frame> = {
   slovakia: EUROPE,
   kenya: EAST_AFRICA,
   usa: NORTH_AMERICA,
+  bangladesh: SOUTH_ASIA,
 };
 
 const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
