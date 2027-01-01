@@ -500,7 +500,15 @@
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "vCoppMZ4_8mlu05V8WgQQA",
+      "lat": 37.5865411,
+      "lon": -91.8626877,
+      "heading": 40,
+      "pitch": 1,
+      "fov": 20
+    }
   },
   {
     "id": "corn-farmsteads",

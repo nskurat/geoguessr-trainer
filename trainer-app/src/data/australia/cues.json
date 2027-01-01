@@ -108,7 +108,15 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "SShYlswqYX4nCyHPJRA-Wg",
+      "lat": -18.5234511,
+      "lon": 127.3031294,
+      "heading": 226,
+      "pitch": -2,
+      "fov": 30
+    }
   },
   {
     "id": "tasmania-green",
@@ -331,6 +339,14 @@
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "Sig_xIRVuIDmyc9vhkfZXA",
+      "lat": -23.7160957,
+      "lon": 133.8756873,
+      "heading": 226,
+      "pitch": 6,
+      "fov": 25
+    }
   }
 ]

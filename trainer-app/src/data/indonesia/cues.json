@@ -121,7 +121,15 @@
         "licence": "CC0",
         "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "fc3Z4a-eC8F1Vntj81V5Sg",
+      "lat": 1.2042275,
+      "lon": 101.4368556,
+      "heading": 222,
+      "pitch": 8,
+      "fov": 70
+    }
   },
   {
     "id": "gorontalo-corn-hills",
@@ -150,7 +158,15 @@
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "AcRmHAKLzFzkwH0nlAyqmA",
+      "lat": 0.7444044,
+      "lon": 122.3712797,
+      "heading": 190,
+      "pitch": 6,
+      "fov": 75
+    }
   },
   {
     "id": "sawah-java",
@@ -204,7 +220,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "SalnSAeScFcsSGPWidBmug",
+      "lat": -10.6248859,
+      "lon": 123.192043,
+      "heading": 122,
+      "pitch": 20,
+      "fov": 75
+    }
   },
   {
     "id": "minangkabau-gonjong",
@@ -447,6 +471,14 @@
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "sReE49NzMJd8wlxFlY4aVg",
+      "lat": -9.5887116,
+      "lon": 119.5700629,
+      "heading": 7,
+      "pitch": 12,
+      "fov": 40
+    }
   }
 ]

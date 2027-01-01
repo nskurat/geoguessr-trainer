@@ -9,9 +9,11 @@ Ranked by what players gain per unit of work, then by how many countries a chang
 sections below keep the details; this list only orders them. Re-rank when an item lands.
 
 **P1, now (in this order)**
-1. **More Street View spots** (`docs/specs/street-view-links.md`): 35 cues have one: Brazil 6 (2026-12-18), Indonesia 4,
-   Australia 4, India 2, the United States 6, Peru 13 (all its cues, 2027-01-01). Next: the cues listed as not found in those
-   countries' RESEARCH.md, then the "photos wanted" lists below (Peru's Titicaca brick towns, sugarcane and Tacna olives would
+1. **More Street View spots** (`docs/specs/street-view-links.md`): 45 cues have one: Brazil 6 (2026-12-18), Indonesia 8,
+   Australia 6, India 5, the United States 7, Peru 13 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
+   white soil and Kalimantan houses, Western Australia's yellow posts, India's black soil, red soil and Assam houses (places tried are
+   in each RESEARCH.md; reopen only with a known place). Next: the "photos wanted" lists below (Peru's Titicaca brick
+   towns, sugarcane and Tacna olives would
    be new cues), then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
    New countries wait for this (owner, 2027-01-01).

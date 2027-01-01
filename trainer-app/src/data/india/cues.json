@@ -202,7 +202,15 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }
-  ]
+  ],
+  "streetView": {
+   "pano": "1e9x05IHlgV5n9UAoVRFBg",
+   "lat": 28.1012254,
+   "lon": 80.8251264,
+   "heading": 100,
+   "pitch": 0,
+   "fov": 50
+  }
  },
  {
   "id": "palmyra",
@@ -226,7 +234,15 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }
-  ]
+  ],
+  "streetView": {
+   "pano": "OSZ5FFjeUAU0gd7VVJf1CA",
+   "lat": 10.2835474,
+   "lon": 78.9239525,
+   "heading": 6,
+   "pitch": 5,
+   "fov": 35
+  }
  },
  {
   "id": "coconut-green",
@@ -314,7 +330,15 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
    }
-  ]
+  ],
+  "streetView": {
+   "pano": "a4_xlLjnp7-G_Ixr5__Z6g",
+   "lat": 9.5520748,
+   "lon": 76.3427797,
+   "heading": 60,
+   "pitch": 5,
+   "fov": 70
+  }
  },
  {
   "id": "assam-type",
