@@ -7,7 +7,7 @@ in one place; this file points to the skills and docs that own the details.
 
 A static, client-only GeoGuessr map trainer for France, Peru, Germany, Poland, Czechia, Guatemala,
 Thailand, Vietnam, Indonesia, Ecuador, Australia, India, Brazil, Slovakia, Kenya, the United States and Bangladesh: regions, departments, units after a reform (Vietnam's 34 provinces,
-`docs/specs/successors.md`), cities, rivers, landline zones or exact codes (Kenya: postcodes; the United States: area codes, `docs/specs/codes-only.md`), place-name beginnings and endings (`docs/specs/name-patterns.md`), regional visual cues with linked photos
+`docs/specs/successors.md`), cities, rivers, landline zones or exact codes (Kenya: postcodes; the United States: area codes, `docs/specs/codes-only.md`), place-name beginnings and endings (`docs/specs/name-patterns.md`), names as signs write them (Bangladesh, `docs/specs/sign-names.md`), regional visual cues with linked photos
 (`docs/specs/visual-cues.md`) or a Street View panorama (`docs/specs/street-view-links.md`) and landscape zones (Peru's costa / sierra / selva, `docs/specs/landscape.md`)
 and, in a header popup, the Plonkit guide and GeoGuessr maps to play (`docs/specs/training-maps.md`)
 (each country offers only the sets worth drilling; a road-number set was tried and dropped,

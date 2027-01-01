@@ -123,7 +123,12 @@ export function InfoCard({ ix, settings, selected, onSelect }: PanelProps) {
         <RegionLine ix={ix} regionKey={d.region} />
         {plateLabel && d.plate && (
           <p>
-            {plateLabel + ' '}<b lang={ix.country.plateLang}>{d.plate}</b>
+            {plateLabel + ' '}<b>{d.plate}</b>
+          </p>
+        )}
+        {ix.copy.signs && d.signName && (
+          <p>
+            {ix.copy.signs.label + ' '}<b lang={ix.country.signLang}>{d.signName}</b>
           </p>
         )}
         {successorLabel && ix.successorOf[d.code] && (

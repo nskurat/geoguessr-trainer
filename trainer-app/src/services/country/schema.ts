@@ -34,6 +34,7 @@ export const DepartmentSchema = z.object({
   lat,
   lon,
   plate: nonEmpty.optional(),
+  signName: nonEmpty.optional(),
 });
 
 export const CitySchema = z.object({
@@ -111,6 +112,7 @@ export const CountryCopySchema = z.object({
   departmentTerm: TermSchema,
   seatLabel: nonEmpty,
   plateLabel: nonEmpty.optional(),
+  signs: z.object({ label: nonEmpty, find: nonEmpty, name: nonEmpty }).optional(),
   successorLabel: nonEmpty.optional(),
   successorTerm: TermSchema.optional(),
   codeLabel: nonEmpty.optional(),
@@ -127,7 +129,7 @@ export const CountryMetaSchema = z.object({
   name: nonEmpty,
   sets: z.array(StudySetSchema).min(1),
   departmentCodes: z.enum(['shown', 'hidden']),
-  plateLang: nonEmpty.optional(),
+  signLang: nonEmpty.optional(),
   departmentLabelOffsets: z
     .record(z.string(), z.object({ dx: z.number().optional(), dy: z.number().optional() }))
     .optional(),
@@ -776,7 +778,20 @@ export function validateCountry(country: Country): ValidationResult {
   for (const code of Object.keys(country.phone.localPrefixes ?? {})) {
     if (!departmentCodes.has(code)) errors.push(`local prefixes given for unknown department ${code}`);
   }
+  // Sign names (docs/specs/sign-names.md): all or none, distinct, in the one Unicode form they are compared in.
+  const signNames = new Map<string, string>();
+  for (const d of country.departments) {
+    if (!!d.signName !== !!country.signLang)
+      errors.push(`department ${d.code}: signName must be set exactly when the country has signLang`);
+    if (!d.signName) continue;
+    if (d.signName !== d.signName.normalize('NFC')) errors.push(`department ${d.code}: signName is not in Unicode NFC`);
+    const same = signNames.get(d.signName.normalize('NFC'));
+    if (same) errors.push(`departments ${same} and ${d.code} have the same signName`);
+    signNames.set(d.signName.normalize('NFC'), d.code);
+  }
   for (const lang of LANGS) {
+    if (!!country.copy[lang].signs !== !!country.signLang)
+      errors.push(`copy.${lang}.signs must be set exactly when the country has signLang`);
     if (country.copy[lang].plateLabel && !country.departments.some((d) => d.plate))
       warnings.push(`copy.${lang}.plateLabel is set but no department has a plate`);
     if (!!country.copy[lang].plateLabel !== !!country.copy[SOURCE_LANG].plateLabel)

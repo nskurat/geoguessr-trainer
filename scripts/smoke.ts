@@ -53,7 +53,8 @@ const BASE = '/geoguessr-trainer/';
 const DIST = resolve('dist');
 const KINDS: Record<StudySet, string[]> = {
   reg: ['find', 'name'],
-  dep: ['find', 'name'],
+  // codeFind / codeName on `dep`: sign names, where the country has them; else the same as find / name.
+  dep: ['find', 'name', 'codeFind', 'codeName'],
   suc: ['find', 'name', 'town'],
   city: ['find', 'name', 'dot'],
   riv: ['find', 'name', 'town'],
@@ -219,7 +220,10 @@ async function checkRelief(page: Page, label: string, shot: string | null, error
  * sees boxes, on unassigned code points no font can draw (Linux has fonts that draw private-use ones).
  */
 async function checkGlyphs(page: Page, country: Country, label: string, errors: string[]): Promise<void> {
-  const lines = (country.scripts ?? []).flatMap((s) => s.samples.map((x) => ({ id: s.id, text: x.text })));
+  const lines = [
+    ...(country.scripts ?? []).flatMap((s) => s.samples.map((x) => ({ id: s.id, text: x.text }))),
+    ...country.departments.flatMap((d) => (d.signName ? [{ id: d.code, text: d.signName }] : [])),
+  ];
   const { probe, missing } = await page.evaluate(async (list) => {
     const font = "28px 'Sign Meetei Mayek', system-ui, sans-serif";
     await Promise.all(list.map((l) => document.fonts.load(font, l.text)));
@@ -433,7 +437,7 @@ async function main(): Promise<void> {
             if (flag('--shots')) await page.screenshot({ path: join(shotsDir, `${set}-${lang}-${view}.png`) });
             if (view === 'desktop' && entry.kind !== 'world') {
               await checkLocator(page, country, lang, `${country.id}/${lang}/${set}/${view}`, errors);
-              if (set === 'scr' && lang === LANGS[0]) await checkGlyphs(page, country, `${country.id}/scr/glyphs`, errors);
+              if ((set === 'scr' || (set === 'dep' && country.signLang)) && lang === LANGS[0]) await checkGlyphs(page, country, `${country.id}/${set}/glyphs`, errors);
               if (country.relief && set === country.sets[0])
                 await checkRelief(page, `${country.id}/${lang}/relief`, flag('--shots') ? join(shotsDir, `relief-${lang}-desktop.png`) : null, errors);
             }
@@ -460,6 +464,7 @@ async function main(): Promise<void> {
         await context.addInitScript(SEED_SCRIPT);
         for (const set of country.sets) {
           for (const kind of KINDS[set]) {
+            if (set === 'dep' && kind.startsWith('code') && !country.signLang) continue;
             const page = await context.newPage();
             page.on('pageerror', (e) => errors.push(`${country.id}/${lang}/${set}/${kind}: ${e.message}`));
             await page.addInitScript(

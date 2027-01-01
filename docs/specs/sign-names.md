@@ -1,6 +1,6 @@
 # Reading names on signs: two question types in the `dep` set
 
-**Status:** proposed 2027-01-01, waiting for the owner. First country: Bangladesh (PR 2 of its `RESEARCH.md` §9, where §4 asked for this).
+**Status:** approved by the owner 2027-01-01 as proposed, all four points of "Settled" below; built the same day. First country: Bangladesh (PR 2 of its `RESEARCH.md` §9, where §4 asked for this).
 
 ## Why (geoguessr-pro)
 
@@ -11,7 +11,7 @@ knows where Kushtia is still can't use কুষ্টিয়া.
 The names are harder to tell apart than in Latin. 12 of the 64 end in -পুর (-pur) and 9 in -গঞ্জ (-ganj), so the start of the word decides:
 শেরপুর Sherpur against মেহেরপুর Meherpur, নোয়াখালী Noakhali against পটুয়াখালী Patuakhali, রাজবাড়ী Rajbari against রাজশাহী Rajshahi.
 
-## Decisions (proposed)
+## Decisions
 
 1. **Two question types in `dep`,** after "Find on map" and "Name it":
    - **Sign → map:** the prompt is the name as a sign writes it; tap the district. 64 questions, or those of the chosen Area.
@@ -24,8 +24,9 @@ The names are harder to tell apart than in Latin. 12 of the 64 end in -পুর
    France and "name · road prefix" in Thailand.
 3. **Progress of its own.** Knowing where Kushtia is and reading কুষ্টিয়া are two skills, so sign questions don't share boxes with "Find on
    map". The two sign types share one record per district, as "Find on map" and "Name it" do.
-4. **Wrong answers in Map → sign look alike.** Names with the same ending come first, then the same beginning, then a similar length; three
-   are drawn at random from the six nearest, so the same four don't return each time. In a trial on the 64 names, 23 had fewer than three real
+4. **Wrong answers in Map → sign look alike.** A name counts as closer the more letters it shares at the end and the beginning, and the nearer
+   it is in length. The closest one is always offered (Noakhali with Patuakhali), with two at random of the next five, so the same four don't
+   return each time. In a trial on the 64 names, 23 had fewer than three real
    look-alikes (ফেনী Feni, ভোলা Bhola, ঢাকা Dhaka): length fills in there, so a short name is not given away by three long ones. The
    Area filter limits what is asked, not the wrong answers. Rejected: names of the same division, as "Name it" does: that tests the map, not the reading.
 5. **Every answer shows both scripts:**
@@ -53,8 +54,7 @@ The names are harder to tell apart than in Latin. 12 of the 64 end in -পুর
 | How do signs write this district? | Як гэту акругу пішуць на шыльдах? | Как этот округ пишут на вывесках? |
 | In Bengali (Labels) | Па-бенгальску | По-бенгальски |
 
-"District" and "In Bengali" come from the country's copy, so the interface text names no country. Belarusian and Russian need the term in the right
-case: the build adds a form to the copy or words the question without it.
+All three live in the country's copy (`signs`), so the interface text names no country and each language puts "district" in the right case.
 
 ## Rules
 
@@ -65,6 +65,8 @@ case: the build adds a form to the copy or words the question without it.
 - Before the answer, nothing on the page may give the Latin name: no tooltip, map label or screen-reader label.
 - Everything else is as in "Find on map" and "Name it": three tries, the blinking answer, keys 1–4, the Area filter, touch targets.
 - Other countries' sets and everyone's saved progress don't change.
+- The sign must stay on screen on a phone. The page used to scroll the whole question card away on the first wrong tap of a round, in every
+  country (`useAnchoredMap` measured the map before the card existed); fixed with this set.
 
 ## QA screen checklist (ux-expert)
 
@@ -78,13 +80,14 @@ Bangladesh, both types, 1280 px light and 390 px dark, in be / en / ru:
 
 Regression: `smoke:main` shows no change outside Bangladesh's `dep`.
 
-## Open
+## Settled by the owner (2027-01-01)
 
-**For the owner:**
 1. The two question types with their own progress (decisions 1 and 3).
-2. Bengali labels in Learn (decision 6): recommended, and the easiest part to drop.
+2. Bengali labels in Learn (decision 6).
 3. Name endings stay out (decision 8).
-4. The wording above, the Belarusian most of all.
+4. The wording above.
+
+## Open
 
 **Later:** Thailand could use the same types. Its 77 names in Thai are on the cards already, but how often its signs end an address with the
 province, and how often in Thai only, needs its own check first. Town names in Bengali, for addresses without a district: only if players ask.

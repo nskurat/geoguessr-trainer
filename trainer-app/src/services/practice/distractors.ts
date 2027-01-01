@@ -28,6 +28,33 @@ export function pickChoices({ answer, roundItems, allItems, groupOf, rng }: Dist
   return shuffle([answer, ...out], rng);
 }
 
+/** Letters with their vowel signs: what the eye compares. */
+const letters = (text: string) => text.match(/\P{M}\p{M}*/gu) ?? [];
+
+/** How alike two written names look: letters shared at the end and the beginning, less half the difference in length. */
+export function signLikeness(a: string, b: string): number {
+  const [x, y] = [letters(a), letters(b)];
+  const most = Math.min(x.length, y.length);
+  let end = 0;
+  while (end < most && x[x.length - 1 - end] === y[y.length - 1 - end]) end++;
+  let start = 0;
+  while (start < most - end && x[start] === y[start]) start++;
+  return end + start - Math.abs(x.length - y.length) / 2;
+}
+
+/**
+ * Four options for "how do signs write it?": the answer, the name that looks most like it and two at
+ * random of the next five (docs/specs/sign-names.md §4). `names`: written name by item.
+ */
+export function pickSignChoices(answer: string, names: Record<string, string>, rng: Rng): string[] {
+  const near = shuffle(Object.keys(names).filter((u) => u !== answer), rng)
+    .map((u) => ({ u, like: signLikeness(names[answer], names[u]) }))
+    .sort((a, b) => b.like - a.like)
+    .slice(0, 6)
+    .map((x) => x.u);
+  return shuffle([answer, ...near.slice(0, 1), ...shuffle(near.slice(1), rng).slice(0, 2)], rng);
+}
+
 /** Share of the smaller area that the two areas have in common (0–1). */
 export function areaOverlap(a: string[], b: string[]): number {
   const shared = a.filter((x) => b.includes(x)).length;

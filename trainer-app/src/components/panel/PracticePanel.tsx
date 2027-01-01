@@ -17,6 +17,8 @@ import {
   codeOfItem,
   postcodes,
   exactQuiz,
+  nameWithSign,
+  signQuiz,
   type NameStyle,
 } from '../../services/trainer/items';
 import { needsNextButton, rightChoice } from '../../services/trainer/practice';
@@ -59,12 +61,28 @@ export function PracticePrompt(p: PanelProps) {
   if (set === 'scr') heading = kind === 'find' ? t('q.scrFind') : t('q.scrName');
   if (set === 'land') heading = kind === 'find' ? t('q.landFind') : t('q.landName');
   if (oldOnNew(settings)) heading = t('q.find');
+  const signs = signQuiz(ix, settings);
+  if (signs) heading = ix.copy.signs![kind === 'name' ? 'name' : 'find'];
+  /** Sign names: answered (or missed three times), so the name shows in both scripts. */
+  const read = signs && (!r.current || r.locked || r.waiting);
 
   let target: ReactNode;
   let sub: ReactNode;
   /** Visual cues: the photo (or the cue's description) under the question. */
   let picture: ReactNode = null;
-  if (isCueSet(set)) {
+  if (signs && kind !== 'name') {
+    // The space before the answer keeps the card's height.
+    target = read ? nameOf(ix, cur) : '\u00a0';
+    picture = (
+      <div className="prompt-sign">
+        <div className="sign">
+          <span className="sign-line" lang={ix.country.signLang}>
+            {ix.departmentByCode[cur].signName}
+          </span>
+        </div>
+      </div>
+    );
+  } else if (isCueSet(set)) {
     const cue = ix.cueById[cur];
     if (kind === 'find') {
       // The name would give the answer away: the category until it is answered.
@@ -169,7 +187,9 @@ export function PracticePrompt(p: PanelProps) {
           ? t('target.blueTerm', { term: (ix.copy.regionTerm?.one ?? '').toLowerCase() })
           : set === 'riv'
             ? t('target.pinkRiver')
-            : t('target.blueTerm', { term: depTerm(ix) });
+            : read
+              ? nameOf(ix, cur)
+              : t('target.blueTerm', { term: depTerm(ix) });
     sub = p.touchOnly ? t('sub.pickAnswerTouch') : t('sub.pickAnswer');
   }
 
@@ -195,7 +215,7 @@ export function PracticePrompt(p: PanelProps) {
       </p>
       {isCueSet(set) && kind === 'name' && !tilesBelowMap(p) && <TileChoices {...p} />}
       {kind === 'name' && !isCueSet(set) && r.choices && (
-        <div className="choices">
+        <div className={signs ? 'choices signs' : 'choices'}>
           {r.choices.map((u, i) => (
             <button
               key={u}
@@ -204,7 +224,16 @@ export function PracticePrompt(p: PanelProps) {
               onClick={() => p.onChoose(u)}
             >
               <b>{i + 1}</b>
-              {nameOf(ix, u, how)}
+              {signs ? (
+                <span>
+                  <span className="sign-name" lang={ix.country.signLang}>
+                    {ix.departmentByCode[u].signName}
+                  </span>
+                  {(read || r.wrong.includes(u)) && <small>{nameOf(ix, u)}</small>}
+                </span>
+              ) : (
+                nameOf(ix, u, how)
+              )}
             </button>
           ))}
         </div>
@@ -294,7 +323,7 @@ function RoundResults(p: PanelProps) {
           </p>
           <div className="missed chips">
             {misses.map((u) => (
-              <span key={u}>{nameOf(ix, u, 'full')}</span>
+              <span key={u}>{signQuiz(ix, settings) ? nameWithSign(ix, u) : nameOf(ix, u, 'full')}</span>
             ))}
           </div>
         </>

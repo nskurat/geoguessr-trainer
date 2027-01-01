@@ -9,7 +9,7 @@ import {
 import { META_CATEGORIES, type MetaCategory } from '../../types/geo';
 
 export type AskBy = 'name' | 'num' | 'mix';
-export type LabelMode = 'auto' | 'num' | 'name' | 'off';
+export type LabelMode = 'auto' | 'num' | 'name' | 'sign' | 'off';
 export type RoundSize = '10' | '20' | '40' | 'all';
 export type PhoneFilter = 'border' | 'all';
 
@@ -26,7 +26,10 @@ export interface Settings {
   river: string;
   size: RoundSize;
   phoneFilter: PhoneFilter;
-  /** Area codes: the question types ask exact codes ("47") rather than zones; only where the country has them. */
+  /**
+   * The set's second pair of question types, where the country has them: exact area codes ("47") rather than
+   * zones, names as signs write them rather than in Latin (docs/specs/sign-names.md).
+   */
   exact: boolean;
   /** Country meta: the category drilled in Practice, or 'all'. */
   cat: 'all' | MetaCategory;
@@ -72,7 +75,7 @@ export function normalizeSettings(
     kind: oneOf(QUESTION_KINDS, r.kind, d.kind),
     scope: oneOf(['all', ...valid.regionKeys], r.scope, d.scope),
     ask: oneOf(['name', 'num', 'mix'] as const, r.ask, d.ask),
-    labels: oneOf(['auto', 'num', 'name', 'off'] as const, r.labels, d.labels),
+    labels: oneOf(['auto', 'num', 'name', 'sign', 'off'] as const, r.labels, d.labels),
     river: oneOf(['all', ...valid.riverIds], r.river, d.river),
     size: oneOf(['10', '20', '40', 'all'] as const, r.size, d.size),
     phoneFilter: oneOf(['border', 'all'] as const, r.phoneFilter, d.phoneFilter),

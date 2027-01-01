@@ -5,7 +5,7 @@
     "prefecture": "Bandarban",
     "lat": 22.195,
     "lon": 92.219,
-    "plate": "বান্দরবান"
+    "signName": "বান্দরবান"
   },
   {
     "code": "02",
@@ -13,7 +13,7 @@
     "prefecture": "Barguna",
     "lat": 22.157,
     "lon": 90.118,
-    "plate": "বরগুনা"
+    "signName": "বরগুনা"
   },
   {
     "code": "03",
@@ -21,7 +21,7 @@
     "prefecture": "Bogura",
     "lat": 24.851,
     "lon": 89.371,
-    "plate": "বগুড়া"
+    "signName": "বগুড়া"
   },
   {
     "code": "04",
@@ -29,7 +29,7 @@
     "prefecture": "Brahmanbaria",
     "lat": 23.975,
     "lon": 91.112,
-    "plate": "ব্রাহ্মণবাড়িয়া"
+    "signName": "ব্রাহ্মণবাড়িয়া"
   },
   {
     "code": "05",
@@ -37,7 +37,7 @@
     "prefecture": "Bagerhat",
     "lat": 22.657,
     "lon": 89.791,
-    "plate": "বাগেরহাট"
+    "signName": "বাগেরহাট"
   },
   {
     "code": "06",
@@ -45,7 +45,7 @@
     "prefecture": "Barishal",
     "lat": 22.705,
     "lon": 90.37,
-    "plate": "বরিশাল"
+    "signName": "বরিশাল"
   },
   {
     "code": "07",
@@ -53,7 +53,7 @@
     "prefecture": "Bhola",
     "lat": 22.688,
     "lon": 90.644,
-    "plate": "ভোলা"
+    "signName": "ভোলা"
   },
   {
     "code": "08",
@@ -61,7 +61,7 @@
     "prefecture": "Cumilla",
     "lat": 23.462,
     "lon": 91.185,
-    "plate": "কুমিল্লা"
+    "signName": "কুমিল্লা"
   },
   {
     "code": "09",
@@ -69,7 +69,7 @@
     "prefecture": "Chandpur",
     "lat": 23.227,
     "lon": 90.654,
-    "plate": "চাঁদপুর"
+    "signName": "চাঁদপুর"
   },
   {
     "code": "10",
@@ -77,7 +77,7 @@
     "prefecture": "Chattogram",
     "lat": 22.338,
     "lon": 91.832,
-    "plate": "চট্টগ্রাম"
+    "signName": "চট্টগ্রাম"
   },
   {
     "code": "11",
@@ -85,7 +85,7 @@
     "prefecture": "Cox's Bazar",
     "lat": 21.442,
     "lon": 91.981,
-    "plate": "কক্সবাজার"
+    "signName": "কক্সবাজার"
   },
   {
     "code": "12",
@@ -93,7 +93,7 @@
     "prefecture": "Chuadanga",
     "lat": 23.643,
     "lon": 88.853,
-    "plate": "চুয়াডাঙ্গা"
+    "signName": "চুয়াডাঙ্গা"
   },
   {
     "code": "13",
@@ -101,7 +101,7 @@
     "prefecture": "Dhaka",
     "lat": 23.71,
     "lon": 90.407,
-    "plate": "ঢাকা"
+    "signName": "ঢাকা"
   },
   {
     "code": "14",
@@ -109,7 +109,7 @@
     "prefecture": "Dinajpur",
     "lat": 25.627,
     "lon": 88.638,
-    "plate": "দিনাজপুর"
+    "signName": "দিনাজপুর"
   },
   {
     "code": "15",
@@ -117,7 +117,7 @@
     "prefecture": "Faridpur",
     "lat": 23.606,
     "lon": 89.841,
-    "plate": "ফরিদপুর"
+    "signName": "ফরিদপুর"
   },
   {
     "code": "16",
@@ -125,7 +125,7 @@
     "prefecture": "Feni",
     "lat": 23.014,
     "lon": 91.397,
-    "plate": "ফেনী"
+    "signName": "ফেনী"
   },
   {
     "code": "17",
@@ -133,7 +133,7 @@
     "prefecture": "Gopalganj",
     "lat": 23.01,
     "lon": 89.833,
-    "plate": "গোপালগঞ্জ"
+    "signName": "গোপালগঞ্জ"
   },
   {
     "code": "18",
@@ -141,7 +141,7 @@
     "prefecture": "Gazipur",
     "lat": 23.998,
     "lon": 90.422,
-    "plate": "গাজীপুর"
+    "signName": "গাজীপুর"
   },
   {
     "code": "19",
@@ -149,7 +149,7 @@
     "prefecture": "Gaibandha",
     "lat": 25.33,
     "lon": 89.543,
-    "plate": "গাইবান্ধা"
+    "signName": "গাইবান্ধা"
   },
   {
     "code": "20",
@@ -157,7 +157,7 @@
     "prefecture": "Habiganj",
     "lat": 24.38,
     "lon": 91.413,
-    "plate": "হবিগঞ্জ"
+    "signName": "হবিগঞ্জ"
   },
   {
     "code": "21",
@@ -165,7 +165,7 @@
     "prefecture": "Jamalpur",
     "lat": 24.92,
     "lon": 89.948,
-    "plate": "জামালপুর"
+    "signName": "জামালপুর"
   },
   {
     "code": "22",
@@ -173,7 +173,7 @@
     "prefecture": "Jashore",
     "lat": 23.17,
     "lon": 89.214,
-    "plate": "যশোর"
+    "signName": "যশোর"
   },
   {
     "code": "23",
@@ -181,7 +181,7 @@
     "prefecture": "Jhenaidah",
     "lat": 23.542,
     "lon": 89.183,
-    "plate": "ঝিনাইদহ"
+    "signName": "ঝিনাইদহ"
   },
   {
     "code": "24",
@@ -189,7 +189,7 @@
     "prefecture": "Joypurhat",
     "lat": 25.101,
     "lon": 89.027,
-    "plate": "জয়পুরহাট"
+    "signName": "জয়পুরহাট"
   },
   {
     "code": "25",
@@ -197,7 +197,7 @@
     "prefecture": "Jhalakathi",
     "lat": 22.643,
     "lon": 90.201,
-    "plate": "ঝালকাঠি"
+    "signName": "ঝালকাঠি"
   },
   {
     "code": "26",
@@ -205,7 +205,7 @@
     "prefecture": "Kishoreganj",
     "lat": 24.439,
     "lon": 90.783,
-    "plate": "কিশোরগঞ্জ"
+    "signName": "কিশোরগঞ্জ"
   },
   {
     "code": "27",
@@ -213,7 +213,7 @@
     "prefecture": "Khulna",
     "lat": 22.81,
     "lon": 89.564,
-    "plate": "খুলনা"
+    "signName": "খুলনা"
   },
   {
     "code": "28",
@@ -221,7 +221,7 @@
     "prefecture": "Kurigram",
     "lat": 25.812,
     "lon": 89.643,
-    "plate": "কুড়িগ্রাম"
+    "signName": "কুড়িগ্রাম"
   },
   {
     "code": "29",
@@ -229,7 +229,7 @@
     "prefecture": "Khagrachhari",
     "lat": 23.108,
     "lon": 91.97,
-    "plate": "খাগড়াছড়ি"
+    "signName": "খাগড়াছড়ি"
   },
   {
     "code": "30",
@@ -237,7 +237,7 @@
     "prefecture": "Kushtia",
     "lat": 23.903,
     "lon": 89.119,
-    "plate": "কুষ্টিয়া"
+    "signName": "কুষ্টিয়া"
   },
   {
     "code": "31",
@@ -245,7 +245,7 @@
     "prefecture": "Lakshmipur",
     "lat": 22.944,
     "lon": 90.83,
-    "plate": "লক্ষ্মীপুর"
+    "signName": "লক্ষ্মীপুর"
   },
   {
     "code": "32",
@@ -253,7 +253,7 @@
     "prefecture": "Lalmonirhat",
     "lat": 25.917,
     "lon": 89.446,
-    "plate": "লালমনিরহাট"
+    "signName": "লালমনিরহাট"
   },
   {
     "code": "33",
@@ -261,7 +261,7 @@
     "prefecture": "Manikganj",
     "lat": 23.858,
     "lon": 90.01,
-    "plate": "মানিকগঞ্জ"
+    "signName": "মানিকগঞ্জ"
   },
   {
     "code": "34",
@@ -269,7 +269,7 @@
     "prefecture": "Mymensingh",
     "lat": 24.756,
     "lon": 90.406,
-    "plate": "ময়মনসিংহ"
+    "signName": "ময়মনসিংহ"
   },
   {
     "code": "35",
@@ -277,7 +277,7 @@
     "prefecture": "Munshiganj",
     "lat": 23.552,
     "lon": 90.535,
-    "plate": "মুন্সীগঞ্জ"
+    "signName": "মুন্সীগঞ্জ"
   },
   {
     "code": "36",
@@ -285,7 +285,7 @@
     "prefecture": "Madaripur",
     "lat": 23.171,
     "lon": 90.209,
-    "plate": "মাদারীপুর"
+    "signName": "মাদারীপুর"
   },
   {
     "code": "37",
@@ -293,7 +293,7 @@
     "prefecture": "Magura",
     "lat": 23.487,
     "lon": 89.416,
-    "plate": "মাগুরা"
+    "signName": "মাগুরা"
   },
   {
     "code": "38",
@@ -301,7 +301,7 @@
     "prefecture": "Moulvibazar",
     "lat": 24.489,
     "lon": 91.771,
-    "plate": "মৌলভীবাজার"
+    "signName": "মৌলভীবাজার"
   },
   {
     "code": "39",
@@ -309,7 +309,7 @@
     "prefecture": "Meherpur",
     "lat": 23.777,
     "lon": 88.63,
-    "plate": "মেহেরপুর"
+    "signName": "মেহেরপুর"
   },
   {
     "code": "40",
@@ -317,7 +317,7 @@
     "prefecture": "Narayanganj",
     "lat": 23.614,
     "lon": 90.503,
-    "plate": "নারায়ণগঞ্জ"
+    "signName": "নারায়ণগঞ্জ"
   },
   {
     "code": "41",
@@ -325,7 +325,7 @@
     "prefecture": "Netrokona",
     "lat": 24.884,
     "lon": 90.729,
-    "plate": "নেত্রকোণা"
+    "signName": "নেত্রকোণা"
   },
   {
     "code": "42",
@@ -333,7 +333,7 @@
     "prefecture": "Narsingdi",
     "lat": 23.923,
     "lon": 90.718,
-    "plate": "নরসিংদী"
+    "signName": "নরসিংদী"
   },
   {
     "code": "43",
@@ -341,7 +341,7 @@
     "prefecture": "Narail",
     "lat": 23.155,
     "lon": 89.495,
-    "plate": "নড়াইল"
+    "signName": "নড়াইল"
   },
   {
     "code": "44",
@@ -349,7 +349,7 @@
     "prefecture": "Natore",
     "lat": 24.411,
     "lon": 88.987,
-    "plate": "নাটোর"
+    "signName": "নাটোর"
   },
   {
     "code": "45",
@@ -357,7 +357,7 @@
     "prefecture": "Chapai Nawabganj",
     "lat": 24.59,
     "lon": 88.274,
-    "plate": "চাঁপাইনবাবগঞ্জ"
+    "signName": "চাঁপাইনবাবগঞ্জ"
   },
   {
     "code": "46",
@@ -365,7 +365,7 @@
     "prefecture": "Nilphamari",
     "lat": 25.942,
     "lon": 88.847,
-    "plate": "নীলফামারী"
+    "signName": "নীলফামারী"
   },
   {
     "code": "47",
@@ -373,7 +373,7 @@
     "prefecture": "Noakhali (Maijdee)",
     "lat": 22.867,
     "lon": 91.1,
-    "plate": "নোয়াখালী"
+    "signName": "নোয়াখালী"
   },
   {
     "code": "48",
@@ -381,7 +381,7 @@
     "prefecture": "Naogaon",
     "lat": 24.804,
     "lon": 88.949,
-    "plate": "নওগাঁ"
+    "signName": "নওগাঁ"
   },
   {
     "code": "49",
@@ -389,7 +389,7 @@
     "prefecture": "Pabna",
     "lat": 24.006,
     "lon": 89.237,
-    "plate": "পাবনা"
+    "signName": "পাবনা"
   },
   {
     "code": "50",
@@ -397,7 +397,7 @@
     "prefecture": "Pirojpur",
     "lat": 22.58,
     "lon": 89.975,
-    "plate": "পিরোজপুর"
+    "signName": "পিরোজপুর"
   },
   {
     "code": "51",
@@ -405,7 +405,7 @@
     "prefecture": "Patuakhali",
     "lat": 22.368,
     "lon": 90.346,
-    "plate": "পটুয়াখালী"
+    "signName": "পটুয়াখালী"
   },
   {
     "code": "52",
@@ -413,7 +413,7 @@
     "prefecture": "Panchagarh",
     "lat": 26.333,
     "lon": 88.558,
-    "plate": "পঞ্চগড়"
+    "signName": "পঞ্চগড়"
   },
   {
     "code": "53",
@@ -421,7 +421,7 @@
     "prefecture": "Rajbari",
     "lat": 23.757,
     "lon": 89.646,
-    "plate": "রাজবাড়ী"
+    "signName": "রাজবাড়ী"
   },
   {
     "code": "54",
@@ -429,7 +429,7 @@
     "prefecture": "Rajshahi",
     "lat": 24.374,
     "lon": 88.601,
-    "plate": "রাজশাহী"
+    "signName": "রাজশাহী"
   },
   {
     "code": "55",
@@ -437,7 +437,7 @@
     "prefecture": "Rangpur",
     "lat": 25.747,
     "lon": 89.252,
-    "plate": "রংপুর"
+    "signName": "রংপুর"
   },
   {
     "code": "56",
@@ -445,7 +445,7 @@
     "prefecture": "Rangamati",
     "lat": 22.643,
     "lon": 92.192,
-    "plate": "রাঙ্গামাটি"
+    "signName": "রাঙ্গামাটি"
   },
   {
     "code": "57",
@@ -453,7 +453,7 @@
     "prefecture": "Sherpur",
     "lat": 25.019,
     "lon": 90.018,
-    "plate": "শেরপুর"
+    "signName": "শেরপুর"
   },
   {
     "code": "58",
@@ -461,7 +461,7 @@
     "prefecture": "Satkhira",
     "lat": 22.708,
     "lon": 89.072,
-    "plate": "সাতক্ষীরা"
+    "signName": "সাতক্ষীরা"
   },
   {
     "code": "59",
@@ -469,7 +469,7 @@
     "prefecture": "Sirajganj",
     "lat": 24.458,
     "lon": 89.708,
-    "plate": "সিরাজগঞ্জ"
+    "signName": "সিরাজগঞ্জ"
   },
   {
     "code": "60",
@@ -477,7 +477,7 @@
     "prefecture": "Sylhet",
     "lat": 24.899,
     "lon": 91.872,
-    "plate": "সিলেট"
+    "signName": "সিলেট"
   },
   {
     "code": "61",
@@ -485,7 +485,7 @@
     "prefecture": "Sunamganj",
     "lat": 25.069,
     "lon": 91.402,
-    "plate": "সুনামগঞ্জ"
+    "signName": "সুনামগঞ্জ"
   },
   {
     "code": "62",
@@ -493,7 +493,7 @@
     "prefecture": "Shariatpur",
     "lat": 23.21,
     "lon": 90.35,
-    "plate": "শরীয়তপুর"
+    "signName": "শরীয়তপুর"
   },
   {
     "code": "63",
@@ -501,7 +501,7 @@
     "prefecture": "Tangail",
     "lat": 24.25,
     "lon": 89.917,
-    "plate": "টাঙ্গাইল"
+    "signName": "টাঙ্গাইল"
   },
   {
     "code": "64",
@@ -509,6 +509,6 @@
     "prefecture": "Thakurgaon",
     "lat": 26.031,
     "lon": 88.47,
-    "plate": "ঠাকুরগাঁও"
+    "signName": "ঠাকুরগাঁও"
   }
 ]

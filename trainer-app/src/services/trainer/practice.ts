@@ -1,9 +1,9 @@
 /* Pure parts of the practice flow. */
 import type { Rng } from '../../utils/random';
 import type { CountryIndex } from '../country/countryIndex';
-import { pickChoices, pickCodeChoices, pickCueChoices, pickMetaChoices, pickNearCodes, pickPatternChoices } from '../practice/distractors';
+import { pickChoices, pickCodeChoices, pickCueChoices, pickMetaChoices, pickNearCodes, pickPatternChoices, pickSignChoices } from '../practice/distractors';
 import type { Settings } from '../practice/settings';
-import { alsoCodesOf, askedForCode, codesOnly, drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, regionOf } from './items';
+import { alsoCodesOf, askedForCode, codesOnly, drilledCues, hasMedia, isCueSet, isDistanceQuestion, isGroupSet, isLandSet, isZoneSet, placedDepartments, regionOf, signQuiz } from './items';
 import { exampleIdOf } from './landscape';
 import type { PracticeRound } from './round';
 
@@ -72,6 +72,7 @@ export function choicesFor(
     const from = set === 'scr' ? drilledCues(ix, 'name') : ix.cues.filter(hasMedia);
     return pickCueChoices(answer, focus ?? ix.cueById[answer].core[0], from, rng);
   }
+  if (signQuiz(ix, s)) return pickSignChoices(answer, Object.fromEntries(placedDepartments(ix, placed).map((d) => [d.code, d.signName!])), rng);
   const allItems =
     set === 'riv'
       ? ix.rivers.map((r) => r.id)

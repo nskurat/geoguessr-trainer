@@ -20,7 +20,8 @@ Be decisive: one design, its rationale, the rejected alternative in a line.
      `/geoguessr-trainer/`). Screenshot with Playwright (`require('playwright')`) at 1280 px and
      at 390 px (`devices['iPhone 13']`), light and dark.
    - Reach a state by writing `geotrainer_<country>_settings` to localStorage before load. Its
-     fields are `set`, `mode`, `kind`, `scope`, `ask`, `labels`, `river`, `size`, `phoneFilter`.
+     fields are `set`, `mode`, `kind`, `exact` (the set's second pair of question types), `scope`, `ask`, `labels`, `river`, `size`, `phoneFilter`.
+     On a phone, also shoot the state after the first wrong tap: the page may scroll.
    - If the browser is missing, run `npx playwright install chromium`. In cloud sessions use
      `executablePath: '/opt/pw-browsers/chromium'`.
    - Kill the preview by PID, never with a `pkill -f` pattern that matches your own shell.
