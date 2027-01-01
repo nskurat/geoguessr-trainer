@@ -310,9 +310,7 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - **Units a phone tap does not reach** (`npm run smoke:tap`, all 561 units, 2026-12-31, after the phone map layout). No visible point: Puducherry, Lakshadweep.
   Sulawesi Tengah answers Sulawesi Barat. Haryana answers Delhi at the pass's one point: a tap in Haryana answers it about half the time
   (49 % before the new layout, 51 % after), as Delhi's and Chandigarh's targets take the rest. Fix (`hitArea.ts`) or accept each, then run the pass in CI: it fails on two today.
-- Home page: Thailand's name label overlaps Vietnam's pin when pointed at; the map has no
-  zoom, so Europe's and Southeast Asia's countries sit close (the cards below are the
-  fallback).
+- Home page: Thailand's name label overlaps Vietnam's pin when pointed at, until zoomed in.
 - CI's `smoke --compare` skips snapshot keys missing from the new build, so a removed set passes silently there (`smoke:main` fails on it).
 - Browser checks in CI, later steps: the `smoke` job runs on every PR since 2026-12-18 for France and
   India only (owner: one or two complex countries in CI, the all-countries regression stays local
@@ -342,6 +340,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   the country opened last is marked «Continue» instead of opening by itself. The trainer's
   header leads with an «All countries» link back to it (only the globe on phones). A new
   country adds its code to `scripts/lib/countryIso.ts` and reruns `build:world`.
+  The map zooms (owner, 2027-01-01: small countries were hard to click): buttons (+ goes to the
+  closest pins, Central Europe, then to the pin nearest the middle), pinch, Ctrl + wheel, double click on empty map, drag to pan;
+  a plain wheel and one finger on the whole map scroll the page. Pins' hit circles never overlap.
 - Header identity (owner, 2026-12-08): the country's plate (locator map with the flag on its
   corner) sits left of the title, with a link to the country's Plonkit guide under it; the
   pickers top right are text only ([flags spec](specs/flags.md)). A new country adds a `guide`

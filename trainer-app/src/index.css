@@ -228,12 +228,23 @@ label.l {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
+}
+/* Until the map loads (or if it fails), the box keeps its place. */
+.worldbox:has(> .msg) {
   aspect-ratio: 1000 / 435;
 }
 .world {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1000 / 435;
+  /* One finger scrolls the page until the map is zoomed in; a pinch is the map's. */
+  touch-action: pan-x pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.world.zoomed {
+  cursor: grab;
+  touch-action: none;
 }
 .wm-sea {
   fill: var(--wm-sea);
@@ -241,7 +252,7 @@ label.l {
 .wm-land {
   fill: var(--wm-land);
   stroke: var(--wm-sea);
-  stroke-width: 0.5px;
+  stroke-width: calc(0.5px * var(--k, 1));
   stroke-linejoin: round;
 }
 .wm-c {
@@ -251,7 +262,7 @@ label.l {
 .wm-shape {
   fill: var(--wm-ours);
   stroke: var(--blue);
-  stroke-width: 0.8px;
+  stroke-width: calc(0.8px * var(--k, 1));
   stroke-linejoin: round;
   transition: fill 0.15s;
 }
@@ -261,29 +272,29 @@ label.l {
 .wm-pin {
   fill: var(--blue);
   stroke: var(--wm-ours);
-  stroke-width: 1.2px;
+  stroke-width: calc(1.2px * var(--k, 1));
   transition: r 0.15s;
 }
 .wm-c.on .wm-shape {
   fill: var(--blue);
 }
 .wm-c.on .wm-pin {
-  r: 5px;
+  r: calc(5px * var(--k, 1));
   fill: var(--wm-ours);
   stroke: var(--blue);
 }
 .wm-c:focus-visible .wm-shape {
   stroke: var(--ink);
-  stroke-width: 2px;
+  stroke-width: calc(2px * var(--k, 1));
 }
 .wm-name {
   font:
-    800 15px Archivo,
+    800 calc(15px * var(--k, 1)) Archivo,
     "Golos Text",
     sans-serif;
   fill: var(--ink);
   stroke: var(--card);
-  stroke-width: 4px;
+  stroke-width: calc(4px * var(--k, 1));
   paint-order: stroke;
   stroke-linejoin: round;
   pointer-events: none;
@@ -687,7 +698,8 @@ h1 .country {
   font-style: italic;
   font-weight: 600;
 }
-.tools {
+.tools,
+.wm-tools {
   position: absolute;
   right: 10px;
   bottom: 10px;
@@ -695,7 +707,8 @@ h1 .country {
   flex-direction: column;
   gap: 6px;
 }
-.tools button {
+.tools button,
+.wm-tools button {
   width: 44px;
   height: 44px;
   border-radius: 12px;
@@ -717,6 +730,15 @@ h1 .country {
 .tools button svg {
   display: block;
   margin: auto;
+}
+/* On a phone the world is too low for the buttons: they go in a row under it. */
+@media (max-width: 700px) {
+  .wm-tools {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 6px;
+  }
 }
 /* The relief layer (MapView ReliefLayer): multiplied over the fills, never hit-tested. The
    blend sits on the outer group: the inner clipped group is isolated and would blend with nothing. */
