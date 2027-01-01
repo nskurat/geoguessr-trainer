@@ -890,12 +890,12 @@
     "id": "in-signpost",
     "category": "signs",
     "name": "Black-and-white banded signpost",
-    "look": "Sign posts are painted in alternating black and white bands from the ground up, under round red-bordered or triangular signs.",
+    "look": "Sign posts are painted in alternating black and white bands from the ground up, under round red-bordered or triangular signs. Bangladesh, next door, paints many of its posts the same way; there almost all the words on signs are in Bengali.",
     "alt": "A divided road with a crossing sign and a speed sign on black-and-white banded posts",
     "core": [
       "IND"
     ],
-    "also": [],
+    "also": ["BGD"],
     "confidence": "H",
     "photos": [
       {
@@ -975,6 +975,30 @@
       {
         "file": "Eyre Highway, South Australia (near Kimba).jpg",
         "author": "Chuq",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "id": "bd-bollard",
+    "category": "bollards",
+    "name": "Concrete post in red and white bands",
+    "look": "Round or square concrete posts painted in red and white bands over their full height, standing in rows along the road, often where it runs above water or fields. In some rows the top band is yellow or orange. Vietnam’s short post is white with only the top red; the red-and-white paint there is on bridge parapets and under warning signs, not on rows of separate posts.",
+    "alt": "A row of short round posts in red and white bands along the edge of a road",
+    "core": ["BGD"],
+    "also": [],
+    "confidence": "M",
+    "photos": [
+      {
+        "file": "All weather Road, Kishorganj.jpg",
+        "author": "Salim Khandoker",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Beautiful Nature (Nondonpur) in 2022.01.jpg",
+        "author": "CAPTAIN RAJU",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }

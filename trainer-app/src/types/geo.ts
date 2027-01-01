@@ -34,7 +34,7 @@ export interface Department {
   prefecture: string;
   lat: number;
   lon: number;
-  /** What its licence plates show (France: the code at the right; Peru: none verified). */
+  /** Text for the card, labelled by `copy.plateLabel`: what its plates show (France), its name as signs write it (Thailand, Bangladesh). */
   plate?: string;
 }
 
@@ -428,7 +428,7 @@ export const MAP_ABOUT = [
   'guide', 'mixed', 'first', 'next', 'regions', 'advanced', 'latinAmerica', 'lookAlike',
   'areaCodes', 'areaCodesAll', 'rivers', 'architecture', 'poles', 'politicalLogos', 'districts', 'abbreviations',
   'provinces', 'provincesOldNew', 'kabupaten', 'taxis', 'landscape', 'plates', 'roads', 'languages', 'northeast',
-  'vegetation', 'counties', 'postcodes',
+  'vegetation', 'counties', 'postcodes', 'districtNames',
 ] as const;
 export const MAP_GROUPS = ['whole', 'clues', 'topic'] as const;
 
@@ -456,6 +456,8 @@ export interface Country {
   sets: StudySet[];
   /** Whether department codes mean something to players (France's numbers do; Peru's do not). */
   departmentCodes: 'shown' | 'hidden';
+  /** BCP 47 tag of `Department.plate` when it is a name in another script ("bn"), for fonts and screen readers. */
+  plateLang?: string;
   /** Latitude at which the projection is undistorted, roughly the country's middle. */
   projectionRefLat: number;
   /** Nudges, in map units, for region labels whose area-weighted centre sits badly. */

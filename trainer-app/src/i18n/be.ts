@@ -319,6 +319,7 @@ export const be: Messages = {
   'maps.about.vegetation': 'Расліннасць',
   'maps.about.counties': 'Акругі',
   'maps.about.postcodes': 'Паштовыя індэксы',
+  'maps.about.districtNames': 'Назвы акруг па-бенгальску',
   // Country meta (docs/specs/country-meta.md)
   'app.worldTitle': '{country}: трэнажор GeoGuessr',
   'app.worldH1': '<span class="country">{country}</span> <span>на карце свету</span>',

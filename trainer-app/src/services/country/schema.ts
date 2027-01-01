@@ -127,6 +127,7 @@ export const CountryMetaSchema = z.object({
   name: nonEmpty,
   sets: z.array(StudySetSchema).min(1),
   departmentCodes: z.enum(['shown', 'hidden']),
+  plateLang: nonEmpty.optional(),
   departmentLabelOffsets: z
     .record(z.string(), z.object({ dx: z.number().optional(), dy: z.number().optional() }))
     .optional(),

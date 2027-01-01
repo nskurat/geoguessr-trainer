@@ -92,7 +92,8 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
   - a two-sided object shows its telling side (a Slovak bollard from the back passes for a German one);
   - for a sign item, the language is part of the design; a place name on it is not allowed.
 - **2–3 photos per item** (spec §10.1): different roads, light and distances; Practice shows them in
-  turn. Fewer only when no other free photo exists (say so in RESEARCH.md). `alt` describes the
+  turn, with the `core` countries as the answer: never add a photo from an `also` country.
+  Fewer only when no other free photo exists (say so in RESEARCH.md). `alt` describes the
   object neutrally and never names the country.
 - Make a contact sheet of each category across the trainer's countries, side by side:
   `npm run photos:contact -- world <category>` (in `.cache/contact/`) for the owner. If two countries' photos can't be told apart at tile size, the `look` text has to

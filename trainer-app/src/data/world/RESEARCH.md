@@ -723,3 +723,17 @@ India are close: no belt, another walker). Kenya's drawing was not found. Core s
 
 **Kenya stays "Little listed yet"** with 1 H item. Its green trunk-road sign has an official design (part 5a §1.3.1, table 2.1: white text and border,
 yellow route number), but every photo shows readable place names, and Australia's may look alike (not compared in full).
+
+## Bangladesh (2027-01-01; items approved by the owner 2026-12-31)
+
+Brief, tests and what was left out: `data/bangladesh/RESEARCH.md` §8 and §12.
+
+| item id | category | core / also | confidence | sources | photos |
+|---|---|---|---|---|---|
+| bd-bollard (NEW) | bollards | BGD / - | M | https://www.plonkit.net/bangladesh ("red-and-white concrete bollards throughout the whole country", round or square) | All weather Road, Kishorganj.jpg; Beautiful Nature (Nondonpur) in 2022.01.jpg |
+| in-signpost | signs | BGD joins `also` | H (item) | Plonk It, India's and Bangladesh's pages; Commons photos agree | none added |
+
+- `bd-bollard` is Learn-only: the national manual's delineator (B56) is white with black stripes, so the red and white posts are practice, not the standard.
+- Not added to `in-signpost`: `Road sign of union level road in Bangladesh indicating "Mosque ahead".jpg` (CC0). Photos take turns in Practice, and a
+  Bengali sign would be asked with India as the right answer.
+- **Bangladesh is "Little listed yet"**, with no H item.
