@@ -20,7 +20,15 @@
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "vjGXXIffTzhCSlFuqjCxxw",
+      "lat": -8.4824083,
+      "lon": 118.3409452,
+      "heading": 85,
+      "pitch": 3,
+      "fov": 75
+    }
   },
   {
     "id": "bangka-white-soil",
@@ -70,7 +78,15 @@
         "author": "Government of Bojonegoro, Indonesia",
         "licence": "Public domain"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "BPnaS74cPNtxkTGT2M6-CQ",
+      "lat": -7.3241644,
+      "lon": 111.5124666,
+      "heading": 65,
+      "pitch": 8,
+      "fov": 70
+    }
   },
   {
     "id": "oil-palm",
@@ -243,7 +259,15 @@
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "5C60SkA7ieuOJtLhftEbkg",
+      "lat": 2.6789978,
+      "lon": 98.8359285,
+      "heading": 88,
+      "pitch": 8,
+      "fov": 60
+    }
   },
   {
     "id": "toraja-tongkonan",
@@ -270,7 +294,15 @@
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "fXbBGr5uVWOaHL2rPe1y9A",
+      "lat": -2.9962214,
+      "lon": 119.9104855,
+      "heading": 200,
+      "pitch": 5,
+      "fov": 75
+    }
   },
   {
     "id": "bugis-stilt-house",

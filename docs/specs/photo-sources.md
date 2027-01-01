@@ -34,7 +34,8 @@ travel photos from those roads, many under the same Creative Commons licences we
    required with `flickr:` and refused otherwise. Sizes: thumb `_m` (240 px), mid `_w` (400),
    card `_z` (640), full `_b` (1024). *Rejected:* a separate `flickr` object (every place keyed
    by `file` would change).
-4. **Checks without an API key.** The scripts read a photo's author, licence and licence URL from
+4. **Checks and search without an API key.** *Rejected:* a Flickr API key for search by place (owner, 2027-01-01:
+   not at all). The scripts read a photo's author, licence and licence URL from
    Flickr's public oEmbed endpoint (`https://www.flickr.com/services/oembed/?url=<page>&format=json`):
    - `npm run photo -- <Commons file | Flickr photo page>` prints the paste-ready entry for either;
    - `photos:recheck` checks Flickr photos as it checks Commons files;
@@ -63,6 +64,4 @@ travel photos from those roads, many under the same Creative Commons licences we
 
 ## 4. Open
 
-- Owner: a Flickr API key for search by place (scripts only, from an environment variable;
-  backlog), yes or no.
 - Later: Mapillary and Panoramax (§2.6).

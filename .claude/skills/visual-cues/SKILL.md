@@ -95,4 +95,8 @@ on an ordinary street of the right town, then aim at the pole or house you see:
   turn by `atan(dx / (H / 2 / tan(fov / 2)))` degrees. A 15° view is the closest.
 - Read the panorama id from the final address (`!1s<22 characters>`), pin it, and open the finished link again.
 - "Fotos 360", a person's name in the corner box, or an id starting `CIHM` is a user's photo sphere: move on.
+- Guessed coordinates mostly land off the road ("No Street View imagery"). Take points from a route between two towns
+  (`curl https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=full&geometries=geojson`, a few
+  requests at a time; its next point gives the heading), and view six tabs per batch at 0.35 scale. Main roads suit landscape
+  cues; for houses, crops and signs go straight to a known village, field or junction.
 - Stop after about ten tries per cue and put the cue in the backlog.

@@ -222,6 +222,20 @@ Weaker photos: 6 (dull light, the dunes are low), 7 (a park track and a forest, 
 - **Search log:** Commons categories only. Commons text search was too busy and Openverse throttled us (2026-12-30, twice), so Flickr was not searched:
   try it first for the photos above.
 
+**Street View links (2027-01-01, `docs/specs/street-view-links.md`).** Panoramas we chose ourselves, beside the photos.
+Every spot was opened through its pinned link and looked at on 2027-01-01:
+
+| Cue | Spot | Imagery | What it shows |
+|---|---|---|---|
+| `grass-dunes` | NE-97 south of Mullen, NE | Sep 2026 | uneven grassy hills, no crops |
+| `pumpjacks` | TX-214, Denver City, TX | Mar 2026 | a pumpjack by the road, more behind |
+| `span-wire-signals` | Roseville, MI | Oct 2026 | a row of signals on a wire between two poles |
+| `wet-conifers` | Upper Hoh Rd, WA | Apr 2026 | tall conifers on both sides, moss and ferns |
+| `spanish-moss` | Church St, Beaufort, SC | Apr 2026 | grey strands hanging from a live oak |
+| `shingle-walls` | Charter St, Nantucket, MA | Nov 2019 | weathered shingle walls |
+
+Not found: `lettered-roads` (one point on US-63; try the junctions of Missouri's lettered routes).
+
 ## 7. Country meta: proposed items
 
 | # | Item | Category | Also in | Conf. |

@@ -9,10 +9,12 @@ Ranked by what players gain per unit of work, then by how many countries a chang
 sections below keep the details; this list only orders them. Re-rank when an item lands.
 
 **P1, now (in this order)**
-1. **More Street View spots** (`docs/specs/street-view-links.md`; the engine and Brazil's first six built
-   2026-12-18): existing cues of Indonesia, Peru, Australia, India and Brazil, then the "photos wanted" lists
+1. **More Street View spots** (`docs/specs/street-view-links.md`): 22 cues have one: Brazil 6 (2026-12-18), Indonesia 4,
+   Australia 4, India 2, the United States 6 (2027-01-01). Next: the cues listed as not found in those countries' RESEARCH.md,
+   Peru (none yet; also its "photos wanted": Titicaca brick towns, sugarcane, Tacna olives), then the "photos wanted" lists
    below, then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
+   New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (owner's pick, 2026-12-31): spec in `trainer-app/src/data/bangladesh/RESEARCH.md`, approved 2026-12-31, not
    built; the owner starts it later. Three PRs: the base, reading Bengali district names, visual cues. Name endings (five pass the count)
    wait for the second. After it, the ranking below.
@@ -22,9 +24,6 @@ sections below keep the details; this list only orders them. Re-rank when an ite
   Thailand, Vietnam and Kenya built. Slovakia later; Guatemala stays a tip; Brazil's Nova/Novo dropped.
 - **Plate-code quiz** (Vietnam, Ecuador, France): Code → map with several codes per unit, on top of
   the area-code quiz just built (`docs/specs/area-codes.md`).
-- **Flickr search by place** (owner decision: a free API key): Openverse throttles anonymous use (a
-  24 h block, 2026-12-17) and matches only titles; most "photos wanted" items need a place search.
-- **A native Belarusian read** of tips and texts (the community's language; Interface languages below).
 - **Community request forms** (planned below): lets the community ask for countries directly.
 
 **P3, later (one country or polish)**
@@ -80,11 +79,6 @@ cheap win to slot in between if a small PR is wanted.
   with the `meta` set; second pass 2026-12-16: 30 items, 67 photos, 2–3 per item where free photos
   exist, families allowed (spec §10), Flickr as a second host ([photo-sources](specs/photo-sources.md);
   [research](../trainer-app/src/data/world/RESEARCH.md)). Open:
-  - **Flickr search by place (owner decision):** Openverse matches titles and tags only, so it found
-    1 usable Flickr photo of 29. Flickr's own API searches by bounding box and licence (all CC photos
-    taken along a given road), which is how the missing poles and guardrails could be found. It needs
-    a free API key from the owner's Flickr account, kept out of the repository (an environment
-    variable for the scripts only; the app never calls the API).
   - **Little listed yet:** Kenya: 1 H item (`pe-yellow-centre-line`, 2026-12-30); it needs a second, best the green direction sign with
     a yellow route number (official design found; no photo without place names yet). `ke-pole` stays M, too ordinary. Thailand, Indonesia and India left the list 2026-12-29 (fourth
     Asia pass). Still wanted there: a road-view photo of
@@ -233,7 +227,7 @@ cheap win to slot in between if a small PR is wanted.
   source or a free photo, RESEARCH.md §13); the sugarcane photos are weak (no road-level photo on Commons) and black
   soil's only photo is in Maharashtra, though Madhya Pradesh is now core. `scr`: Urdu in Ladakh is official on paper
   (Ladakh Official Languages Regulation, 2025) but may not be in force yet; the Andaman and Nicobar Islands get only
-  Hindi as "also" (no evidence for Bengali or Tamil signs). The Belarusian «цукровы трыснёг» wants a native check.
+  Hindi as "also" (no evidence for Bengali or Tamil signs).
 - Czechia (see `data/czechia/RESEARCH.md` §10; owner gate 2026-12-18): "Add Czechia" built 2026-12-18. **Visual cues** (`vis`,
   PR 2, small): half-timbered houses, northern log houses, Moravian rows with gates, folk baroque, vineyards, street-plate
   colours; each needs a second source beside Plonk It, and a free photo (§6). Country meta: `czsk-pole` is M (second source wanted);
@@ -265,10 +259,10 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 
 ## Interface languages follow-ups
 
-- **Texts no native speaker has read** (the one list; add to it, don't repeat it in reports). Belarusian was checked against
-  dictionaries (`src/i18n/README.md`), Russian had one review pass. Everything is unread; newest first, as the likeliest to have mistakes:
-  the United States (be, ru: all texts), Slovakia's area-code tip (be, ru), Kenya (be, ru: all texts, postcodes included), the Country meta items changed in December 2026 (be, ru),
-  then the other countries' tips and name-pattern texts.
+- **Russian texts no native speaker has read** (the one list; add to it, don't repeat it in reports). Russian had one review
+  pass. Everything is unread; newest first, as the likeliest to have mistakes: the United States (all texts), Slovakia's
+  area-code tip, Kenya (all texts, postcodes included), the Country meta items changed in December 2026, then the other
+  countries' tips and name-pattern texts. Belarusian is not listed: the owner reads it and reports issues (2027-01-01).
 - France's r8 `flowsInto` is the English exonym 'Rhine' in en/be/ru copies; by the
   place-name rule it should be 'Rhin' (or 'Rhein', as Germany uses).
 - Guatemala `copy.be.ts` dep tip says «трысняг» where en has sugar cane (цукровы трыснёг).
