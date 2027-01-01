@@ -139,6 +139,8 @@ cheap win to slot in between if a small PR is wanted.
   Trnava's names overlap (`dotNamesOnLeft` knows neither the map's edge nor a way to hide a name). Both clear on zooming in.
 - Slovakia later: districts as units need an allowed boundary source (OpenStreetMap's are ODbL; the geodesy office's
   licence was unreachable). River lengths where Wikipedia disagrees (M): Hron, Nitra, Laborec (§6).
+- **United States: road markers** (`docs/specs/road-markers.md`, approved 2027-01-01, to build): a set that asks which state marks its
+  roads with a given design; 24 items asked, 17 in Learn only.
 - **United States** (`data/usa/RESEARCH.md` §8–9; owner gate 2026-12-30): "Add United States" built 2026-12-30 (states, cities, Area filter,
   Country meta); **area codes** (PR 2, §5) and **border rivers** (PR 3, §5a) built the same day. **Visual cues** (PR 4, §6): 21 cues, built 2026-12-30; search Flickr (blocked that day) for better photos of the grassy dunes, southern
   pines from a road, a wall beside a road and a pumpjack, and for a legible Wisconsin letter sign, which would make it a cue of its own. Alaska and Hawaii
