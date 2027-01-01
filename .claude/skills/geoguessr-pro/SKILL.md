@@ -107,7 +107,7 @@ Calibration:
   on the card, `nom` (Plei / Kon / Đắk, Buôn, Ấp, Bản / Nà, Giồng).
 - Kenya: 47 counties, postcodes as `tel`, `nom` (Kap / Kip / Chep, Git / Gat, Ky / Kith, Nya, Ol, Mwa); Nakuru mixes them.
 - Bangladesh: 8 divisions, 64 districts (the last word of an address; `dep` also asks them in Bengali, `docs/specs/sign-names.md`), towns; no codes, rivers
-  or endings (the same endings everywhere).
+  or endings (the same endings everywhere); `vis` with 14 cues, the two tin-roof types in Learn only (guides alone, and they overlap).
 - Indonesia: `vis` (15 cues: roofs, houses, crops, landscape across islands with weak other
   signals). Peru: `land` (costa / sierra / selva) plus 13 cues inside the zones. Australia: `vis`
   with `roadside` (state poles and sign posts). Poland: no `vis` (uniform; one tip).

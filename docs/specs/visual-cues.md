@@ -140,6 +140,7 @@ passes the test.
 | Guatemala | **Tip** | Highlands vs Petén vs Pacific sugarcane is three areas, coverage is thin, and the Area filter already teaches it. |
 | Germany | **Tip** | North brick, central half-timber, Alpine south: a north–south gradient, not Länder; endings and rivers are sharper. |
 | Poland | **Skip** | Uniform landscape and building; Podhale highlander houses are one tip. |
+| Bangladesh | **Built** (2027-01-01) | 14 cues, 11 H: hills, haor wetlands, tea, sal forest, mud houses, timber-framed houses, tile roofs, salt and more (`data/bangladesh/RESEARCH.md` §13). |
 | United States | **Built** (2026-12-30) | 21 cues, 18 of them H: saguaro, sagebrush, red mesas, southern pines, Spanish moss, rice, adobe houses, three-deckers, lettered roads and more (`data/usa/RESEARCH.md` §6). |
 | Australia | **Built 2026-12-12** | State roadside furniture (Stobie poles, WA yellow sign posts, NT steel poles) plus the Nullarbor, the red centre, the tropical north (sugar cane, termite mounds), Queenslander houses and Tasmania. Bollards have no free road-level photos on Commons: they stay in the `dep` tip. `data/australia/RESEARCH.md` §10. |
 
