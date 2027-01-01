@@ -172,6 +172,8 @@ Items are the H items (`meta|<id>`). Practice needs at least 4.
   and are never our drawings. An H item has 2–3 photos where free photos allow (§10). A photo
   must not give the country away by text: no legible place names, no plate country codes (the EU
   strip), and no sign text in the local language for a non-sign item.
+- An item may carry a Street View spot, shown on its Learn card only; without a photo it is M
+  ([street-view-links](street-view-links.md)). The text rule above is for photos, not spots.
 - `look` is in our own words and says what makes the design recognisable. H needs two sources
   (Plonk It plus a national standard or Wikipedia); M is Learn-only.
 - Same-category distractors (§3.4).

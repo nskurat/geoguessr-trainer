@@ -737,3 +737,23 @@ Brief, tests and what was left out: `data/bangladesh/RESEARCH.md` §8 and §12.
 - Not added to `in-signpost`: `Road sign of union level road in Bangladesh indicating "Mosque ahead".jpg` (CC0). Photos take turns in Practice, and a
   Bengali sign would be asked with India as the right answer.
 - **Bangladesh is "Little listed yet"**, with no H item.
+
+## Street View spots (2027-01-01)
+
+Rules: `docs/specs/street-view-links.md` §4. Opened through its pinned link and looked at on the check date.
+
+| item id | place | imagery | checked |
+|---|---|---|---|
+| vn-bollard | QL48E, Nghệ An: three posts along a bend, the nearest in the middle of the frame | Mar 2026 | 2027-01-01 |
+
+**Leads, not cards yet.** Google asked for a robot check after 66 panoramas in about five minutes, so the search stopped there.
+
+- Ecuador's flat bollard: Vía Milagro - Naranjito, Guayas (pano `gV7IC-oRpABIHyEnOIryvQ`, heading 19, pitch -13, fov 25, Nov 2025). A flat white post with
+  two black panels, but the reflectors look pale from this side: find the side with the red ones.
+- Peru's striped guardrail: possibly on the bend ahead of -5.95306, -79.22671 (Cajamarca, heading 108); too far away to tell.
+- India's trident pole: Sugaon - Husenpur Rd, Uttar Pradesh (pano `cefOROx35fIhXxnwTxooBA`, heading 303, pitch 13, fov 20) has three stacked V arms; a
+  pole with the single trident top is better.
+- Brazil: a yellow-on-black board with upward chevrons stands at -20.44148, -45.93282 (Minas Gerais), but it marks a traffic island, not a curve.
+- Nothing seen yet for Ecuador's and Brazil's ladder poles, Guatemala's pink poles, Thai pole holes, Poland's red-reflector guardrail, Peru's
+  triangular bollards, and a second view for Australia, Indonesia and Germany (one to five points each, so not searched out).
+- Not reached: Czechia's direction sign and Kenya's green sign (a few road points, no sign in view).

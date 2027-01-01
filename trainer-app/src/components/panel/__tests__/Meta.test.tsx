@@ -91,6 +91,30 @@ describe('Meta: the card and the country list', () => {
     expect(d.container.querySelector('.sign-design')!.textContent).toBe('Sign design');
   });
 
+  it('shows Street View in the photo’s place when an item has none, and its description on the tiles', () => {
+    const streetView = { pano: 'zt2BTeL6CrKgwZfZS-eLWQ', lat: 18.95, lon: 105.48, heading: 62, pitch: -8, fov: 35 };
+    const bare = item('b4', 'bollards', ['35'], [], { confidence: 'M', photos: [], streetView });
+    const all = [...cues, bare];
+    const linked = { ...ix, cues: all, meta: all, cueById: { ...ix.cueById, b4: bare } };
+    const card = render(<LearnDetail {...props({ mode: 'learn' }, 'b4')} ix={linked} />).container;
+    expect(card.querySelector('.cue-media img, iframe')).toBeNull();
+    expect(card.querySelector('.sv-only a')!.getAttribute('href')).toContain(streetView.pano);
+    expect(card.textContent).toContain('there is no photo to ask with');
+    fireEvent.click(card.querySelector('.sv-only button')!);
+    expect(card.querySelector('iframe')).not.toBeNull();
+    cleanup();
+    const grid = render(<LearnPrompt {...props({ mode: 'learn' })} ix={linked} />).container;
+    expect(grid.querySelector('#metaGrid [data-u="b4"] .ph-msg')!.textContent).toBe('alt b4');
+  });
+
+  it('puts Street View under an item’s photos', () => {
+    const streetView = { pano: 'zt2BTeL6CrKgwZfZS-eLWQ', lat: 18.95, lon: 105.48, heading: 62, pitch: -8, fov: 35 };
+    const linked = { ...ix, cueById: { ...ix.cueById, b1: { ...ix.cueById.b1, streetView } } };
+    const card = render(<LearnDetail {...props({ mode: 'learn' }, 'b1')} ix={linked} />).container;
+    expect(card.querySelector('.cue-media img')).not.toBeNull();
+    expect(card.querySelector('.sv-line button')).not.toBeNull();
+  });
+
   it('groups a country by category and says when little is listed', () => {
     const p = props({ mode: 'learn' }, '29');
     const { container } = render(<LearnDetail {...p} />);
