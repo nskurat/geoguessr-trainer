@@ -946,6 +946,28 @@ h1 .country {
   border-color: var(--red);
   opacity: 0.8;
 }
+/* Names as signs write them (docs/specs/sign-names.md): one a row, so a long name stays on one line. */
+.choices.signs {
+  grid-template-columns: 1fr;
+}
+.choices.signs button {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+}
+.choices.signs button > span {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+.sign-name {
+  font-family: system-ui, sans-serif;
+  font-size: 21px;
+  line-height: 1.5;
+}
 .btn.pri {
   background: var(--blue);
   color: light-dark(#fff, #0c1322);

@@ -33,10 +33,11 @@ export const setLabel = (ix: CountryIndex, set: StudySet) => ix.copy.setLabels[s
 
 /**
  * Label of a question-type button: a set-specific one (`kind.tel.find`) or the default (`kind.find`);
- * `exact`: the area-code set's exact-code types ("Code → map", "Map → code").
+ * `exact`: the set's second pair: exact codes ("Code → map"), districts' sign names ("Sign → map").
  */
 export function kindLabel(set: StudySet, kind: QuestionKind, exact = false): string {
   if (exact && set === 'tel') return t(kind === 'name' ? 'kind.tel.codeName' : 'kind.tel.codeFind');
+  if (exact && set === 'dep') return t(kind === 'name' ? 'kind.scr.name' : 'kind.scr.find');
   const specific = `kind.${set}.${kind}`;
   return t((specific in en ? specific : `kind.${kind}`) as MessageKey);
 }
@@ -127,6 +128,19 @@ export const hasExactCodes = (ix: CountryIndex) => Object.keys(ix.departmentsOfC
 /** Area codes practised by exact code ("47" → Santa Catarina, and back) rather than by zone. */
 export const exactQuiz = (ix: CountryIndex, s: Pick<Settings, 'set' | 'mode' | 'exact'>) =>
   s.set === 'tel' && s.mode === 'practice' && (codesOnly(ix) || (s.exact && hasExactCodes(ix)));
+
+/** Whether the country's departments have a name as signs write it, to read and to quiz (docs/specs/sign-names.md). */
+export const hasSignNames = (ix: CountryIndex) => !!ix.country.signLang;
+
+/** "Sign → map" and "Map → sign": the department set asked by sign names. */
+export const signQuiz = (ix: CountryIndex, s: Pick<Settings, 'set' | 'mode' | 'exact'>) =>
+  s.set === 'dep' && s.mode === 'practice' && s.exact && hasSignNames(ix);
+
+/** A department in both scripts: "Kushtia · কুষ্টিয়া"; any other item by its name. */
+export function nameWithSign(ix: CountryIndex, u: string): string {
+  const sign = ix.departmentByCode[u]?.signName;
+  return nameOf(ix, u, 'full') + (sign ? ' · ' + sign : '');
+}
 
 /** The code of an exact-code item ("k:47" → "47"). */
 export const codeOfItem = (u: string): string | undefined => (u.startsWith('k:') ? u.slice(2) : undefined);
@@ -249,8 +263,12 @@ export function tipText(ix: CountryIndex, set: StudySet, u: string): string {
 /** Few zones are each asked three times per round; many zones once. */
 export const zoneQuestionCopies = (ix: CountryIndex) => (ix.phoneZones.length <= 8 ? [0, 1, 2] : [0]);
 
-/** Progress key; the copies of a find-the-zone question share one record. */
-export function progressKeyOf(ix: CountryIndex, set: StudySet, u: string): string {
+/**
+ * Progress key; the copies of a find-the-zone question share one record. `signs` (`signQuiz`): reading a
+ * department's sign name is a skill of its own, apart from knowing where it is.
+ */
+export function progressKeyOf(ix: CountryIndex, set: StudySet, u: string, signs = false): string {
+  if (signs) return set + '|w:' + u;
   if (zoneIdOf(u)) return set + '|g:' + zoneIdOf(u);
   const zone = zoneOfQuestion(ix, u);
   return set + '|' + (zone ? 'Z' + zone : u);

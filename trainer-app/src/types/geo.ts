@@ -34,8 +34,10 @@ export interface Department {
   prefecture: string;
   lat: number;
   lon: number;
-  /** Text for the card, labelled by `copy.plateLabel`: what its plates show (France), its name as signs write it (Thailand, Bangladesh). */
+  /** Text for the card, labelled by `copy.plateLabel`: what its plates show (France), its name in Thai with a road prefix (Thailand). */
   plate?: string;
+  /** Its name as signs write it, in `Country.signLang` (NFC): on the card, asked by "Sign → map" (docs/specs/sign-names.md). */
+  signName?: string;
 }
 
 export interface City {
@@ -404,6 +406,8 @@ export interface CountryCopy {
   seatLabel: string;
   /** Label before `Department.plate`, e.g. "Plates end in". */
   plateLabel?: string;
+  /** Sign names (`Country.signLang`): the label before one, and the two questions that ask them. */
+  signs?: { label: string; find: string; name: string };
   /** Label before a department's unit in `Country.successors` on its card, e.g. "Since July 2025, part of". */
   successorLabel?: string;
   /** The units after the reform ("Province (since 2025)"); required exactly when the country has successors. */
@@ -456,8 +460,8 @@ export interface Country {
   sets: StudySet[];
   /** Whether department codes mean something to players (France's numbers do; Peru's do not). */
   departmentCodes: 'shown' | 'hidden';
-  /** BCP 47 tag of `Department.plate` when it is a name in another script ("bn"), for fonts and screen readers. */
-  plateLang?: string;
+  /** BCP 47 tag of `Department.signName` ("bn"); set exactly when every department has one, and then `dep` asks them. */
+  signLang?: string;
   /** Latitude at which the projection is undistorted, roughly the country's middle. */
   projectionRefLat: number;
   /** Nudges, in map units, for region labels whose area-weighted centre sits badly. */

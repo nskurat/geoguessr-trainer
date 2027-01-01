@@ -1,7 +1,7 @@
 # Bangladesh: country brief and data notes
 
 **Status:** approved (owner, 2026-12-31), after a fresh-context `geoguessr-pro` review the same day. PR 1 built 2027-01-01
-(§12: what the build decided and found).
+(§12: what the build decided and found); PR 2, reading district names, the same day (`docs/specs/sign-names.md`).
 
 Confidence: **H** = counted or read from a primary dataset, seen directly, or two independent sources that
 agree; **M** = one secondary source, or several that may share an origin; **L** = memory or inference, unverified.
@@ -182,7 +182,7 @@ Proposed items:
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
 | 1 | Add Bangladesh (built 2027-01-01) | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | — (approved 2026-12-31) | L |
-| 2 | Reading Bengali district names | A new question kind in `dep` | Its own spec and gate; PR 1 | M |
+| 2 | Reading Bengali district names | Two question types in `dep` | `docs/specs/sign-names.md` (approved and built 2027-01-01); PR 1 | M |
 | 3 | Bangladesh: visual cues | `vis` | Its own brief and gate; PR 1 | M–L |
 
 PR 2 before PR 3: it drills the stronger clue.
@@ -232,7 +232,7 @@ meta items. No phone codes, postcodes, rivers, name endings or visual cues.
   portal writes chapainawabganj; two words as in common use). COD-AB writes Netrakona, Jhalokati and Chapainababganj: `nameOverrides`. **M**
 - The letters ড়, ঢ় and য় are stored in Unicode's composed-exclusion (NFC) form, a letter and a dot: PR 2 must compare names after NFC.
 
-**Engine:** `Country.plateLang` ("bn") marks the card's name with its language, for fonts and screen readers. Thailand's cards could use it ("th").
+**Engine:** the card's name is marked with its language, for fonts and screen readers (PR 2 moved the names to `signName` and `Country.signLang`).
 
 **Towns**
 - Coordinates are GeoNames, each compared with COD-AB's own points for the seats of districts and upazilas. All 64 seats lie in their

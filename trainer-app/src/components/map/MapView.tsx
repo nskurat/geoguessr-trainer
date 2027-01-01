@@ -8,7 +8,7 @@ import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
 import { codesOnly, groupAnswers, isCueSet, isGroupSet, scopeCodes } from '../../services/trainer/items';
 import { dotNamesOnLeft, estimateLabelSize, estimateLinesSize, fitCodeLines, fitDotNames, LABEL_LINE_EM, nudges, placeLabels } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
-import { cityStyle, departmentLabel, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
+import { cityStyle, departmentLabel, departmentLabelMode, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
 import {
   OUTCOME_COLORS,
@@ -262,6 +262,7 @@ export function MapView(props: Props) {
 
   // Department labels go through the same pass: the unit with the bigger box on screen keeps
   // its spot, the others move inside their own box or fade out until zooming in separates them.
+  const signLabels = settings.mode === 'learn' && departmentLabelMode(state) === 'sign';
   const departmentLabelPlacement = useMemo(() => {
     if (!geometry || set !== 'dep') return { hidden: new Set<string>(), moved: {} };
     const fontSize = 10.5;
@@ -648,6 +649,7 @@ export function MapView(props: Props) {
                 key={l.code}
                 className={departmentLabelPlacement.hidden.has(l.code) ? 'collide' : undefined}
                 data-code={l.code}
+                lang={signLabels ? ix.country.signLang : undefined}
                 x={l.x + (departmentLabelPlacement.moved[l.code]?.dx ?? 0) / z}
                 y={l.y + (departmentLabelPlacement.moved[l.code]?.dy ?? 0) / z}
                 style={hidden(text !== null)}

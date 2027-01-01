@@ -18,9 +18,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
-   word. Next: **reading Bengali district names** (PR 2), a new question kind in `dep`, its own spec and owner gate first; then
-   **visual cues** (PR 3), its own brief and gate (RMRG's guide is the best source for roofs and houses, §12). Name endings (five pass
-   the count) wait for PR 2. After it, the ranking below.
+   word. Reading Bengali district names (PR 2) built the same day (`docs/specs/sign-names.md`; name endings stay out, decided there). Next:
+   **visual cues** (PR 3), its own brief and gate (RMRG's guide is the best source for roofs and houses, §12). After it, the ranking below.
 
 **P2, soon (engine work that serves several countries)**
 - **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
@@ -151,7 +150,8 @@ cheap win to slot in between if a small PR is wanted.
   name runs off the map's right edge (as Slovakia's Bratislava).
 - **Bangladesh** (`data/bangladesh/RESEARCH.md` §12): postcodes on signs ("Cumilla-3500") are skipped unless players see them; about 20
   panoramas would settle it, and a codes-only set is cheap. Watch the reform: Cumilla and Faridpur divisions, Tangail and Kishoreganj to
-  Mymensingh (only the grouping changes). Sunamganj's Bengali name wants its portal as a second source. At 390 px the town label
+  Mymensingh (only the grouping changes). Sign names: no one has seen the Bengali letters on a real iPhone or Android phone yet; how often signs use
+  another spelling is unverified. Sunamganj's Bengali name wants its portal as a second source. At 390 px the town label
   Cox's Bazar loses its last letter at the map's right edge (as Mandera above).
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
@@ -169,7 +169,8 @@ cheap win to slot in between if a small PR is wanted.
   Suchiate (Pacific slope) and Cahabón are not in Natural Earth 1:10m and not drawn (the Cuilco and
   Sarstún are, but were left out: no length source, sparse course); the Chixoy and Usumacinta river-town lists are short and the Paz's Zapotitlán is low confidence.
 - Thailand (see `data/thailand/RESEARCH.md`): **Name patterns**: built 2026-12-31 (§10). **Sign code field** — the rural-road prefix
-  (ชม. for Chiang Mai) is stored in `plate` with the Thai name; a dedicated `signCode` field and label
+  (ชม. for Chiang Mai) is stored in `plate` with the Thai name (moving the name to `signName` would also open "Sign → map" for the 77 provinces,
+  `docs/specs/sign-names.md`: check first how often signs end an address with the province, in Thai only); a dedicated `signCode` field and label
   would be cleaner. **Visual meta** the engine can't express: landscape and crop zones (rubber and oil palm
   south, red soil Isan, pine and teak north), insulator and crossbar types (one insulator south of
   Ranong/Chumphon), three-reflector bollards (Chiang Mai, Mae Hong Son), city street-sign styles (Bangkok,

@@ -1,14 +1,15 @@
 /* Which labels and dots show, and how. */
-import { codesShown, isGroupSet, oldOnNew } from './items';
+import { codesShown, hasSignNames, isGroupSet, oldOnNew } from './items';
 import { OUTCOME_COLORS, learnPattern } from './mapStyle';
 import type { MapState } from './mapState';
 import { revealed } from './round';
 
 /** Learn-mode department labels: numbers when zoomed out, names when zoomed in (where codes are shown). */
-export function departmentLabelMode(s: MapState): 'off' | 'name' | 'num' {
+export function departmentLabelMode(s: MapState): 'off' | 'name' | 'num' | 'sign' {
   const { settings, z } = s;
+  if (settings.labels === 'sign' && hasSignNames(s.ix)) return 'sign';
   if (!codesShown(s.ix)) return settings.labels === 'off' ? 'off' : 'name';
-  if (settings.labels === 'auto') return z >= 2.6 ? 'name' : 'num';
+  if (settings.labels === 'auto' || settings.labels === 'sign') return z >= 2.6 ? 'name' : 'num';
   return settings.labels;
 }
 
@@ -24,7 +25,7 @@ export function departmentLabel(s: MapState, code: string): string | null {
   const inScope = settings.scope === 'all' || d.region === settings.scope;
   const mode = departmentLabelMode(s);
   if (!(inScope && (learn ? mode !== 'off' : shown(s, code)))) return null;
-  if (learn) return mode === 'name' ? d.name : d.code;
+  if (learn) return mode === 'sign' ? d.signName! : mode === 'name' ? d.name : d.code;
   return codesShown(ix) ? d.code + ' ' + d.name : d.name;
 }
 

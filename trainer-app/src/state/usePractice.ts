@@ -22,11 +22,13 @@ import {
   isZoneSet,
   missed,
   nameOf,
+  nameWithSign,
   oldOnNew,
   patternsIn,
   pool,
   progressKeyOf,
   shortPattern,
+  signQuiz,
   zoneOf,
   zoneOfQuestion,
   codeOfItem,
@@ -41,6 +43,8 @@ import type { Rng } from '../utils/random';
 
 /** How long a wrong answer stays red on the map. */
 export const FLASH_MS = 650;
+/** Sign names: how long a right answer stays, to read the name in both scripts. */
+const SIGN_MS = 1400;
 
 interface Options {
   ix: CountryIndex;
@@ -68,11 +72,12 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
   const rounds = useRef(0);
   const flashes = useRef(0);
   const placed = geometry?.placed ?? NOTHING;
+  const signs = signQuiz(ix, settings);
 
   /** Records the answer to the question on screen into `r` (a copy) and progress. */
   const finishItem = (r: PracticeRound, o: Outcome, s: Settings = settings) => {
     const u = r.current!;
-    const key = progressKeyOf(ix, s.set, u);
+    const key = progressKeyOf(ix, s.set, u, signQuiz(ix, s));
     if (recordOutcome(r, u, o, missed(s, o), rng)) record(key, missed(s, o));
     else if (!missed(s, o)) retried?.(key);
   };
@@ -108,7 +113,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
   /** Starts a round of `list`, or of items picked by spaced repetition. */
   const start = (list?: string[], s: Settings = settings, records: ProgressRecords = progress) => {
     const size = s.size === 'all' ? 'all' : Number(s.size);
-    const items = list || pickRound(pool(ix, s, placed), size, (u) => progressKeyOf(ix, s.set, u), records, now(), rng);
+    const items = list || pickRound(pool(ix, s, placed), size, (u) => progressKeyOf(ix, s.set, u, signQuiz(ix, s)), records, now(), rng);
     rounds.current++;
     // A picked round keeps the picker's order (urgent items first); a given list is shuffled.
     setRound(advance(newPracticeRound(rounds.current, items, rng, !list), s));
@@ -326,12 +331,12 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
       finishItem(r, o);
       r.feedback = { text: o === 0 ? t('fb.correct') : t('fb.tryN', { n: o + 1 }), tone: o === 0 ? 'ok' : 'mid' };
       r.current = null;
-      r.pending = { action: 'next', ms: o === 0 ? 450 : 800 };
+      r.pending = { action: 'next', ms: signs ? SIGN_MS : o === 0 ? 450 : 800 };
       setRound(r);
       return;
     }
     r.tries++;
-    r.feedback = { text: t('fb.thats', { name: nameOf(ix, unit, 'full') }), tone: 'no' };
+    r.feedback = { text: t('fb.thats', { name: signs ? nameWithSign(ix, unit) : nameOf(ix, unit, 'full') }), tone: 'no' };
     flashUnit(unit, r);
     if (r.tries >= 3) {
       r.locked = true;
@@ -357,7 +362,7 @@ export function usePractice({ ix, settings, geometry, progress, record, retried,
         tone: o === 0 ? 'ok' : 'mid',
       };
       // A landscape place's note stays until Next (`needsNextButton`).
-      r.pending = isLandSet(settings.set) ? null : { action: 'next', ms: o === 0 ? 500 : 900 };
+      r.pending = isLandSet(settings.set) ? null : { action: 'next', ms: signs ? SIGN_MS : o === 0 ? 500 : 900 };
       setRound(r);
       return;
     }

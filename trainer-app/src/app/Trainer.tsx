@@ -13,7 +13,7 @@ import type { Settings } from '../services/practice/settings';
 import type { TrainerStorage } from '../services/storage/trainerStorage';
 import { buildGeometry, landGroups, parseViewBox, type Box, type Geometry } from '../services/trainer/geometry';
 import { resolveTouch, unitsNear } from '../services/trainer/hitArea';
-import { cuesIn, isCueSet, isLandSet, isMetaSet, progressKeyOf, scopeCodes, tipText, unitFromHit } from '../services/trainer/items';
+import { cuesIn, isCueSet, isLandSet, isMetaSet, progressKeyOf, scopeCodes, signQuiz, tipText, unitFromHit } from '../services/trainer/items';
 import { landTap, zoneItem, zonesAt } from '../services/trainer/landscape';
 import { photoUrl } from '../services/trainer/photos';
 import { placeTip } from '../services/trainer/tipPlacement';
@@ -167,7 +167,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
   }, [round?.id, round?.seq]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // On phones, feedback growing the prompt above the map never moves the map under the finger.
-  useAnchoredMap(boxRef, [round?.feedback?.text]);
+  useAnchoredMap(boxRef, [round?.feedback?.text], round?.id);
 
   /** Settings changed: clear the selection, re-frame if asked, restart practice or go back to learning. */
   const changed = (patch: Partial<Settings>, rezoom: boolean) => {
@@ -388,7 +388,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
     round,
     selected,
     placed,
-    stats: (items) => stats(items.map((u) => progressKeyOf(ix, settings.set, u))),
+    stats: (items) => stats(items.map((u) => progressKeyOf(ix, settings.set, u, signQuiz(ix, settings)))),
     redraw,
     touchOnly: touchOnly(),
     onSelect: (u) => {

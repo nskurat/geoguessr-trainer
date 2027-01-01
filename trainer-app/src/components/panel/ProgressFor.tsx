@@ -1,5 +1,5 @@
 import { t } from '../../i18n';
-import { codesOnly, exactQuiz, kindLabel, placedDepartments, pool, setLabel } from '../../services/trainer/items';
+import { codesOnly, signQuiz, exactQuiz, kindLabel, placedDepartments, pool, setLabel } from '../../services/trainer/items';
 import { ProgressBlock } from './ProgressBlock';
 import type { PanelProps } from './types';
 
@@ -11,7 +11,7 @@ export function ProgressFor(p: PanelProps) {
       ? placedDepartments(ix, placed).map((d) => d.code)
       : pool(ix, settings, placed);
   const name = setLabel(ix, settings.set);
-  const kindText = settings.mode === 'practice' ? ' (' + kindLabel(settings.set, settings.kind, exactQuiz(ix, settings)) + ')' : '';
+  const kindText = settings.mode === 'practice' ? ' (' + kindLabel(settings.set, settings.kind, exactQuiz(ix, settings) || signQuiz(ix, settings)) + ')' : '';
   return (
     <ProgressBlock
       title={t('progress.title', { set: name }) + kindText}

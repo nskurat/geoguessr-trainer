@@ -14,7 +14,7 @@ import relief from './relief.json';
  * Bangladesh: the 64 districts, codes hidden (ISO numbers, seen nowhere on the road), and the eight divisions, which
  * the guess map draws: a study set and the Area filter (RESEARCH.md §3). District outlines: Bangladesh Bureau of
  * Statistics via OCHA COD-AB (CC BY-IGO), built by `npm run build:outline -- bangladesh`. Town coordinates: GeoNames
- * (CC BY 4.0). `plate` holds the district's name in Bengali, the last word of an address on signs (§4).
+ * (CC BY 4.0). `signName` holds the district's name in Bengali, the last word of an address on signs (§4).
  * No phone codes, postcodes, rivers or name endings (§5). `npm run validate:data` checks this data.
  */
 export const bangladesh: Country = {
@@ -22,7 +22,7 @@ export const bangladesh: Country = {
   name: 'Bangladesh',
   sets: ['reg', 'dep', 'city'],
   departmentCodes: 'hidden',
-  plateLang: 'bn',
+  signLang: 'bn',
   projectionRefLat: outline.refLat,
   departmentLabelOffsets: { '45': { dx: 16 } },
   outline: { viewBox: outline.viewBox, locations: outline.locations, affine: outline.affine },
