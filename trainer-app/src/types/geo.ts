@@ -226,7 +226,10 @@ export interface MetaItem {
   core: string[];
   also: string[];
   confidence: 'H' | 'M';
+  /** May be empty only for an item with `streetView`, which is then Learn-only (M). */
   photos: CuePhoto[];
+  /** Where to see it on Google Street View; linked from the Learn card only. */
+  streetView?: StreetViewSpot;
 }
 
 /** Chip groups of the Scripts set, in this order. */

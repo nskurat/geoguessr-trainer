@@ -57,6 +57,37 @@ describe('Home', () => {
     expect(container.querySelector('#wm-france')?.classList.contains('on')).toBe(true);
   });
 
+  it('zooms towards the crowded pins and back, and parts their hit circles', async () => {
+    const { container } = renderHome();
+    const map = await screen.findByRole('group', { name: /World map/ });
+    const box = () => map.getAttribute('viewBox')!.split(' ').map(Number);
+    const whole = box();
+    for (const times of [2, 4, 8]) {
+      fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+      const [x, y, w, h] = box();
+      expect(w).toBe(whole[2] / times);
+      for (const id of ['czechia', 'slovakia', 'poland', 'germany']) {
+        const pin = data.countries[id];
+        expect(pin.x > x && pin.x < x + w && pin.y > y && pin.y < y + h, `${id} ×${times}`).toBe(true);
+      }
+    }
+    const hit = (id: string) => Number(container.querySelector(`#wm-${id} .wm-hit`)!.getAttribute('r'));
+    const [a, b] = [data.countries.czechia, data.countries.slovakia];
+    expect(hit('czechia') + hit('slovakia')).toBeLessThanOrEqual(Math.hypot(a.x - b.x, a.y - b.y) + 1e-9);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset view' }));
+    expect(box()).toEqual(whole);
+  });
+
+  it('brings a country tabbed to into the zoomed view', async () => {
+    const { container } = renderHome();
+    const map = await screen.findByRole('group', { name: /World map/ });
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    fireEvent.focus(container.querySelector('#wm-australia')!);
+    const [x, y, w, h] = map.getAttribute('viewBox')!.split(' ').map(Number);
+    const pin = data.countries.australia;
+    expect(pin.x > x && pin.x < x + w && pin.y > y && pin.y < y + h).toBe(true);
+  });
+
   it('offers the world page apart from the countries, and marks it when opened last', async () => {
     const { container, unmount } = renderHome();
     await screen.findByRole('group', { name: /World map/ });

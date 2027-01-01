@@ -652,6 +652,15 @@ describe('validateCountry meta', () => {
     expect(warnings).toContain('set meta has fewer than 4 H items: Practice will have little to ask');
   });
 
+  it('accepts an item with a Street View spot instead of a photo, Learn-only', () => {
+    const streetView = { pano: 'zt2BTeL6CrKgwZfZS-eLWQ', lat: 18.95, lon: 105.48, heading: 62, pitch: -8, fov: 35 };
+    expect(validateCountry(withMeta([item('a', { photos: [], confidence: 'M', streetView })])).errors).toEqual([]);
+    const drilled = validateCountry(withMeta([item('a', { photos: [], streetView })])).errors;
+    expect(drilled.some((e) => e.startsWith('meta[0].confidence'))).toBe(true);
+    const nothing = validateCountry(withMeta([item('a', { photos: [], confidence: 'M' })])).errors;
+    expect(nothing.some((e) => e.startsWith('meta[0].photos'))).toBe(true);
+  });
+
   it('flags a bad category and core overlapping also', () => {
     const bad = withMeta([item('a', { category: 'cars' as MetaItem['category'] })]);
     expect(validateCountry(bad).errors.some((e) => e.startsWith('meta[0].category'))).toBe(true);

@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { toBox } from '../geometry';
-import { fitDepartments, fitRiver, nearestWithin, screenScale, zoomAround } from '../view';
+import { fitDepartments, fitRiver, keepInside, nearestGaps, nearestWithin, screenScale, zoomAround } from '../view';
 
 const full = { x: 0, y: 0, w: 600, h: 500 };
 
 describe('view', () => {
+  it('keeps a view inside the whole map', () => {
+    expect(keepInside({ x: -50, y: 450, w: 300, h: 250 }, full)).toEqual({ x: 0, y: 250, w: 300, h: 250 });
+    expect(keepInside({ x: 100, y: 100, w: 300, h: 250 }, full)).toEqual({ x: 100, y: 100, w: 300, h: 250 });
+    expect(keepInside({ x: 9, y: 9, w: 700, h: 580 }, full)).toEqual(full);
+  });
+
+  it('measures each point to its nearest neighbour', () => {
+    expect(nearestGaps([{ x: 0, y: 0 }, { x: 3, y: 4 }, { x: 3, y: 10 }])).toEqual([5, 5, 6]);
+    expect(nearestGaps([{ x: 1, y: 1 }])).toEqual([Infinity]);
+  });
+
   it('computes the meet scale, 1 before layout', () => {
     expect(screenScale({ width: 1200, height: 500 }, full)).toBe(1);
     expect(screenScale({ width: 1200, height: 2000 }, full)).toBe(2);

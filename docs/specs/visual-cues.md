@@ -132,7 +132,7 @@ passes the test.
 
 | Country | Verdict | Why (cues that split the country) |
 |---|---|---|
-| Peru | **Built** (2026-12-12) | 13 cues inside the costa / sierra / selva zones (`data/peru/RESEARCH.md` §10). The 2026-12-10 ideas of white sillar, Cusco roofs and stilt houses were dropped (not in Plonk It's region clues, or no free photo). |
+| Peru | **Built** (2026-12-12) | 16 cues (three from 2027-01-01 with Street View only) inside the costa / sierra / selva zones (`data/peru/RESEARCH.md` §10). The 2026-12-10 ideas of white sillar, Cusco roofs and stilt houses were dropped (not in Plonk It's region clues, or no free photo). |
 | Vietnam | **Build** | Red basalt soil with coffee and pepper (Central Highlands); terraced rice and stilt houses (northwest); coconut palms and canals (Mekong delta); tube houses are national and stay a tip. Units are small, so cues group many provinces. |
 | Thailand | **Build** | Rubber and oil palm (south, east), flat dry paddies with sugarcane and cassava (Isan), teak hills and Lanna roofs (north), mosques of the deep south. Area codes are rarely on signs, so the landscape carries the region. |
 | Ecuador | **Small set** | Three bands (coast, sierra, oriente) with bamboo stilt houses and banana or cacao on the coast, páramo, and rainforest; few cues beyond the bands, and `tel` already splits them. ~6 cues. |

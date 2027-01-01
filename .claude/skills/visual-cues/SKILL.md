@@ -99,4 +99,8 @@ on an ordinary street of the right town, then aim at the pole or house you see:
   (`curl https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=full&geometries=geojson`, a few
   requests at a time; its next point gives the heading), and view six tabs per batch at 0.35 scale. Main roads suit landscape
   cues; for houses, crops and signs go straight to a known village, field or junction.
+- **Start from a lead, not from random roads:** a guide's tip page links its example, which gives the road and what to look for. Then choose our
+  own panorama and camera on that road (never store the guide's). Small roadside items are rarely found at random points.
+- **Go slowly: one batch of six at a time, looking at each before the next, and about 30 panoramas a session.** Faster, Google asks for a robot
+  check. Then stop: never solve it or switch browsers to avoid it. Record the leads in RESEARCH.md.
 - Stop after about ten tries per cue and put the cue in the backlog.

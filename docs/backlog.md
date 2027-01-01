@@ -9,13 +9,13 @@ Ranked by what players gain per unit of work, then by how many countries a chang
 sections below keep the details; this list only orders them. Re-rank when an item lands.
 
 **P1, now (in this order)**
-1. **More Street View spots** (`docs/specs/street-view-links.md`): 45 cues have one: Brazil 6 (2026-12-18), Indonesia 8,
-   Australia 6, India 5, the United States 7, Peru 13 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
+1. **More Street View spots** (`docs/specs/street-view-links.md`): 49 cues have one: Brazil 7, Indonesia 8,
+   Australia 6, India 5, the United States 7, Peru 16 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
    white soil and Kalimantan houses, Western Australia's yellow posts, India's black soil, red soil and Assam houses (places tried are
-   in each RESEARCH.md; reopen only with a known place). Next: the "photos wanted" lists below (Peru's Titicaca brick
-   towns, sugarcane and Tacna olives would
-   be new cues), then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
-   yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
+   in each RESEARCH.md; reopen only with a known place). **Country meta** items can carry a spot since 2027-01-01 (first: `vn-bollard`);
+   next are the other "photos wanted" items, a few panoramas at a time (leads and what was seen: `data/world/RESEARCH.md`,
+   "Street View spots"). Brazil still wants the lettered yellow pole
+   numbers of Bahia and Pernambuco (about ten tries, none found), Rio's cone-topped poles (six) and a clear açaí view (nine).
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
    word. Reading Bengali district names (PR 2) built the same day (`docs/specs/sign-names.md`; name endings stay out, decided there).
@@ -67,8 +67,8 @@ cheap win to slot in between if a small PR is wanted.
 - Landscape ([spec](specs/landscape.md), roadmap): the owner's evaluation of Peru's `land` pilot (examples,
   a real phone); Guatemala's landscape groups as the second `land` country, generalizing the data then;
   forest and green-vs-dry colour (spike first, owner decision D2); a sourced "Landscape:" card line; a
-  terrain → place question kind. Peru `vis` leftovers: free photos for Titicaca brick towns, sugarcane
-  fields and Tacna olives (now tip lines).
+  terrain → place question kind. Peru `vis`: Titicaca brick towns, sugarcane
+  fields and Tacna olives have a Street View card; a free photo is still welcome.
 - Visual cues (`vis`, [spec](specs/visual-cues.md)): built for Indonesia, Peru and Australia. Owner to
   review: linked CC BY-SA photos, the neutral "also" tap, third-party image requests (spec §6). Next, each
   after a brief passes the geoguessr-pro "visual cues test" (triage in spec §7): India (planned, below),
@@ -244,10 +244,10 @@ cheap win to slot in between if a small PR is wanted.
   PR 2, small): half-timbered houses, northern log houses, Moravian rows with gates, folk baroque, vineyards, street-plate
   colours; each needs a second source beside Plonk It, and a free photo (§6). Country meta: `czsk-pole` is M (second source wanted);
   photo wanted for `cz-direction-sign` (solid white arrow tip, the best tell against Slovakia): all found show place
-  names; a Street View spot would do once `MetaItem` supports it.
+  names; a Street View spot will do (names are fine there).
 - Brazil (see `data/brazil/RESEARCH.md` §10; owner gate 2026-12-15): four follow-up PRs after "Add Brazil".
   **Visual cues** (`vis`, PR 2): built 2026-12-16 (§12); M cues to promote with a second source: Acre's grassy hills,
-  the granite domes; photos wanted: Acre stilt houses, a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
+  the granite domes; photo wanted: a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a
   state's pole, insulator or ID clearly, NC Flickr included. Photos wanted: Ceará's crossbars, Maranhão's cast plates, the
   yellow pole numbers of Bahia, Pernambuco and Goiás, Rio's Γ poles, Acre's brick roads; lead: the Grupo CEEE Flickr
   account (RS). Street View links: built 2026-12-18 (six `roadside` cards, §13). **Exact area-code quiz** (PR 4): built 2026-12-17
@@ -314,9 +314,7 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 - **Units a phone tap does not reach** (`npm run smoke:tap`, all 561 units, 2026-12-31, after the phone map layout). No visible point: Puducherry, Lakshadweep.
   Sulawesi Tengah answers Sulawesi Barat. Haryana answers Delhi at the pass's one point: a tap in Haryana answers it about half the time
   (49 % before the new layout, 51 % after), as Delhi's and Chandigarh's targets take the rest. Fix (`hitArea.ts`) or accept each, then run the pass in CI: it fails on two today.
-- Home page: Thailand's name label overlaps Vietnam's pin when pointed at; the map has no
-  zoom, so Europe's and Southeast Asia's countries sit close (the cards below are the
-  fallback).
+- Home page: Thailand's name label overlaps Vietnam's pin when pointed at, until zoomed in.
 - CI's `smoke --compare` skips snapshot keys missing from the new build, so a removed set passes silently there (`smoke:main` fails on it).
 - Browser checks in CI, later steps: the `smoke` job runs on every PR since 2026-12-18 for France and
   India only (owner: one or two complex countries in CI, the all-countries regression stays local
@@ -346,6 +344,9 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
   the country opened last is marked «Continue» instead of opening by itself. The trainer's
   header leads with an «All countries» link back to it (only the globe on phones). A new
   country adds its code to `scripts/lib/countryIso.ts` and reruns `build:world`.
+  The map zooms (owner, 2027-01-01: small countries were hard to click): buttons (+ goes to the
+  closest pins, Central Europe, then to the pin nearest the middle), pinch, Ctrl + wheel, double click on empty map, drag to pan;
+  a plain wheel and one finger on the whole map scroll the page. Pins' hit circles never overlap.
 - Header identity (owner, 2026-12-08): the country's plate (locator map with the flag on its
   corner) sits left of the title, with a link to the country's Plonkit guide under it; the
   pickers top right are text only ([flags spec](specs/flags.md)). A new country adds a `guide`

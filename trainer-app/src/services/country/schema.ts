@@ -260,9 +260,15 @@ export const MetaItemSchema = z
     core: z.array(nonEmpty).min(1),
     also: z.array(nonEmpty),
     confidence: z.enum(['H', 'M']),
-    photos: z.array(CuePhotoSchema).min(1).max(3),
+    photos: z.array(CuePhotoSchema).max(3),
+    streetView: StreetViewSpotSchema.optional(),
   })
-  .strict();
+  .strict()
+  .refine((c) => c.photos.length > 0 || !!c.streetView, { path: ['photos'], message: 'an item needs a photo or a streetView spot' })
+  .refine((c) => c.photos.length > 0 || c.confidence === 'M', {
+    path: ['confidence'],
+    message: 'an item without a photo is Learn-only (M)',
+  });
 
 /** `data/<country>/scripts.json`: the Scripts set (docs/specs/scripts.md §4). */
 export const ScriptSchema = z

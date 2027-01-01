@@ -499,5 +499,69 @@
       "pitch": 0,
       "fov": 60
     }
+  },
+  {
+    "id": "titicaca-brick",
+    "category": "houses",
+    "name": "Red brick and blue glass",
+    "look": "Towns of bare red brick, two to four storeys, often unfinished with steel rods on the roof, and windows of blue mirrored glass. Flat, high, treeless land around. Puno, near Lake Titicaca. Bare brick alone is common all over Peru: look for the blue glass and the high plain together.",
+    "alt": "A street corner with bare red-brick buildings and blue mirrored windows",
+    "core": [
+      "PUN"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "SvgsVamy9b-u8SIP8ytaSw",
+      "lat": -16.086668,
+      "lon": -69.6446773,
+      "heading": 110,
+      "pitch": 6,
+      "fov": 40
+    }
+  },
+  {
+    "id": "north-coast-sugarcane",
+    "category": "plants",
+    "name": "Sugarcane on the north coast",
+    "look": "Dense, tall green cane in big flat fields beside the road, with bare desert hills behind. Irrigated valleys around Trujillo and Chiclayo.",
+    "alt": "A flat field of tall green cane with bare hills behind",
+    "core": [
+      "LAL",
+      "LAM"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "UDafy4q964HZGSBA2iMhGw",
+      "lat": -7.7671774,
+      "lon": -79.2063598,
+      "heading": 295,
+      "pitch": 1,
+      "fov": 55
+    }
+  },
+  {
+    "id": "tacna-olives",
+    "category": "plants",
+    "name": "Olive groves in the desert",
+    "look": "Rows of low, round, grey-green olive trees on bare sandy ground, near the coast. Tacna, in the far south.",
+    "alt": "Rows of low grey-green trees on bare sandy ground",
+    "core": [
+      "TAC"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "gU0nM9wLukuZkkKkMWbxsw",
+      "lat": -18.1776641,
+      "lon": -70.5041818,
+      "heading": 165,
+      "pitch": 0,
+      "fov": 40
+    }
   }
 ]
