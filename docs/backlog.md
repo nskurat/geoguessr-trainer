@@ -19,7 +19,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
    word. Reading Bengali district names (PR 2) built the same day (`docs/specs/sign-names.md`; name endings stay out, decided there). Next:
-   **visual cues** (PR 3), its own brief and gate (RMRG's guide is the best source for roofs and houses, §12). After it, the ranking below.
+   **visual cues** (PR 3): brief in RESEARCH.md §13, proposed 2027-01-01, waits for the owner. After it, the ranking below.
 
 **P2, soon (engine work that serves several countries)**
 - **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
@@ -98,6 +98,7 @@ cheap win to slot in between if a small PR is wanted.
   - **Poles in "Country → photo":** 3 H items (`fr-pole-ladder`, `pl-pole`, `in-trident-pole`); the kind needs a fourth.
   - `photos:recheck` will always report the two Aktron photos of `czsk-bollard` as changed (the API returns the author's
     template, not the credit it asks for): let the script accept a recorded exception.
+  `npm run photo` names previews by their Latin letters, so files with Bengali titles overwrite one another (`.jpg`), and keeps a licence plea in the author ("Rocky Masum This work was made by…").
   - **UX (QA 2026-12-15):** at 390 px the European pins
     sit 6–8 px apart, so the first tap zooms (by design) with no hint; the Learn category buttons wrap
     to two rows in be and ru at 1280 px; the hover tip (about 300 × 400 px) covers the map east of the
