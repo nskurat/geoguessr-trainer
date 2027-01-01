@@ -206,7 +206,7 @@ reference for a fact from the source actually used to compile it.
 | `landscape.json` (zones) | Trainer-drawn lines (§9) derived from [NOAA ETOPO1][etopo] 1′ elevation via [ERDDAP `etopo180`][etopo-erddap]; checked against [Geography of Peru][geo-peru] and [Plonk It Peru][plonk-peru] | ETOPO1 public domain (US Government); polygons trainer work (MIT) | Elevation thresholds and smoothing in a scratch script; only the simplified lines are bundled, never the grid | n — credited in every footer as good practice | OK — owner gate G2 |
 | `landscape.json` (examples) | English Wikipedia article of each town (altitude, setting) plus ETOPO1 at the point | Facts only; no Wikipedia text copied | 24 places chosen by the trainer; `why` lines written in our own words | n | OK — owner gate G2 |
 | `landscape.json` (zone photos), `cues.json` (cue photos) | [Wikimedia Commons](https://commons.wikimedia.org/) files listed in §10, linked by file title | CC BY-SA 2.0 / 4.0 and public domain, per file | Linked and shown unmodified, never bundled; author and licence beside each photo, Commons in the footer | y — beside each photo | OK — replaced the 2026-12-11 drawings |
-| `cues.json` (text) | [Plonk It Peru][plonk-peru] (facts), §9 zone method | Trainer work (MIT); guide expression not used | 13 cues in our own words; regions chosen by the trainer | n | OK |
+| `cues.json` (text) | [Plonk It Peru][plonk-peru] (facts), §9 zone method | Trainer work (MIT); guide expression not used | 16 cues in our own words; regions chosen by the trainer | n | OK |
 | `copy.en.ts`, `copy.be.ts` | Trainer copy based on this brief and Belarusian port; Plonk It Peru and the telephone article used for factual comparisons | Trainer work (MIT); guide and Wikipedia expression not licensed for this use | Workflow tips and translations of trainer data; spot checks on mobile/landline wording and coastal-road guidance did not identify a close copy | n | OK |
 
 The Wikipedia telephone table was checked on the audit date; its footnote identifies
@@ -225,7 +225,7 @@ separate primary-source row-by-row verification is claimed.
 ## 8. Backlog: signals the engine cannot express
 
 - **Landscape sub-zones**: the three bands are the `land` set (§9) and the cues inside them the
-  `vis` set (§10). Still missing a free photo: Titicaca brick towns, sugarcane fields, Tacna olives.
+  `vis` set (§10). Titicaca brick towns, sugarcane fields and Tacna olives have a Street View spot and no free photo (§10).
 - **Highway numbers** (1N/1S, 3N/3S, 5N/5S, 22, 26, 28B, 30C…) with km markers — tip material only (the road set was dropped, `docs/specs/roads.md`).
 - **Coverage map** — Amazon gaps, Iquitos as an island, trekker/train lines — to down-weight uncovered areas.
 - **Pole-sticker city codes** (north coast, Tacna) and yellow vertical pole numbers.
@@ -344,13 +344,24 @@ Every spot was opened through its pinned link and looked at on 2027-01-01:
 | `tarapoto-hills` | road 5N near Bellavista, SAM | Mar 2024 | forested hills above a green field; not rice, no river |
 | `lowland-wooden-villages` | Iquitos–Nauta road, LOR | Feb 2014 | wooden houses with metal and thatched roofs; old, but the clearest of those tried |
 
+Three more cues have a Street View spot and no photo, so they are M and Learn-only (Plonk It is the only source). Opened and looked
+at on 2027-01-01:
+
+| Cue | Core | Spot | Imagery | What it shows |
+|---|---|---|---|---|
+| `titicaca-brick` | PUN | Longitudinal de la Sierra Sur, Ilave | Jul 2026 | bare brick corner house with blue mirrored windows |
+| `north-coast-sugarcane` | LAL, LAM | road south-west of Casa Grande, LAL | Mar 2026 | a wall of tall cane, bare hills behind |
+| `tacna-olives` | TAC | Carretera Costanera Sur, La Yarada | Sep 2025 | rows of olive trees on bare sand |
+
+Juliaca shows the brick and blue glass as well; Azángaro, Huancané and Ayaviri showed mostly adobe and plaster at the points opened. Cane also seen near Pucalá, LAM.
+
 About a dozen points were opened for the roofs (Chachapoyas, Lámud, Luya, Celendín, Chota) and for the Tarapoto hills; none
 showed the posts, or rice with the hills, clearly.
 
-**Left out.** Red brick and blue glass near Lake Titicaca (Plonk It H; no free photo of a brick
-town found under Juliaca, Ilave, Azángaro or Ayaviri: one tip line); sugarcane around Chiclayo and
-Trujillo (Commons has historic and harvest close-ups only) and olives in Tacna (none): tip line;
-pine plantations (most of the highlands, not regional); Iquitos mototaxis, Puerto Maldonado's
+**No free photo** (2026-12-12), now Street View only: a brick town near Lake Titicaca (searched Juliaca, Ilave, Azángaro, Ayaviri),
+sugarcane around Chiclayo and Trujillo (Commons has historic and harvest close-ups only), olives in Tacna.
+
+**Left out.** pine plantations (most of the highlands, not regional); Iquitos mototaxis, Puerto Maldonado's
 yellow vests, Lima's lamp posts (vehicles and street furniture, outside the cue scope of
 `docs/specs/visual-cues.md` §1); the 5N and 30C through flat lowland forest (no road-level photo).
 Weaker photos kept on the owner's word: the hazy first Tumbes shot, El Brujo (flat fields) and the

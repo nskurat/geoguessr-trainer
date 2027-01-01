@@ -406,6 +406,27 @@
     ]
   },
   {
+    "id": "acre-stilt-houses",
+    "category": "houses",
+    "name": "Wooden houses on stilts",
+    "look": "Painted plank houses raised on wooden posts, with a few steps up to the door and a metal roof, in towns on rivers that flood. Acre. Raised houses stand by rivers elsewhere in the Amazon too, so check the road and the hills.",
+    "alt": "A green plank house on wooden posts with a short ladder to the door",
+    "core": [
+      "AC"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "tL1imV3d-rNq-Zuom4hqmw",
+      "lat": -9.0633333,
+      "lon": -68.6628926,
+      "heading": 18,
+      "pitch": 1,
+      "fov": 60
+    }
+  },
+  {
     "id": "ce-crossbars",
     "category": "roadside",
     "name": "Lopsided concrete crossbars",

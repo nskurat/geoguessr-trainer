@@ -210,7 +210,7 @@ enough.
 | Soy plains | plants | MT / GO, MS, PR | M | en "Agriculture in Brazil" (1390581923): MT 27% of soy. Kept M and Learn-only (owner, 2026-12-16): the same flat fields are in the neighbouring states. Second photo in Mato Grosso do Sul |
 | Half-timbered houses | houses | SC / RS, PR | H | en "Pomerode" (1387954331) and pt "Enxaimel" (68433953): the Itajaí valley towns |
 
-Left out: **stilt houses** in Acre (no free road-level photo on Commons), **moriche and macaw palms** (spread over many
+**Stilt houses** in Acre have no free road-level photo on Commons; a Street View card since 2027-01-01 (§13). Left out: **moriche and macaw palms** (spread over many
 states, weak), **eucalyptus** (planted everywhere), **red soil** (in the cerrado cue and too broad alone), **road
 surfaces** (cobblestones, hexagonal tiles, Acre's red-brick roads: roadside, PR 3).
 
@@ -308,8 +308,14 @@ Every spot was opened and looked at on 2026-12-18:
 | `glass-insulators` | R. Antônio Luiz Corrêa Kuerten, Tubarão, SC | May 2025 | three greenish insulators |
 | `brick-roads` | R. Belém, Rio Branco, AC | Nov 2022 | a whole street of red brick (the street Plonk It links, our own panorama) |
 
+**Added 2027-01-01**, also M without a photo: `acre-stilt-houses` (houses, AC), R. Siqueira Campos, Sena Madureira, May 2026: a green plank
+house on posts with a short ladder. About a dozen points in Rio Branco, Cruzeiro do Sul, Tarauacá and Feijó showed none. That raised
+houses also stand by rivers elsewhere in the Amazon is our caution, not from Plonk It.
+
+- Tried on 2027-01-01 and not found: a clear açaí view for `acai` (nine points: Igarapé-Miri, Abaetetuba, Cametá, Barcarena, Belém; slender
+  palms on PA-252, but the species can't be told) and Rio's cone-topped and Γ poles (six points; no clear one).
 - Not found in about ten tries in Recife, Salvador and Feira de Santana: the yellow numbers that start with a letter. They
-  stay in the `vis` tip, with Rio's cone-topped and Γ poles (not searched).
+  stay in the `vis` tip, with Rio's cone-topped and Γ poles.
 - Corrections to the table above while looking: neighbouring streets in Fortaleza have ordinary poles, and most streets in
   Rio Branco, Tarauacá and Sena Madureira are asphalt, so the card says "some streets".
 

@@ -2,7 +2,8 @@
 
 **Status:** approved by the owner and built 2026-12-18 (the engine and Brazil's first six spots). Amended the
 same day: the panorama also opens on the card, on click (owner). Twenty-six spots for Indonesia, Australia, India and
-the United States, and thirteen for Peru, added 2027-01-01.
+the United States, thirteen for Peru, and four new cues that
+have a spot and no photo (three in Peru, one in Brazil), added 2027-01-01.
 
 ## 1. Why
 
