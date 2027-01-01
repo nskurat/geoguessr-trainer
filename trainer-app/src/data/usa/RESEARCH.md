@@ -233,8 +233,7 @@ Every spot was opened through its pinned link and looked at on 2027-01-01:
 | `wet-conifers` | Upper Hoh Rd, WA | Apr 2026 | tall conifers on both sides, moss and ferns |
 | `spanish-moss` | Church St, Beaufort, SC | Apr 2026 | grey strands hanging from a live oak |
 | `shingle-walls` | Charter St, Nantucket, MA | Nov 2019 | weathered shingle walls |
-
-Not found: `lettered-roads` (one point on US-63; try the junctions of Missouri's lettered routes).
+| `lettered-roads` | US-63 at Route CC, Licking, MO | May 2026 | a white square with CC beside the US-63 shield |
 
 ## 7. Country meta: proposed items
 

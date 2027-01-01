@@ -442,9 +442,13 @@ Every spot was opened through its pinned link and looked at on 2027-01-01:
 | `batak-toba-roof` | Jl. Lkr. Tuktuk, Samosir, SU | Dec 2025 | a big saddle roof beside the road |
 | `teak-forest` | Jl. Bojonegoro–Ngawi, JI | Feb 2026 | even rows of thin trunks with large leaves, in leaf (not the bare dry-season look) |
 | `nusa-dry` | a side road near Dompu, Sumbawa, NB | Jul 2026 | a bare brown hill with scattered shrubs |
+| `gorontalo-corn-hills` | a side road near Pangia, Boalemo, GO | Apr 2026 | a round hill under young corn, one palm left standing |
+| `lontar-palms` | a village road in the north of Rote, NT | Jan 2024 | a tall fan palm by the road, more behind; wet season, so green |
+| `oil-palm` | Jl. Sebanga, Duri, RI | Aug 2025 | oil palms with old leaf bases on the trunks, above a red bank |
+| `sumba-peaked-roofs` | Kampung Adat Pasunga, Anakalang, NT | Jan 2024 | a tall, narrow metal-clad peak behind a low roof |
 
-Opened without a clear view: `gorontalo-corn-hills`, `bangka-white-soil`, `lontar-palms`, `sumba-peaked-roofs`, `oil-palm`,
-`kalimantan-wooden-houses` (2–10 points each along main roads).
+Opened without a clear view, about ten points each: `bangka-white-soil` (Bangka and Belitung, the kaolin pits included),
+`kalimantan-wooden-houses` (Banjarmasin, Martapura).
 
 ## 14. Name beginnings (`placeNames.json`, 2026-12-31)
 

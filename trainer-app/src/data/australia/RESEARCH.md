@@ -181,9 +181,10 @@ Every spot was opened through its pinned link and looked at on 2027-01-01:
 | `top-end` | Litchfield Park Rd, NT | Sep 2026 | thin eucalypts, low palms, rust-red shoulders |
 | `pilbara` | Karijini Dr, WA | May 2025 | a rust-red hill over pale grass |
 | `mallee` | Mallee Hwy, Cowangie, VIC | Oct 2019 | low eucalypts with several stems from one base |
+| `termite-mounds` | Great Northern Hwy, Mueller Ranges, WA | Oct 2025 | one rust-red mound in the grass; lower than a person, and in WA, not the NT |
+| `nt-steel-poles` | South Terrace, Alice Springs, NT | Jul 2025 | a rusty steel pole with a cross-arm; the holes along the shaft cannot be made out |
 
-Not found: `termite-mounds` (five points: Litchfield and the Stuart Hwy), `wa-yellow-posts` (Broome, Geraldton), `nt-steel-poles` (Darwin,
-Katherine, Alice Springs: no clear one).
+Not found: `wa-yellow-posts` (about ten points: Broome, Geraldton, Northam, Gingin, Mandurah, Kalgoorlie, Carnarvon).
 
 ## Summary
 

@@ -420,9 +420,12 @@ Every spot was opened through its pinned link and looked at on 2027-01-01:
 |---|---|---|---|
 | `thar-sand` | a country road at Ganga, west of Jaisalmer, RJ | Mar 2023 | sand over the road edges, thorny shrubs |
 | `coconut-green` | Palakkad–Cherpulassery Rd, KL | Oct 2023 | dense coconut palms behind a roadside shop |
+| `palmyra` | Pudukkottai–Aranthangi Rd, TN | Aug 2026 | two tall fan palms over scrub, not a lined road |
+| `orange-tiles` | SH 40, Mannanchery, KL | May 2023 | a low roadside building under orange clay tiles |
+| `sugarcane` | Nighasan–Fulbehad Rd, Lakhimpur Kheri, UP | Aug 2026 | a dense field of growing cane, no carts |
 
-Not found: `black-soil`, `red-soil`, `palmyra`, `orange-tiles`, `assam-type`, `sugarcane` (1–4 points each along main roads; side
-roads and village streets are likelier).
+Not found, about ten points each: `black-soil` (fields green or behind hedges in the recent imagery), `red-soil` (only red road
+shoulders), `assam-type` (Tezpur, Golaghat, Sivasagar, Majuli, Shillong).
 
 ## Summary
 
