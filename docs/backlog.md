@@ -9,10 +9,10 @@ Ranked by what players gain per unit of work, then by how many countries a chang
 sections below keep the details; this list only orders them. Re-rank when an item lands.
 
 **P1, now (in this order)**
-1. **More Street View spots** (`docs/specs/street-view-links.md`): 22 cues have one: Brazil 6 (2026-12-18), Indonesia 4,
-   Australia 4, India 2, the United States 6 (2027-01-01). Next: the cues listed as not found in those countries' RESEARCH.md,
-   Peru (none yet; also its "photos wanted": Titicaca brick towns, sugarcane, Tacna olives), then the "photos wanted" lists
-   below, then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
+1. **More Street View spots** (`docs/specs/street-view-links.md`): 35 cues have one: Brazil 6 (2026-12-18), Indonesia 4,
+   Australia 4, India 2, the United States 6, Peru 13 (all its cues, 2027-01-01). Next: the cues listed as not found in those
+   countries' RESEARCH.md, then the "photos wanted" lists below (Peru's Titicaca brick towns, sugarcane and Tacna olives would
+   be new cues), then Country meta (`MetaItem` needs the field and its card the link). Brazil still wants the lettered
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (owner's pick, 2026-12-31): spec in `trainer-app/src/data/bangladesh/RESEARCH.md`, approved 2026-12-31, not
