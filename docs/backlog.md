@@ -18,7 +18,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
    yellow pole numbers of Bahia and Pernambuco (about ten tries, none found) and Rio's cone-topped poles.
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
-   word. Next: **reading Bengali district names** (PR 2), a new question kind in `dep`, its own spec and owner gate first; then
+   word. Next: **reading Bengali district names** (PR 2), two question types in `dep`: `docs/specs/sign-names.md`, proposed 2027-01-01, waits for the owner; then
    **visual cues** (PR 3), its own brief and gate (RMRG's guide is the best source for roofs and houses, §12). Name endings (five pass
    the count) wait for PR 2. After it, the ranking below.
 

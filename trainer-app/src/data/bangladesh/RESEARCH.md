@@ -182,7 +182,7 @@ Proposed items:
 | # | PR | Sets | Depends on | Size |
 |---|---|---|---|---|
 | 1 | Add Bangladesh (built 2027-01-01) | `reg`, `dep` with Bengali names on the cards, `city`, Area filter, two Country meta items, tips for every deferred signal | — (approved 2026-12-31) | L |
-| 2 | Reading Bengali district names | A new question kind in `dep` | Its own spec and gate; PR 1 | M |
+| 2 | Reading Bengali district names | Two question types in `dep` | `docs/specs/sign-names.md` (proposed 2027-01-01) and its gate; PR 1 | M |
 | 3 | Bangladesh: visual cues | `vis` | Its own brief and gate; PR 1 | M–L |
 
 PR 2 before PR 3: it drills the stronger clue.
