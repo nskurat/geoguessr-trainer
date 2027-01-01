@@ -12,7 +12,7 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 1. **More Street View spots** (`docs/specs/street-view-links.md`): 49 cues have one: Brazil 7, Indonesia 8,
    Australia 6, India 5, the United States 7, Peru 16 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
    white soil and Kalimantan houses, Western Australia's yellow posts, India's black soil, red soil and Assam houses (places tried are
-   in each RESEARCH.md; reopen only with a known place). **Country meta** items can carry a spot since 2027-01-01 (first: `vn-bollard`);
+   in each RESEARCH.md; reopen only with a known place). **Country meta** items: six have a spot (2027-01-01), four of them new and Learn-only;
    next are the other "photos wanted" items, a few panoramas at a time (leads and what was seen: `data/world/RESEARCH.md`,
    "Street View spots"). Brazil still wants the lettered yellow pole
    numbers of Bahia and Pernambuco (about ten tries, none found), Rio's cone-topped poles (six) and a clear açaí view (nine).
@@ -89,9 +89,10 @@ cheap win to slot in between if a small PR is wanted.
     Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
     still need photos (the CNT road survey on Commons has none).
     Bangladesh (2027-01-01): no H item; `bd-bollard` needs a second source (the national manual has black and white posts instead).
-  - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards and black-and-yellow guardrails, Ecuador's bollards
-    and ladder poles, Guatemala's pink poles (and a second green one), Thai pole holes, Poland's red-reflector guardrail, Brazil's ladder poles, Australia's state bollard
-    family; one-photo items: `de-town-sign`, `vn-bollard`, `au-bollard`, `id-bollard`, `in-trident-pole`.
+  - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards, Ecuador's round
+    bollard, Guatemala's pink poles (and a second green one), Poland's red-reflector guardrail, Australia's state bollard family; Street View only so far, a
+    photo would let them be drilled: `ec-flat-bollard`, `pe-striped-guardrail`, `th-holey-pole`, `br-ladder-pole`; one-photo items: `au-bollard`,
+    `id-bollard`, `in-trident-pole` (`de-town-sign` and `vn-bollard` have a spot). Ecuador's ladder pole has a good spot but is only "sometimes" seen: owner's choice.
   - **M items still without a second source** (batch 3, 2026-12-30, promoted five; what was searched is in RESEARCH.md):
     `id-waystone`, `in-milestone`, `gt-pole-paint`, `czsk-pole`, `sk-street-plate`, `ke-pole`; `au-chevron` needs a white-on-black
     road photo; `vn-yellow-dashes` and `vn-red-white-barrier` stay M (not distinctive or not frequent enough).

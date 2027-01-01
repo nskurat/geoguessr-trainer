@@ -47,6 +47,10 @@ describe('country meta: items', () => {
     const alsoOnly = { ...ix, cues: [item('x', 'bollards', ['56'], ['29'])] };
     expect(compareItem(alsoOnly as typeof ix, '29', 'bollards')?.id).toBe('x');
     expect(compareItem(ix, '35', 'poles')).toBeNull();
+    // A Learn-only item with a Street View spot and no photo is passed over.
+    const bare = item('y', 'bollards', ['29'], [], { confidence: 'M', photos: [] });
+    const withBare = { ...ix, cues: [bare, ...alsoOnly.cues] };
+    expect(compareItem(withBare as typeof ix, '29', 'bollards')?.id).toBe('x');
   });
 
   it('selects the first item of the chosen category in Learn', () => {

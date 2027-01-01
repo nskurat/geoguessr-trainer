@@ -745,15 +745,26 @@ Rules: `docs/specs/street-view-links.md` §4. Opened through its pinned link and
 | item id | place | imagery | checked |
 |---|---|---|---|
 | vn-bollard | QL48E, Nghệ An: three posts along a bend, the nearest in the middle of the frame | Mar 2026 | 2027-01-01 |
+| de-town-sign | Clauen, Lower Saxony (L411): yellow entry sign by the road | Aug 2023 | 2027-01-01 |
+| ec-flat-bollard (NEW) | Vía Milagro - Naranjito, Guayas: flat white post, two red reflectors on black | Nov 2025 | 2027-01-01 |
+| pe-striped-guardrail (NEW) | Ctra. Fernando Belaúnde Terry, Cajamarca: silver rail with striped blocks | Oct 2025 | 2027-01-01 |
+| th-holey-pole (NEW) | Bo Ta Lo, Ayutthaya: two square poles with rows of holes | Dec 2026 | 2027-01-01 |
+| br-ladder-pole (NEW) | R. Rio Grande do Sul, Cascavel, Paraná: pole on a street corner | Aug 2026 | 2027-01-01 |
 
-**Leads, not cards yet.** Google asked for a robot check after 66 panoramas in about five minutes, so the search stopped there.
+The four new items have no photo, so they are M and Learn-only. One source each: Plonk It's page of the country
+(https://www.plonkit.net/ecuador, /peru, /thailand, /brazil); the Guayas, Bolivia, Paraguay and Sri Lanka / Cambodia / Laos notes are from the same
+pages. The comparisons with other trainer items are ours. Plonk It's example roads were the leads; every panorama and camera is our own choice.
 
-- Ecuador's flat bollard: Vía Milagro - Naranjito, Guayas (pano `gV7IC-oRpABIHyEnOIryvQ`, heading 19, pitch -13, fov 25, Nov 2025). A flat white post with
-  two black panels, but the reflectors look pale from this side: find the side with the red ones.
-- Peru's striped guardrail: possibly on the bend ahead of -5.95306, -79.22671 (Cajamarca, heading 108); too far away to tell.
-- India's trident pole: Sugaon - Husenpur Rd, Uttar Pradesh (pano `cefOROx35fIhXxnwTxooBA`, heading 303, pitch 13, fov 20) has three stacked V arms; a
-  pole with the single trident top is better.
+**Leads and what was seen, no card:**
+
+- Ecuador's ladder pole: C. 0, Manta (pano `xbTGz5tBK-p-4Ppp4O2dCg`, -0.970996, -80.7403295, heading 25, pitch 10, fov 35, Feb 2015): very clear, many short
+  notches to the top. Plonk It says "sometimes", which fails "national and frequent", and `fr-pole-ladder` already lists Ecuador. Owner's choice.
+- India's trident pole: 1 NH 167, Sidrampur, Karnataka (pano `xMlMW7ATaNjRPuLxKQXEkA`, heading 94, pitch 22, fov 20, May 2026) has a level bar, the
+  Karnataka variant; `in-trident-pole` describes a V-shaped arm. Sugaon - Husenpur Rd, Uttar Pradesh has three stacked V arms.
+- Indonesia: Jl. Raya Gumiwang, Central Java has the black-and-white bollards, not the yellow-banded ones of `id-bollard`.
+- Australia: New England Hwy near Dundee, NSW has posts on both sides, but none close enough to show the red reflector (four points).
 - Brazil: a yellow-on-black board with upward chevrons stands at -20.44148, -45.93282 (Minas Gerais), but it marks a traffic island, not a curve.
-- Nothing seen yet for Ecuador's and Brazil's ladder poles, Guatemala's pink poles, Thai pole holes, Poland's red-reflector guardrail, Peru's
-  triangular bollards, and a second view for Australia, Indonesia and Germany (one to five points each, so not searched out).
-- Not reached: Czechia's direction sign and Kenya's green sign (a few road points, no sign in view).
+- Peru's triangular bollards: La Raya, Puno and road 5N, Cajamarca, none in view. Poland's red-reflector guardrail: Szczodrzykowo area, Greater Poland, none.
+  Kenya's green sign: the A3 / B7 junction in Kitui County, none in view. Guatemala's pink poles: four points, none; Czechia's direction sign: four, none.
+
+Google asks for a robot check when panoramas are opened fast (66 in about five minutes). About thirty, some 12 seconds apart, went without one.
