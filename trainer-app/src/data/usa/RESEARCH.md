@@ -23,7 +23,7 @@ Plonk It links, Google Maps itself.
 |---|---|---|---|---|
 | 1 | **Two-letter state code** after a town ("Austin, TX") on trucks, shop signs and billboards | One state | `dep`, codes shown | H (codes: ISO, USPS), M (how often) |
 | 2 | **Area code** on shop signs, vans and "for sale" boards | One state, usually a part of it | `tel`, exact codes (§5) | H (codes) |
-| 3 | **State highway shield**: each state has its own | One state | Tip (§6: not a cue) | M (Plonk It) |
+| 3 | **State highway shield**: most states have their own; DE, IA, KY, MS and NJ share a white circle (Wikipedia, Numbered highways in the United States, read 2027-01-01) | One state, or a few | Tip (§6: not a cue) | M (Plonk It) |
 | 4 | **Interstate and US route numbers** | A band of the country | Tip in `city` | H (Plonk It, Wikipedia) |
 | 5 | **Landscape and plants**: Great Plains, Rockies, sagebrush, saguaro (Arizona), southern pines, Spanish moss, mesas | A group of states | `vis` (§6), Relief | H and M (§6) |
 | 6 | **Roadside furniture by state**: California's three yellow bands on poles, Wisconsin's pole plates, South Carolina's black street signs, bollards out west | One to three states | `vis` tip; three cues (§6) | M (Plonk It) |
@@ -217,7 +217,7 @@ Weaker photos: 6 (dull light, the dunes are low), 7 (a park track and a forest, 
   the Texas Hill Country. The furniture has no second source either and the `vis` tip names three of
   them, marked as known only from the guide.
 - **Not tied to a few states:** Spanish Colonial Revival houses (CA, NV, AZ, TX, FL, GA), soybeans, white pine, the Rockies (Relief shows them).
-- **State highway shields:** 48 small designs, a set of their own, not `vis` cues. The training map State Highway Markers drills them.
+- **State highway shields:** about 40 small designs for 48 states (five share the circle; MA, ME, CT and WV have near-identical plain squares), a set of their own, not `vis` cues (approved 2027-01-01, not built: `docs/specs/road-markers.md`). The training map State Highway Markers drills them.
 - **Kentucky's horse farms:** Wikipedia (Bluegrass region, 1373041131), but the guide does not name them.
 - **Search log:** Commons categories only. Commons text search was too busy and Openverse throttled us (2026-12-30, twice), so Flickr was not searched:
   try it first for the photos above.

@@ -83,7 +83,8 @@ ahead without questions; recorded here for the owner's review (`docs/specs/visua
 - **Official road-sign diagrams** (Commons SVGs of a country's sign designs, usually public domain as
   official works) may stand for a `signs` item in Country meta, linked and credited like a photo and
   labelled "Sign design"; a road photo is preferred when one exists (owner, 2026-12-13,
-  `docs/specs/country-meta.md` §9). They are the real design, not our drawing.
+  `docs/specs/country-meta.md` §9), and for an item of the Road markers set, where the design is the question's picture (owner, 2027-01-01,
+  `docs/specs/road-markers.md`). They are the real design, not our drawing.
 
 ## Street View links and embeds
 
