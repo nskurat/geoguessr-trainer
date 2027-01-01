@@ -174,7 +174,15 @@
         "licence": "Public domain",
         "diagram": true
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "oGbxS3bu46nkJPaG2o9kAQ",
+      "lat": 52.2517063,
+      "lon": 10.0204636,
+      "heading": 142,
+      "pitch": 0,
+      "fov": 20
+    }
   },
   {
     "id": "pl-chevron",
@@ -1228,5 +1236,91 @@
         "diagram": true
       }
     ]
+  },
+  {
+    "id": "ec-flat-bollard",
+    "category": "bollards",
+    "name": "Flat white post with two red reflectors",
+    "look": "A thin, flat white post with two black panels one above the other near the top, each holding a red reflector; from the other side the reflectors look pale. Round posts with two red stripes are common here too. Czech and Slovak posts also carry two stacked reflectors, but orange ones, under a slanted top.",
+    "alt": "A flat white roadside post with two red reflectors on black panels, at a bend in the road",
+    "core": [
+      "ECU"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "tMNVCzLuqohcwPUGdJE40w",
+      "lat": -2.1820217,
+      "lon": -79.5004904,
+      "heading": 240,
+      "pitch": -7,
+      "fov": 18
+    }
+  },
+  {
+    "id": "pe-striped-guardrail",
+    "category": "barriers",
+    "name": "Guardrail with black-and-yellow stripes",
+    "look": "A plain metal guardrail with short blocks of slanted black and yellow stripes painted on it at regular intervals. Bolivia paints its rails in a similar way, and in Ecuador striped rails are typical of one coastal province, Guayas.",
+    "alt": "A metal guardrail with blocks of slanted black and yellow stripes along a road",
+    "core": [
+      "PER"
+    ],
+    "also": [
+      "ECU"
+    ],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "ePVPWG7Z3GLxS0MdxXfKPw",
+      "lat": -5.9506886,
+      "lon": -79.2336081,
+      "heading": 238,
+      "pitch": -15,
+      "fov": 35
+    }
+  },
+  {
+    "id": "th-holey-pole",
+    "category": "poles",
+    "name": "Square pole with a row of small holes",
+    "look": "A square grey concrete pole with small round holes, one above another, along its whole height. The holes are easy to miss, so look at the nearest pole. Poland’s holey poles are slimmer, with larger openings set close together. Sri Lanka, Cambodia and Laos have similar square poles.",
+    "alt": "A square concrete pole with a vertical row of small holes beside a dry field",
+    "core": [
+      "THA"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "Id3gUPCHK074VSbBtEIG4A",
+      "lat": 14.2310031,
+      "lon": 100.6733801,
+      "heading": 121,
+      "pitch": 8,
+      "fov": 40
+    }
+  },
+  {
+    "id": "br-ladder-pole",
+    "category": "poles",
+    "name": "Rectangular pole with long recesses",
+    "look": "A rectangular concrete pole whose lower part has a few long recesses one above another, like a ladder with widely spaced rungs; higher up there are small holes. France’s ladder pole has many short recesses along its whole length. Paraguay uses the same kind of pole.",
+    "alt": "A rectangular concrete utility pole with long recesses down its side on a town street corner",
+    "core": [
+      "BRA"
+    ],
+    "also": [],
+    "confidence": "M",
+    "photos": [],
+    "streetView": {
+      "pano": "zTwd4Uyl0lbzwF1IjpMf7g",
+      "lat": -24.9571429,
+      "lon": -53.4509209,
+      "heading": 227,
+      "pitch": 6,
+      "fov": 50
+    }
   }
 ]

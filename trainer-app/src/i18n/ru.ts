@@ -337,7 +337,7 @@ export const ru: Messages = {
   'target.metaCountry': 'Страна в синем круге',
   'fb.metaAlso': 'Встречается и в {name}, но стандарт — в другой стране. Попробуйте ещё.',
   'fb.metaWrong': 'Не там: это {name}. Её вариант — рядом с фото.',
-  'fb.metaWrongNone': 'Не там: это {name}. В категории «{category}» для этой страны ничего нет.',
+  'fb.metaWrongNone': 'Не там: это {name}. В категории «{category}» нет фото из этой страны для сравнения.',
   'info.standardIn': 'Стандарт в',
   'info.otherCountries': 'В других странах',
   'info.metaHere': 'Мета здесь:',

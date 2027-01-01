@@ -179,10 +179,10 @@ export const nameCategories = (ix: CountryIndex): MetaCategory[] =>
 
 /**
  * What a wrong tap on `unit` is compared with: its first core item of `category`, else its
- * first "also" item of it, else nothing.
+ * first "also" item of it, else nothing. An item without a photo has nothing to compare.
  */
 export function compareItem(ix: CountryIndex, unit: string, category: string): Cue | null {
-  const here = cuesIn(ix, unit).filter((x) => x.cue.category === category);
+  const here = cuesIn(ix, unit).filter((x) => x.cue.category === category && hasMedia(x.cue));
   return (here.find((x) => x.role === 'core') ?? here.find((x) => x.role === 'also'))?.cue ?? null;
 }
 

@@ -336,7 +336,7 @@ export const en = {
   'target.metaCountry': 'The country ringed in blue',
   'fb.metaAlso': 'Seen in {name} too, but standard elsewhere. Try again.',
   'fb.metaWrong': 'Not there: that’s {name}. Its design is beside the photo.',
-  'fb.metaWrongNone': 'Not there: that’s {name}. Nothing is listed for it in “{category}”.',
+  'fb.metaWrongNone': 'Not there: that’s {name}. There is no photo from it to compare in “{category}”.',
   'info.standardIn': 'Standard in',
   'info.otherCountries': 'In other countries',
   'info.metaHere': 'Meta here:',
