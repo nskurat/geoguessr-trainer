@@ -173,7 +173,15 @@
         "licence": "CC BY-SA 3.0",
         "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "cA2wyAHfWY-A6DDzPF-omQ",
+      "lat": 41.8735638,
+      "lon": -101.0512776,
+      "heading": 145,
+      "pitch": 0,
+      "fov": 70
+    }
   },
   {
     "id": "southern-pines",
@@ -238,7 +246,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "AMgRHOAbugafhLPT6mMGmQ",
+      "lat": 32.4329507,
+      "lon": -80.6752561,
+      "heading": 67,
+      "pitch": 14,
+      "fov": 45
+    }
   },
   {
     "id": "wet-conifers",
@@ -261,7 +277,15 @@
         "licence": "CC BY 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "G7u1UifCkcnndGmmSzwt3A",
+      "lat": 47.8165153,
+      "lon": -124.0498352,
+      "heading": 60,
+      "pitch": 10,
+      "fov": 80
+    }
   },
   {
     "id": "rice-fields",
@@ -573,7 +597,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "PQwdxRFsOLyvkmjJ83W9OA",
+      "lat": 41.2809327,
+      "lon": -70.0999776,
+      "heading": 100,
+      "pitch": 3,
+      "fov": 50
+    }
   },
   {
     "id": "span-wire-signals",
@@ -593,7 +625,15 @@
         "licence": "CC BY-SA 2.5",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "yTDTGYfBPBUdT1HH2VcKpw",
+      "lat": 42.5265744,
+      "lon": -82.9169585,
+      "heading": 292,
+      "pitch": 10,
+      "fov": 45
+    }
   },
   {
     "id": "pumpjacks",
@@ -615,6 +655,14 @@
         "licence": "CC BY-SA 2.5",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "tMF_PKT1kHZzJ-Sw_lCj5A",
+      "lat": 33.0443058,
+      "lon": -102.8189089,
+      "heading": 306,
+      "pitch": 3,
+      "fov": 30
+    }
   }
 ]

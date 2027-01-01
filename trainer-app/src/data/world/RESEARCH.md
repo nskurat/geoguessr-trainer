@@ -314,7 +314,7 @@ Three batches as before; the lead's reconciliation:
   `pl-double-line` drops the DK19 photo it shared with `pl-bollard` (one photo, one item).
 - **Flickr found little:** 1 of 29 new photos. Openverse matches titles and tags, and travel photos
   are rarely tagged "pole" or "bollard"; the finds came from Commons categories on contact sheets.
-  Flickr's own search by place (bounding box, licence filter) needs an API key: see the backlog.
+  Flickr's own search by place needs an API key, which the owner ruled out (2027-01-01).
 - **Still one photo:** `de-town-sign` (every road photo shows a place name), `gt-pole-paint`,
   `th-signpost`, `vn-bollard`, `id-bollard`, `in-milestone` (sharp ones show place names), `au-bollard`.
 - **Weaker photos:** `au-speed-sign` #2 (from inside a car, sign small), `gt-alto-sign` #3 (a town
@@ -640,7 +640,7 @@ can't read (earlier quotes stand). Outcome: India gains one H item; no country l
   Permenhub 48/2023, the road-sign subcategories, `Roads in Sumatra|Kalimantan|Sulawesi`.
 
 ### Still blocking
-- Photo search: Openverse's anonymous limit. A Flickr API key (backlog) would search by area and licence directly.
+- Photo search: Openverse's anonymous limit.
 - Standards: scanned PDFs need OCR (no `pdftotext` here); MoRTH and DOH sites refuse scripts.
 
 ## Fourth pass, batch: Asia (2026-12-29; approved by the owner the same day)

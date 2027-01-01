@@ -533,6 +533,7 @@ describe('validateCountry: visual cues', () => {
   it('requires at least one photo per cue', async () => {
     const c = await withCues();
     c.cues![2].photos = [];
+    delete c.cues![2].streetView;
     expect(validateCountry(c).errors.some((e) => e.startsWith('cues[2].photos'))).toBe(true);
   });
 

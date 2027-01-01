@@ -433,6 +433,19 @@ about 10 questions per round without repeats, which fits a short round.
   (BY-SA candidates exist in Category:Streets in Bali).
 - The BY-SA approval (above) decides 4 of the 14 illustrated cues.
 
+**Street View links (2027-01-01, `docs/specs/street-view-links.md`).** Panoramas we chose ourselves, beside the photos.
+Every spot was opened through its pinned link and looked at on 2027-01-01:
+
+| Cue | Spot | Imagery | What it shows |
+|---|---|---|---|
+| `toraja-tongkonan` | Ke'te Kesu, near Rantepao, SN | Oct 2015 | a row of boat-shaped roofs; old, but the only imagery there |
+| `batak-toba-roof` | Jl. Lkr. Tuktuk, Samosir, SU | Dec 2025 | a big saddle roof beside the road |
+| `teak-forest` | Jl. Bojonegoro–Ngawi, JI | Feb 2026 | even rows of thin trunks with large leaves, in leaf (not the bare dry-season look) |
+| `nusa-dry` | a side road near Dompu, Sumbawa, NB | Jul 2026 | a bare brown hill with scattered shrubs |
+
+Opened without a clear view: `gorontalo-corn-hills`, `bangka-white-soil`, `lontar-palms`, `sumba-peaked-roofs`, `oil-palm`,
+`kalimantan-wooden-houses` (2–10 points each along main roads).
+
 ## 14. Name beginnings (`placeNames.json`, 2026-12-31)
 
 Rules and wording: `docs/specs/name-patterns.md`. Counted with `npm run names:count -- indonesia`: 250,190 GeoNames

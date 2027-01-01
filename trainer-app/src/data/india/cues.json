@@ -49,7 +49,15 @@
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
    }
-  ]
+  ],
+  "streetView": {
+   "pano": "Oce_Quvcr5khyUl5sPx5Yg",
+   "lat": 26.761333,
+   "lon": 70.5453105,
+   "heading": 165,
+   "pitch": -5,
+   "fov": 80
+  }
  },
  {
   "id": "black-soil",
@@ -242,7 +250,15 @@
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
    }
-  ]
+  ],
+  "streetView": {
+   "pano": "nG3Yi0xj9mS9TCVqtCjNCA",
+   "lat": 10.8704361,
+   "lon": 76.4700462,
+   "heading": 305,
+   "pitch": 12,
+   "fov": 75
+  }
  },
  {
   "id": "prayer-flags",

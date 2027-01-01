@@ -18,7 +18,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "hGFDDrQ7GSU6j2s1-oMluw",
+      "lat": -31.4484488,
+      "lon": 130.9098183,
+      "heading": 60,
+      "pitch": 0,
+      "fov": 75
+    }
   },
   {
     "id": "red-centre",
@@ -69,7 +77,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "zs5bF9XpBz-eVp701aGH0A",
+      "lat": -13.1036923,
+      "lon": 130.8453799,
+      "heading": 225,
+      "pitch": 3,
+      "fov": 80
+    }
   },
   {
     "id": "termite-mounds",
@@ -145,7 +161,15 @@
         "licence": "CC BY 3.0 au",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0/au/deed.en"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "z7s0YJSNDHrONX6XU9j4pA",
+      "lat": -22.568254,
+      "lon": 118.0931858,
+      "heading": 120,
+      "pitch": 2,
+      "fov": 50
+    }
   },
   {
     "id": "mallee",
@@ -169,7 +193,15 @@
         "licence": "CC BY 3.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "wZXDItZ0mOF_vpBUKBdr9g",
+      "lat": -35.257601,
+      "lon": 141.2995409,
+      "heading": 290,
+      "pitch": 3,
+      "fov": 70
+    }
   },
   {
     "id": "sugarcane",

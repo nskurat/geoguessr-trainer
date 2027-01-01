@@ -1,7 +1,8 @@
 # Street View on Learn cards
 
 **Status:** approved by the owner and built 2026-12-18 (the engine and Brazil's first six spots). Amended the
-same day: the panorama also opens on the card, on click (owner).
+same day: the panorama also opens on the card, on click (owner). Sixteen spots for Indonesia, Australia, India and the
+United States added 2027-01-01.
 
 ## 1. Why
 

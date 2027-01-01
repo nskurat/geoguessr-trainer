@@ -172,6 +172,19 @@ are in Adelaide (Brompton, Norwood) and Darwin. Titles that name a place are nev
 (the spec's `alt` rule). One photo is a ported licence (CC BY 3.0 AU): the schema now accepts a
 jurisdiction suffix, which `docs/licensing.md` allows ("any version").
 
+**Street View links (2027-01-01, `docs/specs/street-view-links.md`).** Panoramas we chose ourselves, beside the photos.
+Every spot was opened through its pinned link and looked at on 2027-01-01:
+
+| Cue | Spot | Imagery | What it shows |
+|---|---|---|---|
+| `nullarbor` | Eyre Hwy, Yalata, SA | Nov 2026 | flat scrub to the horizon and a straight road |
+| `top-end` | Litchfield Park Rd, NT | Sep 2026 | thin eucalypts, low palms, rust-red shoulders |
+| `pilbara` | Karijini Dr, WA | May 2025 | a rust-red hill over pale grass |
+| `mallee` | Mallee Hwy, Cowangie, VIC | Oct 2019 | low eucalypts with several stems from one base |
+
+Not found: `termite-mounds` (five points: Litchfield and the Stuart Hwy), `wa-yellow-posts` (Broome, Geraldton), `nt-steel-poles` (Darwin,
+Katherine, Alice Springs: no clear one).
+
 ## Summary
 
 Australia is an eight-unit map: the six states and two mainland territories, with Jervis Bay
