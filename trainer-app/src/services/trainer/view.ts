@@ -20,6 +20,22 @@ export function zoomAround(view: ViewBox, full: ViewBox, factor: number, pt: Map
   return { x: pt.x - (pt.x - view.x) * k, y: pt.y - (pt.y - view.y) * k, w, h: view.h * k };
 }
 
+/** The view moved back inside `full`; `full` itself once it is as wide. */
+export function keepInside(view: ViewBox, full: ViewBox): ViewBox {
+  if (view.w >= full.w) return { ...full };
+  const within = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  return {
+    ...view,
+    x: within(view.x, full.x, full.x + full.w - view.w),
+    y: within(view.y, full.y, full.y + full.h - view.h),
+  };
+}
+
+/** Each point's distance to its nearest neighbour; Infinity for a lone one. */
+export function nearestGaps(points: MapPoint[]): number[] {
+  return points.map((p, i) => Math.min(...points.map((q, j) => (i === j ? Infinity : Math.hypot(p.x - q.x, p.y - q.y)))));
+}
+
 /** A view of the departments `codes` with a margin; the full view for null. */
 export function fitDepartments(boxes: Record<string, Box>, codes: string[] | null, full: ViewBox): ViewBox {
   if (!codes) return { ...full };
