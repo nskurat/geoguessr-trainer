@@ -3,7 +3,8 @@
 **Status:** approved by the owner and built 2026-12-18 (the engine and Brazil's first six spots). Amended the
 same day: the panorama also opens on the card, on click (owner). Twenty-six spots for Indonesia, Australia, India and
 the United States, thirteen for Peru, and four new cues that
-have a spot and no photo (three in Peru, one in Brazil), added 2027-01-01.
+have a spot and no photo (three in Peru, one in Brazil), added 2027-01-01. Country meta items can carry a spot since
+2027-01-01 (first: `vn-bollard`).
 
 ## 1. Why
 
@@ -38,10 +39,10 @@ shows the cue exactly as the game does.
 
 ## 3. Data
 
-`Cue.streetView` (`types/geo.ts` `StreetViewSpot`): `{ pano, lat, lon, heading, pitch, fov }`. The URL is
+`Cue.streetView` and `MetaItem.streetView` (`types/geo.ts` `StreetViewSpot`): `{ pano, lat, lon, heading, pitch, fov }`. The URL is
 built in one place, `services/trainer/streetView.ts`: the link from Google's documented key-free Maps URL
 (`map_action=pano`), the iframe from the same spot. `validate:data` checks the ranges, refuses user photo spheres, and requires a photo or a
-spot for every cue and M for a cue without a photo.
+spot for every cue and Country meta item, and M for one without a photo.
 
 ## 4. Rules a later change must keep
 
@@ -57,7 +58,11 @@ spot for every cue and M for a cue without a photo.
   camera and miss the cue (seen on a guide's Recife link, 2026-12-18). No script can check this without
   a key: open a country's spots again whenever its cues are reviewed.
 
+- **Place names may show in a spot.** The ban on legible names (`country-meta.md` §7) protects Practice photos; a spot is Learn-only,
+  and Google's own caption names the street. So direction signs can have a spot.
+- **Look slowly.** 66 panoramas in about five minutes made Google ask for a robot check (2027-01-01). Never solve it or go
+  around it with another browser: stop, record the leads, go on another day.
+
 ## 5. Open
 
-- Spots for existing cues and the "photos wanted" lists, and for Country meta items (`MetaItem` has no
-  `streetView` yet): `docs/backlog.md`.
+- Spots for existing cues and the "photos wanted" lists, Country meta's included: `docs/backlog.md`.

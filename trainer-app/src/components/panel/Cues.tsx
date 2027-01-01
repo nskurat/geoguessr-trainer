@@ -212,7 +212,7 @@ export function CuePhotos({
  * (docs/specs/street-view-links.md). Nothing is requested from Google until the player asks for the
  * panorama. Without a photo it stands in the photo's place.
  */
-function StreetView({ spot, name, alone }: { spot: StreetViewSpot; name: string; alone: boolean }) {
+export function StreetView({ spot, name, alone }: { spot: StreetViewSpot; name: string; alone: boolean }) {
   const [open, setOpen] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
   // The button that had the focus is gone: hand it to the panorama.

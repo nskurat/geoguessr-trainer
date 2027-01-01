@@ -12,8 +12,9 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 1. **More Street View spots** (`docs/specs/street-view-links.md`): 49 cues have one: Brazil 7, Indonesia 8,
    Australia 6, India 5, the United States 7, Peru 16 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
    white soil and Kalimantan houses, Western Australia's yellow posts, India's black soil, red soil and Assam houses (places tried are
-   in each RESEARCH.md; reopen only with a known place). Next: Country meta (`MetaItem`
-   needs the field and its card the link), which the rest of the "photos wanted" lists need. Brazil still wants the lettered yellow pole
+   in each RESEARCH.md; reopen only with a known place). **Country meta** items can carry a spot since 2027-01-01 (first: `vn-bollard`);
+   next are the other "photos wanted" items, a few panoramas at a time (leads and what was seen: `data/world/RESEARCH.md`,
+   "Street View spots"). Brazil still wants the lettered yellow pole
    numbers of Bahia and Pernambuco (about ten tries, none found), Rio's cone-topped poles (six) and a clear açaí view (nine).
    New countries wait for this (owner, 2027-01-01).
 2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
@@ -240,7 +241,7 @@ cheap win to slot in between if a small PR is wanted.
   PR 2, small): half-timbered houses, northern log houses, Moravian rows with gates, folk baroque, vineyards, street-plate
   colours; each needs a second source beside Plonk It, and a free photo (§6). Country meta: `czsk-pole` is M (second source wanted);
   photo wanted for `cz-direction-sign` (solid white arrow tip, the best tell against Slovakia): all found show place
-  names; a Street View spot would do once `MetaItem` supports it.
+  names; a Street View spot will do (names are fine there).
 - Brazil (see `data/brazil/RESEARCH.md` §10; owner gate 2026-12-15): four follow-up PRs after "Add Brazil".
   **Visual cues** (`vis`, PR 2): built 2026-12-16 (§12); M cues to promote with a second source: Acre's grassy hills,
   the granite domes; photo wanted: a road-level açaí view. **Roadside cues** (PR 3): built as a `vis` tip paragraph, no cards (§13, 2026-12-16): no free photo shows a

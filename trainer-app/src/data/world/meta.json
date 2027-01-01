@@ -745,7 +745,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "zt2BTeL6CrKgwZfZS-eLWQ",
+      "lat": 18.9501129,
+      "lon": 105.4805099,
+      "heading": 62,
+      "pitch": -8,
+      "fov": 35
+    }
   },
   {
     "id": "vn-warning-sign",

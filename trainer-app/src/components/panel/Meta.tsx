@@ -5,7 +5,7 @@ import { compareItem, metaCategories, metaIn } from '../../services/trainer/item
 import type { Cue, CuePhoto as Photo, MetaCategory } from '../../types/geo';
 import { Segmented } from '../Segmented';
 import { CARD_STYLE } from './common';
-import { CuePhoto, PhotoCredit, PhotoDialog } from './Cues';
+import { CuePhoto, PhotoCredit, PhotoDialog, StreetView } from './Cues';
 import type { PanelProps } from './types';
 
 /**
@@ -18,6 +18,13 @@ const catLabel = (c: string) => t(`cat.${c}` as MessageKey);
 /** The core countries' names, as one string. */
 const coreNames = (ix: PanelProps['ix'], cue: Cue) =>
   cue.core.map((code) => ix.departmentByCode[code]?.name ?? code).join(', ');
+
+/** A tile of an item that has a Street View spot and no photo: its description in the photo's place. */
+const NoPhoto = ({ alt, thumb }: { alt: string; thumb?: boolean }) => (
+  <span className={thumb ? 'cue-photo thumb' : 'cue-photo'} aria-hidden="true">
+    <span className="ph-msg">{alt}</span>
+  </span>
+);
 
 /** The category Learn shows: the chosen one, else the selected item's, else the first. */
 function shownCategory(ix: PanelProps['ix'], cat: PanelProps['settings']['cat'], selected: string | null) {
@@ -74,7 +81,7 @@ export function MetaLearn({
                 {c.photos[0] ? (
                   <CuePhoto photo={c.photos[0]} alt={c.alt} size="mid" />
                 ) : (
-                  <span className="cue-photo none" aria-hidden="true"></span>
+                  <NoPhoto alt={c.alt} />
                 )}
                 <span className="meta-cap">{coreNames(ix, c)}</span>
               </button>
@@ -121,6 +128,9 @@ export function MetaCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue
     <div className="card info cue-card meta-card" style={CARD_STYLE}>
       <div className="cue-media">
         <MetaPhotos key={cue.id} photos={cue.photos} alt={cue.alt} />
+        {cue.streetView && (
+          <StreetView key={`sv-${cue.id}`} spot={cue.streetView} name={cue.name} alone={!cue.photos.length} />
+        )}
       </div>
       <div className="cue-text">
         <p className="k">{catLabel(cue.category)}</p>
@@ -138,7 +148,9 @@ export function MetaCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue
             {chips(cue.also)}
           </>
         )}
-        {cue.confidence !== 'H' && <p className="hint">{t('info.learnOnly')}</p>}
+        {cue.confidence !== 'H' && (
+          <p className="hint">{t(cue.photos.length ? 'info.learnOnly' : 'info.noPhotoLearnOnly')}</p>
+        )}
         <div className="cue-legend">
           <span>
             <i className="sw core" aria-hidden="true"></i>
@@ -158,7 +170,7 @@ export function MetaCard({ ix, cue, onSelect }: { ix: PanelProps['ix']; cue: Cue
                   {o.photos[0] ? (
                     <CuePhoto photo={o.photos[0]} alt={o.alt} size="thumb" />
                   ) : (
-                    <span className="cue-photo thumb none" aria-hidden="true"></span>
+                    <NoPhoto alt={o.alt} thumb />
                   )}
                   <span className="meta-cap">{coreNames(ix, o)}</span>
                 </button>
@@ -191,7 +203,7 @@ export function MetaHere({ ix, code, onSelect }: { ix: PanelProps['ix']; code: s
                   {cue.photos[0] ? (
                     <CuePhoto photo={cue.photos[0]} alt={cue.alt} size="mid" className="thumb" />
                   ) : (
-                    <span className="cue-photo thumb none" aria-hidden="true"></span>
+                    <NoPhoto alt={cue.alt} thumb />
                   )}
                   <span>
                     <b>{cue.name}</b>
