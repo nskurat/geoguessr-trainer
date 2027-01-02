@@ -170,7 +170,7 @@ Proposed items:
 - `look` for item 1 must say how it differs from Vietnam: free-standing posts in rows, banded down to the ground, not a parapet or a sign's post. Some rows
   have yellow or orange caps (the Kishoreganj photo).
 - **The national standard disagrees with item 1.** The manual's delineator (B56) is white with **black** stripes and a reflector, red on the left side of the road and white on the right. So the red
-  and white posts are common practice, not the standard, and stay M (Learn only) unless a second source turns up. Do not cite the manual for them.
+  and white posts are common practice, not the standard (on local roads they are the standard: §14), and stay M (Learn only) unless a second source turns up. Do not cite the manual for them.
 - Item 2 changes an H item that Practice already asks: Bangladesh goes in `also`, so a tap there costs no try, and `look` names it. The photo is a close-up with Bengali text, so it can't come first. Peru's `pe-signpost` has the same
   bands: compare the two texts.
 - With no H item of its own, Bangladesh starts as "Little listed yet", as Kenya did, with a backlog entry.
@@ -227,10 +227,10 @@ Name endings are left out for now and reconsidered with PR 2's spec.
 meta items. No phone codes, postcodes, rivers, name endings or visual cues.
 
 **District names**
-- *Bengali, second source:* 63 of the 64 names were read in the page titles of the districts' own portals (`<name>.gov.bd`): 61 match en Wikipedia's
-  ISO table, Rangamati's adds "Hill" to the same name, Shariatpur's differs (next line). Wikidata agrees with the portals on all 63. **H**
+- *Bengali, second source:* all 64 names were read (Sunamganj's on 2027-01-02) in the page titles of the districts' own portals (`<name>.gov.bd`): 62 match en Wikipedia's
+  ISO table, Rangamati's adds "Hill" to the same name, Shariatpur's differs (next line). Wikidata agrees with the portals on all 64. **H**
 - *Corrected:* Shariatpur is শরীয়তপুর, as on its portal and in Wikidata; en Wikipedia's ISO table has শরিয়তপুর.
-- *Sunamganj:* its portal did not answer (certificate error), so its second source is Wikidata, which may not be independent. **M**
+- *Sunamganj:* সুনামগঞ্জ, as in the page title of its portal, read 2027-01-02 at `sunamganj.gov.bd` (the `www` address has an expired certificate). **H**
 - *English, four names that vary:* the spelling follows the portal's address: Netrokona, Jhalakathi, Khagrachhari, Chapai Nawabganj (the
   portal writes chapainawabganj; two words as in common use). COD-AB writes Netrakona, Jhalokati and Chapainababganj: `nameOverrides`. **M**
 - The letters ড়, ঢ় and য় are stored in Unicode's composed-exclusion (NFC) form, a letter and a dot: PR 2 must compare names after NFC.
@@ -252,7 +252,7 @@ north-west included, the haor, eucalyptus and casuarina. It may share players wi
 and roofs (wooden frames, clay houses, ridge ends, roof features, each with a map).
 
 **Country meta**
-- `bd-bollard` as approved, M. RMRG's guide says nothing about posts, so there is still one source beside the photos.
+- `bd-bollard` as approved, M; H since 2027-01-02 (§14). RMRG's guide says nothing about posts.
 - `in-signpost`: Bangladesh in `also`, and `look` names it. **The approved photo is left out:** Practice shows an item's photos in turn
   (`photoAt`), so a sign in Bengali would be asked with India as the right answer. It can join if Bangladesh ever gets an item of its own.
 
@@ -264,7 +264,7 @@ and roofs (wooden frames, clay houses, ridge ends, roof features, each with a ma
 
 ## 13. Visual cues (`cues.json`, PR 3)
 
-**Status:** approved by the owner 2027-01-01, built the same day: **14 cues, 11 for Practice, 20 photos**. What changed against the brief is in "As built" below; where the brief's tables differ, "As built" is right.
+**Status:** approved by the owner 2027-01-01, built the same day: **14 cues, 11 for Practice, 20 photos** (since 2027-01-02: 15, 13 and 24, §14). What changed against the brief is in "As built" below; where the brief's tables differ, "As built" is right.
 
 ### As built (2027-01-01)
 
@@ -343,3 +343,29 @@ Dinajpur, Pabna, Kushtia, Jashore and the Chattogram region. B says Bogura, not 
 1. **The list:** 11 cues in Practice and 4 in Learn, as above: yes.
 2. **Weak photos:** mango and shrimp ponds stay in Learn until a better photo turns up. (One did for shrimp ponds, in the build.)
 3. **Roofs:** look for Street View spots for the two roof types, about ten tries each. (Not done: see "As built".)
+
+## 14. Leftovers pass (2027-01-02)
+
+**Photos** (Wikimedia Commons by category and by file; Openverse was throttled, so Flickr was not searched)
+
+| Wanted | Result |
+|---|---|
+| Mango orchard | **Found, the cue is in Practice (H).** `Mango garden image Bangladesh.jpg` (CC0; its coordinates, 24.815 / 88.311, are in Gomostapur, Chapai Nawabganj) and `Mango Garden in Amjhupi Neelkuthi .jpg` (CC0, Meherpur). They replace the trees beyond a rice field. Meherpur joins `also`: about 2,361 ha of orchards, Department of Agricultural Extension via [BSS](https://www.bssnews.net/agriculture-news/393004) (read in a search excerpt only) |
+| Casuarinas | **Found, a new cue `casuarinas` in Practice (H),** as the brief provided for. `Cox's Bazar–Tekhnaf Marine Drive (10).jpg` (a road view, near Himchari) and `Himchari Hill Top View.jpg` |
+| Wall of hills from a road | **Found, second photo of `northern-ridge`:** `Towards Takerghat (139046231).jpg` (Tahirpur, Sunamganj) |
+| Nearer clay-tile roof | **Not found.** Browsed: Houses, Huts, Cottages in Bangladesh, Satkhira District; there is no category for tiled roofs |
+
+Not used: `Mango Garden (129057297).jpeg` (Mymensingh, outside the cue's districts, and a watermark), the two `Mango Garden at Chapai Nababganj` files (fruit, no orchard).
+
+**`bd-bollard`:** second source found, LGED's maintenance guideline 2026-27, printed page 416 (details in `data/world/RESEARCH.md`, "Bangladesh"). LGED's 2016 works specification
+says "yellow and black or any other colour" for guard posts, which does not contradict it.
+
+**Reform: not approved as of 2027-01-02.** The pre-NICAR meeting of September 2025 agreed on the two divisions in principle
+([Daily Star](https://www.thedailystar.net/news/bangladesh/news/faridpur-cumilla-divisions-works-3995601)); the final word is the NICAR committee's. Its 121st meeting, 1 July 2026, approved upazilas and a police station,
+no division ([Dhaka Tribune](https://www.dhakatribune.com/bangladesh/development/414062/nicar-approves-three-new-upazilas-one-police)). Nothing later was found in English or Bengali.
+
+**Proofreading, English and Russian** (all Bangladesh texts and the two Country meta items). Fixed: en haor ("Nothing stands up to the horizon" could be misread); ru haor
+("ничего не видно" said there is no visibility), ru eucalyptus (прямые, not ровные, for straight trunks), ru word order in the cue tip. Doubtful, left as they are:
+- ru `sal-forest`: «Лес из деревьев сал» is clumsy; «Саловый лес» is the botanical term, but less clear to a player.
+- ru tips: «край» means both "edge" (край Sylhet) and "land" (край хаоров) in one sentence.
+- be `haor` (the owner's to read): «Да самага далягляду нічога не відаць» has the same double meaning as the Russian had.

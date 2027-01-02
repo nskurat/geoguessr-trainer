@@ -35,7 +35,7 @@
     "id": "haor",
     "category": "landscape",
     "name": "Haor: open wetland",
-    "look": "Nothing stands up to the horizon. In the rains it is one huge lake with villages on mounds; in the dry months, rice and grass with hardly a tree and a low road or track across it.",
+    "look": "Nothing breaks the view as far as the horizon. In the rains it is one huge lake with villages on mounds; in the dry months, rice and grass with hardly a tree and a low road or track across it.",
     "alt": "A dirt track across flat green wetland with pools",
     "core": [
       "61",
@@ -84,6 +84,12 @@
         "author": "ImranAvenger",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "file": "Towards Takerghat (139046231).jpg",
+        "author": "Abu Hasan Mehedi",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
       }
     ]
   },
@@ -239,21 +245,52 @@
     "id": "mango-orchards",
     "category": "plants",
     "name": "Mango orchards",
-    "look": "Dark, round, dense crowns on short trunks, planted at even distances, orchard after orchard. Single mango trees grow everywhere; whole orchards are the far west of Rajshahi division.",
-    "alt": "Dark round-crowned trees behind a green rice field",
+    "look": "Dark, round, dense crowns on short trunks, planted at even distances, orchard after orchard. New orchards are low trees in straight rows. Single mango trees grow everywhere; whole orchards are the far west of Rajshahi division.",
+    "alt": "Rows of low young mango trees with green fruit on bare ground",
     "core": [
       "45",
       "54",
       "48"
     ],
     "also": [
-      "14"
+      "14",
+      "39"
     ],
-    "confidence": "M",
+    "confidence": "H",
     "photos": [
       {
-        "file": "Mango orchard beside paddy field.jpg",
-        "author": "SyedAminul",
+        "file": "Mango garden image Bangladesh.jpg",
+        "author": "Saidismailanik",
+        "licence": "CC0"
+      },
+      {
+        "file": "Mango Garden in Amjhupi Neelkuthi .jpg",
+        "author": "Salim_Khandoker",
+        "licence": "CC0"
+      }
+    ]
+  },
+  {
+    "id": "casuarinas",
+    "category": "plants",
+    "name": "Casuarinas by the sea",
+    "look": "Tall thin trees like soft, drooping pines, with long needles, in belts between the road and the beach. Cox’s Bazar district, above all Marine Drive, with the sea on one side and low hills on the other.",
+    "alt": "A road with a brick shoulder, feathery trees with needles on the left and a wooded slope on the right",
+    "core": [
+      "11"
+    ],
+    "also": [],
+    "confidence": "H",
+    "photos": [
+      {
+        "file": "Cox's Bazar–Tekhnaf Marine Drive (10).jpg",
+        "author": "RockyMasum",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "file": "Himchari Hill Top View.jpg",
+        "author": "Faizmomen",
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }

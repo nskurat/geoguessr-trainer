@@ -67,7 +67,7 @@ the box cannot grow without pushing the question off.
 
 ## Open
 
-- Not fixed here (backlog): names cut at the map's side edges (US coast cities, Bratislava, Mandera), and tiny units with no visible
+- Not fixed here (town names since 2027-01-02: `sideEdges` in `labelCollision.ts`; the rest in the backlog): names cut at the map's side edges (US coast cities, Bratislava, Mandera), and tiny units with no visible
   point (Puducherry, Lakshadweep). They need a label rule and an inset, not a layout.
 - Measured in Chromium with iPhone emulation. Safari's `vh` counts the screen without its toolbars, so the box is taller there:
   check on a real iPhone.

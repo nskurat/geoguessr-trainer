@@ -436,6 +436,7 @@ export function Trainer({ ix: base, storage, prefs }: Props) {
           geometry={geometry}
           view={mapView.view}
           framed={mapView.framed}
+          width={mapView.size.width}
           hovered={hovered}
           flash={practice.flash}
           tip={tip && tip.lang === lang ? tip : null}
