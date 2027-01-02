@@ -174,7 +174,7 @@ Proposed items:
 - Item 2 changes an H item that Practice already asks: Bangladesh goes in `also`, so a tap there costs no try, and `look` names it. The photo is a close-up with Bengali text, so it can't come first. Peru's `pe-signpost` has the same
   bands: compare the two texts.
 - With no H item of its own, Bangladesh starts as "Little listed yet", as Kenya did, with a backlog entry.
-- Left out: green auto-rickshaws and turquoise plates (vehicles; plates are parked), tree trunks painted white (also India), kilometre stones
+- Left out: green auto-rickshaws (allowed since 2027-01-02: `docs/specs/vehicle-cues.md`) and turquoise plates (parked), tree trunks painted white (also India), kilometre stones
   with a yellow top (close to India's; two photos only), poles (no recognisable design found).
 
 ## 9. Delivery split
@@ -324,7 +324,7 @@ Dinajpur, Pabna, Kushtia, Jashore and the Chattogram region. B says Bogura, not 
 ### Left out
 
 - **Season:** rice stages, canola, maize, jute, sunflowers, watermelon, tobacco (B agrees on Kushtia, and there is a photo), blossom: they depend on the month of filming (§2).
-- **Vehicles:** R's many rickshaw types. Sharp, but vehicles are outside the set's scope (`docs/specs/visual-cues.md` §1).
+- **Vehicles:** R's many rickshaw types. Sharp, but one guide only. Vehicles were out of scope until 2027-01-02 (`docs/specs/vehicle-cues.md`).
 - **Too small or no photo:** ridge ornaments, gable trims, fences, shutters, dung cakes, haystack shapes. R's best regional details; one tip line at most.
 - **Guides only, no photo found:** Barishal's two-tier houses; date palms (W supports Jashore; Flickr has only close-ups of trunks). Backlog.
 - **Mangroves:** sourced, but seen mostly from boats, in the shrimp-pond districts. A tip.

@@ -11,7 +11,8 @@ To add a `vis` set to a country, use the `visual-cues` skill.
   styles, roofs. Not car meta and not country-wide infrastructure. *Amended 2026-12-11 (Australia):*
   furniture that differs **by unit** and pins it (state poles, sign posts) is a fifth category,
   `roadside`. Country-wide furniture that recognises the country is
-  [Country meta](country-meta.md) (approved 2026-12-13), on the world page.
+  [Country meta](country-meta.md) (approved 2026-12-13), on the world page. *Amended 2027-01-02 (owner):* "car meta" means the
+  Google car. Public vehicles (rickshaws, taxis, buses) that pass the test in [vehicle-cues](vehicle-cues.md) §2 are allowed.
 - Photos are **linked** from Wikimedia Commons, never bundled (this replaced the earlier rule of our
   own drawings only; Peru's zone drawings were replaced too, 2026-12-12: no drawings for visuals);
   linked, unmodified CC BY-SA is allowed with credit, and so are CC BY-NC and BY-NC-SA while the site stays

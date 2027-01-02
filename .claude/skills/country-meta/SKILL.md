@@ -27,6 +27,7 @@ the world page and its name is in every `data/world/copy.<lang>.ts` `data.depart
      Strike anything about the Google car, camera generation, blur, rifts, coverage dates,
      season, trekker, follow car or watermark, even when a guide calls it reliable. Strike
      what changes within a few years (ads, posters, chains).
+     Public vehicles on the road (rickshaws, taxis, buses) may pass: test in `docs/specs/vehicle-cues.md` §2.
    - **NMPZ:** it is visible in one still frame from the road, without moving or zooming.
    - **National, or a family:** it is the standard, or dominant, across most of the country's
      coverage. Or it is a **family** (spec §10.2): the country's 2–3 regional designs of one thing,

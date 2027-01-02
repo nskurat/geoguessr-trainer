@@ -1,7 +1,7 @@
 # Vehicle cues: rickshaws, taxis, buses and police cars
 
-**Status:** proposed, not approved (research 2027-01-02, geoguessr-pro). Nothing is built; the "no vehicles" rule
-([visual-cues](visual-cues.md) §1, Bangladesh §13) stands until the owner decides §7.
+**Status:** rule lifted by the owner, 2027-01-02 (§7, decision 1); nothing is built yet (research 2027-01-02, geoguessr-pro). Public vehicles that pass §2 may be
+cues in Country meta and `vis`. Owner's reason: the exclusion was meant for the Google car that does the filming, not for public vehicles seen on the roads.
 
 **The question (owner):** do our countries have meta in the colour of rickshaws and tuk-tuks, taxis or police cars, as country or regional cues?
 
@@ -15,7 +15,7 @@
 - **Police cars: nowhere.** Rare in a frame, alike across Europe, and repainted too often. Slovakia has three liveries on the road at once.
 - **Nothing found worth teaching:** France, Germany, Poland, Czechia, Slovakia, Vietnam, Australia.
 
-**Recommendation:** lift the rule for public vehicles only, under the test in §2, in both sets: Country meta first, then India's `vis`.
+**Order recommended:** Country meta first, then India's `vis`.
 
 ## 2. The test for a vehicle
 
@@ -141,7 +141,7 @@ in three towns; autos in Andhra Pradesh towns; Ecuadorian taxi doors, for the le
 33. [SITA: three designs](https://sita.sk/zelene-modro-zlte-aj-nove-modre-vozovy-park-policie-ma-tri-rozne-dizajny-dominuje-zatial-najstarsi/) (extract).
 34. en Wikipedia, "Taxis of Australia" (rev. 1387659387), "Battenburg markings" (rev. 1393632051).
 
-## 7. Plan, if approved
+## 7. Plan and decisions
 
 **Shortlist, by value:** 1. Bangladesh's green auto. 2. Kenya's yellow band. Both countries are thin in Country meta. 3. India's auto colours. 4. The US school bus. 5. Ecuador's yellow taxi.
 6. Tip lines for Thailand, Brazil, Peru and India. 7. Guatemala's buses.
@@ -153,9 +153,9 @@ in three towns; autos in Andhra Pradesh towns; Ecuadorian taxi doors, for the le
 - **PR 3: tip lines**, text only. India's RESEARCH.md §6 lists its autos and taxis as "Tips", but no India tip mentions them.
 - **Later:** Bangladesh's rickshaw types, if the owner wants Learn-only items from a single guide.
 
-**Owner decides:**
+**Decisions:**
 
-1. Lift "no vehicles" for public vehicles that pass §2, in both sets? *Recommended: yes.* Otherwise only PR 3.
+1. "No vehicles" is lifted for public vehicles that pass §2, in both sets. **Approved** (owner, 2027-01-02). Questions 2–4 are open.
 2. Which first: Country meta or India? *Recommended: Country meta.*
 3. Bangladesh's rickshaw types from one guide, Learn only? *Recommended: no, until a second source.*
 4. Is "SCHOOL BUS" in the US photo acceptable, as part of the design? *Recommended: yes in Learn; in Practice a side or rear view where the words are not legible.*

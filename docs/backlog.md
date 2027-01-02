@@ -62,7 +62,7 @@ cheap win to slot in between if a small PR is wanted.
 
 ## Multi-country follow-ups
 
-- Vehicle cues ([spec](specs/vehicle-cues.md), proposed 2027-01-02, waits for the owner): green autos, matatu bands, school buses and yellow taxis in Country meta; India's auto-rickshaw colours in `vis`; tip lines elsewhere.
+- Vehicle cues ([spec](specs/vehicle-cues.md), public vehicles allowed by the owner 2027-01-02, to build): green autos, matatu bands, school buses and yellow taxis in Country meta; India's auto-rickshaw colours in `vis`; tip lines elsewhere.
 - Landscape ([spec](specs/landscape.md), roadmap): the owner's evaluation of Peru's `land` pilot (examples,
   a real phone); Guatemala's landscape groups as the second `land` country, generalizing the data then;
   forest and green-vs-dry colour (spike first, owner decision D2); a sourced "Landscape:" card line; a

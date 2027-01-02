@@ -28,6 +28,7 @@ map can.
   - **In:** bollards (delineator posts), utility poles with their tags, stickers and paint bands,
     sign designs (chevrons, warning signs, direction and town signs, street-name plates),
     road markings (line colours and patterns, kerb paint), guardrails, fences and kerbs.
+  - **In since 2027-01-02 (owner):** public vehicles that pass the test in [vehicle-cues](vehicle-cues.md) §2 (not built yet).
   - **Out, always:** recording meta. That covers the Google car (colour, roof rack, antenna,
     snorkel, follow car, its shadow), the camera (generation, blur, rifts, lens, colour cast),
     coverage (dates, season, trekker vs car, gaps) and watermarks. Also out: anything that
