@@ -391,7 +391,15 @@
         "licence": "CC BY-NC-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "rBzuiABGKOIvUIfGxB9jkw",
+      "lat": 22.922394,
+      "lon": 89.1401584,
+      "heading": 246,
+      "pitch": 2,
+      "fov": 40
+    }
   },
   {
     "id": "gablet-roofs",
@@ -426,7 +434,15 @@
         "licence": "CC BY-SA 2.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "QzZH0AlKQq5GKMekOkUffw",
+      "lat": 24.7907907,
+      "lon": 90.8169446,
+      "heading": 269,
+      "pitch": 6,
+      "fov": 20
+    }
   },
   {
     "id": "hip-roofs",
@@ -472,6 +488,14 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "l6yNmAYJXWgEx0LzQoCtjA",
+      "lat": 24.444607,
+      "lon": 89.3385613,
+      "heading": 180,
+      "pitch": 7,
+      "fov": 50
+    }
   }
 ]

@@ -1018,7 +1018,15 @@
         "licence": "CC BY-SA 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       }
-    ]
+    ],
+    "streetView": {
+      "pano": "L1yl9uscG2FY7vNG6XfadA",
+      "lat": 24.4789722,
+      "lon": 89.2503099,
+      "heading": 63,
+      "pitch": -10,
+      "fov": 40
+    }
   },
   {
     "id": "au-chevron",

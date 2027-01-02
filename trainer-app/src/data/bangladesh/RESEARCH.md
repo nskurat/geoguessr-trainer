@@ -369,3 +369,36 @@ no division ([Dhaka Tribune](https://www.dhakatribune.com/bangladesh/development
 - ru `sal-forest`: «Лес из деревьев сал» is clumsy; «Саловый лес» is the botanical term, but less clear to a player.
 - ru tips: «край» means both "edge" (край Sylhet) and "land" (край хаоров) in one sentence.
 - be `haor` (the owner's to read): «Да самага далягляду нічога не відаць» has the same double meaning as the Russian had.
+
+## 15. Street View pass (2027-01-02)
+
+Google Maps first answered with a robot check; the owner passed it in Chrome. Then 28 panoramas were opened, some 12 seconds apart, without another.
+Place and district: the panorama's own caption and OpenStreetMap.
+
+**Spots, each opened through its pinned link and looked at on 2027-01-02**
+
+| Cue | Place | Imagery |
+|---|---|---|
+| `gablet-roofs` | Netrokona - Madan road, Atpara, Netrokona: a tin roof with a dark green triangle under the ridge, between betel palms | Feb 2026 |
+| `hip-roofs` | Road Z5208, Taras, Sirajganj: a tin roof by the road; both ends slope up to the ridge | May 2025 |
+| `tile-roofs` | Trimohini - Rajgonj road, Manirampur, Jashore: a brick shop under clay tiles | Apr 2025 |
+| `bd-bollard` (Country meta) | Road Z5208, Singra, Natore: three banded posts before a small bridge | May 2025 |
+
+**What the panoramas say about the cues** (single sightings; no district was changed)
+- *Agrees:* the triangle in Netrokona, the point in Sirajganj, tiles in Jashore (all core); open rice land without trees beside road Z2807 in Sunamganj (`haor`);
+  red-and-white posts in Netrokona, Gopalganj, Natore and Naogaon.
+- *Disagrees or doubtful:*
+  - `eucalyptus`: rows along Z5208 in Singra (Natore) and Taras (Sirajganj). Neither district is in `core` or `also`.
+  - `gablet-roofs` says the triangle is "the only kind in Sylhet division": roadside sheds on Z2807 in Sunamganj have plain gables, and a distant
+    roof on Bharaura Road, Sreemangal, looked pointed. Small sheds may not count.
+  - `hip-roofs`: a shed on the Narail - Kalia road has a plain gable too.
+  - `bd-bollard`: the posts on highway N401 through the Madhupur forest are plain white or grey.
+- *Not settled:* the forest on Makrai Road, Ghatail (Tangail) fits `sal-forest`, but the species cannot be told. No tea, shrimp pond or framed house came into
+  view at Sreemangal (two points and one that did not load), Laudove (Khulna) and Mawa (Munshiganj). The other cues were not looked for.
+
+**Postcodes and spellings: not settled.** Signs could be read in two panoramas only, Nazipur (Naogaon) and College Road, Sreemangal: several shop signs each, **no
+postcode**, and no district name large enough to read. That is too few to judge, so no postcode set for now. Small address lines under shop names
+are unreadable even at a 28° view: stand right in front of the shop.
+
+**Opened, nothing to use:** R370 (Netrokona, two), Gobindaganj, Phulpur, N806 (Jashore), Kushtia - Meherpur highway, Rajshahi - Pabna highway at Dhanaidaha, Baniachong, Gopalganj - Kotalipara road
+(two), Z3037 (Ghatail), Lawachara, Companiganj road (Sylhet), Sreepur road (Magura).

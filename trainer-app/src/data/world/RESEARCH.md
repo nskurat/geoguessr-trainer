@@ -752,8 +752,9 @@ Rules: `docs/specs/street-view-links.md` §4. Opened through its pinned link and
 | pe-striped-guardrail (NEW) | Ctra. Fernando Belaúnde Terry, Cajamarca: silver rail with striped blocks | Oct 2025 | 2027-01-01 |
 | th-holey-pole (NEW) | Bo Ta Lo, Ayutthaya: two square poles with rows of holes | Dec 2026 | 2027-01-01 |
 | br-ladder-pole (NEW) | R. Rio Grande do Sul, Cascavel, Paraná: pole on a street corner | Aug 2026 | 2027-01-01 |
+| bd-bollard | Road Z5208, Singra, Natore: three posts in red and white bands before a small bridge | May 2025 | 2027-01-02 |
 
-The four new items have no photo, so they are M and Learn-only. One source each: Plonk It's page of the country
+The four items marked NEW have no photo, so they are M and Learn-only. One source each: Plonk It's page of the country
 (https://www.plonkit.net/ecuador, /peru, /thailand, /brazil); the Guayas, Bolivia, Paraguay and Sri Lanka / Cambodia / Laos notes are from the same
 pages. The comparisons with other trainer items are ours. Plonk It's example roads were the leads; every panorama and camera is our own choice.
 

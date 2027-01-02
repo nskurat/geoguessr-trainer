@@ -102,5 +102,8 @@ on an ordinary street of the right town, then aim at the pole or house you see:
 - **Start from a lead, not from random roads:** a guide's tip page links its example, which gives the road and what to look for. Then choose our
   own panorama and camera on that road (never store the guide's). Small roadside items are rarely found at random points.
 - **Go slowly: one batch of six at a time, looking at each before the next, and about 30 panoramas a session.** Faster, Google asks for a robot
-  check. Then stop: never solve it or switch browsers to avoid it. Record the leads in RESEARCH.md.
+  check. Then stop: never solve it or switch browsers to avoid it. Record the leads in RESEARCH.md. The check can last into the next day, so
+  open one panorama first, before preparing points; if the check is there, leave the tab open and ask the owner to pass it.
+- **Houses and roofs:** trees hide them along main roads. Take small roads across open fields or wetland, and turn the camera to the nearest
+  house in the same panorama before opening another.
 - Stop after about ten tries per cue and put the cue in the backlog.
