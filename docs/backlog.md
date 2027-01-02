@@ -9,17 +9,15 @@ Ranked by what players gain per unit of work, then by how many countries a chang
 sections below keep the details; this list only orders them. Re-rank when an item lands.
 
 **P1, now (in this order)**
-1. **More Street View spots** (`docs/specs/street-view-links.md`): 49 cues have one: Brazil 7, Indonesia 8,
+1. **Bangladesh leftovers** (owner, 2027-01-02): all three parts are built; what is left is the Bangladesh line under the country leftovers,
+   and it needs Street View or a real phone. Next, the ranking below.
+2. **More Street View spots**, parked until more countries are added (owner, 2027-01-02) (`docs/specs/street-view-links.md`): 49 cues have one: Brazil 7, Indonesia 8,
    Australia 6, India 5, the United States 7, Peru 16 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
    white soil and Kalimantan houses, Western Australia's yellow posts, India's black soil, red soil and Assam houses (places tried are
    in each RESEARCH.md; reopen only with a known place). **Country meta** items: six have a spot (2027-01-01), four of them new and Learn-only;
    next are the other "photos wanted" items, a few panoramas at a time (leads and what was seen: `data/world/RESEARCH.md`,
    "Street View spots"). Brazil still wants the lettered yellow pole
    numbers of Bahia and Pernambuco (about ten tries, none found), Rio's cone-topped poles (six) and a clear açaí view (nine).
-   New countries wait for this (owner, 2027-01-01).
-2. **Bangladesh** (`trainer-app/src/data/bangladesh/RESEARCH.md` §9): the base built 2027-01-01, ahead of the order above on the owner's
-   word. Reading Bengali district names (PR 2) built the same day (`docs/specs/sign-names.md`; name endings stay out, decided there).
-   **Visual cues** (PR 3, RESEARCH.md §13) built the same day: 14 cues. Left: the Bangladesh line under the country leftovers. Next, the ranking below.
 
 **P2, soon (engine work that serves several countries)**
 - **Name beginnings in `nom`** (`docs/specs/name-patterns.md`, approved 2026-12-31): wording, `names:count`, Indonesia,
@@ -88,7 +86,7 @@ cheap win to slot in between if a small PR is wanted.
     clue, a free photo of the Thai km post, and Permenhub 48/2023 (it may replace PM 82/2018).
     Brazil left the list 2026-12-17 (`br-white-kerb`, H); its ladder poles and yellow-on-black chevrons
     still need photos (the CNT road survey on Commons has none).
-    Bangladesh (2027-01-01): no H item; `bd-bollard` needs a second source (the national manual has black and white posts instead).
+    Bangladesh: 1 H item (`bd-bollard`, 2027-01-02); it needs a second.
   - **Photos wanted** (retry on Flickr now that linked NC photos are allowed, owner 2026-12-16): Peru's triangular bollards, Ecuador's round
     bollard, Guatemala's pink poles (and a second green one), Poland's red-reflector guardrail, Australia's state bollard family; Street View only so far, a
     photo would let them be drilled: `ec-flat-bollard`, `pe-striped-guardrail`, `th-holey-pole`, `br-ladder-pole`; one-photo items: `au-bollard`,
@@ -113,8 +111,9 @@ cheap win to slot in between if a small PR is wanted.
   GPU, two-finger pinch), contrast for countries other than Peru and France, and the `.webp` files
   churning when a `sharp` upgrade changes libwebp. Green / dry colour stays with the `land` set
   (landscape roadmap, D2).
-- Phone map layout ([spec](specs/phone-map.md), built 2026-12-31): check on a real iPhone (Safari's `vh`). Left for later: names cut
-  at the map's side edges (US coast cities, Bratislava, Mandera); the dot-name side rule could know the edge.
+- Phone map layout ([spec](specs/phone-map.md), built 2026-12-31): check on a real iPhone (Safari's `vh`). Town names now turn to the other side of their dot at the
+  map's side edges (2027-01-02); some are still cut until a zoom, where the other side would cover two names or dots or be cut too (Bratislava, Los Angeles,
+  Recife, western Guatemala).
 - Peru department route prefixes (AR-, CU-…): tip material at most, once the full list is
   verified (the road set was dropped, see Settled decisions).
 - Peru signals the engine can't express yet (see `data/peru/RESEARCH.md` §8): landscape
@@ -150,15 +149,16 @@ cheap win to slot in between if a small PR is wanted.
 - **Kenya** (`data/kenya/RESEARCH.md` §9–10; owner gate 2026-12-29): "Add Kenya" built 2026-12-29. **Postcodes** (PR 2, §4)
   built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Name beginnings** built 2026-12-31 (§5); weakest: the origin of Mwa-, known for Taita names only. **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: in `core` of `pe-yellow-centre-line` since 2026-12-30; `ke-pole` stays M; photos wanted for the green
-  direction sign (no place names) and the DANGER / HATARI plate. At 390 px Mandera's
-  name runs off the map's right edge (as Slovakia's Bratislava).
-- **Bangladesh** (`data/bangladesh/RESEARCH.md` §12): postcodes on signs ("Cumilla-3500") are skipped unless players see them; about 20
-  panoramas would settle it, and a codes-only set is cheap. Watch the reform: Cumilla and Faridpur divisions, Tangail and Kishoreganj to
-  Mymensingh (only the grouping changes). Sign names: no one has seen the Bengali letters on a real iPhone or Android phone yet; how often signs use
-  another spelling is unverified. Sunamganj's Bengali name wants its portal as a second source. At 390 px the town label
-  Cox's Bazar loses its last letter at the map's right edge (as Mandera above).
-  Visual cues: Street View was not searched (Google's robot check, 2027-01-01), so no cue was seen on a panorama; road points are worth trying for the two
-  roof types and casuarinas (a tip today). Photos wanted: a mango orchard (then Practice), a nearer clay-tile roof, casuarinas, a wall of hills seen from a road.
+  direction sign (no place names) and the DANGER / HATARI plate.
+- **Bangladesh** (`data/bangladesh/RESEARCH.md` §12–14; leftovers pass 2027-01-02): only these are left.
+  - *Needs Street View* (not searched: Google's robot check, 2027-01-01): no cue was seen on a panorama, and the two roof types most want a
+    spot; postcodes on signs ("Cumilla-3500") are skipped unless players see them, about 20 panoramas would settle it, and a codes-only set is
+    cheap; how often signs use another spelling.
+  - *Needs a real phone:* no one has seen the Bengali letters on an iPhone or Android phone yet.
+  - *Watch the reform:* Cumilla and Faridpur divisions, Tangail and Kishoreganj to Mymensingh (only the grouping changes). Not approved as of
+    2027-01-02 (sources in §14).
+  - *Photo wanted:* a nearer clay-tile roof. Not in the Commons categories browsed 2027-01-02 (§14); Openverse was still throttled, so Flickr was not searched.
+  - *Wording to settle:* three doubtful phrases in §14, one of them Belarusian.
 - Germany data gaps: Natural Earth's upper Spree is wrong (Bautzen left off it); the
   hand-drawn tails (Elbe to Cuxhaven, Weser to Bremerhaven, Ems to Emden) are approximate.
   The upper Lahn (above Marburg) is not drawn: NE's "Lahn" follows the Ohm there. The
@@ -275,8 +275,8 @@ The site is shared with the owner's Belarusian GeoGuessr community. Agreed plan:
 ## Interface languages follow-ups
 
 - **Russian texts no native speaker has read** (the one list; add to it, don't repeat it in reports). Russian had one review
-  pass. Everything is unread; newest first, as the likeliest to have mistakes: Bangladesh (all texts, and its two
-  Country meta items), the United States (all texts), Slovakia's
+  pass. Everything is unread by one; newest first, as the likeliest to have mistakes: Bangladesh (all texts, and its two
+  Country meta items; proofread by an agent 2027-01-02), the United States (all texts), Slovakia's
   area-code tip, Kenya (all texts, postcodes included), the Country meta items changed in December 2026, then the other
   countries' tips and name-pattern texts. Belarusian is not listed: the owner reads it and reports issues (2027-01-01).
 - France's r8 `flowsInto` is the English exonym 'Rhine' in en/be/ru copies; by the

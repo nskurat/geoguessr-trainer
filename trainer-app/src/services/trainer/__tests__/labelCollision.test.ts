@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox, fitCodeLines, fitDotNames } from '../labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, nudges, placeLabels, type LabelBox, fitCodeLines, fitDotNames, sideEdges } from '../labelCollision';
 
 const label = (key: string, x: number, y: number, priority: number, extra: Partial<LabelBox> = {}): LabelBox => ({
   key,
@@ -117,6 +117,28 @@ describe('dotNamesOnLeft, a name that comes later', () => {
     ];
     const dots = [{ x: 100, y: 0 }, { x: 0, y: 0 }, { x: 140, y: 0 }];
     expect(dotNamesOnLeft(names, dots, 12, 7, 4).has('c')).toBe(false);
+  });
+});
+
+describe('dotNamesOnLeft, at the map edge', () => {
+  const names = [{ key: 'a', x: 100, y: 0, text: 'Bengaluru' }]; // about 56 px wide
+  const left = (dots: { x: number; y: number }[], edges: { left: number; right: number }) =>
+    dotNamesOnLeft(names, dots, 12, 7, 4, edges).has('a');
+
+  it('moves a name left when the right edge would cut it', () => {
+    expect(left([], { left: 0, right: 150 })).toBe(true);
+    expect(left([], { left: 0, right: 200 })).toBe(false);
+  });
+  it('stays right when the left side is cut too, or covers two dots', () => {
+    expect(left([], { left: 50, right: 150 })).toBe(false);
+    expect(left([{ x: 60, y: 0 }, { x: 80, y: 0 }], { left: 0, right: 150 })).toBe(false);
+  });
+});
+
+describe('sideEdges', () => {
+  it('takes the framed view, or the box where it is wider', () => {
+    expect(sideEdges({ x: 10, w: 100 }, 2, 200)).toEqual({ left: 20, right: 220 });
+    expect(sideEdges({ x: 10, w: 100 }, 2, 300)).toEqual({ left: -30, right: 270 });
   });
 });
 

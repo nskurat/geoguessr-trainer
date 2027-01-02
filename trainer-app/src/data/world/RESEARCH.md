@@ -730,13 +730,15 @@ Brief, tests and what was left out: `data/bangladesh/RESEARCH.md` §8 and §12.
 
 | item id | category | core / also | confidence | sources | photos |
 |---|---|---|---|---|---|
-| bd-bollard (NEW) | bollards | BGD / - | M | https://www.plonkit.net/bangladesh ("red-and-white concrete bollards throughout the whole country", round or square) | All weather Road, Kishorganj.jpg; Beautiful Nature (Nondonpur) in 2022.01.jpg |
+| bd-bollard (NEW) | bollards | BGD / - | H (M until 2027-01-02) | https://www.plonkit.net/bangladesh ("red-and-white concrete bollards throughout the whole country", round or square); [LGED maintenance guideline 2026-27](https://oldweb.lged.gov.bd/UploadedDocument/UnitPublication/7/2003/Maintenance%20Guideline-2026-27.pdf), drawing "Detail of guide post" | All weather Road, Kishorganj.jpg; Beautiful Nature (Nondonpur) in 2022.01.jpg |
 | in-signpost | signs | BGD joins `also` | H (item) | Plonk It, India's and Bangladesh's pages; Commons photos agree | none added |
 
-- `bd-bollard` is Learn-only: the national manual's delineator (B56) is white with black stripes, so the red and white posts are practice, not the standard.
+- `bd-bollard` was Learn-only at first: the national manual's delineator (B56) is white with black stripes. **H since 2027-01-02:** the guideline of the Local Government
+  Engineering Department, which builds the upazila, union and village roads, draws the guide post itself: concrete, 200 mm across, 1 m above the ground, painted white
+  and red in turn every 150 mm, at 1.5 m intervals on bridge approaches and sharp curves (printed page 416). So the post is the standard on local roads.
 - Not added to `in-signpost`: `Road sign of union level road in Bangladesh indicating "Mosque ahead".jpg` (CC0). Photos take turns in Practice, and a
   Bengali sign would be asked with India as the right answer.
-- **Bangladesh is "Little listed yet"**, with no H item.
+- **Bangladesh is "Little listed yet"**, with one H item since 2027-01-02.
 
 ## Street View spots (2027-01-01)
 

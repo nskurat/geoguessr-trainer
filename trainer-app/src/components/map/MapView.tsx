@@ -6,7 +6,7 @@ import type { Box, Geometry, LandGroup, ViewBox } from '../../services/trainer/g
 import { toBox } from '../../services/trainer/geometry';
 import { isDoubleTap, type TapMark } from '../../services/trainer/doubleTap';
 import { codesOnly, groupAnswers, isCueSet, isGroupSet, scopeCodes } from '../../services/trainer/items';
-import { dotNamesOnLeft, estimateLabelSize, estimateLinesSize, fitCodeLines, fitDotNames, LABEL_LINE_EM, nudges, placeLabels } from '../../services/trainer/labelCollision';
+import { dotNamesOnLeft, estimateLabelSize, estimateLinesSize, fitCodeLines, fitDotNames, LABEL_LINE_EM, nudges, placeLabels, sideEdges } from '../../services/trainer/labelCollision';
 import { zonePath } from '../../services/trainer/landscape';
 import { cityStyle, departmentLabel, departmentLabelMode, nameTownShown, regionLabelShown, riverLabelShown, riverTownStyle } from '../../services/trainer/mapLabels';
 import type { MapState } from '../../services/trainer/mapState';
@@ -66,6 +66,8 @@ interface Props {
   view: ViewBox;
   /** The view the filters set: its proportions size the box on phones. */
   framed: ViewBox;
+  /** The map's width on screen, px. */
+  width: number;
   hovered: string | null;
   flash: string | null;
   tip: Tip | null;
@@ -369,7 +371,7 @@ export function MapView(props: Props) {
     return <circle cx={x} cy={y} r={(big ? 7 : 3.6) / z} strokeWidth={1.5 / z} style={fill ? { fill } : undefined} />;
   };
   // Dot names, and which of them go left of their dot: a name whose right side would cover
-  // another shown dot (Bengaluru over Chennai at India's full view) moves left if that is clear.
+  // another shown dot (Bengaluru over Chennai at India's full view) or be cut at the map's edge moves left if that is clear.
   const dotNames: DotNameEntry[] = geometry
     ? [
         ...ix.riverTowns.map((t) => {
@@ -397,6 +399,7 @@ export function MapView(props: Props) {
         12,
         7,
         4,
+        sideEdges(framed, z, props.width),
       )
     : new Set<string>();
   // A name pattern's examples crowd its area: those that still overlap wait for a zoom.

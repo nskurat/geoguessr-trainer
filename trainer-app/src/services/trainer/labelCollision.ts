@@ -105,6 +105,16 @@ export function nudges(
   ].filter((o) => inside(label.x + o.dx, label.y + o.dy));
 }
 
+/**
+ * The map's side edges in screen px (map units × `z`): those of the `framed` view, or of the box (`width` px) where it is
+ * wider. Panning does not move them, so names keep their sides.
+ */
+export function sideEdges(framed: { x: number; w: number }, z: number, width: number): { left: number; right: number } {
+  const middle = (framed.x + framed.w / 2) * z;
+  const half = Math.max(framed.w * z, width) / 2;
+  return { left: middle - half, right: middle + half };
+}
+
 export interface DotName {
   key: string;
   /** The dot's centre, px. */
@@ -117,7 +127,8 @@ export interface DotName {
  * Which dot names go left of their dot. Every name starts right of its dot (`offset` px away);
  * a name whose box covers another shown dot (`dots`, `radius` px around each) or another name
  * moves left when the box there covers fewer of them, judged against every other name where it
- * sits now (two passes). Positions are in screen pixels, so the answer changes with the zoom.
+ * sits now (two passes). A name cut at a side edge of the map (`edges`) costs more than one
+ * covered thing, less than two. Positions are in screen pixels, so the answer changes with the zoom.
  */
 export function dotNamesOnLeft(
   names: DotName[],
@@ -125,6 +136,7 @@ export function dotNamesOnLeft(
   fontSize: number,
   offset: number,
   radius: number,
+  edges: { left: number; right: number } = { left: -Infinity, right: Infinity },
 ): Set<string> {
   const height = fontSize * 1.15;
   const sides = names.map((n) => {
@@ -136,7 +148,9 @@ export function dotNamesOnLeft(
   });
   const onLeft = names.map(() => false);
   const box = (i: number) => (onLeft[i] ? sides[i].left : sides[i].right);
+  const cut = (b: Rect) => b.x - b.width / 2 < edges.left || b.x + b.width / 2 > edges.right;
   const conflicts = (b: Rect, i: number) =>
+    (cut(b) ? 1.5 : 0) +
     dots.filter(
       (d) =>
         (d.x !== names[i].x || d.y !== names[i].y) &&
