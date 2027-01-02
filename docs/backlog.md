@@ -11,7 +11,8 @@ sections below keep the details; this list only orders them. Re-rank when an ite
 **P1, now (in this order)**
 1. **Bangladesh leftovers** (owner, 2027-01-02): all three parts are built; what is left is the Bangladesh line under the country leftovers,
    and it needs Street View or a real phone. Next, the ranking below.
-2. **More Street View spots**, parked until more countries are added (owner, 2027-01-02) (`docs/specs/street-view-links.md`): 49 cues have one: Brazil 7, Indonesia 8,
+2. **More Street View spots**, active again, Bangladesh first (owner, 2027-01-02) (`docs/specs/street-view-links.md`). Waits for Google Maps to open
+   without a robot check: on 2027-01-02 the first request got one, so nothing was searched that day. 49 cues have one: Brazil 7, Indonesia 8,
    Australia 6, India 5, the United States 7, Peru 16 (2027-01-01). Six were tried about ten times each and not found: Indonesia's
    white soil and Kalimantan houses, Western Australia's yellow posts, India's black soil, red soil and Assam houses (places tried are
    in each RESEARCH.md; reopen only with a known place). **Country meta** items: six have a spot (2027-01-01), four of them new and Learn-only;
@@ -150,8 +151,8 @@ cheap win to slot in between if a small PR is wanted.
   built 2026-12-29 (`docs/specs/codes-only.md`); weakest facts: the county corrections in §4 (M). **Name beginnings** built 2026-12-31 (§5); weakest: the origin of Mwa-, known for Taita names only. **Visual cues** (`vis`, PR 3, §6): own brief and
   gate. Country meta: in `core` of `pe-yellow-centre-line` since 2026-12-30; `ke-pole` stays M; photos wanted for the green
   direction sign (no place names) and the DANGER / HATARI plate.
-- **Bangladesh** (`data/bangladesh/RESEARCH.md` §12–14; leftovers pass 2027-01-02): only these are left.
-  - *Needs Street View* (not searched: Google's robot check, 2027-01-01): no cue was seen on a panorama, and the two roof types most want a
+- **Bangladesh** (`data/bangladesh/RESEARCH.md` §12–15; leftovers pass 2027-01-02): only these are left.
+  - *Needs Street View* (not searched: Google's robot check, 2027-01-01 and again 2027-01-02; the roads to start from are in §15): no cue was seen on a panorama, and the two roof types most want a
     spot; postcodes on signs ("Cumilla-3500") are skipped unless players see them, about 20 panoramas would settle it, and a codes-only set is
     cheap; how often signs use another spelling.
   - *Needs a real phone:* no one has seen the Bengali letters on an iPhone or Android phone yet.

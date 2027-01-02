@@ -369,3 +369,22 @@ no division ([Dhaka Tribune](https://www.dhakatribune.com/bangladesh/development
 - ru `sal-forest`: «Лес из деревьев сал» is clumsy; «Саловый лес» is the botanical term, but less clear to a player.
 - ru tips: «край» means both "edge" (край Sylhet) and "land" (край хаоров) in one sentence.
 - be `haor` (the owner's to read): «Да самага далягляду нічога не відаць» has the same double meaning as the Russian had.
+
+## 15. Street View pass (2027-01-02): not done
+
+Google Maps answered the first request with a robot check, as on 2027-01-01, so the pass stopped there: **no panorama was opened**. Still
+open: a spot for each roof type, whether the other cues are seen where the data says, postcodes on signs (no count, so no
+recommendation on a postcode set) and other spellings of district names.
+
+**Where to start next time.** These roads were chosen from the map for the districts they cross; whether they have coverage is not known.
+Points: OSRM, as in the `visual-cues` skill.
+
+| To look for | Roads |
+|---|---|
+| Triangle roofs | Netrokona - Mohanganj; Sylhet - Sunamganj; Mymensingh - Haluaghat (the northern ridge too) |
+| Pointed roofs | Jashore - Narail; Kushtia - Meherpur (tile roofs too); Natore - Pabna |
+| Shrimp ponds, tile roofs | Satkhira - Shyamnagar |
+| White panels in a dark frame | Munshiganj - Sreenagar |
+| Eucalyptus rows | Dinajpur - Thakurgaon |
+
+Shop signs in the towns on these roads serve the postcode and spelling counts.

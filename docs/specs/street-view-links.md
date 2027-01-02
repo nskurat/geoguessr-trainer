@@ -61,7 +61,8 @@ spot for every cue and Country meta item, and M for one without a photo.
 - **Place names may show in a spot.** The ban on legible names (`country-meta.md` §7) protects Practice photos; a spot is Learn-only,
   and Google's own caption names the street. So direction signs can have a spot.
 - **Look slowly.** 66 panoramas in about five minutes made Google ask for a robot check (2027-01-01). Never solve it or go
-  around it with another browser: stop, record the leads, go on another day.
+  around it with another browser: stop, record the leads, go on another day. The check can outlast a day: on 2027-01-02 it
+  came on the first request, so open one panorama before planning a search.
 
 ## 5. Open
 
