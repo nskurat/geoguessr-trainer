@@ -4,7 +4,7 @@
 same day: the panorama also opens on the card, on click (owner). Twenty-six spots for Indonesia, Australia, India and
 the United States, thirteen for Peru, and four new cues that
 have a spot and no photo (three in Peru, one in Brazil), added 2027-01-01. Country meta items can carry a spot since
-2027-01-01: six do, four of them without a photo.
+2027-01-01: seven do, four of them without a photo. Three spots for Bangladesh added 2027-01-02.
 
 ## 1. Why
 
@@ -62,7 +62,7 @@ spot for every cue and Country meta item, and M for one without a photo.
   and Google's own caption names the street. So direction signs can have a spot.
 - **Look slowly.** 66 panoramas in about five minutes made Google ask for a robot check (2027-01-01). Never solve it or go
   around it with another browser: stop, record the leads, go on another day. The check can outlast a day: on 2027-01-02 it
-  came on the first request, so open one panorama before planning a search.
+  came on the first request, so open one panorama before planning a search. The owner may pass it in their Chrome: leave the tab open and ask.
 
 ## 5. Open
 
